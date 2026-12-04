@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+design/review/
+design/**/_video/
+tools/node_modules/
+__pycache__/
