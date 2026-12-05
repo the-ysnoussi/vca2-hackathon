@@ -93,21 +93,34 @@ what to look for) in `docs/LOG.md` under `REQUEST → Youssef` and carry on with
 else (Node, the app, `tools/shoot.mjs` after `cd tools && npm i && npx playwright install chromium`) works everywhere.
 
 ## First thing every session does
-1. `git pull --rebase`
+1. `git checkout <your lane's branch> && git pull && git merge origin/main` (see "Working together")
 2. Read `docs/PLAN.md` (product, demo, **your lane and the folders you own**) and the end of `docs/LOG.md`.
 3. Ask the user which lane they're driving if it's not obvious, and work only in that lane's folders.
-4. Before pushing: `git pull --rebase`, then push small commits. Log decisions in `docs/LOG.md`.
+4. Push small commits to your branch. Log decisions in `docs/LOG.md`. Merge to `main` only through a green PR.
 
 **Higgsfield spending:** quality=low (the default) for all exploration. medium/high only
 for a final the owner approved. Say the count and the rough cost before any batch of more than 10. Save the prompt
 with every render (the tool does it).
 
-## Working together (three people, one repo)
-- `main` is always deployable; Vercel deploys it to production.
-- Small commits, pushed often. Pull before starting anything (`git pull --rebase`).
-- If both people drive a Claude session at once, split by area (e.g. one on the feature
-  screen, one on the landing page / pitch) and never edit the same file at the same time.
-- Bigger experiments go on a branch → Vercel preview URL → merge when the owner says OK.
+## Working together (three people, one repo, one branch per lane)
+| Branch | Lane | Who |
+|---|---|---|
+| `design` | A: design of the platform | Youssef |
+| `engine` | B: learning engine | Ali |
+| `pitch` | C: story, market and pitch | Siwar |
+| `main` | **The live demo (Vercel production). Only merged pull requests land here.** | everyone, via PR |
+
+- **Work only on your lane's branch:** `git checkout <branch>` once, then commit and push there freely.
+  Each branch gets its own Vercel preview URL for testing.
+- **Stay current:** at the start of each session and before opening a PR, `git fetch && git merge origin/main`.
+- **Merge into `main` with a pull request** (`gh pr create --base main --fill`) every 2–3 hours and before each
+  checkpoint (Sat 18:00, Sun 10:00, Sun 14:30). Merge only when the `build` check is green
+  (lint + type check + build). Then the other lanes run `git merge origin/main`.
+- **Never push directly to `main`, never force-push, never rewrite another lane's history.**
+- **Shared files:** whoever adds a package commits `package.json` + `package-lock.json` alone and merges them to `main`
+  right away. On a lock-file conflict: take `main`'s version, run `npm install`, commit.
+  `app/src/lib/types.ts` (the design ↔ engine contract) changes go to `main` immediately, with one line in `docs/LOG.md`.
+  `layout.tsx`, `next.config.ts`: ask in the chat first.
 - Commit messages say what changed for the user, in English.
 
 ## Claude: how to work here

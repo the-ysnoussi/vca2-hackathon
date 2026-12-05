@@ -9,5 +9,5 @@ Short version:
 - Product: a B2B platform (company brings its own AI keys or local models; we charge installation by an FDE + maintenance + support) that keeps every employee valuable as AI takes over execution: role → skill check →
   personal path → real hands-on modules → HR sees progress. Demo: a fictional consulting firm, Marketing role.
 - French UI, English code. Elite, non-generic design. One feature done 10× better.
-- `git pull --rebase` before any work; stay in your lane's folders; small commits; decisions in `docs/LOG.md`.
+- Work on your lane's branch (`design` / `engine` / `pitch`), merge `origin/main` into it often, and reach `main` only through a PR with a green build. Stay in your lane's folders. Decisions in `docs/LOG.md`.
 - Next.js 16 rules: `app/AGENTS.md`.

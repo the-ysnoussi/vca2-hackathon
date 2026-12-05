@@ -3,7 +3,7 @@
 Arena 1 · Education of tomorrow · track "Se former et se reconvertir tout au long de la vie".
 Team: Youssef (`the-ysnoussi`, captain), Ali (`alichelly37`), Siwar (`SiwarJerbii`).
 Claude writes the code; each of us drives a Claude session in our own lane (below).
-**Pull this file before starting anything.** Any change to the plan goes here, plus one line in `docs/LOG.md`.
+**Read this file before starting anything.** Each lane works on its own branch (`design`, `engine`, `pitch`) and merges into `main` through a pull request with a green build. Rules: `CLAUDE.md`, "Working together". Any change to the plan goes here, plus one line in `docs/LOG.md`.
 
 ---
 
