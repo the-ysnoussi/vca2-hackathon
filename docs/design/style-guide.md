@@ -12,9 +12,13 @@ Modern people, an antique card, a game feel.
 ## 2. References (every generation uses them)
 | Use | File |
 |---|---|
-| **Master reference** (style, frame, composition) | `design/cards/v2-marketing/output-1.png` |
+| **Master reference** (style, composition) | `design/cards/char-marketing/output-1.png` (character on white, no frame) |
 | Same deck, other families | `design/cards/v2-dev/output-1.png`, `design/cards/v2-conseil/output-1.png` |
-| Deck mock (UI + cards) | `design/cards/deck-v2.html` |
+| Deck mock (UI + cards, frame drawn in code) | `design/cards/deck-v3.html` |
+
+**The card frame is drawn in code, never generated** (owner, Sat 5 Dec: generated plates and boxes look like AI slop).
+Images are the character scene only, on pure white, composited onto the card with `mix-blend-mode: multiply`.
+Numeral and name are typography with fine hairlines, no boxes.
 
 **Prompt core (always, with `--ref design/cards/v2-marketing/output-1.png`):**
 > Exactly the same style, card frame and composition as the reference image: stylized low-poly faceted vector character
@@ -22,20 +26,24 @@ Modern people, an antique card, a game feel.
 > hill with two tiny faceted trees, inside an off-white antique tarot card with a thin double ink border, small corner notches,
 > an empty band at the top and an empty title plate at the bottom, lots of white space. No text, no letters, no numbers anywhere, no logos.
 
+Use `--ref design/cards/char-marketing/output-1.png` and replace the frame sentences of the prompt core with
+"isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates".
 Then: "The character is a modern <role>: <who, outfit>, <doing the job with the obvious object>, a few floating faceted
 icons: <3 role objects>. Palette: <family colour> with slate grey."
 **Text (numeral, name) is never in the image:** we set it in HTML (crisp, French). Quality low for tests; medium for finals
 after the owner's OK. Small objects/icons: same core, "a single faceted object on plain white", then cut out.
 
-## 3. The deck
-| Family (colour) | Role | Card name | Objects |
+## 3. The deck (one card per role, in the employee's gender: the code's letter F or H decides)
+| Family (colour) | Role | Femme | Homme |
 |---|---|---|---|
-| Créatifs (yellow) | Marketing | **La Marketeuse / Le Marketeur** | Phone filming, ring light, megaphone, like bubble, rising chart |
-| Tech (violet) | Développement | **Le Développeur / La Développeuse** | Laptop, `{ }`, gear, bug, headphones |
-| Conseil (green) | Conseil | **La Consultante / Le Consultant** | Tablet, presentation board, target, lightbulb, briefcase |
-| Terrain (blue) | Commercial | **Le Commercial** (to make) | Handshake, phone call, deal folder, rising arrow |
-| Terrain (blue) | Opérations | **La Cheffe de projet** (to make) | Checklist board, calendar, gears, boxes |
-| Créatifs (yellow) | Design | **Le Designer** (to make) | Stylus, colour swatches, frames |
+| Créatifs (yellow) | Marketing | La Marketeuse · `char-marketing` | Le Marketeur · `char-marketing-h` |
+| Tech (violet) | Développement | La Développeuse · `char-dev-f` | Le Développeur · `char-dev` |
+| Conseil (green) | Conseil | La Consultante · `char-conseil` | Le Consultant · `char-conseil-h` |
+| Terrain (blue) | Commercial | La Commerciale · `char-commercial-f` | Le Commercial · `char-commercial2` |
+| Terrain (blue) | Opérations | La Cheffe de projet · `char-ops` | Le Chef de projet · `char-ops-h` |
+
+Level names follow the gender: Débutante/Débutant, Initiée/Initié, Confirmée/Confirmé, Experte/Expert, Référence.
+A counterpart is made with the existing card as `--ref` and "same scene, only the person changes".
 
 ## 4. Progress (the game)
 - **Level = Roman numeral** in the top band (I → V).
@@ -48,8 +56,8 @@ after the owner's OK. Small objects/icons: same core, "a single faceted object o
 ## 5. Palette
 | Role | Hex | Where |
 |---|---|---|
-| White | `#FFFFFF` | page background |
-| Mist | `#F4F2EE` | bands and sections (angled edges) |
+| Sky | `#FDFBF4` | page background (= landscape sky) |
+| Mist | `#F4F2EE` | quiet surfaces only |
 | Card paper | `#FBF8F1` | card face, quiet surfaces |
 | Ink | `#2D3442` | headings, text |
 | Ink soft | `#5B6474` | secondary text |
@@ -60,19 +68,46 @@ after the owner's OK. Small objects/icons: same core, "a single faceted object o
 | Terrain blue | `#4A8DB3` (tint `#E8F2F8`) | Sales/Ops family |
 | Alert | `#C9553D` | errors, "à revoir" |
 
-The whole screen takes the colour of the employee's family (buttons, progress, accents). No gradients, no glass, no neon.
+**Family colours live only inside the role card** (frame, numerals, background of the art). The interface itself is ink
+`#2D3442` + brass `#9A6B17` (tint `#F3EAD6`), the same for everyone (owner, Sat 5 Dec: no 16personalities-like UI). No gradients, no glass, no neon.
 
 ## 6. Typography
-- **Headings and UI:** Red Hat Display 700/800 (rounded, friendly, very readable on a projector).
-- **Text:** Inter 400/500, min 16px.
+- **UI and text:** Instrument Sans 400–700, min 16px for reading text. (Red Hat Display was dropped: it is 16personalities' font.)
 - **Card titles and numerals only:** IM Fell English SC (the antique touch, never for reading text).
 
-## 7. Interface rules
-- White page, sections on mist bands with **angled edges**, centred content, generous space, one primary action per screen.
-- **Primary button:** pill, filled with the family colour, white bold label, arrow →. **Secondary:** text link with underline.
-- **Cards are the hero objects:** real shadow, tilt + lift on hover, deal-in animation from a stack, flip to reveal.
-- Icons: small faceted objects from the same generator, never stock icon sets, never emoji.
-- Motion: ease `cubic-bezier(.2,.8,.2,1)`, 250–600 ms. Nothing jumps.
+## 7. Interface rules (the app lives in the cards' world, owner Sat 5 Dec: "the app needs the same theme as the cards")
+Reference mockup: `design/mockups/flow.html` (screens `design/mockups/v2-a`, `v2-b`).
+- **Page = the sky of the world:** background `#FDFBF4` (sampled from the landscape), never pure white or grey bands.
+- **The table = the landscape** `design/world/landscape/table.jpg` (faceted hills, a winding path) anchored to the bottom
+  of the screen; cards stand above it with a soft ground shadow. The **path in the landscape is the learning path** later.
+- **Every UI line is a card hairline:** header underlined by a double rule (1px ink 55% + 1px ink 18%, 3px apart); section
+  titles in IM Fell English SC followed by a hairline; lists with diamond bullets in the family colour; no grey boxes,
+  no dashed rounded chips, no default cards.
+- **Type:** page titles in **IM Fell English SC** (56px desktop / 40px phone), the tagline in IM Fell English italic,
+  UI labels in Instrument Sans caps with letter-spacing, reading text in Instrument Sans.
+- **Brand mark:** the letter in IM Fell inside a hairline diamond. Avatar: initial in a hairline circle.
+- **Steps:** a "trail" of diamonds (filled = current) joined by hairlines: Ta carte · Ton bilan · Ton chemin.
+- **Primary button:** an ink plate, 4px corners, **with an inner brass hairline** (like the card border), semibold label,
+  arrow →. Never a pill, never in a family colour. **Secondary:** underlined text link.
+- **Corners and shadows:** controls 4px, panels 6px with a 1px line border and a 1–2px shadow. No large soft shadows,
+  no 12px+ rounded boxes.
+- **Agreement questions:** a 1–5 segmented rating (ink frame, filled in brass tint up to the choice, the choice in ink),
+  « Pas du tout » / « Tout à fait » under the ends. Never the 7-circle agree/disagree scale.
+- **Cards:** dealt in as a slightly fanned hand; hover = straighten + lift; pick = fly to centre, grow, flip.
+- **Web app, desktop first** (1440×900 is the reference). Phone is a responsive fallback only: the hand becomes a swipeable row.
+- **Familiar patterns (Mobbin, Sat 5 Dec):** skill check = Duolingo/Calm quiz (close top-left, progress bar, one question,
+  numbered answers with 1-2-3 keys, bottom bar Passer / Valider); results = Uxcel/Codecademy "before → after" bar per skill;
+  path = Duolingo/Brilliant winding trail with one highlighted « Commencer ».
+- **Icons = painted objects, everywhere (owner, Sat 5 Dec: "tous les icônes doivent être comme ça").** Every icon that
+  names a thing (a section, a tab, a skill, a kind of content, an empty state) is a small faceted object from the same
+  generator. Only tiny functional glyphs stay as line drawings: close ×, chevron, arrow →. Never stock icon sets, never
+  emoji, never decorative diamonds or numbered badges standing in for an image.
+- **Skill objects and tier landmarks (Ma carte):** one faceted object per skill (brass gold + slate, cream highlights) and
+  one faceted landscape vignette per tier (sage, sand, slate: first stone → small wood → ridge → summit with a flag).
+  Prompts in `design/skills/*/prompt.json`. Shipped as webp with the white un-composited to alpha (no `mix-blend-mode`,
+  which breaks inside animated layers). Never put them in boxes or cards: the object stands on the page.
+  State is told by the object itself: colour = acquise, grey = à faire (colour on hover), faint silhouette = verrouillée.
+- Motion: ease `cubic-bezier(.2,.8,.2,1)`, 250–700 ms. Nothing jumps.
 
 ## 8. Voice (French)
 Tutoiement. Short, warm, a little playful, never kitsch. Game words light ("ta carte", "ton niveau", "compétence débloquée"),

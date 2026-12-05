@@ -1,0 +1,524 @@
+[
+  {
+    "id": "step-mkt-brief-ia",
+    "fieldId": "marketing",
+    "title": "Briefer une campagne avec l'IA",
+    "description": "Transformer une idée floue en brief d'une page que l'IA peut exécuter : objectif, cible, contraintes, critères de réussite.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-voix",
+    "fieldId": "marketing",
+    "title": "Garder la voix de la marque avec l'IA",
+    "description": "Donner à l'assistant les règles de style du cabinet pour que ses textes ressemblent à Halden & Rocher, pas à tout le monde.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-verifier",
+    "fieldId": "marketing",
+    "title": "Vérifier ce que l'IA produit",
+    "description": "Repérer les chiffres inventés, les sources approximatives et les affirmations trop lisses avant qu'un texte ne parte chez un client.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-variantes",
+    "fieldId": "marketing",
+    "title": "Décliner un message par canal et par cible",
+    "description": "Partir d'un message validé et l'adapter à LinkedIn, à la newsletter et au mail commercial sans perdre l'idée de départ.",
+    "parentIds": [
+      "step-mkt-brief-ia",
+      "step-mkt-voix"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-veille",
+    "fieldId": "marketing",
+    "title": "Faire sa veille avec l'IA, sans se noyer",
+    "description": "Trier, résumer et recouper des dizaines de sources chaque semaine, tout en gardant un regard critique sur ce qu'on retient.",
+    "parentIds": [
+      "step-mkt-verifier"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-donnees",
+    "fieldId": "marketing",
+    "title": "Protéger les données clients dans ses prompts",
+    "description": "Savoir ce qu'on peut coller dans un assistant, ce qu'on doit anonymiser, et ce qui ne sort jamais du cabinet.",
+    "parentIds": [
+      "step-mkt-verifier"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-visuels",
+    "fieldId": "marketing",
+    "title": "Produire des visuels dans la charte",
+    "description": "Utiliser l'IA pour déployer des visuels sur une base de gabarits Figma, sans casser l'identité du cabinet.",
+    "parentIds": [
+      "step-mkt-variantes"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-persona",
+    "fieldId": "marketing",
+    "title": "Personas et études qualitatives assistés",
+    "description": "Utiliser l'IA pour explorer des verbatims et des interviews clients, sans la prendre pour un vrai client.",
+    "parentIds": [
+      "step-mkt-veille"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-calendrier",
+    "fieldId": "marketing",
+    "title": "Calendrier éditorial semi-automatisé",
+    "description": "Planifier trois mois de contenus dans Notion, produire les premiers jets avec l'IA et garder les validations humaines au bon endroit.",
+    "parentIds": [
+      "step-mkt-variantes",
+      "step-mkt-veille"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-prompts",
+    "fieldId": "marketing",
+    "title": "Une bibliothèque de prompts d'équipe",
+    "description": "Capitaliser les consignes qui marchent, les versionner et les partager pour que chacun parte du meilleur niveau de l'équipe.",
+    "parentIds": [
+      "step-mkt-variantes",
+      "step-mkt-donnees"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-geo",
+    "fieldId": "marketing",
+    "title": "Être cité par les moteurs de réponse",
+    "description": "Nouveau ce mois-ci : les clients posent leurs questions à des assistants avant de chercher sur le web. Comment ajuster nos contenus pour y être cités.",
+    "parentIds": [
+      "step-mkt-veille",
+      "step-mkt-variantes"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-12-02T18:46:57.750Z",
+    "createdAt": "2026-12-01T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-pipeline",
+    "fieldId": "marketing",
+    "title": "Pipelines de contenu : de la veille au post",
+    "description": "Enchaîner veille, brief, premier jet et relecture dans une chaîne fiable, où chaque étape est vérifiée et traçable.",
+    "parentIds": [
+      "step-mkt-calendrier",
+      "step-mkt-prompts"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-agents",
+    "fieldId": "marketing",
+    "title": "Déléguer à un agent sans perdre la main",
+    "description": "Confier à un agent IA une tâche de campagne de plusieurs étapes, en définissant précisément ce qu'il peut faire seul et ce qu'il doit te demander.",
+    "parentIds": [
+      "step-mkt-visuels",
+      "step-mkt-prompts"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-mesure",
+    "fieldId": "marketing",
+    "title": "Mesurer l'impact d'une campagne",
+    "description": "Relier une campagne aux résultats qui comptent pour le cabinet : rendez-vous obtenus, opportunités ouvertes, et pas seulement des clics.",
+    "parentIds": [
+      "step-mkt-persona",
+      "step-mkt-calendrier"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-mkt-gouvernance",
+    "fieldId": "marketing",
+    "title": "Gouvernance de l'IA avec les clients",
+    "description": "Expliquer à un client comment le cabinet utilise l'IA : où, avec quelles garanties, sous quelle responsabilité humaine.",
+    "parentIds": [
+      "step-mkt-prompts",
+      "step-mkt-donnees"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-recherche",
+    "fieldId": "conseil",
+    "title": "Recherche documentaire accélérée",
+    "description": "Cartographier un sujet en une heure au lieu d'une journée, en gardant la trace de chaque source.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-synthese",
+    "fieldId": "conseil",
+    "title": "Synthétiser un dossier client",
+    "description": "Résumer cinquante pages de documents internes en une page utile, sans perdre ce qui fâche.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-hypotheses",
+    "fieldId": "conseil",
+    "title": "Formuler et tester des hypothèses",
+    "description": "Poser trois hypothèses de départ et utiliser l'IA pour chercher ce qui les contredit.",
+    "parentIds": [
+      "step-cons-recherche",
+      "step-cons-synthese"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-donnees",
+    "fieldId": "conseil",
+    "title": "Analyser des données client sans code",
+    "description": "Explorer un fichier de ventes ou d'activité, repérer les écarts et poser les bonnes questions aux chiffres.",
+    "parentIds": [
+      "step-cons-recherche"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-storyline",
+    "fieldId": "conseil",
+    "title": "Construire la storyline d'une recommandation",
+    "description": "Passer d'un tas de constats à un message en trois temps que l'associé peut défendre devant un comité.",
+    "parentIds": [
+      "step-cons-hypotheses"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-contradicteur",
+    "fieldId": "conseil",
+    "title": "L'IA comme contradicteur",
+    "description": "Faire attaquer son propre raisonnement par l'assistant avant que le client ne le fasse.",
+    "parentIds": [
+      "step-cons-hypotheses",
+      "step-cons-donnees"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-livrable",
+    "fieldId": "conseil",
+    "title": "Produire un livrable client de bout en bout",
+    "description": "Assembler recherche, analyse et storyline en un livrable que le cabinet signe sans rougir.",
+    "parentIds": [
+      "step-cons-storyline",
+      "step-cons-contradicteur"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-cons-changement",
+    "fieldId": "conseil",
+    "title": "Accompagner le changement IA chez un client",
+    "description": "Aider une équipe cliente à adopter l'IA sans la brusquer : cas d'usage, résistances, mesure des gains.",
+    "parentIds": [
+      "step-cons-contradicteur"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-dev-assistant",
+    "fieldId": "developpement",
+    "title": "Travailler avec un assistant de code",
+    "description": "Découper un problème pour que l'assistant le résolve bien, et reprendre la main au bon moment.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-dev-revue",
+    "fieldId": "developpement",
+    "title": "Relire du code généré",
+    "description": "Lire le code d'un assistant comme celui d'un collègue junior : ce qui est correct, fragile ou superflu.",
+    "parentIds": [
+      "step-dev-assistant"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-dev-contexte",
+    "fieldId": "developpement",
+    "title": "Donner du contexte à l'assistant",
+    "description": "Fournir les conventions, les fichiers et les contraintes du projet pour obtenir du code qui s'intègre.",
+    "parentIds": [
+      "step-dev-assistant"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-dev-tests",
+    "fieldId": "developpement",
+    "title": "Des tests qui décident vraiment",
+    "description": "Faire écrire des tests par l'IA, puis s'assurer qu'ils attrapent de vraies erreurs.",
+    "parentIds": [
+      "step-dev-revue"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-dev-securite",
+    "fieldId": "developpement",
+    "title": "Sécurité du code généré",
+    "description": "Reconnaître les failles classiques qu'un assistant introduit avec confiance : injections, secrets, validation absente.",
+    "parentIds": [
+      "step-dev-revue"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-dev-agents",
+    "fieldId": "developpement",
+    "title": "Agents de développement : tâches bornées",
+    "description": "Confier à un agent une tâche précise avec des critères de fin clairs, puis vérifier le résultat.",
+    "parentIds": [
+      "step-dev-contexte",
+      "step-dev-tests"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-dev-integration",
+    "fieldId": "developpement",
+    "title": "Intégrer un modèle dans un produit",
+    "description": "Appeler un modèle depuis une application : coûts, erreurs, délais, confidentialité des données.",
+    "parentIds": [
+      "step-dev-contexte"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-com-ciblage",
+    "fieldId": "commercial",
+    "title": "Préparer un rendez-vous avec l'IA",
+    "description": "Arriver en rendez-vous en connaissant le compte, son actualité et les questions qui comptent.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-com-compte-rendu",
+    "fieldId": "commercial",
+    "title": "Compte rendu et suivi dans HubSpot",
+    "description": "Transformer des notes brutes en compte rendu clair et en prochaines actions enregistrées dans le CRM.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-com-objections",
+    "fieldId": "commercial",
+    "title": "S'entraîner aux objections",
+    "description": "Répéter les objections d'un directeur financier ou d'une DSI face à une assistante qui joue le rôle du client.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-com-prospection",
+    "fieldId": "commercial",
+    "title": "Prospection personnalisée, jamais en série",
+    "description": "Écrire des messages d'approche qui montrent qu'on a lu l'actualité du compte, pas qu'on a rempli un modèle.",
+    "parentIds": [
+      "step-com-ciblage"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-com-proposition",
+    "fieldId": "commercial",
+    "title": "Construire une proposition commerciale",
+    "description": "Produire en cinq jours une proposition claire, chiffrée et relue, en respectant le circuit du cabinet.",
+    "parentIds": [
+      "step-com-prospection",
+      "step-com-compte-rendu"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-com-previsions",
+    "fieldId": "commercial",
+    "title": "Lire un pipeline, fiabiliser ses prévisions",
+    "description": "Repérer les opportunités qui stagnent et les prévisions trop optimistes grâce à une lecture assistée du CRM.",
+    "parentIds": [
+      "step-com-compte-rendu"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-com-negociation",
+    "fieldId": "commercial",
+    "title": "Négocier et décider",
+    "description": "Préparer une négociation en listant ce qu'on peut céder, ce qu'on garde, et ce qu'on veut en échange.",
+    "parentIds": [
+      "step-com-proposition",
+      "step-com-objections"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-ops-planning",
+    "fieldId": "operations",
+    "title": "Planifier un projet avec l'IA",
+    "description": "Découper une mission en lots, estimer et ordonner, puis relire le planning avec l'œil de quelqu'un qui connaît l'équipe.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-ops-comptes-rendus",
+    "fieldId": "operations",
+    "title": "Comptes rendus et actions de comité",
+    "description": "Sortir d'un comité un compte rendu fidèle et des actions assignées sous 24 heures.",
+    "parentIds": [],
+    "depth": 0,
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
+  },
+  {
+    "id": "step-ops-risques",
+    "fieldId": "operations",
+    "title": "Cartographier les risques d'une mission",
+    "description": "Lister les risques, les noter et préparer une réponse pour les trois qui comptent vraiment.",
+    "parentIds": [
+      "step-ops-planning"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-ops-automatisation",
+    "fieldId": "operations",
+    "title": "Automatiser une tâche répétitive",
+    "description": "Repérer une tâche qui revient chaque semaine et la confier à un enchaînement simple, avec un contrôle humain.",
+    "parentIds": [
+      "step-ops-comptes-rendus"
+    ],
+    "depth": 1,
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
+  },
+  {
+    "id": "step-ops-reporting",
+    "fieldId": "operations",
+    "title": "Un reporting projet qui se prépare presque seul",
+    "description": "Assembler chaque semaine l'avancement, les écarts et les décisions à prendre, à partir des données réelles du projet.",
+    "parentIds": [
+      "step-ops-planning",
+      "step-ops-automatisation"
+    ],
+    "depth": 2,
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
+  },
+  {
+    "id": "step-ops-arbitrage",
+    "fieldId": "operations",
+    "title": "Arbitrer charge, délais et budget",
+    "description": "Présenter à un client des scénarios chiffrés quand le projet dérape, et recommander l'un d'eux.",
+    "parentIds": [
+      "step-ops-risques",
+      "step-ops-reporting"
+    ],
+    "depth": 3,
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
+  },
+  {
+    "id": "step-ops-pilotage-ia",
+    "fieldId": "operations",
+    "title": "Piloter un projet d'adoption de l'IA",
+    "description": "Conduire un projet où l'objet livré est un changement d'usage : mesures de départ, premiers cas, suivi des équipes.",
+    "parentIds": [
+      "step-ops-arbitrage"
+    ],
+    "depth": 4,
+    "availableFrom": "2026-10-02T18:46:57.750Z",
+    "createdAt": "2026-10-01T18:46:57.750Z"
+  }
+]

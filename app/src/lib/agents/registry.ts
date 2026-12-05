@@ -1,0 +1,20 @@
+/** One AgentSpec per AgentId: model tier, token budget and system prompt fragments (shared rules first). */
+import type { AgentId, AgentSpec } from "./types";
+import { fragments as curriculumScout } from "./prompts/curriculum-scout";
+import { fragments as feedEditor } from "./prompts/feed-editor";
+import { fragments as grader } from "./prompts/grader";
+import { fragments as lessonArchitect } from "./prompts/lesson-architect";
+import { shared } from "./prompts/shared";
+import { fragments as tutor } from "./prompts/tutor";
+
+export const AGENTS: Record<AgentId, AgentSpec> = {
+  "feed-editor": { id: "feed-editor", tier: "fast", maxTokens: 1600, fragments: [shared, ...feedEditor] },
+  "curriculum-scout": { id: "curriculum-scout", tier: "smart", maxTokens: 2500, fragments: [shared, ...curriculumScout] },
+  "lesson-architect": { id: "lesson-architect", tier: "smart", maxTokens: 4000, fragments: [shared, ...lessonArchitect] },
+  grader: { id: "grader", tier: "smart", maxTokens: 2000, fragments: [shared, ...grader] },
+  tutor: { id: "tutor", tier: "smart", maxTokens: 1200, fragments: [shared, ...tutor] },
+};
+
+export function getAgentSpec(id: AgentId): AgentSpec {
+  return AGENTS[id];
+}

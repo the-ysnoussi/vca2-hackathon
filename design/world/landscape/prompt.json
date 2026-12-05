@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "quality": "low",
+  "prompt": "Exactly the same style as the reference image: stylized low-poly faceted vector illustration built from flat geometric facets with soft pastel shading. No text, no letters, no numbers, no logos, no frame, no border. A wide panoramic landscape seen from the side, like a calm game world: rolling faceted low-poly hills in soft sage, olive and warm sand, scattered faceted pine trees and round trees, a few faceted grey rocks, distant faceted mountains in pale blue-grey, a winding light path across the hills. The whole upper 55 percent of the image is an empty very pale warm off-white sky with nothing in it. Lots of breathing room, airy, serene, premium.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/82ba9750-5334-4e45-b8e0-157e7377bd4b.png"
+  ]
+}

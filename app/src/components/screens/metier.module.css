@@ -1,0 +1,561 @@
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 40px 0;
+}
+.hero {
+  padding-bottom: 6px;
+}
+.block {
+  margin-top: 56px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.head :global(.sec) {
+  flex: 1;
+  margin: 0;
+}
+
+/* 2023 | 2026 switch with a sliding plate */
+.years {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.years button {
+  position: relative;
+  z-index: 1;
+  width: 74px;
+  padding: 7px 0;
+  background: none;
+  border: 0;
+  font: 600 13.5px var(--font-ui);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.years button[aria-selected="true"] {
+  color: #fbf8f1;
+}
+.years i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  background: var(--ink);
+  transition: transform 0.45s var(--ease);
+}
+.years i[data-year="now"] {
+  transform: translateX(100%);
+}
+
+.caption {
+  margin: 18px 0 22px;
+  font: 400 23px/1.35 var(--font-fell);
+  font-style: italic;
+  animation: capIn 0.6s var(--ease) both;
+}
+@keyframes capIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- 1. the week as a calendar ---------- */
+.week {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 48px;
+  align-items: start;
+}
+.cal {
+  display: grid;
+  grid-template-columns: 40px repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  opacity: 0;
+}
+.block[data-in] .cal {
+  animation: rise 0.6s var(--ease) both;
+}
+.gutter {
+  padding-top: 30px;
+  display: grid;
+  grid-auto-rows: 46px;
+}
+.gutter span {
+  font: 500 11.5px var(--font-ui);
+  color: var(--mute);
+  transform: translateY(-7px);
+}
+.day b {
+  display: block;
+  height: 30px;
+  font: 600 12.5px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.col {
+  height: 368px;
+  border-top: 1px solid var(--line);
+  /* hour lines */
+  background: repeating-linear-gradient(to bottom, transparent 0 45px, var(--line) 45px 46px);
+}
+.ev {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 6px;
+  padding: 6px 7px;
+  background: var(--fill);
+  border-left: 3px solid var(--bar);
+  border-radius: 2px 3px 3px 2px;
+  overflow: hidden;
+  cursor: default;
+  transition:
+    height 0.9s var(--ease),
+    margin 0.9s var(--ease),
+    padding 0.9s var(--ease),
+    opacity 0.3s;
+}
+.ev[data-empty] {
+  padding-block: 0;
+  opacity: 0;
+}
+.ev[data-dim] {
+  opacity: 0.22;
+}
+.ev img {
+  grid-row: span 2;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.ev span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 600 12px/1.25 var(--font-ui);
+  color: var(--ink);
+}
+.ev small {
+  font: 500 11.5px var(--font-ui);
+  color: var(--soft);
+}
+
+/* legend: the six activities, total hours, and the gap */
+.legend {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.legend li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 56px 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 6px 12px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 3px 0 0 var(--bar);
+  cursor: default;
+  opacity: 0;
+  transition: background 0.2s, opacity 0.2s;
+}
+.block[data-in] .legend li {
+  animation: rise 0.5s var(--ease) both;
+}
+.legend li:nth-child(2) { animation-delay: 60ms; }
+.legend li:nth-child(3) { animation-delay: 120ms; }
+.legend li:nth-child(4) { animation-delay: 180ms; }
+.legend li:nth-child(5) { animation-delay: 240ms; }
+.legend li:nth-child(6) { animation-delay: 300ms; }
+.legend li[data-on] {
+  background: var(--t);
+}
+.legend li[data-dim] {
+  opacity: 0.45 !important;
+}
+.legend img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.lName {
+  font: 600 14px/1.3 var(--font-ui);
+}
+.lVal {
+  font: 400 22px var(--font-fell-sc);
+  text-align: right;
+  white-space: nowrap;
+}
+.lVal small {
+  font: 500 12.5px var(--font-ui);
+  color: var(--soft);
+}
+.legend em {
+  font: 600 12px var(--font-ui);
+  font-style: normal;
+  color: var(--soft);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.4s 0.6s, transform 0.4s 0.6s var(--ease);
+}
+.legend em[data-up] {
+  color: var(--c);
+}
+.legend em[data-show] {
+  opacity: 1;
+  transform: none;
+}
+.source {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+/* ---------- 2. what changed: a timeline that draws itself ---------- */
+.line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 107px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease);
+}
+.block[data-in] .line::before {
+  transform: scaleX(1);
+}
+.line li {
+  display: grid;
+  grid-template-rows: 96px 22px auto auto auto;
+  opacity: 0;
+}
+.block[data-in] .line li {
+  animation: rise 0.6s var(--ease) both;
+  animation-delay: calc(var(--i) * 300ms + 200ms);
+}
+.line img {
+  grid-row: 1;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin-left: -6px;
+}
+.dot {
+  grid-row: 2;
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  background: var(--c);
+  transform: rotate(45deg);
+}
+.line time {
+  margin-top: 8px;
+  font: 400 21px var(--font-fell-sc);
+  color: var(--c);
+}
+.line h3 {
+  margin: 4px 0 6px;
+  font: 600 17px/1.3 var(--font-ui);
+}
+.line p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.today::before {
+  content: "";
+}
+.today .dot {
+  width: 13px;
+  height: 13px;
+  background: var(--ink);
+  box-shadow: 0 0 0 0 rgb(45 52 66 / 0.35);
+  animation: ring 2s 2s infinite;
+}
+.today time {
+  color: var(--ink);
+}
+.today h3 {
+  font: 400 30px var(--font-fell);
+  font-style: italic;
+}
+@keyframes ring {
+  70% {
+    box-shadow: 0 0 0 12px rgb(45 52 66 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(45 52 66 / 0);
+  }
+}
+
+/* ---------- 3. the 2026 job description ---------- */
+.sheet {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 28px 36px 26px;
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.06), 0 30px 50px -40px rgb(45 52 66 / 0.55);
+  opacity: 0;
+}
+.block[data-in] .sheet {
+  animation: rise 0.7s var(--ease) both;
+}
+.sheet header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ink);
+}
+.sheet header small {
+  display: block;
+  font: 600 11.5px var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.sheet header b {
+  display: block;
+  margin-top: 2px;
+  font: 400 28px var(--font-fell-sc);
+}
+.seal {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font: 19px var(--font-fell-sc);
+}
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--ink);
+  transform: rotate(45deg);
+}
+.version {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font: 600 11.5px var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sheetBody {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 52px;
+  padding: 24px 0 26px;
+}
+.sheetBody h4 {
+  margin: 0 0 8px;
+  font: 600 11.5px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.missions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.missions li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font: 500 16px/1.45 var(--font-ui);
+}
+.missions li span {
+  font: 400 19px/1.2 var(--font-fell-sc);
+  color: var(--c);
+}
+.req {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.req li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 92px;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.req img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.rName {
+  font: 600 15px var(--font-ui);
+}
+.pips {
+  display: flex;
+  gap: 4px;
+}
+.pips i {
+  width: 22px;
+  height: 7px;
+  background: var(--track);
+  border-radius: 1px;
+  transition: background 0.3s;
+}
+.block[data-in] .pips i[data-on] {
+  background: var(--ink);
+  transition-delay: calc((var(--i) * 4 + var(--k)) * 80ms + 500ms);
+}
+.lvl {
+  font: 500 13px var(--font-ui);
+  color: var(--soft);
+}
+.sheet footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.sheet footer small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.sign {
+  display: block;
+  margin: 2px 0 0;
+  font: 400 30px/1.1 var(--font-fell);
+  font-style: italic;
+}
+.stamp {
+  padding: 8px 18px 6px;
+  border: 3px double var(--c);
+  border-radius: 3px;
+  font: 400 21px/1 var(--font-fell-sc);
+  color: var(--c);
+  text-align: center;
+  transform: rotate(-7deg);
+  opacity: 0;
+}
+.stamp small {
+  font: 600 10.5px var(--font-ui) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c) !important;
+}
+.block[data-in] .stamp {
+  animation: stamp 0.45s 1.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.9);
+  }
+  to {
+    opacity: 0.92;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+
+/* closing: the promise, then the one action */
+.close {
+  margin: 70px 0 0;
+  padding: 44px 0 90px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.close p {
+  margin: 0 0 26px;
+  font: 400 30px/1.3 var(--font-fell);
+  font-style: italic;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    padding: 28px 20px 0;
+  }
+  .week {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .cal {
+    grid-template-columns: 0 repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .gutter {
+    visibility: hidden;
+  }
+  .ev {
+    grid-template-columns: 1fr;
+    padding: 4px;
+  }
+  .ev span,
+  .ev small {
+    display: none;
+  }
+  .line {
+    grid-template-columns: 1fr;
+  }
+  .line::before {
+    display: none;
+  }
+  .sheet {
+    padding: 22px 20px;
+  }
+  .sheetBody {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .close p {
+    font-size: 23px;
+  }
+}

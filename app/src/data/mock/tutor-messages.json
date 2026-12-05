@@ -1,0 +1,44 @@
+[
+  {
+    "id": "msg-nora-1",
+    "userId": "user-nora",
+    "role": "user",
+    "content": "Je prépare le webinaire de janvier sur l'offre Transformation IA. Je dois écrire le programme et l'invitation. Je ne sais pas par où commencer, tu m'aides ?",
+    "createdAt": "2026-12-03T15:46:57.750Z"
+  },
+  {
+    "id": "msg-nora-2",
+    "userId": "user-nora",
+    "role": "assistant",
+    "content": "Oui. Commence par l'étape 1 de ton workflow d'événement, le cadrage : objectif, public, thème, date. Pour ce webinaire, l'objectif business est clair : ouvrir des rendez-vous avec des ETI. Écris-le en une phrase, puis nomme ton public par son problème (« une direction qui veut s'y mettre sans savoir par où »), pas par sa taille.\n\nSi tu as ces deux phrases, le programme se décide presque tout seul. Tu veux qu'on les écrive ensemble ?",
+    "createdAt": "2026-12-03T15:48:09.750Z"
+  },
+  {
+    "id": "msg-nora-3",
+    "userId": "user-nora",
+    "role": "user",
+    "content": "Oui. Je peux coller un extrait du dernier appel d'offres d'un client pour m'aider à cibler ?",
+    "createdAt": "2026-12-03T16:46:57.750Z"
+  },
+  {
+    "id": "msg-nora-4",
+    "userId": "user-nora",
+    "role": "assistant",
+    "content": "Pas tel quel. Dans la politique IA du cabinet, un document de client doit d'abord être anonymisé : retire le nom de l'entreprise, arrondis les chiffres et enlève ce qui permettrait de la reconnaître. Ensuite, oui, on peut s'en servir.\n\nGarde l'esprit : ce qui nous intéresse, c'est le type de problème que les ETI formulent, pas leur identité. Donne-moi trois phrases anonymisées et je te propose les deux angles les plus prometteurs pour le programme.",
+    "createdAt": "2026-12-03T16:48:09.750Z"
+  },
+  {
+    "id": "msg-nora-5",
+    "userId": "user-nora",
+    "role": "user",
+    "content": "Merci, ça m'a débloquée. Je pense à une invitation mail et à un post LinkedIn de l'associé sponsor. C'est assez ?",
+    "createdAt": "2026-12-04T14:46:57.750Z"
+  },
+  {
+    "id": "msg-nora-6",
+    "userId": "user-nora",
+    "role": "assistant",
+    "content": "C'est un bon départ, mais regarde ton objectif : un rendez-vous obtenu, pas des inscrits. L'invitation remplit la salle, la relance par les business developers (étape 5) fait le reste. Prévois aussi le suivi à J+1, un remerciement court envoyé par Hélène, et l'appel à J+2.\n\nTa prochaine étape sur la carte, le calendrier éditorial, va justement t'aider à placer ces trois temps sur trois mois. Mesure le tout dans HubSpot.",
+    "createdAt": "2026-12-04T14:48:09.750Z"
+  }
+]

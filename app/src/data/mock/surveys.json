@@ -1,0 +1,265 @@
+[
+  {
+    "userId": "user-nora",
+    "answers": {
+      "experience": "3to7",
+      "ai_comfort": 3,
+      "ai_tools": [
+        "chat_assistant",
+        "writing",
+        "image_gen"
+      ],
+      "time_sinks": [
+        "writing",
+        "reporting"
+      ],
+      "goal": "strategy",
+      "learning_style": "doing",
+      "context": "Le webinaire de janvier sur l'offre Transformation IA : programme, invitations et relances avec les business developers. Je suis aussi la suppléante de Léa."
+    },
+    "completedAt": "2026-11-07T18:46:57.750Z"
+  },
+  {
+    "userId": "user-lea",
+    "answers": {
+      "experience": "gt7",
+      "ai_comfort": 5,
+      "ai_tools": [
+        "chat_assistant",
+        "writing",
+        "data",
+        "automation"
+      ],
+      "time_sinks": [
+        "reporting",
+        "research"
+      ],
+      "goal": "evolve",
+      "learning_style": "doing",
+      "context": "Faire passer de treize à huit jours le délai entre un sujet validé et sa publication, sans réduire la relecture."
+    },
+    "completedAt": "2026-11-05T18:46:57.750Z"
+  },
+  {
+    "userId": "user-valentin",
+    "answers": {
+      "experience": "3to7",
+      "ai_comfort": 4,
+      "ai_tools": [
+        "chat_assistant",
+        "writing",
+        "image_gen"
+      ],
+      "time_sinks": [
+        "writing",
+        "production"
+      ],
+      "goal": "faster",
+      "learning_style": "doing",
+      "context": "Le programme « Voix des associés » sur LinkedIn : passer de neuf à douze profils actifs."
+    },
+    "completedAt": "2026-11-08T18:46:57.750Z"
+  },
+  {
+    "userId": "user-helene",
+    "answers": {
+      "experience": "1to3",
+      "ai_comfort": 3,
+      "ai_tools": [
+        "chat_assistant",
+        "writing"
+      ],
+      "time_sinks": [
+        "writing",
+        "reporting"
+      ],
+      "goal": "new_skills",
+      "learning_style": "reading",
+      "context": "La newsletter du premier mardi et le scoring des leads dans HubSpot."
+    },
+    "completedAt": "2026-11-09T18:46:57.750Z"
+  },
+  {
+    "userId": "user-victor",
+    "answers": {
+      "experience": "1to3",
+      "ai_comfort": 2,
+      "ai_tools": [
+        "chat_assistant"
+      ],
+      "time_sinks": [
+        "writing",
+        "production"
+      ],
+      "goal": "faster",
+      "learning_style": "watching"
+    },
+    "completedAt": "2026-11-09T18:46:57.750Z"
+  },
+  {
+    "userId": "user-mathis",
+    "answers": {
+      "experience": "1to3",
+      "ai_comfort": 3,
+      "ai_tools": [
+        "chat_assistant",
+        "data"
+      ],
+      "time_sinks": [
+        "reporting",
+        "research"
+      ],
+      "goal": "new_skills",
+      "learning_style": "doing",
+      "context": "Le baromètre ETI et le reporting mensuel dans Looker Studio."
+    },
+    "completedAt": "2026-11-10T18:46:57.750Z"
+  },
+  {
+    "userId": "user-maya",
+    "answers": {
+      "experience": "lt1",
+      "ai_comfort": 2,
+      "ai_tools": [
+        "none"
+      ],
+      "time_sinks": [
+        "reporting",
+        "production"
+      ],
+      "goal": "faster",
+      "learning_style": "watching"
+    },
+    "completedAt": "2026-11-11T18:46:57.750Z"
+  },
+  {
+    "userId": "user-eva",
+    "answers": {
+      "experience": "3to7",
+      "ai_comfort": 4,
+      "ai_tools": [
+        "chat_assistant",
+        "data",
+        "writing"
+      ],
+      "time_sinks": [
+        "research",
+        "reporting"
+      ],
+      "goal": "strategy",
+      "learning_style": "reading",
+      "context": "Une mission de cadrage de feuille de route data pour un industriel de taille intermédiaire."
+    },
+    "completedAt": "2026-11-06T18:46:57.750Z"
+  },
+  {
+    "userId": "user-oscar",
+    "answers": {
+      "experience": "1to3",
+      "ai_comfort": 3,
+      "ai_tools": [
+        "chat_assistant",
+        "writing"
+      ],
+      "time_sinks": [
+        "production",
+        "meetings"
+      ],
+      "goal": "new_skills",
+      "learning_style": "doing"
+    },
+    "completedAt": "2026-11-11T18:46:57.750Z"
+  },
+  {
+    "userId": "user-melanie",
+    "answers": {
+      "experience": "3to7",
+      "ai_comfort": 4,
+      "ai_tools": [
+        "chat_assistant",
+        "data"
+      ],
+      "time_sinks": [
+        "research",
+        "production"
+      ],
+      "goal": "evolve",
+      "learning_style": "doing"
+    },
+    "completedAt": "2026-11-12T18:46:57.750Z"
+  },
+  {
+    "userId": "user-ilyes",
+    "answers": {
+      "experience": "1to3",
+      "ai_comfort": 3,
+      "ai_tools": [
+        "chat_assistant",
+        "writing"
+      ],
+      "time_sinks": [
+        "writing",
+        "reporting"
+      ],
+      "goal": "strategy",
+      "learning_style": "reading",
+      "context": "La refonte de nos propositions commerciales pour les ETI."
+    },
+    "completedAt": "2026-11-08T18:46:57.750Z"
+  },
+  {
+    "userId": "user-leila",
+    "answers": {
+      "experience": "lt1",
+      "ai_comfort": 2,
+      "ai_tools": [
+        "none"
+      ],
+      "time_sinks": [
+        "meetings",
+        "writing"
+      ],
+      "goal": "faster",
+      "learning_style": "watching"
+    },
+    "completedAt": "2026-11-13T18:46:57.750Z"
+  },
+  {
+    "userId": "user-lou",
+    "answers": {
+      "experience": "3to7",
+      "ai_comfort": 4,
+      "ai_tools": [
+        "chat_assistant",
+        "automation",
+        "data"
+      ],
+      "time_sinks": [
+        "production",
+        "research"
+      ],
+      "goal": "new_skills",
+      "learning_style": "doing"
+    },
+    "completedAt": "2026-11-12T18:46:57.750Z"
+  },
+  {
+    "userId": "user-julie",
+    "answers": {
+      "experience": "3to7",
+      "ai_comfort": 3,
+      "ai_tools": [
+        "chat_assistant",
+        "automation"
+      ],
+      "time_sinks": [
+        "meetings",
+        "reporting"
+      ],
+      "goal": "faster",
+      "learning_style": "doing",
+      "context": "Le passage des comptes rendus de comité en actions suivies automatiquement."
+    },
+    "completedAt": "2026-11-10T18:46:57.750Z"
+  }
+]

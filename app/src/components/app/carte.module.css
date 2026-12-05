@@ -1,0 +1,595 @@
+/* Ma carte: a spine of tiers, skills branching off it, a side panel for the course. */
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 8px 0 80px;
+}
+.empty {
+  color: var(--soft);
+}
+
+/* ---------- head: title left, progress right ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.sum {
+  width: 340px;
+  flex: none;
+}
+.sum p {
+  margin: 0 0 10px;
+  font: 500 14px var(--font-ui);
+  color: var(--soft);
+}
+.sum p b {
+  font: 400 34px var(--font-fell-sc);
+  color: var(--ink);
+  margin-right: 4px;
+}
+.sum :global(.bar) {
+  flex: none;
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  font: 500 12.5px var(--font-ui);
+  color: var(--soft);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- status marks ---------- */
+.mark {
+  flex: none;
+  color: var(--ink);
+}
+.mark[data-status="done"],
+.mark[data-status="in_progress"] {
+  color: var(--c);
+}
+.mark[data-status="locked"] {
+  color: var(--mute);
+}
+
+/* ---------- the field moved ---------- */
+.news {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 12px 0 12px 16px;
+  border-left: 2px solid var(--c);
+  font: 500 15px var(--font-ui);
+  animation: enter 0.5s var(--ease) both;
+}
+.news p {
+  margin: 0;
+}
+.news :global(.alt) {
+  color: var(--ink);
+  font-weight: 600;
+  margin-left: auto;
+}
+.tag {
+  display: inline-block;
+  flex: none;
+  background: var(--ink);
+  color: #fbf8f1;
+  font: 600 10.5px var(--font-ui);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+/* ---------- the map ---------- */
+.map {
+  position: relative;
+  margin-top: 34px;
+}
+/* the spine: the sand path of the world, climbing from tier to tier */
+.map::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 3px);
+  top: 40px;
+  bottom: 60px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--sand);
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.75) 50%, transparent 0);
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+/* a tier: its landmark sits on the path, its skills on both sides */
+.tier {
+  display: grid;
+  grid-template-columns: 1fr 190px 1fr;
+  align-items: center;
+  padding: 22px 0;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.side[data-side="l"] {
+  align-items: flex-end;
+}
+.side[data-side="r"] {
+  align-items: flex-start;
+}
+.hubCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  background: var(--sky);
+}
+.landmark {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+.tierName {
+  margin-top: -14px;
+  padding: 2px 10px 4px;
+  background: var(--sky);
+  text-align: center;
+  font: 400 16px var(--font-fell-sc);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.tierName small {
+  display: block;
+  font: 600 10.5px var(--font-ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c);
+  margin-bottom: 2px;
+}
+
+/* ---------- a skill: its object, its name, where you stand ---------- */
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 14px 8px 8px;
+  background: var(--sky); /* opaque: the art multiplies against it */
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.25s, box-shadow 0.25s;
+  animation: enter 0.5s var(--ease) both;
+}
+/* the left side mirrors toward the path */
+.side[data-side="l"] .skill {
+  flex-direction: row-reverse;
+  text-align: right;
+  padding: 8px 8px 8px 14px;
+}
+.side[data-side="l"] .skill small {
+  justify-content: flex-end;
+}
+.side[data-side="l"] .prog {
+  margin-left: auto;
+}
+.skill:hover,
+.skill[aria-current] {
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 20px -16px rgb(45 52 66 / 0.5);
+}
+.skill:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+.art {
+  flex: none;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter 0.35s var(--ease), opacity 0.35s, transform 0.35s var(--ease);
+}
+/* no object painted yet: the tier's landmark, smaller and quiet */
+.art:not([data-own]) img {
+  width: 70%;
+  height: 70%;
+  opacity: 0.5;
+}
+.skill:hover .art img {
+  transform: translateY(-3px) scale(1.05);
+}
+.text {
+  min-width: 0;
+}
+.text b {
+  display: block;
+  font: 600 15.5px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+.text small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 6px;
+  font: 500 12.5px var(--font-ui);
+  color: var(--soft);
+}
+.text small .mark {
+  width: 12px;
+  height: 12px;
+}
+.st {
+  font-weight: 600;
+  color: var(--ink);
+}
+.text small .tag {
+  padding: 3px 7px;
+  font-size: 10px;
+}
+.prog {
+  display: block;
+  width: 140px;
+  height: 3px;
+  margin-top: 8px;
+  background: var(--track);
+  border-radius: 1px;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  border-radius: 1px;
+}
+.skill[data-status="done"] .st {
+  color: var(--c);
+}
+/* to do: the object waits in grey; colour comes back on hover */
+.skill[data-status="available"] .art img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.skill[data-status="available"]:hover .art img {
+  filter: none;
+  opacity: 1;
+}
+/* locked: a faint silhouette */
+.skill[data-status="locked"] .art img {
+  filter: grayscale(1);
+  opacity: 0.22;
+}
+.skill[data-status="locked"] .text b,
+.skill[data-status="locked"] .st {
+  color: var(--mute);
+}
+/* new this month: in full colour, it is the news */
+.skill[data-new] .art img {
+  filter: none;
+  opacity: 1;
+}
+
+/* the drawer shows the skill's object large */
+.dArt {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  margin: -6px 0 14px;
+}
+.dArt .art {
+  width: 150px;
+  height: 150px;
+  margin: 0;
+}
+.dArt[data-status="available"] img,
+.dArt[data-status="locked"] img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+/* ---------- the course panel ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(45 52 66 / 0.2);
+  animation: fade 0.3s var(--ease) both;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-left: 1px solid var(--ink);
+  box-shadow: -18px 0 40px -30px rgb(45 52 66 / 0.6);
+  animation: slide 0.36s var(--ease) both;
+}
+.scrim[data-closing] {
+  animation: fade 0.26s var(--ease) reverse both;
+}
+.drawer[data-closing] {
+  animation: slideOut 0.26s var(--ease) both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes slideOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+.dHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px 16px 32px;
+  border-bottom: 1px solid var(--line);
+  font: 400 14px var(--font-fell-sc);
+  letter-spacing: 0.04em;
+  color: var(--soft);
+}
+.x {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+.x:hover {
+  border-color: var(--line);
+}
+.dScroll {
+  flex: 1;
+  background: var(--paper);
+  overflow-y: auto;
+  padding: 26px 32px 30px;
+  animation: enter 0.4s var(--ease) both;
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 12px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.state .tag {
+  margin-left: 6px;
+}
+.dTitle {
+  font: 600 27px/1.2 var(--font-ui);
+  letter-spacing: -0.01em;
+  margin: 10px 0 12px;
+}
+.desc {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--soft);
+  margin: 0 0 26px;
+}
+.need {
+  border-left: 2px solid var(--c);
+  padding: 2px 0 2px 16px;
+  margin: -6px 0 28px;
+}
+.need p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.need button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  cursor: pointer;
+  font: 600 15px var(--font-ui);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.need button:hover {
+  text-decoration-color: var(--ink);
+}
+.lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.lessons li {
+  border-bottom: 1px solid var(--line);
+}
+.lessons li > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 15px 2px;
+  cursor: pointer;
+  text-align: left;
+}
+.lessons li > button > span:nth-child(2) {
+  flex: 1;
+}
+.lessons small {
+  display: block;
+  font: 600 11px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c);
+  margin-bottom: 3px;
+}
+.lessons b {
+  font: 600 15.5px/1.35 var(--font-ui);
+}
+.ln {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font: 400 13px var(--font-fell-sc);
+}
+.lessons li[data-open] .ln {
+  background: var(--ink);
+  color: #fbf8f1;
+}
+.chev {
+  flex: none;
+  color: var(--soft);
+  transition: transform 0.25s var(--ease);
+}
+.lessons li[data-open] .chev {
+  transform: rotate(180deg);
+}
+.lessons li > p {
+  margin: 0;
+  padding: 0 8px 18px 46px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  animation: enter 0.35s var(--ease) both;
+}
+.dFoot {
+  display: grid;
+  gap: 10px;
+  padding: 18px 32px 22px;
+  border-top: 1px solid var(--line);
+}
+.lessonCta {
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}
+.form {
+  display: grid;
+  gap: 10px;
+}
+.form :global(.cta) {
+  width: 100%;
+}
+.note {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--soft);
+}
+.msg {
+  margin: 0 0 4px;
+  font: 600 14px var(--font-ui);
+  color: var(--c);
+}
+.msg[data-error] {
+  color: var(--alert);
+}
+
+/* ---------- small screens: one column, no wires ---------- */
+@media (max-width: 900px) {
+  .top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .sum {
+    width: auto;
+  }
+  .map::before {
+    display: none;
+  }
+  .tier {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 0;
+  }
+  .hubCol {
+    order: -1;
+    flex-direction: row;
+  }
+  .side[data-side] {
+    align-items: stretch;
+  }
+  .side[data-side="l"] .skill {
+    flex-direction: row;
+    text-align: left;
+    padding: 8px 14px 8px 8px;
+  }
+  .side[data-side="l"] .skill small {
+    justify-content: flex-start;
+  }
+  .side[data-side="l"] .prog {
+    margin-left: 0;
+  }
+  .skill {
+    max-width: none;
+  }
+  .landmark {
+    width: 72px;
+    height: 72px;
+  }
+  .tierName {
+    margin: 0;
+    text-align: left;
+  }
+  .drawer {
+    width: 100%;
+  }
+  .news {
+    flex-wrap: wrap;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

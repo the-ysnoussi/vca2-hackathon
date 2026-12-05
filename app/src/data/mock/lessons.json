@@ -1,0 +1,515 @@
+[
+  {
+    "id": "lesson-mkt-brief-ia-1",
+    "stepId": "step-mkt-brief-ia",
+    "kind": "demo",
+    "title": "Du « il nous faudrait une campagne » au brief en six questions",
+    "content": "Regarde un brief réel du cabinet se construire en direct avec un assistant. Tu verras pourquoi la question « qu'est-ce qu'un bon résultat pour l'associé qui validera ? » change tout. Le brief tient sur une page et finit par trois critères que tu peux vérifier à la fin. Tu peux reprendre la trame telle quelle dans Notion.",
+    "minutes": 8,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-brief-ia-2",
+    "stepId": "step-mkt-brief-ia",
+    "kind": "tutorial",
+    "title": "Écrire un brief que l'assistant ne peut pas mal comprendre",
+    "content": "Un brief utile nomme la cible par son vrai problème et non par sa catégorie. Il donne un exemple de ce qui est attendu et un exemple de ce qui ne l'est pas. Il fixe aussi les limites : ton, longueur, mentions interdites. Tu t'entraînes sur le lancement de l'offre Transformation IA, avec une correction commentée à la fin.",
+    "minutes": 12,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-voix-1",
+    "stepId": "step-mkt-voix",
+    "kind": "tutorial",
+    "title": "Transformer la charte éditoriale en consigne réutilisable",
+    "content": "Une charte éditoriale en PDF ne sert à rien pour un assistant tant qu'elle n'est pas traduite en règles courtes. Tu apprends à en extraire cinq : le ton, le niveau de langue, la longueur des phrases, les mots à bannir, la structure d'un post. Tu en fais une consigne que toute l'équipe peut coller en début de conversation. Un texte « avant et après » te montre l'écart.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-voix-2",
+    "stepId": "step-mkt-voix",
+    "kind": "case",
+    "title": "Deux versions du même post LinkedIn : laquelle publie-t-on ?",
+    "content": "Un post sur nos retours de terrain, écrit une fois sans consigne et une fois avec. Tu les compares ligne à ligne et tu notes ce qui sonne faux : les superlatifs, les formules toutes faites, la fausse proximité. L'exercice te donne un réflexe de relecteur, utile bien au-delà de l'IA.",
+    "minutes": 7,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-verifier-1",
+    "stepId": "step-mkt-verifier",
+    "kind": "demo",
+    "title": "Cinq vérifications avant de publier un texte rédigé par l'IA",
+    "content": "Chiffres, noms propres, dates, citations, causalité : cinq endroits où l'assistant se trompe avec aplomb. On passe un article de blog au crible et on trouve trois erreurs en moins de dix minutes. Tu repars avec une grille de relecture à imprimer ou à coller dans Notion.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-verifier-2",
+    "stepId": "step-mkt-verifier",
+    "kind": "case",
+    "title": "Le chiffre qui n'existait pas",
+    "content": "Un livre blanc partait avec une statistique parfaitement plausible, mais sans source. Tu remontes la piste, tu découvres comment l'erreur est entrée dans le texte et à quel moment de la chaîne de relecture elle aurait dû être arrêtée. Conclusion : la relecture ne vérifie pas le style, elle vérifie les faits.",
+    "minutes": 6,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-variantes-1",
+    "stepId": "step-mkt-variantes",
+    "kind": "tutorial",
+    "title": "Un message, trois canaux : la matrice de déclinaison",
+    "content": "Tu construis une matrice simple : une colonne par canal, une ligne par cible, et pour chaque case ce qui change (accroche, longueur, appel à l'action). L'assistant remplit les cases, toi tu gardes la main sur l'idée centrale. Le tout se prépare en vingt minutes pour une campagne complète.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-variantes-2",
+    "stepId": "step-mkt-variantes",
+    "kind": "demo",
+    "title": "Du communiqué à quatre formats en quinze minutes",
+    "content": "Un communiqué sur une nouvelle étude du cabinet devient un post, une newsletter, un mail aux ETI et un script de vidéo courte. Tu regardes surtout ce qu'on corrige à la main à chaque fois, et pourquoi.",
+    "minutes": 8,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-veille-1",
+    "stepId": "step-mkt-veille",
+    "kind": "tutorial",
+    "title": "Une veille hebdomadaire en 30 minutes, sources comprises",
+    "content": "Tu définis cinq sources de confiance et trois questions que ta veille doit éclairer. L'assistant résume, tu tranches : ce qui change vraiment ton plan de la semaine, ce qui est du bruit. Tu publies le résultat dans le canal #veille avec les liens d'origine, toujours.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-donnees-1",
+    "stepId": "step-mkt-donnees",
+    "kind": "tutorial",
+    "title": "Anonymiser un brief client en trois gestes",
+    "content": "Remplacer les noms, arrondir les chiffres sensibles, retirer ce qui permettrait de reconnaître la mission : trois gestes qui prennent deux minutes. Tu t'exerces sur un vrai brief et tu apprends à repérer les détails qui trahissent un client sans qu'on y pense.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-donnees-2",
+    "stepId": "step-mkt-donnees",
+    "kind": "case",
+    "title": "Ce qu'un associé t'a demandé de ne jamais faire",
+    "content": "Un cas anonymisé : un extrait de contrat collé dans un assistant grand public. Tu analyses ce qui pose problème (confidentialité, RGPD, engagement contractuel) et la règle simple que le cabinet en a tirée. Le même assistant, branché sur la clé du cabinet, change la donne.",
+    "minutes": 6,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-visuels-1",
+    "stepId": "step-mkt-visuels",
+    "kind": "tutorial",
+    "title": "Un gabarit Figma qui encaisse dix déclinaisons",
+    "content": "Tu apprends à structurer un gabarit avec des composants et des variables, pour que l'IA ne touche que ce qui doit changer : le texte, l'image, la couleur d'accent. La marque reste intacte, la production accélère.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-visuels-2",
+    "stepId": "step-mkt-visuels",
+    "kind": "case",
+    "title": "Ce qu'on refuse de publier, même s'il est joli",
+    "content": "Quatre visuels générés, un seul passe la revue. Tu justifies chaque refus avec un critère : cohérence avec la charte, lisibilité, droits d'usage, honnêteté de la représentation. C'est le test que les associés appliquent.",
+    "minutes": 6,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-persona-1",
+    "stepId": "step-mkt-persona",
+    "kind": "tutorial",
+    "title": "Faire parler dix interviews sans les déformer",
+    "content": "Tu apprends à faire extraire des thèmes d'un lot d'entretiens, avec citations exactes à l'appui. Règle d'or : on demande toujours la phrase d'origine, jamais seulement le résumé. Tu vérifies deux citations au hasard avant de partager quoi que ce soit.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-calendrier-1",
+    "stepId": "step-mkt-calendrier",
+    "kind": "tutorial",
+    "title": "Construire une base Notion qui alimente tes brouillons",
+    "content": "Tu montes une base avec un statut, un propriétaire, un angle et une date de validation. Chaque ligne se transforme en brief pour l'assistant, et chaque brouillon revient à l'état « à relire ». Les points de contrôle humains sont visibles dans la vue calendrier.",
+    "minutes": 14,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-calendrier-2",
+    "stepId": "step-mkt-calendrier",
+    "kind": "demo",
+    "title": "Une semaine de contenus préparée un vendredi après-midi",
+    "content": "Tu suis la préparation de la semaine suivante : sélection des sujets dans la veille, briefs, premiers jets, puis la file de relecture. Le temps gagné est réel, mais le goût et le tri restent des gestes humains, et on voit lesquels.",
+    "minutes": 8,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-prompts-1",
+    "stepId": "step-mkt-prompts",
+    "kind": "tutorial",
+    "title": "Ranger ses prompts comme on range ses modèles de documents",
+    "content": "Un prompt utile a un nom, un objectif, des variables entre crochets, un exemple de sortie attendue et une date de dernière révision. Tu les stockes dans Notion, avec un responsable par prompt. Un prompt sans propriétaire finit toujours par se périmer.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-prompts-2",
+    "stepId": "step-mkt-prompts",
+    "kind": "case",
+    "title": "Le prompt qui marchait chez une collègue et pas chez les autres",
+    "content": "Un même prompt donne des résultats très différents selon qui le colle. Tu cherches pourquoi : contexte oublié, variable mal remplie, version ancienne. Tu en tires une règle de rédaction simple pour que les prompts de l'équipe soient robustes.",
+    "minutes": 7,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-geo-1",
+    "stepId": "step-mkt-geo",
+    "kind": "tutorial",
+    "title": "Écrire une page qu'un assistant peut citer",
+    "content": "Un assistant cite plus volontiers une page qui répond clairement à une question précise, avec des définitions nettes, des chiffres sourcés et un auteur identifiable. Tu réécris une page de notre site selon cette logique et tu compares les deux versions. Aucune astuce magique : c'est de la clarté éditoriale.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-geo-2",
+    "stepId": "step-mkt-geo",
+    "kind": "case",
+    "title": "Poser vingt questions d'ETI aux assistants : qui est cité ?",
+    "content": "Un test simple : tu poses vingt questions que se posent nos cibles et tu notes qui apparaît dans les réponses. Tu constates que les résultats varient d'un jour à l'autre, ce qui impose de mesurer sur la durée et non sur un essai unique.",
+    "minutes": 9,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-pipeline-1",
+    "stepId": "step-mkt-pipeline",
+    "kind": "tutorial",
+    "title": "Assembler une chaîne en quatre étapes avec des points d'arrêt humains",
+    "content": "Tu dessines la chaîne : sélection, brief, brouillon, relecture. À chaque étape tu décides ce qui est automatique et ce qui demande un oui humain. Tu règles aussi ce qui se passe quand une étape échoue : la chaîne s'arrête et prévient, elle ne publie jamais en douce.",
+    "minutes": 15,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-pipeline-2",
+    "stepId": "step-mkt-pipeline",
+    "kind": "demo",
+    "title": "Une chaîne en marche, avec ses ratés",
+    "content": "On observe une chaîne réelle sur une semaine, y compris deux erreurs qui auraient pu partir en ligne. Tu identifies quelle étape les a attrapées, et ce qu'il faut ajouter pour que ça ne dépende plus de la chance.",
+    "minutes": 7,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-agents-1",
+    "stepId": "step-mkt-agents",
+    "kind": "tutorial",
+    "title": "Écrire le périmètre d'un agent : permis, interdit, à demander",
+    "content": "Pour chaque action possible, tu choisis : il peut le faire seul, il doit demander, ou c'est interdit. Envoyer un mail à un client est toujours dans la deuxième ou la troisième catégorie. Tu écris ce périmètre en clair, une seule page.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-mesure-1",
+    "stepId": "step-mkt-mesure",
+    "kind": "tutorial",
+    "title": "Du clic au rendez-vous : les trois mesures qui comptent",
+    "content": "Tu définis ce qu'est un résultat pour le cabinet : un rendez-vous qualifié, une opportunité dans HubSpot, une proposition envoyée. Tu relies chaque campagne à ces trois mesures dans Looker Studio, et tu laisses l'IA expliquer les écarts, pas inventer les causes.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-mesure-2",
+    "stepId": "step-mkt-mesure",
+    "kind": "case",
+    "title": "Une campagne qui avait l'air parfaite",
+    "content": "Beaucoup de clics, peu de rendez-vous. Tu cherches pourquoi, avec l'IA comme assistant d'enquête. La conclusion tient en une phrase que tu pourras répéter : un indicateur sans décision associée est de la décoration.",
+    "minutes": 7,
+    "position": 1
+  },
+  {
+    "id": "lesson-mkt-gouvernance-1",
+    "stepId": "step-mkt-gouvernance",
+    "kind": "tutorial",
+    "title": "La page « comment nous utilisons l'IA » qu'un client voudra lire",
+    "content": "Tu rédiges une note courte que tu peux joindre à une proposition : les usages, les garanties de confidentialité, les contrôles humains, la personne responsable. Le cadre européen sur l'IA exige déjà plus de transparence, et les clients ETI le demandent de plus en plus.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-mkt-gouvernance-2",
+    "stepId": "step-mkt-gouvernance",
+    "kind": "case",
+    "title": "Un client demande : « Qui a écrit ce livrable ? »",
+    "content": "Une question simple qui peut devenir inconfortable. Tu t'entraînes à répondre avec précision et sans te défendre : qui a produit, qui a vérifié, qui signe. La confiance vient de la clarté, pas du silence.",
+    "minutes": 6,
+    "position": 1
+  },
+  {
+    "id": "lesson-cons-recherche-1",
+    "stepId": "step-cons-recherche",
+    "kind": "tutorial",
+    "title": "Cadrer une recherche pour qu'elle ramène des sources, pas des opinions",
+    "content": "Tu poses la question, le périmètre et les sources acceptables avant de lancer quoi que ce soit. L'assistant sert à balayer vite et à classer, tu gardes la décision sur ce qui compte. Chaque information retenue arrive avec son lien d'origine, sans exception.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-cons-synthese-1",
+    "stepId": "step-cons-synthese",
+    "kind": "demo",
+    "title": "Du dossier de 80 pages à la note d'une page",
+    "content": "On part d'un dossier client volumineux et on construit la note en trois passes : faits, tensions, questions ouvertes. Tu vois comment demander à l'assistant de signaler ce qui est contradictoire entre deux documents plutôt que de lisser.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-cons-hypotheses-1",
+    "stepId": "step-cons-hypotheses",
+    "kind": "tutorial",
+    "title": "Une hypothèse par phrase, une preuve contraire par hypothèse",
+    "content": "Tu apprends à écrire une hypothèse falsifiable, puis à demander à l'assistant le meilleur argument contre elle. L'exercice évite le biais de confirmation, très présent quand l'outil est trop aimable.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-cons-hypotheses-2",
+    "stepId": "step-cons-hypotheses",
+    "kind": "case",
+    "title": "L'hypothèse qui s'est effondrée au troisième jour",
+    "content": "Un cas de mission où une hypothèse séduisante a été démolie par un chiffre que personne n'avait demandé. Tu identifies à quel moment l'IA aurait pu le faire apparaître plus tôt.",
+    "minutes": 6,
+    "position": 1
+  },
+  {
+    "id": "lesson-cons-donnees-1",
+    "stepId": "step-cons-donnees",
+    "kind": "tutorial",
+    "title": "Nettoyer, regrouper, comparer : trois demandes pour comprendre un fichier",
+    "content": "Tu apprends à demander à l'assistant de décrire le fichier avant de l'analyser : colonnes, valeurs manquantes, doublons. Puis tu lui fais produire un tableau que tu vérifies sur un échantillon calculé à la main. Un chiffre non recalculé n'entre jamais dans un livrable.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-cons-storyline-1",
+    "stepId": "step-cons-storyline",
+    "kind": "tutorial",
+    "title": "La pyramide en dix lignes : message, arguments, preuves",
+    "content": "Tu écris d'abord la conclusion que tu défendrais en vingt secondes dans un ascenseur. L'assistant propose ensuite deux structures de preuves, tu choisis celle qui répond à la vraie objection du client.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-cons-contradicteur-1",
+    "stepId": "step-cons-contradicteur",
+    "kind": "demo",
+    "title": "Une revue critique de dix minutes avant le comité",
+    "content": "On donne à l'assistant le rôle d'un directeur financier sceptique. Tu notes les trois objections qui reviennent et tu prépares une réponse chiffrée à chacune. Bien utilisé, l'outil remplace la relecture complaisante d'un collègue pressé.",
+    "minutes": 8,
+    "position": 0
+  },
+  {
+    "id": "lesson-cons-livrable-1",
+    "stepId": "step-cons-livrable",
+    "kind": "case",
+    "title": "Un livrable en trois jours : où l'IA aide, où elle ne remplace rien",
+    "content": "On rejoue un livrable réel et on marque, page après page, qui a produit quoi : l'IA, la consultante, l'associé. Tu repères les deux endroits où l'IA a fait gagner une journée et les trois où seul le jugement humain pouvait trancher.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-cons-changement-1",
+    "stepId": "step-cons-changement",
+    "kind": "case",
+    "title": "Une direction enthousiaste, des équipes inquiètes",
+    "content": "Un cas d'ETI industrielle : le comité de direction veut aller vite, les équipes craignent pour leurs postes. Tu construis un plan d'adoption en trois vagues avec un premier cas d'usage à gain visible pour les équipes elles-mêmes.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-assistant-1",
+    "stepId": "step-dev-assistant",
+    "kind": "demo",
+    "title": "Ajouter une fonctionnalité en dix échanges",
+    "content": "On ajoute une fonctionnalité à une petite application, étape par étape. Tu vois comment un bon découpage, un test d'abord, puis le code, évite les allers-retours inutiles.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-revue-1",
+    "stepId": "step-dev-revue",
+    "kind": "tutorial",
+    "title": "Une grille de relecture pour du code que tu n'as pas écrit",
+    "content": "Tu apprends à vérifier cinq points : le cas limite oublié, la dépendance inutile, l'erreur silencieuse, la fuite de données, le nom trompeur. Chaque point vient avec un exemple tiré d'un vrai dépôt interne.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-contexte-1",
+    "stepId": "step-dev-contexte",
+    "kind": "tutorial",
+    "title": "Le fichier de conventions : une page qui change la qualité des réponses",
+    "content": "Une page décrit l'architecture, les conventions de nommage, les commandes de test et ce qu'il ne faut jamais toucher. Tu la maintiens comme du code, avec une revue à chaque changement important.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-tests-1",
+    "stepId": "step-dev-tests",
+    "kind": "tutorial",
+    "title": "Casser volontairement le code pour vérifier tes tests",
+    "content": "Un test qui passe toujours ne protège de rien. Tu introduis une erreur volontaire et tu vérifies que les tests générés la détectent. Sinon, tu les réécris.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-securite-1",
+    "stepId": "step-dev-securite",
+    "kind": "case",
+    "title": "Trois failles dans un code qui avait l'air propre",
+    "content": "Un module généré en quelques minutes passe la revue rapide, mais contient une clé en dur, une entrée non validée et une requête construite par concaténation. Tu les retrouves puis tu écris la règle d'équipe qui les prévient.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-agents-1",
+    "stepId": "step-dev-agents",
+    "kind": "tutorial",
+    "title": "Écrire la fiche d'une tâche qu'on peut déléguer",
+    "content": "Objectif, fichiers concernés, test qui doit passer, ce qu'il ne faut pas modifier. Une bonne fiche tient en dix lignes et se vérifie en regardant le diff, jamais en croyant le résumé de l'agent.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-integration-1",
+    "stepId": "step-dev-integration",
+    "kind": "tutorial",
+    "title": "Un appel de modèle qui échoue proprement",
+    "content": "Délai dépassé, réponse vide, limite de débit : tu prévois chaque cas avec un message calme pour l'utilisateur et une trace côté serveur. Tu apprends aussi à garder les clés hors du navigateur et à choisir un modèle selon le coût réel d'un usage.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-com-ciblage-1",
+    "stepId": "step-com-ciblage",
+    "kind": "tutorial",
+    "title": "La fiche de préparation en quinze minutes",
+    "content": "Tu rassembles l'actualité du compte, les enjeux de son secteur et ce que le cabinet a déjà fait avec des clients proches. L'assistant structure, toi tu vérifies chaque fait important avant de t'en servir devant le client.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-com-compte-rendu-1",
+    "stepId": "step-com-compte-rendu",
+    "kind": "demo",
+    "title": "De trois pages de notes à un suivi qui part dans l'heure",
+    "content": "Tu vois comment ordonner des notes prises à la volée : décisions, engagements, points ouverts. Chaque prochaine action reçoit un propriétaire et une date, puis part dans HubSpot sans ressaisie.",
+    "minutes": 8,
+    "position": 0
+  },
+  {
+    "id": "lesson-com-objections-1",
+    "stepId": "step-com-objections",
+    "kind": "tutorial",
+    "title": "Un jeu de rôle qui te contredit pour de bon",
+    "content": "Tu décris le profil du client et l'assistant joue l'interlocuteur sceptique. Tu enchaînes cinq objections puis tu demandes un retour franc sur tes réponses. Le but est de t'entendre répondre avant le vrai rendez-vous.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-com-prospection-1",
+    "stepId": "step-com-prospection",
+    "kind": "case",
+    "title": "Deux mails d'approche, un seul obtient une réponse",
+    "content": "Un mail générique bien écrit contre un mail court, appuyé sur un fait précis du client. Tu en tires une règle : une phrase d'accroche que seul ce destinataire peut recevoir.",
+    "minutes": 7,
+    "position": 0
+  },
+  {
+    "id": "lesson-com-proposition-1",
+    "stepId": "step-com-proposition",
+    "kind": "tutorial",
+    "title": "De la trame à l'envoi en cinq jours ouvrés",
+    "content": "Tu suis le circuit du cabinet : cadrage avec l'associé, trame de storyline, relecture croisée. L'IA prépare les parties répétitives, toi tu écris ce qui fait la différence : la compréhension du problème du client.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-com-previsions-1",
+    "stepId": "step-com-previsions",
+    "kind": "tutorial",
+    "title": "Les trois signaux d'une opportunité qui s'éteint",
+    "content": "Pas d'échange depuis trente jours, un seul interlocuteur, aucun budget cité. Tu apprends à demander à l'assistant de lister ces signaux dans une extraction du pipeline, puis à décider quoi faire de chaque opportunité.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-com-negociation-1",
+    "stepId": "step-com-negociation",
+    "kind": "case",
+    "title": "Une remise demandée à dix jours de la signature",
+    "content": "Un cas de négociation avec un client ETI. Tu écris tes limites avant de commencer, l'assistant t'aide à imaginer les contreparties possibles, et tu décides seul de ce que tu proposes. La décision reste la tienne.",
+    "minutes": 8,
+    "position": 0
+  },
+  {
+    "id": "lesson-ops-planning-1",
+    "stepId": "step-ops-planning",
+    "kind": "tutorial",
+    "title": "Un planning en une heure, relu en dix minutes",
+    "content": "L'assistant propose un découpage en lots et des durées. Toi, tu corriges avec ce qu'il ne sait pas : les congés, la disponibilité du client, la vitesse réelle de l'équipe. Tu apprends à lui demander ses hypothèses pour les contester une par une.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-ops-comptes-rendus-1",
+    "stepId": "step-ops-comptes-rendus",
+    "kind": "demo",
+    "title": "Du comité du jeudi à la liste d'actions avant 18 heures",
+    "content": "Tu regardes la transcription d'un comité devenir un compte rendu en trois parties : décisions, actions, risques. Chaque action a un nom et une date. Une relecture finale vérifie que rien n'a été prêté à quelqu'un qui ne l'a pas dit.",
+    "minutes": 8,
+    "position": 0
+  },
+  {
+    "id": "lesson-ops-risques-1",
+    "stepId": "step-ops-risques",
+    "kind": "tutorial",
+    "title": "Un registre de risques qu'on relit vraiment",
+    "content": "Dix risques maximum, chacun avec une probabilité, un impact, un propriétaire et une action. L'assistant t'aide à penser à ceux que tu n'as pas vus, tu retiens les trois que tu défendras au comité interne.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-ops-automatisation-1",
+    "stepId": "step-ops-automatisation",
+    "kind": "tutorial",
+    "title": "Choisir la bonne tâche à automatiser",
+    "content": "Fréquente, simple à décrire, peu risquée : voilà les trois critères. Tu en choisis une, tu la décris pas à pas et tu fixes l'endroit où un humain valide avant que quoi que ce soit parte chez le client.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-ops-reporting-1",
+    "stepId": "step-ops-reporting",
+    "kind": "tutorial",
+    "title": "Du tableau de suivi à la note hebdomadaire",
+    "content": "L'assistant lit le tableau de suivi et rédige la note : avancement, écarts, décisions attendues. Tu contrôles trois chiffres à la main avant l'envoi. Si l'un est faux, tu corriges la source, pas seulement le texte.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-ops-arbitrage-1",
+    "stepId": "step-ops-arbitrage",
+    "kind": "case",
+    "title": "Trois semaines de retard : que propose-t-on au client ?",
+    "content": "L'assistant déroule trois scénarios (réduire le périmètre, renforcer l'équipe, décaler). Toi, tu choisis celui que tu recommandes et tu écris pourquoi en cinq lignes. Le client attend une position, pas un menu.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-ops-pilotage-ia-1",
+    "stepId": "step-ops-pilotage-ia",
+    "kind": "case",
+    "title": "Une adoption qui stagne à six semaines",
+    "content": "Les équipes ont accès aux outils mais ne s'en servent pas. Tu analyses ce qui manque : un cas d'usage clair, un référent, ou du temps dégagé. Tu bâtis un plan de relance en trois actions mesurables.",
+    "minutes": 9,
+    "position": 0
+  }
+]

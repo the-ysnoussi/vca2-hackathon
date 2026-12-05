@@ -1,0 +1,66 @@
+.shell {
+  min-height: 100vh;
+}
+.page {
+  padding: 36px 40px 0;
+}
+/* the three windows: painted object above a label, brass rule under the current one */
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 6px 8px;
+  border-radius: var(--radius);
+  font: 600 14.5px var(--font-ui);
+  color: var(--soft);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s, background 0.2s;
+}
+.tab img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter 0.3s, opacity 0.3s, transform 0.3s var(--ease);
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab:hover img {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.tab[aria-current] {
+  color: var(--ink);
+}
+.tab[aria-current] img {
+  filter: none;
+  opacity: 1;
+}
+.tab[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -13px;
+  height: 2px;
+  background: var(--c);
+}
+@media (max-width: 900px) {
+  .page {
+    padding: 24px 18px 0;
+  }
+  .tabs {
+    justify-content: space-between;
+  }
+  .tab[aria-current]::after {
+    bottom: -9px;
+  }
+}

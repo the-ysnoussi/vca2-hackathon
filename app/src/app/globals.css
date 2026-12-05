@@ -1,26 +1,259 @@
 @import "tailwindcss";
 
+/* "Le Jeu des Métiers": tokens from docs/design/style-guide.md */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #2d3442;
+  --soft: #5b6474;
+  --mute: #9aa0a8;
+  --sky: #fdfbf4; /* = the landscape's sky, so the world has no seam */
+  --paper: #fbf8f1;
+  --line: #e4e0d8;
+  --sand: #ebddb2;
+  --track: #ece8df;
+  --alert: #c9553d;
+  /* the interface accent is brass, the same for everyone.
+     Family colours live only inside the role card (roleVars). */
+  --c: #9a6b17;
+  --t: #f3ead6;
+  --radius: 4px; /* corner radius for controls; panels use 6px */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-ui);
+  --font-fell: var(--font-fell-sc);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- shared type ---------- */
+.h-fell {
+  font-family: var(--font-fell-sc);
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+}
+.lede {
+  margin: 0;
+  color: var(--soft);
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.35;
+}
+.eyebrow {
+  font: 600 12px var(--font-ui);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--c);
+  transform: rotate(45deg);
+}
+/* section title: antique caps followed by a hairline */
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 15px var(--font-fell-sc);
+  letter-spacing: 0.04em;
+  color: var(--soft);
+  margin: 0 0 10px;
+}
+.sec::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.lvl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 600 11px var(--font-ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.lvl::before,
+.lvl::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--c);
+  opacity: 0.6;
+}
+
+/* ---------- buttons ---------- */
+/* primary: an ink plate with the card's inner hairline. Square-ish, never a pill. */
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--ink);
+  color: #fbf8f1;
+  border: 0;
+  border-radius: var(--radius);
+  font: 600 16px var(--font-ui);
+  letter-spacing: 0.01em;
+  padding: 16px 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s var(--ease);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgb(232 205 150 / 0.45);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: border-color 0.2s;
+}
+.cta:hover {
+  background: #1f2532;
+  box-shadow: 0 0 0 1px var(--c);
+}
+.cta:hover::before {
+  border-color: rgb(232 205 150 / 0.8);
+}
+.cta:focus-visible,
+.alt:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.cta[disabled] {
+  background: #d9d5cc;
+  color: #8f8a80;
+  cursor: default;
+  box-shadow: none;
+}
+.cta[disabled]::before {
+  border-color: rgb(255 255 255 / 0.5);
+}
+.cta small {
+  font: 500 13px var(--font-ui);
+  opacity: 0.85;
+}
+/* secondary: underlined text link */
+.alt {
+  background: none;
+  border: 0;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* ---------- progress bar with a diamond head ---------- */
+.bar {
+  height: 6px;
+  border-radius: 1px;
+  background: var(--track);
+  position: relative;
+  flex: 1;
+}
+.bar > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 1px;
+  background: var(--c);
+  transition: width 0.6s var(--ease);
+}
+.bar > i::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--c);
+  transform: rotate(45deg);
+  border: 2px solid var(--sky);
+}
+.bar.thin {
+  height: 4px;
+}
+.bar.thin > i::after {
+  display: none;
+}
+
+/* ---------- framed paper panel ---------- */
+.panel {
+  background: var(--paper);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 22px 22px 20px;
+  position: relative;
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.06);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* page entrance: nothing jumps */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.enter {
+  animation: enter 0.55s var(--ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 760px) {
+  .h-fell {
+    font-size: 40px;
+  }
+  .lede {
+    font-size: 18px;
+  }
 }

@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Deck v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Inter:wght@400;500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2D3442;--paper:#FBF8F1}
+body{margin:0;background:#fff;font-family:Inter,system-ui;color:var(--ink)}
+h2{font:700 15px 'Red Hat Display';letter-spacing:.12em;text-transform:uppercase;color:#8a8f99;text-align:center;margin:34px 0 0}
+.band{background:#F4F2EE;padding:40px 40px 50px;display:flex;gap:46px;justify-content:center;margin-top:16px}
+/* ---------- Variant 1: hairline double frame, typographic numeral and name ---------- */
+.card{--c:#D79A1E;position:relative;width:270px;height:405px;border-radius:14px;background:var(--paper);
+ box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 40px -18px rgba(45,52,66,.45);overflow:hidden}
+.card::before,.card::after{content:"";position:absolute;pointer-events:none}
+.v1::before{inset:9px;border:1px solid var(--ink);border-radius:8px;opacity:.85}
+.v1::after{inset:13px;border:1px solid var(--ink);border-radius:6px;opacity:.35}
+.corner{position:absolute;width:7px;height:7px;background:var(--c);transform:rotate(45deg)}
+.corner.a{top:6px;left:6px}.corner.b{top:6px;right:6px}.corner.c{bottom:6px;left:6px}.corner.d{bottom:6px;right:6px}
+.art{position:absolute;left:22px;right:22px;top:46px;bottom:62px;background-size:contain;background-repeat:no-repeat;background-position:center bottom;mix-blend-mode:multiply}
+.num{position:absolute;top:22px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;font:20px 'IM Fell English SC';color:var(--ink)}
+.num::before,.num::after{content:"";width:34px;height:1px;background:var(--ink);opacity:.5}
+.name{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:19px 'IM Fell English SC';letter-spacing:.06em;color:var(--ink)}
+.name::before{content:"";display:block;width:6px;height:6px;margin:0 auto 7px;background:var(--c);transform:rotate(45deg)}
+/* ---------- Variant 2: family-colour arch behind the character, single hairline ---------- */
+.v2::before{inset:10px;border:1px solid var(--ink);border-radius:8px;opacity:.6}
+.v2 .arch{position:absolute;left:30px;right:30px;top:52px;bottom:70px;border-radius:999px 999px 10px 10px;background:var(--t)}
+.v2 .art{top:52px;bottom:70px}
+.lab{text-align:center;margin-top:14px;font:700 15px 'Red Hat Display'}.lab i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+</style></head><body>
+<h2>Variante 1 · double filet, chiffre et nom en typographie</h2>
+<div class="band">
+ <div><div class="card v1" style="--c:#D79A1E"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i><div class="num">I</div><div class="art" style="background-image:url(char-marketing/output-1.png)"></div><div class="name">La Marketeuse</div></div><div class="lab"><i style="background:#D79A1E"></i>Marketing</div></div>
+ <div><div class="card v1" style="--c:#8A63A6"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i><div class="num">I</div><div class="art" style="background-image:url(char-dev/output-1.png)"></div><div class="name">Le Développeur</div></div><div class="lab"><i style="background:#8A63A6"></i>Développement</div></div>
+ <div><div class="card v1" style="--c:#4F9A6E"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i><div class="num">I</div><div class="art" style="background-image:url(char-conseil/output-1.png)"></div><div class="name">La Consultante</div></div><div class="lab"><i style="background:#4F9A6E"></i>Conseil</div></div>
+</div>
+<h2>Variante 2 · arche couleur de la famille</h2>
+<div class="band">
+ <div><div class="card v2" style="--c:#D79A1E;--t:#FBF0D6"><div class="num">I</div><div class="arch"></div><div class="art" style="background-image:url(char-marketing/output-1.png)"></div><div class="name">La Marketeuse</div></div></div>
+ <div><div class="card v2" style="--c:#8A63A6;--t:#EEE6F5"><div class="num">I</div><div class="arch"></div><div class="art" style="background-image:url(char-dev/output-1.png)"></div><div class="name">Le Développeur</div></div></div>
+ <div><div class="card v2" style="--c:#4F9A6E;--t:#E3F1E8"><div class="num">I</div><div class="arch"></div><div class="art" style="background-image:url(char-conseil/output-1.png)"></div><div class="name">La Consultante</div></div></div>
+</div></body></html>

@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "1:1",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same style as the reference image: stylized low-poly faceted vector illustration built from flat geometric facets with soft pastel shading. Centered, isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates, no character, lots of white space. No text, no letters, no numbers anywhere, no logos. Palette: warm brass gold and slate grey with cream highlights. A single faceted object, no ground: a large magnifying glass resting on a single sheet of paper.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/261c407a-8e51-4a1d-81d8-3d27f8f44ec0.png"
+  ]
+}

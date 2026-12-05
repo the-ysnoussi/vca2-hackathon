@@ -5,7 +5,7 @@
 //     node tools/shoot.mjs https://x.vercel.app/ design/review/home
 //
 // Env: BASE (default http://localhost:3000), VIEWS ("1440x900,393x852"), FULL=1 for full page,
-//      WAIT ms to let animations settle (default 1500).
+//      WAIT ms to let animations settle (default 1500), CLICK="css selector" to click (then wait again) before the shot.
 // Writes <out-dir>/<w>x<h>.png and prints errors seen in the console.
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -35,6 +35,7 @@ for (const [width, height] of views) {
   page.on('console', (m) => m.type() === 'error' && errors.push(`[${width}] ${m.text()}`));
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
   await page.waitForTimeout(wait);
+  if (process.env.CLICK) { await page.click(process.env.CLICK); await page.waitForTimeout(wait); }
   const file = join(out, `${width}x${height}.png`);
   await page.screenshot({ path: file, fullPage: process.env.FULL === '1' });
   console.log('wrote', file);

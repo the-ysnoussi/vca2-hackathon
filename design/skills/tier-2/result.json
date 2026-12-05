@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "request_id": "01a2477e-b770-7e4a-a6a4-968ddeed6ad0",
+  "status_url": "https://api.higgsfield.ai/requests/01a2477e-b770-7e4a-a6a4-968ddeed6ad0/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a2477e-b770-7e4a-a6a4-968ddeed6ad0/cancel",
+  "expires_at": "2026-12-12T18:37:06.905401+00:00",
+  "images": [
+    {
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/01a2477e-b770-7e4a-a6a4-968ddeed6ad0/5db43184-8adf-47b4-a374-c59a67910cdc.png"
+    }
+  ]
+}

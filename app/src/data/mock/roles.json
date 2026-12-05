@@ -1,0 +1,131 @@
+[
+  {
+    "id": "role-marketing_head",
+    "companyId": "co-halden-rocher",
+    "fieldId": "marketing",
+    "title": "Responsable marketing",
+    "family": "creatifs",
+    "card": {
+      "title": "La Directrice de la plume",
+      "imageKey": "marketing"
+    },
+    "workflowIds": [
+      "wf-content",
+      "wf-events",
+      "wf-leads"
+    ],
+    "tools": [
+      "Canva",
+      "Semrush"
+    ]
+  },
+  {
+    "id": "role-marketing",
+    "companyId": "co-halden-rocher",
+    "fieldId": "marketing",
+    "title": "Chargé·e de marketing",
+    "family": "creatifs",
+    "card": {
+      "title": "La Marketeuse",
+      "imageKey": "marketing"
+    },
+    "workflowIds": [
+      "wf-content",
+      "wf-events",
+      "wf-leads"
+    ],
+    "tools": [
+      "Canva",
+      "Semrush"
+    ]
+  },
+  {
+    "id": "role-marketing_intern",
+    "companyId": "co-halden-rocher",
+    "fieldId": "marketing",
+    "title": "Alternant·e marketing",
+    "family": "creatifs",
+    "card": {
+      "title": "L'Apprenti·e de la plume",
+      "imageKey": "marketing"
+    },
+    "workflowIds": [
+      "wf-content",
+      "wf-leads"
+    ],
+    "tools": [
+      "Canva"
+    ]
+  },
+  {
+    "id": "role-consultant",
+    "companyId": "co-halden-rocher",
+    "fieldId": "conseil",
+    "title": "Consultant·e",
+    "family": "conseil",
+    "card": {
+      "title": "La Consultante",
+      "imageKey": "conseil"
+    },
+    "workflowIds": [
+      "wf-mission"
+    ],
+    "tools": [
+      "PowerPoint",
+      "Excel"
+    ]
+  },
+  {
+    "id": "role-bd",
+    "companyId": "co-halden-rocher",
+    "fieldId": "commercial",
+    "title": "Business developer",
+    "family": "terrain",
+    "card": {
+      "title": "Le Commercial",
+      "imageKey": "commercial"
+    },
+    "workflowIds": [
+      "wf-sales",
+      "wf-leads",
+      "wf-events"
+    ],
+    "tools": [
+      "LinkedIn Sales Navigator"
+    ]
+  },
+  {
+    "id": "role-dev",
+    "companyId": "co-halden-rocher",
+    "fieldId": "developpement",
+    "title": "Développeur·se",
+    "family": "tech",
+    "card": {
+      "title": "Le Développeur",
+      "imageKey": "dev"
+    },
+    "workflowIds": [],
+    "tools": [
+      "GitHub",
+      "VS Code"
+    ]
+  },
+  {
+    "id": "role-pmo",
+    "companyId": "co-halden-rocher",
+    "fieldId": "operations",
+    "title": "Chef·fe de projet / PMO",
+    "family": "terrain",
+    "card": {
+      "title": "La Cheffe de projet",
+      "imageKey": "ops"
+    },
+    "workflowIds": [
+      "wf-mission"
+    ],
+    "tools": [
+      "Jira",
+      "Excel"
+    ]
+  }
+]

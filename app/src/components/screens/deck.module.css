@@ -1,0 +1,205 @@
+.wrap {
+  min-height: calc(100vh - 140px);
+}
+.hero {
+  text-align: center;
+  padding: 22px 20px 0;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.wrap[data-chosen="true"] .hero {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+.deck {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 44px 20px 60px;
+}
+.slot {
+  width: 200px;
+  height: 300px;
+  flex: none;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-160px) rotate(-10deg) scale(0.9);
+  transition: transform 0.7s var(--ease), opacity 0.5s var(--ease);
+}
+.slot::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -22px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(45 52 66 / 0.22), transparent);
+}
+.in {
+  opacity: 1;
+  transform: translateY(var(--y)) rotate(var(--r));
+}
+/* hover lifts the card inside its slot: the hit area stays still, so the hand never jitters */
+.lift {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s var(--ease);
+}
+.in:hover .lift,
+.in:focus-visible .lift {
+  transform: translateY(-16px) rotate(calc(var(--r) * -1));
+}
+.in:focus-visible {
+  outline: none;
+}
+.wrap[data-chosen="true"] .slot {
+  opacity: 0;
+  transform: translateY(80px) scale(0.9);
+  pointer-events: none;
+}
+
+/* the picked card in its own layer: full size, then flipped */
+.focus {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding-top: 40px;
+  perspective: 2000px;
+  pointer-events: none;
+}
+.big {
+  position: relative;
+  width: min(400px, calc(100vw - 48px));
+  aspect-ratio: 2 / 3;
+  pointer-events: auto;
+  transition: transform 0.6s var(--ease);
+}
+.bigCard {
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.08), 0 12px 24px -18px rgb(45 52 66 / 0.35);
+}
+
+/* back of the card: a tarot back, not a form */
+.back {
+  position: absolute;
+  inset: 0;
+  padding: 34px 34px 26px;
+  display: flex;
+  flex-direction: column;
+}
+.back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 126px;
+  background: var(--t);
+  clip-path: ellipse(75% 100% at 50% 0);
+}
+.back > * {
+  position: relative;
+}
+.t {
+  font: 26px var(--font-fell-sc);
+  text-align: center;
+}
+.lvl {
+  margin: 6px 0 30px;
+}
+.back ul {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.back li {
+  display: flex;
+  gap: 11px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+.back li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  background: var(--c);
+  transform: rotate(45deg);
+}
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  margin-bottom: auto;
+}
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+}
+.skill b {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--c);
+  transform: rotate(45deg);
+}
+.go {
+  margin-top: 20px;
+  width: 100%;
+}
+.back :global(.alt) {
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .deck {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 30px 40px 40px;
+    gap: 18px;
+    scrollbar-width: none;
+  }
+  .slot {
+    width: 180px;
+    height: 270px;
+    scroll-snap-align: center;
+  }
+  .in {
+    transform: none;
+  }
+  .back {
+    padding: 24px 22px 14px;
+  }
+  .t {
+    font-size: 23px;
+  }
+  .lvl {
+    margin: 4px 0 22px;
+  }
+  .back::before {
+    height: 96px;
+  }
+  .back li {
+    font-size: 13.5px;
+    margin-bottom: 7px;
+  }
+  .skill {
+    font-size: 12.5px;
+    padding: 7px 0;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "1:1",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same style as the reference image: stylized low-poly faceted vector illustration built from flat geometric facets with soft pastel shading. A single faceted object, centered, isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates, no character, no ground, lots of white space. Palette: warm brass gold and slate grey with cream highlights. No text, no letters, no numbers anywhere, no logos. The object: a clipboard holding a one-page brief with a small faceted lightbulb clipped on top.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/5f8bd627-6809-4287-a886-aba10d24e4f9.png"
+  ]
+}
