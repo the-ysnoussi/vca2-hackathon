@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOut } from "@/lib/auth/actions";
+import { Brand } from '@/components/shared/Brand';
 import styles from "./area.module.css";
 
 export function AreaHeader({
@@ -23,10 +24,8 @@ export function AreaHeader({
 }) {
   return (
     <header className={styles.header}>
-      <Link href={homeHref} className={styles.brand} aria-label="Halden & Rocher, accueil">
-        <span className={styles.seal}>H</span>
-        <b>Halden &amp; Rocher</b>
-        <small>{title}</small>
+      <Link href={homeHref} className={styles.brand} aria-label="Pretia, accueil">
+        <Brand client={title === 'Espace compétences' ? undefined : `Halden & Rocher · ${title}`} />
       </Link>
       {nav ? <div className={styles.nav}>{nav}</div> : <span />}
       {userName ? (

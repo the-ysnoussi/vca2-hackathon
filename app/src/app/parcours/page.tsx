@@ -2,7 +2,7 @@ import { ACQUIRED, MAP_STEPS } from '@/components/flow/map-steps';
 import { Parcours } from '@/components/screens/Parcours';
 import { FlowShell } from '@/components/shell/FlowShell';
 
-export const metadata = { title: 'Ton parcours · Halden & Rocher' };
+export const metadata = { title: 'Ton parcours · Pretia' };
 
 export default function Page() {
   return (

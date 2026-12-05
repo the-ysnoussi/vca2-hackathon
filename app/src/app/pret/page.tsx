@@ -2,7 +2,7 @@ import { MAP_STEPS } from '@/components/flow/map-steps';
 import { Pret } from '@/components/screens/Pret';
 import { FlowShell } from '@/components/shell/FlowShell';
 
-export const metadata = { title: 'Ta première formation · Halden & Rocher' };
+export const metadata = { title: 'Ta première formation · Pretia' };
 
 export default function Page() {
   return (

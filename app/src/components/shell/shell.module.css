@@ -50,33 +50,6 @@
   color: var(--ink);
   text-decoration: none;
 }
-.brand b {
-  font: 400 19px var(--font-fell-sc);
-  letter-spacing: 0.02em;
-}
-.brand small {
-  font: 600 11px var(--font-ui);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--soft);
-  padding-left: 14px;
-  border-left: 1px solid var(--line);
-}
-.seal {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  position: relative;
-  font: 17px var(--font-fell-sc);
-}
-.seal::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--ink);
-  transform: rotate(45deg);
-}
 .tabs {
   display: flex;
   gap: 30px;
