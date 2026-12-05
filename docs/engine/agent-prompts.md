@@ -119,6 +119,10 @@ Build it:
   are generated from it by `scripts/seed.ts --json` (also commit the generated JSON so Lane A can read it without running anything).
 - `mock-store.ts`: `createMockStore(): DataStore` serving seed-data in memory. Writes mutate the in-memory copy (module-level, so
   they survive between requests in one dev server: the live demo publishes then reads). Same scoping rules as the DB store.
+- Ids are fixed by the contract: `user-ines` (demo employee, survey done), `user-hugo` (employee, **no survey**), `user-claire` (hr),
+  `user-malik` (supplier), `user-admin` (admin): see `DEMO_PROFILE_IDS` in app/src/lib/auth/index.ts.
+- `scripts/seed.ts` must **not** import app/src/lib/db/client.ts or anything with `import "server-only"` (it throws outside
+  Next): create its own `drizzle({ client: postgres(url) })` with the schema.
 - `scripts/seed.ts` (run with `npx tsx scripts/seed.ts`): with `--json` writes the mock JSON; otherwise clears and inserts
   everything into Postgres through Drizzle in one transaction, idempotent. Reads `DATABASE_URL` from env, fails with a clear message if missing.
 - Check: npx tsc --noEmit -p ., npx eslint on your files, and run `npx tsx scripts/seed.ts --json` to generate the JSON. Then report.
@@ -144,6 +148,8 @@ Auth (app/src/lib/auth/):
   secure in production, 8h. Verify signature and expiry on every read; tampered = no session.
 - `DEMO_PROFILES`: Inès (employee), one employee without survey, Claire (hr), Malik (supplier), Équipe plateforme (admin):
   ids from B2's seed (`user-ines`…; read the store for names, don't hardcode them twice).
+- `signIn(userId)` and `signOut()` are server actions in `app/src/lib/auth/actions.ts` ("use server"); `index.ts` keeps
+  getSession / requireAccess / homePathFor / DEMO_PROFILE_IDS (keep homePathFor and DEMO_PROFILE_IDS as they are).
 - `signIn(userId)` is a server action: loads the user from the store (never trust an access level sent by the client).
 - `requireAccess(levels)`: reads the session; no session → redirect('/'); wrong level → redirect to that user's home.
   **admin passes every check.** Homes: employee → /app/fil (or /onboarding if no survey), hr → /rh, supplier → /fournisseur, admin → /admin.
@@ -245,6 +251,8 @@ Rules:
 - publishFeedItem(input, actor): actor must be supplier or admin; optional new step (title, description, parentIds, availableFrom
   = now) created in the same write and linked to the item. addRoadmapStep / addLesson / saveCompanySetup: supplier or admin.
   submitSurvey: employee for themselves, answers validated against survey.ts.
+- Throw `EngineError` (already defined in index.ts: forbidden | not_found | invalid | locked) for every refusal. Keep
+  `getFeedForUser` too (feed of the user's field, newest first).
 - validation.ts: the zod schemas for every engine input, exported for B3's server actions to reuse.
 - Pure logic (status, level, gaps) in pure functions with no I/O, so they're easy to test and reuse.
 - GET /api/feed?field=… and GET /api/roadmap: session required, return the session user's own data only (field comes from
