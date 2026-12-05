@@ -8,7 +8,11 @@ import { z } from "zod";
 import { createAnthropicProvider } from "./anthropic";
 import { createOpenAiCompatibleProvider } from "./openai-compatible";
 
-export type AiProviderName = "anthropic" | "openai-compatible";
+/** claude-cli: the local `claude` program (Claude Code, logged-in subscription). Dev machines only, never on Vercel. */
+export type AiProviderName = "anthropic" | "openai-compatible" | "claude-cli";
+
+/** Model tier per agent: fast for batch work (feed editing), smart for teaching and grading. */
+export type ModelTier = "fast" | "smart";
 
 export interface AiMessage {
   role: "user" | "assistant";
@@ -19,6 +23,8 @@ export interface ChatOptions {
   system: string;
   maxTokens?: number;
   signal?: AbortSignal;
+  /** Overrides the provider's default model for this call (e.g. per agent tier). */
+  model?: string;
 }
 
 export interface AiProvider {
