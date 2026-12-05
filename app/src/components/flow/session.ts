@@ -59,6 +59,15 @@ export function resetProgress() {
   write({ ...s, progress });
 }
 
+/** Demo tool: erase one account's data (or every account's), so its onboarding starts over. */
+export function eraseDemo(code?: string) {
+  if (!code) return write(EMPTY);
+  const s = read();
+  const progress = { ...s.progress };
+  delete progress[code];
+  write({ current: s.current === code ? null : s.current, progress });
+}
+
 export function progressOf(code: string): Progress {
   return read().progress[code] ?? {};
 }
