@@ -1,0 +1,156 @@
+{
+  "id": "halden-rocher-250",
+  "name": "Halden & Rocher Conseil",
+  "fictional": true,
+  "disclaimer": "Cabinet fictif créé pour la démo. Aucune donnée d'un cabinet réel.",
+  "sector": "Conseil en stratégie et management",
+  "hq": "Paris",
+  "offices": [
+    "Paris",
+    "Lyon"
+  ],
+  "headcount": 250,
+  "founded": 2011,
+  "size_category": "ETI (250 à 4 999 salariés, catégorie INSEE)",
+  "departments": [
+    {
+      "id": "direction",
+      "name": "Direction",
+      "type": "support",
+      "head": "emp-001",
+      "headcount": 4,
+      "grades": {
+        "Associé gérant": 1,
+        "Directeur·rice des opérations": 1,
+        "Assistant·e de direction": 2
+      }
+    },
+    {
+      "id": "strat",
+      "name": "Practice Stratégie & Opérations",
+      "type": "consulting",
+      "head": "emp-005",
+      "headcount": 75,
+      "grades": {
+        "Associé·e": 5,
+        "Manager": 9,
+        "Consultant·e senior": 14,
+        "Consultant·e": 24,
+        "Consultant·e junior": 23
+      }
+    },
+    {
+      "id": "transfo",
+      "name": "Practice Transformation & Organisation",
+      "type": "consulting",
+      "head": "emp-080",
+      "headcount": 55,
+      "grades": {
+        "Associé·e": 4,
+        "Manager": 8,
+        "Consultant·e senior": 11,
+        "Consultant·e": 16,
+        "Consultant·e junior": 16
+      }
+    },
+    {
+      "id": "risques",
+      "name": "Practice Finance & Risques",
+      "type": "consulting",
+      "head": "emp-135",
+      "headcount": 30,
+      "grades": {
+        "Associé·e": 3,
+        "Manager": 5,
+        "Consultant·e senior": 6,
+        "Consultant·e": 8,
+        "Consultant·e junior": 8
+      }
+    },
+    {
+      "id": "digital",
+      "name": "Practice Digital & Data",
+      "type": "consulting",
+      "head": "emp-165",
+      "headcount": 25,
+      "grades": {
+        "Associé·e": 2,
+        "Manager": 4,
+        "Consultant·e senior": 5,
+        "Consultant·e": 7,
+        "Consultant·e junior": 7
+      }
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge & Recherche",
+      "type": "support",
+      "head": "emp-190",
+      "headcount": 8,
+      "grades": {
+        "Responsable Knowledge": 1,
+        "Analyste recherche": 7
+      }
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing & Communication",
+      "type": "support",
+      "head": "emp-198",
+      "headcount": 8,
+      "grades": {
+        "Responsable marketing": 1,
+        "Chargé·e de marketing": 5,
+        "Alternant·e marketing": 2
+      }
+    },
+    {
+      "id": "bizdev",
+      "name": "Développement commercial",
+      "type": "support",
+      "head": "emp-206",
+      "headcount": 10,
+      "grades": {
+        "Responsable développement commercial": 1,
+        "Business developer": 9
+      }
+    },
+    {
+      "id": "admin",
+      "name": "Finance, RH & Administration",
+      "type": "support",
+      "head": "emp-216",
+      "headcount": 24,
+      "grades": {
+        "Directeur·rice administratif et financier": 1,
+        "Responsable RH": 1,
+        "Comptable": 4,
+        "Chargé·e de recrutement": 4,
+        "Assistant·e de direction": 6,
+        "Chef·fe de projet / PMO": 8
+      }
+    },
+    {
+      "id": "it",
+      "name": "IT",
+      "type": "support",
+      "head": "emp-240",
+      "headcount": 11,
+      "grades": {
+        "Responsable IT": 1,
+        "Développeur·se": 5,
+        "Technicien·ne support IT": 5
+      }
+    }
+  ],
+  "market_context": [
+    {
+      "fact": "Le conseil en stratégie anticipe une croissance d'activité de 2 % en 2026 et un renouvellement des effectifs de 22 %.",
+      "source": "S4"
+    },
+    {
+      "fact": "À titre de repère, Oliver Wyman Paris compte 225 consultants dont 44 associés, plus 60 fonctions support.",
+      "source": "S5"
+    }
+  ]
+}

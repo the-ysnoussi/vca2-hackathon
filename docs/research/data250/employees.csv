@@ -1,0 +1,251 @@
+id,first_name,last_name,title,department,reports_to,office,years_at_firm
+emp-001,Nathan,Guerin,Associé gérant,Direction,,Paris,17
+emp-002,Julie,Girard,Directeur·rice des opérations,Direction,Nathan Guerin,Paris,10
+emp-003,Bilal,Vidal,Assistant·e de direction,Direction,Nathan Guerin,Paris,4
+emp-004,Bastien,Haddad,Assistant·e de direction,Direction,Julie Girard,Paris,0
+emp-005,Ethan,Picard,Associé·e,Practice Stratégie & Opérations,Nathan Guerin,Lyon,11
+emp-006,Valentin,Dupuis,Associé·e,Practice Stratégie & Opérations,Ethan Picard,Paris,11
+emp-007,Lina,Caron,Associé·e,Practice Stratégie & Opérations,Ethan Picard,Lyon,9
+emp-008,Quentin,Diallo,Associé·e,Practice Stratégie & Opérations,Ethan Picard,Paris,10
+emp-009,Anaïs,Perret,Associé·e,Practice Stratégie & Opérations,Ethan Picard,Paris,12
+emp-010,Maya,Girard,Manager,Practice Stratégie & Opérations,Ethan Picard,Paris,5
+emp-011,Samuel,Mercier,Manager,Practice Stratégie & Opérations,Valentin Dupuis,Paris,6
+emp-012,Romane,Moulin,Manager,Practice Stratégie & Opérations,Lina Caron,Paris,10
+emp-013,Julie,Chevalier,Manager,Practice Stratégie & Opérations,Quentin Diallo,Paris,5
+emp-014,Bastien,Halden,Manager,Practice Stratégie & Opérations,Anaïs Perret,Paris,7
+emp-015,Oscar,Baron,Manager,Practice Stratégie & Opérations,Ethan Picard,Paris,6
+emp-016,Jade,Picard,Manager,Practice Stratégie & Opérations,Valentin Dupuis,Paris,9
+emp-017,Kévin,Joly,Manager,Practice Stratégie & Opérations,Lina Caron,Paris,5
+emp-018,Candice,Moulin,Manager,Practice Stratégie & Opérations,Quentin Diallo,Lyon,8
+emp-019,Mélanie,Lambert,Consultant·e senior,Practice Stratégie & Opérations,Maya Girard,Paris,1
+emp-020,Clément,Rousseau,Consultant·e senior,Practice Stratégie & Opérations,Samuel Mercier,Paris,2
+emp-021,Simon,Gauthier,Consultant·e senior,Practice Stratégie & Opérations,Romane Moulin,Lyon,4
+emp-022,Oscar,Mercier,Consultant·e senior,Practice Stratégie & Opérations,Julie Chevalier,Paris,5
+emp-023,Emma,Dupuis,Consultant·e senior,Practice Stratégie & Opérations,Bastien Halden,Paris,4
+emp-024,Elsa,Joly,Consultant·e senior,Practice Stratégie & Opérations,Oscar Baron,Paris,4
+emp-025,Julie,Guerin,Consultant·e senior,Practice Stratégie & Opérations,Jade Picard,Paris,4
+emp-026,Hugo,Carpentier,Consultant·e senior,Practice Stratégie & Opérations,Kévin Joly,Paris,3
+emp-027,Eva,Blanc,Consultant·e senior,Practice Stratégie & Opérations,Candice Moulin,Lyon,6
+emp-028,Chloé,Girard,Consultant·e senior,Practice Stratégie & Opérations,Maya Girard,Paris,8
+emp-029,Clara,Lacroix,Consultant·e senior,Practice Stratégie & Opérations,Samuel Mercier,Paris,3
+emp-030,Ilyes,Dupuis,Consultant·e senior,Practice Stratégie & Opérations,Romane Moulin,Lyon,6
+emp-031,Hélène,Dupuis,Consultant·e senior,Practice Stratégie & Opérations,Julie Chevalier,Paris,1
+emp-032,Sofiane,Blanc,Consultant·e senior,Practice Stratégie & Opérations,Bastien Halden,Paris,6
+emp-033,Oscar,Picard,Consultant·e,Practice Stratégie & Opérations,Mélanie Lambert,Paris,3
+emp-034,Quentin,Guerin,Consultant·e,Practice Stratégie & Opérations,Clément Rousseau,Paris,4
+emp-035,Bilal,Caron,Consultant·e,Practice Stratégie & Opérations,Simon Gauthier,Paris,3
+emp-036,Kévin,Maillard,Consultant·e,Practice Stratégie & Opérations,Oscar Mercier,Paris,0
+emp-037,Théo,Navarro,Consultant·e,Practice Stratégie & Opérations,Emma Dupuis,Paris,0
+emp-038,Salomé,Bertin,Consultant·e,Practice Stratégie & Opérations,Elsa Joly,Paris,1
+emp-039,Clara,Renaud,Consultant·e,Practice Stratégie & Opérations,Julie Guerin,Paris,2
+emp-040,Adam,Dupuis,Consultant·e,Practice Stratégie & Opérations,Hugo Carpentier,Paris,3
+emp-041,Camille,Colin,Consultant·e,Practice Stratégie & Opérations,Eva Blanc,Lyon,1
+emp-042,Fanny,Poirier,Consultant·e,Practice Stratégie & Opérations,Chloé Girard,Lyon,4
+emp-043,Romane,Maillard,Consultant·e,Practice Stratégie & Opérations,Clara Lacroix,Paris,2
+emp-044,Mathis,Halden,Consultant·e,Practice Stratégie & Opérations,Ilyes Dupuis,Paris,1
+emp-045,Hélène,Leclerc,Consultant·e,Practice Stratégie & Opérations,Hélène Dupuis,Lyon,2
+emp-046,Yasmine,Bertin,Consultant·e,Practice Stratégie & Opérations,Sofiane Blanc,Lyon,0
+emp-047,Eva,Maillard,Consultant·e,Practice Stratégie & Opérations,Mélanie Lambert,Lyon,1
+emp-048,Nadia,Meunier,Consultant·e,Practice Stratégie & Opérations,Clément Rousseau,Paris,1
+emp-049,Maya,Bertin,Consultant·e,Practice Stratégie & Opérations,Simon Gauthier,Paris,4
+emp-050,Arthur,Benali,Consultant·e,Practice Stratégie & Opérations,Oscar Mercier,Paris,4
+emp-051,Antoine,Perret,Consultant·e,Practice Stratégie & Opérations,Emma Dupuis,Paris,3
+emp-052,Bilal,Colin,Consultant·e,Practice Stratégie & Opérations,Elsa Joly,Paris,2
+emp-053,Adam,Leclerc,Consultant·e,Practice Stratégie & Opérations,Julie Guerin,Paris,2
+emp-054,Clément,Picard,Consultant·e,Practice Stratégie & Opérations,Hugo Carpentier,Paris,3
+emp-055,Nadia,Roux,Consultant·e,Practice Stratégie & Opérations,Eva Blanc,Paris,2
+emp-056,Lucas,Lopez,Consultant·e,Practice Stratégie & Opérations,Chloé Girard,Paris,0
+emp-057,Nathan,Navarro,Consultant·e junior,Practice Stratégie & Opérations,Mélanie Lambert,Paris,4
+emp-058,Mathis,Rousseau,Consultant·e junior,Practice Stratégie & Opérations,Clément Rousseau,Paris,1
+emp-059,Nathan,Joly,Consultant·e junior,Practice Stratégie & Opérations,Simon Gauthier,Lyon,2
+emp-060,Anaïs,Klein,Consultant·e junior,Practice Stratégie & Opérations,Oscar Mercier,Lyon,2
+emp-061,Julie,Lacroix,Consultant·e junior,Practice Stratégie & Opérations,Emma Dupuis,Paris,2
+emp-062,Julie,Daniel,Consultant·e junior,Practice Stratégie & Opérations,Elsa Joly,Paris,0
+emp-063,Oscar,Nguyen,Consultant·e junior,Practice Stratégie & Opérations,Julie Guerin,Paris,2
+emp-064,Adam,Morel,Consultant·e junior,Practice Stratégie & Opérations,Hugo Carpentier,Lyon,3
+emp-065,Camille,Rocher,Consultant·e junior,Practice Stratégie & Opérations,Eva Blanc,Paris,3
+emp-066,Fanny,Brunet,Consultant·e junior,Practice Stratégie & Opérations,Chloé Girard,Lyon,3
+emp-067,Margaux,Blanc,Consultant·e junior,Practice Stratégie & Opérations,Clara Lacroix,Paris,3
+emp-068,Léa,Diallo,Consultant·e junior,Practice Stratégie & Opérations,Ilyes Dupuis,Paris,3
+emp-069,Valentin,Marty,Consultant·e junior,Practice Stratégie & Opérations,Hélène Dupuis,Paris,6
+emp-070,Clément,Lemoine,Consultant·e junior,Practice Stratégie & Opérations,Sofiane Blanc,Paris,1
+emp-071,Sofiane,Rousseau,Consultant·e junior,Practice Stratégie & Opérations,Mélanie Lambert,Paris,3
+emp-072,Arthur,Rousseau,Consultant·e junior,Practice Stratégie & Opérations,Clément Rousseau,Paris,3
+emp-073,Idriss,Boyer,Consultant·e junior,Practice Stratégie & Opérations,Simon Gauthier,Lyon,5
+emp-074,Zoé,Blanc,Consultant·e junior,Practice Stratégie & Opérations,Oscar Mercier,Paris,3
+emp-075,Alice,Garnier,Consultant·e junior,Practice Stratégie & Opérations,Emma Dupuis,Paris,5
+emp-076,Alice,Chauvin,Consultant·e junior,Practice Stratégie & Opérations,Elsa Joly,Paris,1
+emp-077,Paul,Diallo,Consultant·e junior,Practice Stratégie & Opérations,Julie Guerin,Paris,4
+emp-078,Manon,Meunier,Consultant·e junior,Practice Stratégie & Opérations,Hugo Carpentier,Paris,2
+emp-079,Eva,Fontaine,Consultant·e junior,Practice Stratégie & Opérations,Eva Blanc,Paris,4
+emp-080,Antoine,Royer,Associé·e,Practice Transformation & Organisation,Nathan Guerin,Paris,12
+emp-081,Chloé,Royer,Associé·e,Practice Transformation & Organisation,Antoine Royer,Paris,7
+emp-082,Camille,Chevalier,Associé·e,Practice Transformation & Organisation,Antoine Royer,Paris,14
+emp-083,Maëlle,Benali,Associé·e,Practice Transformation & Organisation,Antoine Royer,Lyon,10
+emp-084,Laure,Faure,Manager,Practice Transformation & Organisation,Antoine Royer,Paris,8
+emp-085,Aurélie,Marchand,Manager,Practice Transformation & Organisation,Chloé Royer,Paris,8
+emp-086,Candice,Chauvin,Manager,Practice Transformation & Organisation,Camille Chevalier,Paris,5
+emp-087,Karim,Renaud,Manager,Practice Transformation & Organisation,Maëlle Benali,Paris,9
+emp-088,Samuel,Masson,Manager,Practice Transformation & Organisation,Antoine Royer,Lyon,6
+emp-089,Leïla,Mercier,Manager,Practice Transformation & Organisation,Chloé Royer,Paris,7
+emp-090,Manon,Faure,Manager,Practice Transformation & Organisation,Camille Chevalier,Paris,6
+emp-091,Ethan,Bonnet,Manager,Practice Transformation & Organisation,Maëlle Benali,Paris,5
+emp-092,Adam,Aubert,Consultant·e senior,Practice Transformation & Organisation,Laure Faure,Paris,5
+emp-093,Noah,Nguyen,Consultant·e senior,Practice Transformation & Organisation,Aurélie Marchand,Paris,5
+emp-094,Noah,Blanc,Consultant·e senior,Practice Transformation & Organisation,Candice Chauvin,Paris,5
+emp-095,Elsa,Benali,Consultant·e senior,Practice Transformation & Organisation,Karim Renaud,Lyon,5
+emp-096,Quentin,Halden,Consultant·e senior,Practice Transformation & Organisation,Samuel Masson,Paris,5
+emp-097,Gabriel,Marchand,Consultant·e senior,Practice Transformation & Organisation,Leïla Mercier,Paris,4
+emp-098,Océane,Lacroix,Consultant·e senior,Practice Transformation & Organisation,Manon Faure,Paris,3
+emp-099,Lou,Chevalier,Consultant·e senior,Practice Transformation & Organisation,Ethan Bonnet,Paris,7
+emp-100,Jade,Nguyen,Consultant·e senior,Practice Transformation & Organisation,Laure Faure,Paris,6
+emp-101,Samuel,Fontaine,Consultant·e senior,Practice Transformation & Organisation,Aurélie Marchand,Lyon,2
+emp-102,Sonia,Klein,Consultant·e senior,Practice Transformation & Organisation,Candice Chauvin,Paris,6
+emp-103,Camille,Besson,Consultant·e,Practice Transformation & Organisation,Adam Aubert,Paris,1
+emp-104,Idriss,Renaud,Consultant·e,Practice Transformation & Organisation,Noah Nguyen,Paris,3
+emp-105,Mathis,Brunet,Consultant·e,Practice Transformation & Organisation,Noah Blanc,Paris,2
+emp-106,Manon,Lambert,Consultant·e,Practice Transformation & Organisation,Elsa Benali,Paris,4
+emp-107,Nadia,Rey,Consultant·e,Practice Transformation & Organisation,Quentin Halden,Paris,1
+emp-108,Simon,Hamel,Consultant·e,Practice Transformation & Organisation,Gabriel Marchand,Paris,5
+emp-109,Eva,Halden,Consultant·e,Practice Transformation & Organisation,Océane Lacroix,Paris,2
+emp-110,Oscar,Maillard,Consultant·e,Practice Transformation & Organisation,Lou Chevalier,Paris,2
+emp-111,Anaïs,Garnier,Consultant·e,Practice Transformation & Organisation,Jade Nguyen,Lyon,4
+emp-112,Elsa,Arnaud,Consultant·e,Practice Transformation & Organisation,Samuel Fontaine,Paris,2
+emp-113,Sofiane,Brunet,Consultant·e,Practice Transformation & Organisation,Sonia Klein,Paris,3
+emp-114,Louis,Halden,Consultant·e,Practice Transformation & Organisation,Adam Aubert,Paris,3
+emp-115,Mehdi,Fontaine,Consultant·e,Practice Transformation & Organisation,Noah Nguyen,Lyon,3
+emp-116,Alice,Halden,Consultant·e,Practice Transformation & Organisation,Noah Blanc,Paris,4
+emp-117,Candice,Lebon,Consultant·e,Practice Transformation & Organisation,Elsa Benali,Lyon,2
+emp-118,Salomé,Masson,Consultant·e,Practice Transformation & Organisation,Quentin Halden,Paris,2
+emp-119,Lucas,Meunier,Consultant·e junior,Practice Transformation & Organisation,Adam Aubert,Paris,5
+emp-120,Paul,Royer,Consultant·e junior,Practice Transformation & Organisation,Noah Nguyen,Paris,0
+emp-121,Eva,Arnaud,Consultant·e junior,Practice Transformation & Organisation,Noah Blanc,Paris,2
+emp-122,Nora,Blanc,Consultant·e junior,Practice Transformation & Organisation,Elsa Benali,Paris,1
+emp-123,Laure,Perrin,Consultant·e junior,Practice Transformation & Organisation,Quentin Halden,Paris,2
+emp-124,Tom,Lopez,Consultant·e junior,Practice Transformation & Organisation,Gabriel Marchand,Paris,3
+emp-125,Adam,Rousseau,Consultant·e junior,Practice Transformation & Organisation,Océane Lacroix,Paris,2
+emp-126,Quentin,Brunet,Consultant·e junior,Practice Transformation & Organisation,Lou Chevalier,Paris,3
+emp-127,Candice,Carpentier,Consultant·e junior,Practice Transformation & Organisation,Jade Nguyen,Paris,1
+emp-128,Nathan,Boyer,Consultant·e junior,Practice Transformation & Organisation,Samuel Fontaine,Paris,3
+emp-129,Marc,Perrin,Consultant·e junior,Practice Transformation & Organisation,Sonia Klein,Paris,3
+emp-130,Maya,Morel,Consultant·e junior,Practice Transformation & Organisation,Adam Aubert,Paris,1
+emp-131,Yasmine,Barbier,Consultant·e junior,Practice Transformation & Organisation,Noah Nguyen,Paris,5
+emp-132,Ilyes,Lebon,Consultant·e junior,Practice Transformation & Organisation,Noah Blanc,Paris,5
+emp-133,Eva,Masson,Consultant·e junior,Practice Transformation & Organisation,Elsa Benali,Paris,0
+emp-134,Lou,Poirier,Consultant·e junior,Practice Transformation & Organisation,Quentin Halden,Paris,2
+emp-135,Sonia,Meunier,Associé·e,Practice Finance & Risques,Nathan Guerin,Lyon,10
+emp-136,Axelle,Aubert,Associé·e,Practice Finance & Risques,Sonia Meunier,Paris,10
+emp-137,Elsa,Masson,Associé·e,Practice Finance & Risques,Sonia Meunier,Paris,11
+emp-138,Valentin,Klein,Manager,Practice Finance & Risques,Sonia Meunier,Paris,4
+emp-139,Arthur,Fontaine,Manager,Practice Finance & Risques,Axelle Aubert,Paris,4
+emp-140,Paul,Carpentier,Manager,Practice Finance & Risques,Elsa Masson,Paris,5
+emp-141,Nora,Leclerc,Manager,Practice Finance & Risques,Sonia Meunier,Paris,6
+emp-142,Alice,Lefèvre,Manager,Practice Finance & Risques,Axelle Aubert,Lyon,8
+emp-143,Candice,Klein,Consultant·e senior,Practice Finance & Risques,Valentin Klein,Paris,3
+emp-144,Yanis,Roux,Consultant·e senior,Practice Finance & Risques,Arthur Fontaine,Paris,6
+emp-145,Elsa,Lambert,Consultant·e senior,Practice Finance & Risques,Paul Carpentier,Paris,3
+emp-146,Noah,Navarro,Consultant·e senior,Practice Finance & Risques,Nora Leclerc,Paris,4
+emp-147,Pauline,Chauvin,Consultant·e senior,Practice Finance & Risques,Alice Lefèvre,Lyon,5
+emp-148,Louis,Moulin,Consultant·e senior,Practice Finance & Risques,Valentin Klein,Lyon,4
+emp-149,Tom,Lambert,Consultant·e,Practice Finance & Risques,Candice Klein,Paris,4
+emp-150,Mélanie,Picard,Consultant·e,Practice Finance & Risques,Yanis Roux,Paris,3
+emp-151,Romane,Nguyen,Consultant·e,Practice Finance & Risques,Elsa Lambert,Lyon,1
+emp-152,Mehdi,Baron,Consultant·e,Practice Finance & Risques,Noah Navarro,Paris,4
+emp-153,Yanis,Lefèvre,Consultant·e,Practice Finance & Risques,Pauline Chauvin,Paris,3
+emp-154,Lucas,Haddad,Consultant·e,Practice Finance & Risques,Louis Moulin,Lyon,2
+emp-155,Julie,Chauvin,Consultant·e,Practice Finance & Risques,Candice Klein,Paris,2
+emp-156,Sonia,Marty,Consultant·e,Practice Finance & Risques,Yanis Roux,Paris,2
+emp-157,Arthur,Rey,Consultant·e junior,Practice Finance & Risques,Candice Klein,Paris,2
+emp-158,Nadia,Barbier,Consultant·e junior,Practice Finance & Risques,Yanis Roux,Paris,3
+emp-159,Elsa,Haddad,Consultant·e junior,Practice Finance & Risques,Elsa Lambert,Lyon,2
+emp-160,Lucas,Boyer,Consultant·e junior,Practice Finance & Risques,Noah Navarro,Paris,1
+emp-161,Thibault,Diallo,Consultant·e junior,Practice Finance & Risques,Pauline Chauvin,Lyon,4
+emp-162,Maya,Lopez,Consultant·e junior,Practice Finance & Risques,Louis Moulin,Paris,2
+emp-163,Salomé,Chauvin,Consultant·e junior,Practice Finance & Risques,Candice Klein,Lyon,4
+emp-164,Florian,Rousseau,Consultant·e junior,Practice Finance & Risques,Yanis Roux,Paris,3
+emp-165,Jules,Royer,Associé·e,Practice Digital & Data,Nathan Guerin,Paris,11
+emp-166,Lina,Baron,Associé·e,Practice Digital & Data,Jules Royer,Paris,11
+emp-167,Sarah,Mercier,Manager,Practice Digital & Data,Jules Royer,Paris,6
+emp-168,Ethan,Gauthier,Manager,Practice Digital & Data,Lina Baron,Paris,5
+emp-169,Louis,Lambert,Manager,Practice Digital & Data,Jules Royer,Paris,6
+emp-170,Jade,Perret,Manager,Practice Digital & Data,Lina Baron,Lyon,6
+emp-171,Pauline,Lefèvre,Consultant·e senior,Practice Digital & Data,Sarah Mercier,Lyon,1
+emp-172,Gabriel,Picard,Consultant·e senior,Practice Digital & Data,Ethan Gauthier,Paris,4
+emp-173,Ethan,Lopez,Consultant·e senior,Practice Digital & Data,Louis Lambert,Paris,8
+emp-174,Paul,Perrin,Consultant·e senior,Practice Digital & Data,Jade Perret,Paris,4
+emp-175,Noah,Carpentier,Consultant·e senior,Practice Digital & Data,Sarah Mercier,Paris,2
+emp-176,Ilyes,Lambert,Consultant·e,Practice Digital & Data,Pauline Lefèvre,Paris,5
+emp-177,Zoé,Colin,Consultant·e,Practice Digital & Data,Gabriel Picard,Lyon,3
+emp-178,Margaux,Lacroix,Consultant·e,Practice Digital & Data,Ethan Lopez,Paris,5
+emp-179,Inès,Leroy,Consultant·e,Practice Digital & Data,Paul Perrin,Paris,2
+emp-180,Karim,Aubert,Consultant·e,Practice Digital & Data,Noah Carpentier,Paris,1
+emp-181,Ilyes,Barbier,Consultant·e,Practice Digital & Data,Pauline Lefèvre,Paris,2
+emp-182,Simon,Lambert,Consultant·e,Practice Digital & Data,Gabriel Picard,Paris,2
+emp-183,Laure,Caron,Consultant·e junior,Practice Digital & Data,Pauline Lefèvre,Paris,3
+emp-184,Laure,Bonnet,Consultant·e junior,Practice Digital & Data,Gabriel Picard,Paris,3
+emp-185,Nora,Meunier,Consultant·e junior,Practice Digital & Data,Ethan Lopez,Lyon,1
+emp-186,Zoé,Leroy,Consultant·e junior,Practice Digital & Data,Paul Perrin,Paris,3
+emp-187,Mehdi,Barbier,Consultant·e junior,Practice Digital & Data,Noah Carpentier,Lyon,4
+emp-188,Bilal,Guerin,Consultant·e junior,Practice Digital & Data,Pauline Lefèvre,Paris,3
+emp-189,Adam,Barbier,Consultant·e junior,Practice Digital & Data,Gabriel Picard,Paris,0
+emp-190,Idriss,Leclerc,Responsable Knowledge,Knowledge & Recherche,Julie Girard,Paris,6
+emp-191,Gabriel,Roux,Analyste recherche,Knowledge & Recherche,Idriss Leclerc,Paris,3
+emp-192,Lina,Girard,Analyste recherche,Knowledge & Recherche,Idriss Leclerc,Paris,4
+emp-193,Oscar,Leroy,Analyste recherche,Knowledge & Recherche,Idriss Leclerc,Paris,1
+emp-194,Mélanie,Perret,Analyste recherche,Knowledge & Recherche,Idriss Leclerc,Paris,3
+emp-195,Yanis,Guerin,Analyste recherche,Knowledge & Recherche,Idriss Leclerc,Paris,4
+emp-196,Yanis,Mercier,Analyste recherche,Knowledge & Recherche,Idriss Leclerc,Paris,3
+emp-197,Romane,Lacroix,Analyste recherche,Knowledge & Recherche,Idriss Leclerc,Paris,1
+emp-198,Léa,Marchand,Responsable marketing,Marketing & Communication,Nathan Guerin,Paris,3
+emp-199,Valentin,Faure,Chargé·e de marketing,Marketing & Communication,Léa Marchand,Paris,3
+emp-200,Hélène,Lambert,Chargé·e de marketing,Marketing & Communication,Léa Marchand,Paris,2
+emp-201,Victor,Meunier,Chargé·e de marketing,Marketing & Communication,Léa Marchand,Paris,3
+emp-202,Nora,Nguyen,Chargé·e de marketing,Marketing & Communication,Léa Marchand,Paris,5
+emp-203,Mathis,Barbier,Chargé·e de marketing,Marketing & Communication,Léa Marchand,Paris,2
+emp-204,Clément,Brunet,Alternant·e marketing,Marketing & Communication,Léa Marchand,Paris,4
+emp-205,Maya,Rousseau,Alternant·e marketing,Marketing & Communication,Léa Marchand,Paris,4
+emp-206,Lina,Boyer,Responsable développement commercial,Développement commercial,Nathan Guerin,Paris,4
+emp-207,Ilyes,Maillard,Business developer,Développement commercial,Lina Boyer,Paris,2
+emp-208,Leïla,Garnier,Business developer,Développement commercial,Lina Boyer,Paris,1
+emp-209,Noah,Barbier,Business developer,Développement commercial,Lina Boyer,Paris,3
+emp-210,Jade,Rocher,Business developer,Développement commercial,Lina Boyer,Paris,1
+emp-211,Alice,Lopez,Business developer,Développement commercial,Lina Boyer,Paris,2
+emp-212,Nadia,Lambert,Business developer,Développement commercial,Lina Boyer,Paris,1
+emp-213,Samuel,Halden,Business developer,Développement commercial,Lina Boyer,Paris,2
+emp-214,Candice,Royer,Business developer,Développement commercial,Lina Boyer,Paris,1
+emp-215,Sarah,Faure,Business developer,Développement commercial,Lina Boyer,Paris,3
+emp-216,Mathis,Garnier,Directeur·rice administratif et financier,"Finance, RH & Administration",Nathan Guerin,Paris,3
+emp-217,Clara,Perret,Responsable RH,"Finance, RH & Administration",Nathan Guerin,Paris,1
+emp-218,Julie,Lopez,Comptable,"Finance, RH & Administration",Mathis Garnier,Paris,4
+emp-219,Emma,Carpentier,Comptable,"Finance, RH & Administration",Mathis Garnier,Paris,3
+emp-220,Zoé,Benali,Comptable,"Finance, RH & Administration",Mathis Garnier,Paris,2
+emp-221,Candice,Benali,Comptable,"Finance, RH & Administration",Mathis Garnier,Paris,2
+emp-222,Simon,Chauvin,Chargé·e de recrutement,"Finance, RH & Administration",Clara Perret,Paris,3
+emp-223,Sofiane,Royer,Chargé·e de recrutement,"Finance, RH & Administration",Clara Perret,Paris,3
+emp-224,Zoé,Aubert,Chargé·e de recrutement,"Finance, RH & Administration",Clara Perret,Paris,3
+emp-225,Clément,Bonnet,Chargé·e de recrutement,"Finance, RH & Administration",Clara Perret,Paris,2
+emp-226,Louis,Rousseau,Assistant·e de direction,"Finance, RH & Administration",Mathis Garnier,Paris,1
+emp-227,Idriss,Marchand,Assistant·e de direction,"Finance, RH & Administration",Mathis Garnier,Paris,1
+emp-228,Maya,Rey,Assistant·e de direction,"Finance, RH & Administration",Mathis Garnier,Paris,1
+emp-229,Sofiane,Poirier,Assistant·e de direction,"Finance, RH & Administration",Mathis Garnier,Paris,1
+emp-230,Noah,Lambert,Assistant·e de direction,"Finance, RH & Administration",Mathis Garnier,Paris,3
+emp-231,Valentin,Besson,Assistant·e de direction,"Finance, RH & Administration",Mathis Garnier,Paris,1
+emp-232,Julie,Morel,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,4
+emp-233,Idriss,Roux,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,3
+emp-234,Mélanie,Dupuis,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,0
+emp-235,Karim,Faure,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,3
+emp-236,Candice,Maillard,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,3
+emp-237,Ilyes,Brunet,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,2
+emp-238,Théo,Chevalier,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,1
+emp-239,Mathis,Lacroix,Chef·fe de projet / PMO,"Finance, RH & Administration",Mathis Garnier,Paris,1
+emp-240,Clément,Moulin,Responsable IT,IT,Julie Girard,Paris,2
+emp-241,Lou,Dupuis,Développeur·se,IT,Clément Moulin,Paris,4
+emp-242,Hélène,Diallo,Développeur·se,IT,Clément Moulin,Paris,4
+emp-243,Quentin,Lacroix,Développeur·se,IT,Clément Moulin,Paris,2
+emp-244,Laure,Brunet,Développeur·se,IT,Clément Moulin,Paris,3
+emp-245,Sonia,Gauthier,Développeur·se,IT,Clément Moulin,Paris,2
+emp-246,Mathis,Dupuis,Technicien·ne support IT,IT,Clément Moulin,Paris,5
+emp-247,Nora,Lacroix,Technicien·ne support IT,IT,Clément Moulin,Paris,2
+emp-248,Julie,Navarro,Technicien·ne support IT,IT,Clément Moulin,Paris,4
+emp-249,Gabriel,Boyer,Technicien·ne support IT,IT,Clément Moulin,Paris,3
+emp-250,Mathis,Lopez,Technicien·ne support IT,IT,Clément Moulin,Paris,4

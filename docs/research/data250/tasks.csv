@@ -1,0 +1,86 @@
+role_id,role,task_fr,task_en_onet,time_share_estimate,onet_task_id,onet_importance,tasks_source
+managing_partner,Associé gérant,Définir la stratégie du cabinet,,0.25,,,estimate
+managing_partner,Associé gérant,Piloter les résultats et le recrutement des associés,,0.25,,,estimate
+managing_partner,Associé gérant,Entretenir les relations avec les grands clients,,0.35,,,estimate
+managing_partner,Associé gérant,"Représenter le cabinet (presse, événements)",,0.15,,,estimate
+partner,Associé·e,Vendre et cadrer les missions auprès des dirigeants clients,,0.35,,,estimate
+partner,Associé·e,Superviser la qualité des livrables,,0.3,,,estimate
+partner,Associé·e,Encadrer et faire grandir les managers,,0.2,,,estimate
+partner,Associé·e,Développer l'offre de la practice,,0.15,,,estimate
+manager,Manager,Piloter une ou deux missions de bout en bout,,0.35,,,estimate
+manager,Manager,Relire et challenger les analyses de l'équipe,,0.25,,,estimate
+manager,Manager,Animer les comités de pilotage client,,0.2,,,estimate
+manager,Manager,Staffer et coacher les consultants,,0.2,,,estimate
+senior_consultant,Consultant·e senior,Analyser les données et construire des solutions,Analyze data gathered and develop solutions or alternative methods of proceeding.,0.3,7277,86,O*NET 13-1111.00 (adapté)
+senior_consultant,Consultant·e senior,Rassembler et organiser l'information sur le problème du client,Gather and organize information on problems or procedures.,0.2,7276,87,O*NET 13-1111.00 (adapté)
+senior_consultant,Consultant·e senior,Rédiger les conclusions et les recommandations,"Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes.",0.25,7282,81,O*NET 13-1111.00 (adapté)
+senior_consultant,Consultant·e senior,Accompagner les équipes client dans le changement,Confer with personnel concerned to ensure successful functioning of newly implemented systems or procedures.,0.15,7278,87,O*NET 13-1111.00 (adapté)
+senior_consultant,Consultant·e senior,Encadrer les juniors,,0.1,,,O*NET 13-1111.00 (adapté)
+consultant,Consultant·e,Rassembler et organiser l'information sur le problème du client,Gather and organize information on problems or procedures.,0.3,7276,87,O*NET 13-1111.00 (adapté)
+consultant,Consultant·e,Analyser les données et construire des solutions,Analyze data gathered and develop solutions or alternative methods of proceeding.,0.35,7277,86,O*NET 13-1111.00 (adapté)
+consultant,Consultant·e,Rédiger les conclusions et les recommandations,"Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes.",0.25,7282,81,O*NET 13-1111.00 (adapté)
+consultant,Consultant·e,Préparer les supports de présentation,,0.1,,,O*NET 13-1111.00 (adapté)
+junior_consultant,Consultant·e junior,Collecter et nettoyer les données de la mission,,0.4,,,estimate
+junior_consultant,Consultant·e junior,Construire des modèles Excel et des slides,,0.4,,,estimate
+junior_consultant,Consultant·e junior,Prendre les notes d'entretien et rédiger les comptes rendus,,0.2,,,estimate
+analyst,Analyste recherche,Mener des recherches documentaires et sectorielles,,0.45,,,estimate
+analyst,Analyste recherche,Maintenir la base de connaissances du cabinet,,0.3,,,estimate
+analyst,Analyste recherche,Fournir des benchmarks aux équipes de mission,,0.25,,,estimate
+marketing_head,Responsable marketing,Définir la stratégie de marque et de contenu,,0.3,,,estimate
+marketing_head,Responsable marketing,Gérer le budget et les prestataires,,0.2,,,estimate
+marketing_head,Responsable marketing,Piloter la génération de leads avec le développement commercial,,0.3,,,estimate
+marketing_head,Responsable marketing,Manager l'équipe marketing,,0.2,,,estimate
+marketing,Chargé·e de marketing,Rédiger des rapports et mettre les données en visuels,"Prepare reports of findings, illustrating data graphically and translating complex findings into written text.",0.15,5434,77,O*NET 13-1161.00 (adapté)
+marketing,Chargé·e de marketing,Analyser la position du cabinet sur son marché,Seek and provide information to help companies determine their position in the marketplace.,0.1,5437,77,O*NET 13-1161.00 (adapté)
+marketing,Chargé·e de marketing,Étudier les attentes des clients et les stratégies marketing,Conduct research on consumer opinions and marketing strategies.,0.1,5439,74,O*NET 13-1161.00 (adapté)
+marketing,Chargé·e de marketing,Analyser les données clients pour repérer de nouveaux marchés,"Collect and analyze data on customer demographics, preferences, needs, and buying habits to identify potential markets.",0.1,5433,72,O*NET 13-1161.00 (adapté)
+marketing,Chargé·e de marketing,Faire la veille concurrentielle,"Gather data on competitors and analyze their prices, sales, and method of marketing and distribution.",0.1,5441,66,O*NET 13-1161.00 (adapté)
+marketing,Chargé·e de marketing,Mesurer l'efficacité des campagnes,"Measure the effectiveness of marketing, advertising, and communications programs and strategies.",0.1,5438,59,O*NET 13-1161.00 (adapté)
+marketing,Chargé·e de marketing,"Écrire et publier les contenus du cabinet (LinkedIn, site, newsletter)",,0.25,,,O*NET 13-1161.00 (adapté)
+marketing,Chargé·e de marketing,Organiser les événements clients,,0.1,,,O*NET 13-1161.00 (adapté)
+marketing_intern,Alternant·e marketing,Programmer et publier les posts,,0.4,,,estimate
+marketing_intern,Alternant·e marketing,Mettre à jour le CRM et les listes de contacts,,0.3,,,estimate
+marketing_intern,Alternant·e marketing,Préparer les reportings mensuels,,0.3,,,estimate
+bd_head,Responsable développement commercial,Piloter le pipeline commercial,,0.35,,,estimate
+bd_head,Responsable développement commercial,Construire et négocier les propositions,,0.3,,,estimate
+bd_head,Responsable développement commercial,Manager les business developers,,0.2,,,estimate
+bd_head,Responsable développement commercial,Suivre les grands comptes,,0.15,,,estimate
+bd,Business developer,Prospecter les ETI cibles,,0.35,,,estimate
+bd,Business developer,Qualifier le besoin lors des rendez-vous,,0.3,,,estimate
+bd,Business developer,Rédiger les propositions commerciales,,0.2,,,estimate
+bd,Business developer,Mettre à jour le CRM,,0.15,,,estimate
+cfo,Directeur·rice administratif et financier,"Établir budget, facturation et trésorerie",,0.45,,,estimate
+cfo,Directeur·rice administratif et financier,Gérer la comptabilité et les obligations légales,,0.3,,,estimate
+cfo,Directeur·rice administratif et financier,Suivre la rentabilité des missions,,0.25,,,estimate
+hr,Responsable RH,Recruter et intégrer les consultants,,0.4,,,estimate
+hr,Responsable RH,"Gérer les carrières, entretiens et formations",,0.35,,,estimate
+hr,Responsable RH,Administrer la paie avec le prestataire,,0.25,,,estimate
+office,Assistant·e de direction,Gérer agendas et déplacements,,0.4,,,estimate
+office,Assistant·e de direction,Organiser les réunions et séminaires,,0.3,,,estimate
+office,Assistant·e de direction,Accueillir et gérer les fournitures,,0.3,,,estimate
+pmo,Chef·fe de projet / PMO,Cadrer les objectifs avec les parties prenantes,Communicate with key stakeholders to determine project requirements and objectives.,0.25,,,O*NET 13-1082.00 (adapté)
+pmo,Chef·fe de projet / PMO,Planifier et coordonner les activités,"Plan, schedule, or coordinate project activities to meet deadlines.",0.3,,,O*NET 13-1082.00 (adapté)
+pmo,Chef·fe de projet / PMO,Suivre jalons et livrables,Monitor project milestones and deliverables.,0.25,,,O*NET 13-1082.00 (adapté)
+pmo,Chef·fe de projet / PMO,Vérifier la qualité avant livraison au client,"Submit project deliverables to clients, ensuring adherence to quality standards.",0.2,,,O*NET 13-1082.00 (adapté)
+it_lead,Responsable IT,"Administrer Microsoft 365, sécurité et accès",,0.45,,,estimate
+it_lead,Responsable IT,Gérer le parc et le support,,0.3,,,estimate
+it_lead,Responsable IT,Choisir et suivre les outils,,0.25,,,estimate
+dev,Développeur·se,Analyser les besoins et la faisabilité,Analyze user needs and software requirements to determine feasibility of design within time and cost constraints.,0.25,,,O*NET 15-1252.00 (adapté)
+dev,Développeur·se,Corriger et faire évoluer les outils internes,"Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance.",0.4,,,O*NET 15-1252.00 (adapté)
+dev,Développeur·se,Tester et documenter,"Develop or direct software system testing or validation procedures, programming, or documentation.",0.25,,,O*NET 15-1252.00 (adapté)
+dev,Développeur·se,Rendre compte de l'avancement,"Prepare reports or correspondence concerning project specifications, activities, or status.",0.1,,,O*NET 15-1252.00 (adapté)
+coo,Directeur·rice des opérations,Piloter les opérations et le staffing du cabinet,,0.4,,,estimate
+coo,Directeur·rice des opérations,"Superviser les fonctions support (IT, knowledge, projets)",,0.35,,,estimate
+coo,Directeur·rice des opérations,Suivre les indicateurs de performance du cabinet,,0.25,,,estimate
+knowledge_head,Responsable Knowledge,Organiser la base de connaissances et les méthodes du cabinet,,0.4,,,estimate
+knowledge_head,Responsable Knowledge,Manager les analystes,,0.3,,,estimate
+knowledge_head,Responsable Knowledge,Répondre aux demandes de recherche des équipes,,0.3,,,estimate
+accountant,Comptable,Tenir la comptabilité et les rapprochements,,0.5,,,estimate
+accountant,Comptable,Émettre et relancer les factures clients,,0.3,,,estimate
+accountant,Comptable,Préparer les clôtures mensuelles,,0.2,,,estimate
+recruiter,Chargé·e de recrutement,Sourcer et présélectionner les candidats,,0.4,,,estimate
+recruiter,Chargé·e de recrutement,Organiser les entretiens et les cas,,0.35,,,estimate
+recruiter,Chargé·e de recrutement,Animer les relations avec les écoles,,0.25,,,estimate
+it_support,Technicien·ne support IT,Traiter les demandes d'assistance des collaborateurs,,0.55,,,estimate
+it_support,Technicien·ne support IT,Préparer et configurer les postes,,0.25,,,estimate
+it_support,Technicien·ne support IT,Gérer les licences et accès,,0.2,,,estimate

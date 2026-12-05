@@ -1,0 +1,819 @@
+[
+  {
+    "id": "wf-mission",
+    "name": "Mission de conseil, de la signature à la livraison",
+    "trigger": "Proposition signée par le client",
+    "owner_dept": "practice",
+    "estimate": true,
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Lancement et staffing",
+        "owner_role": "manager",
+        "support_roles": [
+          "pmo",
+          "hr"
+        ],
+        "inputs": [
+          "Proposition signée"
+        ],
+        "outputs": [
+          "Équipe staffée",
+          "Plan de mission"
+        ],
+        "tasks": [
+          "Staffer et coacher les consultants",
+          "Cadrer les objectifs avec les parties prenantes"
+        ],
+        "duration_days": 3,
+        "approval_by": null,
+        "next": "s2",
+        "owner_people": [
+          "emp-010",
+          "emp-011",
+          "emp-012",
+          "emp-013",
+          "emp-014",
+          "emp-015",
+          "emp-016",
+          "emp-017",
+          "emp-018",
+          "emp-084",
+          "emp-085",
+          "emp-086",
+          "emp-087",
+          "emp-088",
+          "emp-089",
+          "emp-090",
+          "emp-091",
+          "emp-138",
+          "emp-139",
+          "emp-140",
+          "emp-141",
+          "emp-142",
+          "emp-167",
+          "emp-168",
+          "emp-169",
+          "emp-170"
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Collecte d'information",
+        "owner_role": "consultant",
+        "support_roles": [
+          "junior_consultant",
+          "analyst"
+        ],
+        "inputs": [
+          "Plan de mission",
+          "Accès aux données client"
+        ],
+        "outputs": [
+          "Base de données de la mission",
+          "Comptes rendus d'entretiens"
+        ],
+        "tasks": [
+          "Rassembler et organiser l'information sur le problème du client",
+          "Collecter et nettoyer les données de la mission",
+          "Mener des recherches documentaires et sectorielles",
+          "Prendre les notes d'entretien et rédiger les comptes rendus"
+        ],
+        "duration_days": 10,
+        "approval_by": null,
+        "next": "s3",
+        "owner_people": [
+          "emp-033",
+          "emp-034",
+          "emp-035",
+          "emp-036",
+          "emp-037",
+          "emp-038",
+          "emp-039",
+          "emp-040",
+          "emp-041",
+          "emp-042",
+          "emp-043",
+          "emp-044",
+          "emp-045",
+          "emp-046",
+          "emp-047",
+          "emp-048",
+          "emp-049",
+          "emp-050",
+          "emp-051",
+          "emp-052",
+          "emp-053",
+          "emp-054",
+          "emp-055",
+          "emp-056",
+          "emp-103",
+          "emp-104",
+          "emp-105",
+          "emp-106",
+          "emp-107",
+          "emp-108",
+          "emp-109",
+          "emp-110",
+          "emp-111",
+          "emp-112",
+          "emp-113",
+          "emp-114",
+          "emp-115",
+          "emp-116",
+          "emp-117",
+          "emp-118",
+          "emp-149",
+          "emp-150",
+          "emp-151",
+          "emp-152",
+          "emp-153",
+          "emp-154",
+          "emp-155",
+          "emp-156",
+          "emp-176",
+          "emp-177",
+          "emp-178",
+          "emp-179",
+          "emp-180",
+          "emp-181",
+          "emp-182"
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Analyse et construction de solutions",
+        "owner_role": "senior_consultant",
+        "support_roles": [
+          "consultant",
+          "junior_consultant"
+        ],
+        "inputs": [
+          "Base de données de la mission"
+        ],
+        "outputs": [
+          "Hypothèses validées",
+          "Modèles"
+        ],
+        "tasks": [
+          "Analyser les données et construire des solutions",
+          "Construire des modèles Excel et des slides"
+        ],
+        "duration_days": 12,
+        "approval_by": null,
+        "next": "s4",
+        "owner_people": [
+          "emp-019",
+          "emp-020",
+          "emp-021",
+          "emp-022",
+          "emp-023",
+          "emp-024",
+          "emp-025",
+          "emp-026",
+          "emp-027",
+          "emp-028",
+          "emp-029",
+          "emp-030",
+          "emp-031",
+          "emp-032",
+          "emp-092",
+          "emp-093",
+          "emp-094",
+          "emp-095",
+          "emp-096",
+          "emp-097",
+          "emp-098",
+          "emp-099",
+          "emp-100",
+          "emp-101",
+          "emp-102",
+          "emp-143",
+          "emp-144",
+          "emp-145",
+          "emp-146",
+          "emp-147",
+          "emp-148",
+          "emp-171",
+          "emp-172",
+          "emp-173",
+          "emp-174",
+          "emp-175"
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Revue interne",
+        "owner_role": "manager",
+        "support_roles": [
+          "partner"
+        ],
+        "inputs": [
+          "Hypothèses validées",
+          "Modèles"
+        ],
+        "outputs": [
+          "Analyses challengées"
+        ],
+        "tasks": [
+          "Relire et challenger les analyses de l'équipe",
+          "Superviser la qualité des livrables"
+        ],
+        "duration_days": 3,
+        "approval_by": "partner",
+        "next": "s5",
+        "owner_people": [
+          "emp-010",
+          "emp-011",
+          "emp-012",
+          "emp-013",
+          "emp-014",
+          "emp-015",
+          "emp-016",
+          "emp-017",
+          "emp-018",
+          "emp-084",
+          "emp-085",
+          "emp-086",
+          "emp-087",
+          "emp-088",
+          "emp-089",
+          "emp-090",
+          "emp-091",
+          "emp-138",
+          "emp-139",
+          "emp-140",
+          "emp-141",
+          "emp-142",
+          "emp-167",
+          "emp-168",
+          "emp-169",
+          "emp-170"
+        ]
+      },
+      {
+        "id": "s5",
+        "name": "Rédaction des recommandations",
+        "owner_role": "consultant",
+        "support_roles": [
+          "senior_consultant"
+        ],
+        "inputs": [
+          "Analyses challengées"
+        ],
+        "outputs": [
+          "Rapport",
+          "Support de présentation"
+        ],
+        "tasks": [
+          "Rédiger les conclusions et les recommandations",
+          "Préparer les supports de présentation"
+        ],
+        "duration_days": 6,
+        "approval_by": null,
+        "next": "s6",
+        "owner_people": [
+          "emp-033",
+          "emp-034",
+          "emp-035",
+          "emp-036",
+          "emp-037",
+          "emp-038",
+          "emp-039",
+          "emp-040",
+          "emp-041",
+          "emp-042",
+          "emp-043",
+          "emp-044",
+          "emp-045",
+          "emp-046",
+          "emp-047",
+          "emp-048",
+          "emp-049",
+          "emp-050",
+          "emp-051",
+          "emp-052",
+          "emp-053",
+          "emp-054",
+          "emp-055",
+          "emp-056",
+          "emp-103",
+          "emp-104",
+          "emp-105",
+          "emp-106",
+          "emp-107",
+          "emp-108",
+          "emp-109",
+          "emp-110",
+          "emp-111",
+          "emp-112",
+          "emp-113",
+          "emp-114",
+          "emp-115",
+          "emp-116",
+          "emp-117",
+          "emp-118",
+          "emp-149",
+          "emp-150",
+          "emp-151",
+          "emp-152",
+          "emp-153",
+          "emp-154",
+          "emp-155",
+          "emp-156",
+          "emp-176",
+          "emp-177",
+          "emp-178",
+          "emp-179",
+          "emp-180",
+          "emp-181",
+          "emp-182"
+        ]
+      },
+      {
+        "id": "s6",
+        "name": "Contrôle qualité avant livraison",
+        "owner_role": "pmo",
+        "support_roles": [
+          "manager"
+        ],
+        "inputs": [
+          "Rapport",
+          "Support de présentation"
+        ],
+        "outputs": [
+          "Livrable validé"
+        ],
+        "tasks": [
+          "Vérifier la qualité avant livraison au client"
+        ],
+        "duration_days": 2,
+        "approval_by": "partner",
+        "next": "s7",
+        "owner_people": [
+          "emp-232",
+          "emp-233",
+          "emp-234",
+          "emp-235",
+          "emp-236",
+          "emp-237",
+          "emp-238",
+          "emp-239"
+        ]
+      },
+      {
+        "id": "s7",
+        "name": "Comité de pilotage et accompagnement",
+        "owner_role": "manager",
+        "support_roles": [
+          "senior_consultant",
+          "consultant"
+        ],
+        "inputs": [
+          "Livrable validé"
+        ],
+        "outputs": [
+          "Décisions client",
+          "Plan d'action"
+        ],
+        "tasks": [
+          "Animer les comités de pilotage client",
+          "Accompagner les équipes client dans le changement"
+        ],
+        "duration_days": 5,
+        "approval_by": null,
+        "next": "s8",
+        "owner_people": [
+          "emp-010",
+          "emp-011",
+          "emp-012",
+          "emp-013",
+          "emp-014",
+          "emp-015",
+          "emp-016",
+          "emp-017",
+          "emp-018",
+          "emp-084",
+          "emp-085",
+          "emp-086",
+          "emp-087",
+          "emp-088",
+          "emp-089",
+          "emp-090",
+          "emp-091",
+          "emp-138",
+          "emp-139",
+          "emp-140",
+          "emp-141",
+          "emp-142",
+          "emp-167",
+          "emp-168",
+          "emp-169",
+          "emp-170"
+        ]
+      },
+      {
+        "id": "s8",
+        "name": "Clôture et facturation",
+        "owner_role": "cfo",
+        "support_roles": [
+          "manager",
+          "analyst"
+        ],
+        "inputs": [
+          "Plan d'action",
+          "Temps passé"
+        ],
+        "outputs": [
+          "Facture",
+          "Retour d'expérience",
+          "Fiche de connaissances"
+        ],
+        "tasks": [
+          "Établir budget, facturation et trésorerie",
+          "Suivre la rentabilité des missions",
+          "Maintenir la base de connaissances du cabinet"
+        ],
+        "duration_days": 3,
+        "approval_by": null,
+        "next": null,
+        "owner_people": [
+          "emp-216"
+        ]
+      }
+    ],
+    "total_duration_days": 44
+  },
+  {
+    "id": "wf-sales",
+    "name": "Du premier contact à la proposition signée",
+    "trigger": "Entreprise cible identifiée",
+    "owner_dept": "bizdev",
+    "estimate": true,
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Prospection",
+        "owner_role": "bd",
+        "support_roles": [
+          "marketing"
+        ],
+        "inputs": [
+          "Liste d'ETI cibles"
+        ],
+        "outputs": [
+          "Rendez-vous obtenu"
+        ],
+        "tasks": [
+          "Prospecter les ETI cibles"
+        ],
+        "duration_days": 7,
+        "approval_by": null,
+        "next": "s2",
+        "owner_people": [
+          "emp-207",
+          "emp-208",
+          "emp-209",
+          "emp-210",
+          "emp-211",
+          "emp-212",
+          "emp-213",
+          "emp-214",
+          "emp-215"
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Qualification du besoin",
+        "owner_role": "bd",
+        "support_roles": [
+          "partner"
+        ],
+        "inputs": [
+          "Rendez-vous obtenu"
+        ],
+        "outputs": [
+          "Besoin qualifié"
+        ],
+        "tasks": [
+          "Qualifier le besoin lors des rendez-vous"
+        ],
+        "duration_days": 3,
+        "approval_by": null,
+        "next": "s3",
+        "owner_people": [
+          "emp-207",
+          "emp-208",
+          "emp-209",
+          "emp-210",
+          "emp-211",
+          "emp-212",
+          "emp-213",
+          "emp-214",
+          "emp-215"
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Rédaction de la proposition",
+        "owner_role": "bd",
+        "support_roles": [
+          "manager",
+          "analyst"
+        ],
+        "inputs": [
+          "Besoin qualifié"
+        ],
+        "outputs": [
+          "Proposition commerciale"
+        ],
+        "tasks": [
+          "Rédiger les propositions commerciales",
+          "Fournir des benchmarks aux équipes de mission"
+        ],
+        "duration_days": 5,
+        "approval_by": null,
+        "next": "s4",
+        "owner_people": [
+          "emp-207",
+          "emp-208",
+          "emp-209",
+          "emp-210",
+          "emp-211",
+          "emp-212",
+          "emp-213",
+          "emp-214",
+          "emp-215"
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Validation et prix",
+        "owner_role": "bd_head",
+        "support_roles": [
+          "partner",
+          "cfo"
+        ],
+        "inputs": [
+          "Proposition commerciale"
+        ],
+        "outputs": [
+          "Proposition validée"
+        ],
+        "tasks": [
+          "Construire et négocier les propositions",
+          "Vendre et cadrer les missions auprès des dirigeants clients"
+        ],
+        "duration_days": 2,
+        "approval_by": "partner",
+        "next": "s5",
+        "owner_people": [
+          "emp-206"
+        ]
+      },
+      {
+        "id": "s5",
+        "name": "Négociation et signature",
+        "owner_role": "partner",
+        "support_roles": [
+          "bd_head"
+        ],
+        "inputs": [
+          "Proposition validée"
+        ],
+        "outputs": [
+          "Proposition signée"
+        ],
+        "tasks": [
+          "Vendre et cadrer les missions auprès des dirigeants clients"
+        ],
+        "duration_days": 7,
+        "approval_by": "managing_partner",
+        "next": "s6",
+        "owner_people": [
+          "emp-005",
+          "emp-006",
+          "emp-007",
+          "emp-008",
+          "emp-009",
+          "emp-080",
+          "emp-081",
+          "emp-082",
+          "emp-083",
+          "emp-135",
+          "emp-136",
+          "emp-137",
+          "emp-165",
+          "emp-166"
+        ]
+      },
+      {
+        "id": "s6",
+        "name": "Mise à jour du CRM",
+        "owner_role": "bd",
+        "support_roles": [],
+        "inputs": [
+          "Proposition signée"
+        ],
+        "outputs": [
+          "Pipeline à jour"
+        ],
+        "tasks": [
+          "Mettre à jour le CRM"
+        ],
+        "duration_days": 1,
+        "approval_by": null,
+        "next": null,
+        "owner_people": [
+          "emp-207",
+          "emp-208",
+          "emp-209",
+          "emp-210",
+          "emp-211",
+          "emp-212",
+          "emp-213",
+          "emp-214",
+          "emp-215"
+        ]
+      }
+    ],
+    "total_duration_days": 25
+  },
+  {
+    "id": "wf-content",
+    "name": "Publication d'un contenu (post LinkedIn, article, newsletter)",
+    "trigger": "Calendrier éditorial mensuel",
+    "owner_dept": "marketing",
+    "estimate": true,
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Choix du sujet",
+        "owner_role": "marketing_head",
+        "support_roles": [
+          "partner"
+        ],
+        "inputs": [
+          "Stratégie de contenu",
+          "Offres du cabinet"
+        ],
+        "outputs": [
+          "Sujet validé"
+        ],
+        "tasks": [
+          "Définir la stratégie de marque et de contenu"
+        ],
+        "duration_days": 1,
+        "approval_by": null,
+        "next": "s2",
+        "owner_people": [
+          "emp-198"
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Recherche et données",
+        "owner_role": "marketing",
+        "support_roles": [
+          "analyst"
+        ],
+        "inputs": [
+          "Sujet validé"
+        ],
+        "outputs": [
+          "Notes et chiffres sourcés"
+        ],
+        "tasks": [
+          "Analyser la position du cabinet sur son marché",
+          "Faire la veille concurrentielle"
+        ],
+        "duration_days": 2,
+        "approval_by": null,
+        "next": "s3",
+        "owner_people": [
+          "emp-199",
+          "emp-200",
+          "emp-201",
+          "emp-202",
+          "emp-203"
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Rédaction",
+        "owner_role": "marketing",
+        "support_roles": [],
+        "inputs": [
+          "Notes et chiffres sourcés"
+        ],
+        "outputs": [
+          "Brouillon"
+        ],
+        "tasks": [
+          "Écrire et publier les contenus du cabinet (LinkedIn, site, newsletter)"
+        ],
+        "duration_days": 2,
+        "approval_by": null,
+        "next": "s4",
+        "owner_people": [
+          "emp-199",
+          "emp-200",
+          "emp-201",
+          "emp-202",
+          "emp-203"
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Relecture par un associé",
+        "owner_role": "partner",
+        "support_roles": [
+          "marketing_head"
+        ],
+        "inputs": [
+          "Brouillon"
+        ],
+        "outputs": [
+          "Contenu approuvé"
+        ],
+        "tasks": [
+          "Superviser la qualité des livrables"
+        ],
+        "duration_days": 2,
+        "approval_by": "partner",
+        "next": "s5",
+        "owner_people": [
+          "emp-005",
+          "emp-006",
+          "emp-007",
+          "emp-008",
+          "emp-009",
+          "emp-080",
+          "emp-081",
+          "emp-082",
+          "emp-083",
+          "emp-135",
+          "emp-136",
+          "emp-137",
+          "emp-165",
+          "emp-166"
+        ]
+      },
+      {
+        "id": "s5",
+        "name": "Programmation et publication",
+        "owner_role": "marketing_intern",
+        "support_roles": [
+          "marketing"
+        ],
+        "inputs": [
+          "Contenu approuvé"
+        ],
+        "outputs": [
+          "Contenu publié"
+        ],
+        "tasks": [
+          "Programmer et publier les posts"
+        ],
+        "duration_days": 1,
+        "approval_by": null,
+        "next": "s6",
+        "owner_people": [
+          "emp-204",
+          "emp-205"
+        ]
+      },
+      {
+        "id": "s6",
+        "name": "Mesure des résultats",
+        "owner_role": "marketing",
+        "support_roles": [
+          "marketing_intern",
+          "bd"
+        ],
+        "inputs": [
+          "Contenu publié"
+        ],
+        "outputs": [
+          "Reporting mensuel",
+          "Leads générés"
+        ],
+        "tasks": [
+          "Mesurer l'efficacité des campagnes",
+          "Préparer les reportings mensuels"
+        ],
+        "duration_days": 30,
+        "approval_by": null,
+        "next": null,
+        "owner_people": [
+          "emp-199",
+          "emp-200",
+          "emp-201",
+          "emp-202",
+          "emp-203"
+        ]
+      }
+    ],
+    "total_duration_days": 38
+  }
+]

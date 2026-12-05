@@ -1,0 +1,827 @@
+[
+  {
+    "id": "managing_partner",
+    "title": "Associé gérant",
+    "dept": "direction",
+    "rome": "M1402",
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Définir la stratégie du cabinet",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Piloter les résultats et le recrutement des associés",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Entretenir les relations avec les grands clients",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Représenter le cabinet (presse, événements)",
+        "task_en": null,
+        "time_share": 0.15,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "partner",
+    "title": "Associé·e",
+    "dept": "practice",
+    "rome": "M1402",
+    "onet": "11-9199.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Vendre et cadrer les missions auprès des dirigeants clients",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Superviser la qualité des livrables",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Encadrer et faire grandir les managers",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Développer l'offre de la practice",
+        "task_en": null,
+        "time_share": 0.15,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "manager",
+    "title": "Manager",
+    "dept": "practice",
+    "rome": "M1402",
+    "onet": "13-1111.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Piloter une ou deux missions de bout en bout",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Relire et challenger les analyses de l'équipe",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Animer les comités de pilotage client",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Staffer et coacher les consultants",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "senior_consultant",
+    "title": "Consultant·e senior",
+    "dept": "practice",
+    "rome": "M1402",
+    "onet": "13-1111.00",
+    "tasks_source": "O*NET 13-1111.00 (adapté)",
+    "tasks": [
+      {
+        "task_fr": "Analyser les données et construire des solutions",
+        "task_en": "Analyze data gathered and develop solutions or alternative methods of proceeding.",
+        "time_share": 0.3,
+        "onet_task_id": 7277,
+        "importance": 86
+      },
+      {
+        "task_fr": "Rassembler et organiser l'information sur le problème du client",
+        "task_en": "Gather and organize information on problems or procedures.",
+        "time_share": 0.2,
+        "onet_task_id": 7276,
+        "importance": 87
+      },
+      {
+        "task_fr": "Rédiger les conclusions et les recommandations",
+        "task_en": "Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes.",
+        "time_share": 0.25,
+        "onet_task_id": 7282,
+        "importance": 81
+      },
+      {
+        "task_fr": "Accompagner les équipes client dans le changement",
+        "task_en": "Confer with personnel concerned to ensure successful functioning of newly implemented systems or procedures.",
+        "time_share": 0.15,
+        "onet_task_id": 7278,
+        "importance": 87
+      },
+      {
+        "task_fr": "Encadrer les juniors",
+        "task_en": null,
+        "time_share": 0.1,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "consultant",
+    "title": "Consultant·e",
+    "dept": "practice",
+    "rome": "M1402",
+    "onet": "13-1111.00",
+    "tasks_source": "O*NET 13-1111.00 (adapté)",
+    "tasks": [
+      {
+        "task_fr": "Rassembler et organiser l'information sur le problème du client",
+        "task_en": "Gather and organize information on problems or procedures.",
+        "time_share": 0.3,
+        "onet_task_id": 7276,
+        "importance": 87
+      },
+      {
+        "task_fr": "Analyser les données et construire des solutions",
+        "task_en": "Analyze data gathered and develop solutions or alternative methods of proceeding.",
+        "time_share": 0.35,
+        "onet_task_id": 7277,
+        "importance": 86
+      },
+      {
+        "task_fr": "Rédiger les conclusions et les recommandations",
+        "task_en": "Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes.",
+        "time_share": 0.25,
+        "onet_task_id": 7282,
+        "importance": 81
+      },
+      {
+        "task_fr": "Préparer les supports de présentation",
+        "task_en": null,
+        "time_share": 0.1,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "junior_consultant",
+    "title": "Consultant·e junior",
+    "dept": "practice",
+    "rome": "M1402",
+    "onet": "13-1111.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Collecter et nettoyer les données de la mission",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Construire des modèles Excel et des slides",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Prendre les notes d'entretien et rédiger les comptes rendus",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "analyst",
+    "title": "Analyste recherche",
+    "dept": "knowledge",
+    "rome": "M1402",
+    "onet": "13-1111.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Mener des recherches documentaires et sectorielles",
+        "task_en": null,
+        "time_share": 0.45,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Maintenir la base de connaissances du cabinet",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Fournir des benchmarks aux équipes de mission",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "marketing_head",
+    "title": "Responsable marketing",
+    "dept": "marketing",
+    "rome": "M1705",
+    "onet": "11-2021.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Définir la stratégie de marque et de contenu",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Gérer le budget et les prestataires",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Piloter la génération de leads avec le développement commercial",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Manager l'équipe marketing",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "marketing",
+    "title": "Chargé·e de marketing",
+    "dept": "marketing",
+    "rome": "M1705",
+    "onet": "13-1161.00",
+    "tasks_source": "O*NET 13-1161.00 (adapté)",
+    "tasks": [
+      {
+        "task_fr": "Rédiger des rapports et mettre les données en visuels",
+        "task_en": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text.",
+        "time_share": 0.15,
+        "onet_task_id": 5434,
+        "importance": 77
+      },
+      {
+        "task_fr": "Analyser la position du cabinet sur son marché",
+        "task_en": "Seek and provide information to help companies determine their position in the marketplace.",
+        "time_share": 0.1,
+        "onet_task_id": 5437,
+        "importance": 77
+      },
+      {
+        "task_fr": "Étudier les attentes des clients et les stratégies marketing",
+        "task_en": "Conduct research on consumer opinions and marketing strategies.",
+        "time_share": 0.1,
+        "onet_task_id": 5439,
+        "importance": 74
+      },
+      {
+        "task_fr": "Analyser les données clients pour repérer de nouveaux marchés",
+        "task_en": "Collect and analyze data on customer demographics, preferences, needs, and buying habits to identify potential markets.",
+        "time_share": 0.1,
+        "onet_task_id": 5433,
+        "importance": 72
+      },
+      {
+        "task_fr": "Faire la veille concurrentielle",
+        "task_en": "Gather data on competitors and analyze their prices, sales, and method of marketing and distribution.",
+        "time_share": 0.1,
+        "onet_task_id": 5441,
+        "importance": 66
+      },
+      {
+        "task_fr": "Mesurer l'efficacité des campagnes",
+        "task_en": "Measure the effectiveness of marketing, advertising, and communications programs and strategies.",
+        "time_share": 0.1,
+        "onet_task_id": 5438,
+        "importance": 59
+      },
+      {
+        "task_fr": "Écrire et publier les contenus du cabinet (LinkedIn, site, newsletter)",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Organiser les événements clients",
+        "task_en": null,
+        "time_share": 0.1,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "marketing_intern",
+    "title": "Alternant·e marketing",
+    "dept": "marketing",
+    "rome": "M1705",
+    "onet": "13-1161.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Programmer et publier les posts",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Mettre à jour le CRM et les listes de contacts",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Préparer les reportings mensuels",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "bd_head",
+    "title": "Responsable développement commercial",
+    "dept": "bizdev",
+    "rome": null,
+    "onet": "11-2022.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Piloter le pipeline commercial",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Construire et négocier les propositions",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Manager les business developers",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Suivre les grands comptes",
+        "task_en": null,
+        "time_share": 0.15,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "bd",
+    "title": "Business developer",
+    "dept": "bizdev",
+    "rome": null,
+    "onet": "11-2022.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Prospecter les ETI cibles",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Qualifier le besoin lors des rendez-vous",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Rédiger les propositions commerciales",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Mettre à jour le CRM",
+        "task_en": null,
+        "time_share": 0.15,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "cfo",
+    "title": "Directeur·rice administratif et financier",
+    "dept": "admin",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Établir budget, facturation et trésorerie",
+        "task_en": null,
+        "time_share": 0.45,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Gérer la comptabilité et les obligations légales",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Suivre la rentabilité des missions",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "hr",
+    "title": "Responsable RH",
+    "dept": "admin",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Recruter et intégrer les consultants",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Gérer les carrières, entretiens et formations",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Administrer la paie avec le prestataire",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "office",
+    "title": "Assistant·e de direction",
+    "dept": "admin",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Gérer agendas et déplacements",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Organiser les réunions et séminaires",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Accueillir et gérer les fournitures",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "pmo",
+    "title": "Chef·fe de projet / PMO",
+    "dept": "admin",
+    "rome": null,
+    "onet": "13-1082.00",
+    "tasks_source": "O*NET 13-1082.00 (adapté)",
+    "tasks": [
+      {
+        "task_fr": "Cadrer les objectifs avec les parties prenantes",
+        "task_en": "Communicate with key stakeholders to determine project requirements and objectives.",
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Planifier et coordonner les activités",
+        "task_en": "Plan, schedule, or coordinate project activities to meet deadlines.",
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Suivre jalons et livrables",
+        "task_en": "Monitor project milestones and deliverables.",
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Vérifier la qualité avant livraison au client",
+        "task_en": "Submit project deliverables to clients, ensuring adherence to quality standards.",
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "it_lead",
+    "title": "Responsable IT",
+    "dept": "it",
+    "rome": "M1805",
+    "onet": "15-1252.00",
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Administrer Microsoft 365, sécurité et accès",
+        "task_en": null,
+        "time_share": 0.45,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Gérer le parc et le support",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Choisir et suivre les outils",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "dev",
+    "title": "Développeur·se",
+    "dept": "it",
+    "rome": "M1805",
+    "onet": "15-1252.00",
+    "tasks_source": "O*NET 15-1252.00 (adapté)",
+    "tasks": [
+      {
+        "task_fr": "Analyser les besoins et la faisabilité",
+        "task_en": "Analyze user needs and software requirements to determine feasibility of design within time and cost constraints.",
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Corriger et faire évoluer les outils internes",
+        "task_en": "Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance.",
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Tester et documenter",
+        "task_en": "Develop or direct software system testing or validation procedures, programming, or documentation.",
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Rendre compte de l'avancement",
+        "task_en": "Prepare reports or correspondence concerning project specifications, activities, or status.",
+        "time_share": 0.1,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "coo",
+    "title": "Directeur·rice des opérations",
+    "dept": "direction",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Piloter les opérations et le staffing du cabinet",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Superviser les fonctions support (IT, knowledge, projets)",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Suivre les indicateurs de performance du cabinet",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "knowledge_head",
+    "title": "Responsable Knowledge",
+    "dept": "knowledge",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Organiser la base de connaissances et les méthodes du cabinet",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Manager les analystes",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Répondre aux demandes de recherche des équipes",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "accountant",
+    "title": "Comptable",
+    "dept": "admin",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Tenir la comptabilité et les rapprochements",
+        "task_en": null,
+        "time_share": 0.5,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Émettre et relancer les factures clients",
+        "task_en": null,
+        "time_share": 0.3,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Préparer les clôtures mensuelles",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "recruiter",
+    "title": "Chargé·e de recrutement",
+    "dept": "admin",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Sourcer et présélectionner les candidats",
+        "task_en": null,
+        "time_share": 0.4,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Organiser les entretiens et les cas",
+        "task_en": null,
+        "time_share": 0.35,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Animer les relations avec les écoles",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  },
+  {
+    "id": "it_support",
+    "title": "Technicien·ne support IT",
+    "dept": "it",
+    "rome": null,
+    "onet": null,
+    "tasks_source": "estimate",
+    "tasks": [
+      {
+        "task_fr": "Traiter les demandes d'assistance des collaborateurs",
+        "task_en": null,
+        "time_share": 0.55,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Préparer et configurer les postes",
+        "task_en": null,
+        "time_share": 0.25,
+        "onet_task_id": null,
+        "importance": null
+      },
+      {
+        "task_fr": "Gérer les licences et accès",
+        "task_en": null,
+        "time_share": 0.2,
+        "onet_task_id": null,
+        "importance": null
+      }
+    ]
+  }
+]
