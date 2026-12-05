@@ -23,3 +23,4 @@ Sat · Ownership: Lane B (Ali) now owns page structure (routes, data loading, gu
 Sat · Youssef's type requests (Role.family, Role.card, level 1–5, per-skill mastery) go into types.ts v1
 Sat · Contract v1 on engine: lib/types.ts (4 access levels, Field, CompanyRole.family/card, EmployeeOverview.level/skills), db schema, DataStore, engine/auth/AI signatures
 Sat · Wave 1 merged on engine: full demo path works in mock mode (publish as supplier → item in Inès's feed + new step on her map → tutor answers with company context → HR table)
+Sat · Wave 2.1: KB of Halden & Rocher (26 docs, follows the pitch dataset) · agents run on the local Claude CLI (AI_PROVIDER=claude-cli, dev only) · real feed: npx tsx --conditions=react-server scripts/ingest-feed.ts (19/59 kept) · tutor architecture proposed in docs/engine/tutor-architecture.md, waiting for Ali
