@@ -14,6 +14,7 @@ import type {
   SurveyResponse,
   TutorMessage,
 } from "../types";
+import { mockExtraMethods } from "./mock-extra";
 import type { DataStore, NewFeedItemRow, NewRoadmapStepRow } from "./store";
 
 const globalForMock = globalThis as unknown as { __vcaMockState?: SeedData };
@@ -56,6 +57,7 @@ function insertStep(s: SeedData, row: NewRoadmapStepRow): RoadmapStep {
 export function createMockStore(): DataStore {
   return {
     kind: "mock",
+    ...mockExtraMethods,
 
     // Companies
     async listCompanies() {

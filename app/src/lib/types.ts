@@ -131,8 +131,51 @@ export interface FeedItem {
   publishedAt: string;
   /** roadmap step this item introduced, if any */
   stepId: string | null;
-  /** user id of the supplier/admin who published it; null for automatic intake (later) */
+  /** user id of the supplier/admin who published it; null for automatic intake */
   publishedBy: string | null;
+  /** id of the source in lib/feed/sources.ts (followable); null/absent for items written by our content team */
+  sourceId?: string | null;
+}
+
+// ---------- Feed interactions (star, save for later, follow a source) ----------
+
+export interface FeedInteraction {
+  userId: string;
+  feedItemId: string;
+  starred: boolean;
+  saved: boolean;
+  updatedAt: string;
+}
+
+export type FeedFilter = "all" | "saved" | "starred" | "following";
+
+/** One post as one employee sees it. */
+export interface FeedEntryView {
+  item: FeedItem;
+  starred: boolean;
+  saved: boolean;
+  sourceFollowed: boolean;
+  /** colleagues of the same company who starred it (the viewer included) */
+  starCount: number;
+}
+
+export interface FeedSourceSummary {
+  id: string;
+  name: string;
+  /** items of this source in the field's feed */
+  itemCount: number;
+  followed: boolean;
+}
+
+export interface FeedView {
+  field: Field;
+  filter: FeedFilter;
+  kind: FeedKind | null;
+  entries: FeedEntryView[];
+  sources: FeedSourceSummary[];
+  counts: { all: number; saved: number; starred: number; following: number };
+  /** when the newest ingested item was published (shows "mis à jour …") */
+  lastUpdatedAt: string | null;
 }
 
 // ---------- Roadmap (Ma carte) ----------
@@ -254,6 +297,116 @@ export interface TutorContext {
   overview: EmployeeOverview;
   roadmap: Roadmap;
   latestFeed: FeedItem[];
+}
+
+// ---------- Personal lessons (lesson-architect, grader) ----------
+
+export type LessonSectionKind = "hook" | "explain" | "example" | "exercise" | "check";
+
+export interface LessonSection {
+  kind: LessonSectionKind;
+  title: string;
+  /** French prose, short paragraphs; may contain "- " lists. No HTML, no markdown tables. */
+  body: string;
+  /** hook and check: the question asked to the learner */
+  question?: string | null;
+  /** hook and check: optional choices (the first is not necessarily right) */
+  options?: string[] | null;
+  /** check: what a good answer contains (shown after the learner answers) */
+  answerKey?: string | null;
+  /** exercise only */
+  exercise?: {
+    instructions: string;
+    /** what the learner hands in, e.g. "un post LinkedIn de 120 à 180 mots" */
+    deliverable: string;
+    /** the company workflow step it lives in, e.g. "wf-content · s3 Rédaction" */
+    workflowStep: string | null;
+  } | null;
+}
+
+export interface RubricCriterion {
+  id: string;
+  criterion: string;
+  whatGoodLooksLike: string;
+}
+
+export interface LessonSource {
+  kind: "feed" | "kb";
+  /** FeedItem.id or KB doc id */
+  refId: string;
+  label: string;
+  url: string | null;
+}
+
+export interface LessonPlan {
+  id: string;
+  userId: string;
+  stepId: string;
+  objective: string;
+  /** the company objective it serves, quoted from the KB */
+  companyObjective: string;
+  whyForYou: string;
+  sections: LessonSection[];
+  rubric: RubricCriterion[];
+  sources: LessonSource[];
+  minutes: number;
+  model: string;
+  generatedAt: string;
+}
+
+export interface CriterionScore {
+  criterionId: string;
+  /** 0..1 */
+  score: number;
+  comment: string;
+}
+
+export interface GradeResult {
+  /** 0..1 */
+  overall: number;
+  scores: CriterionScore[];
+  strengths: string[];
+  /** each fix quotes the learner's own text */
+  fixes: { quote: string; suggestion: string }[];
+  nextMove: string;
+  /** mastery to record for the step, 0..1 */
+  mastery: number;
+}
+
+export interface LessonAttempt {
+  id: string;
+  userId: string;
+  stepId: string;
+  lessonId: string;
+  answer: string;
+  grade: GradeResult | null;
+  createdAt: string;
+}
+
+/** JSON column shapes (db schema). */
+export type LessonSectionsJson = LessonSection[];
+export type LessonRubricJson = RubricCriterion[];
+export type LessonSourcesJson = LessonSource[];
+
+// ---------- Curriculum proposals (curriculum-scout → supplier approves) ----------
+
+export type ProposalStatus = "pending" | "approved" | "rejected";
+
+export interface CurriculumProposal {
+  id: string;
+  fieldId: string;
+  title: string;
+  description: string;
+  parentIds: string[];
+  /** the feed items that justify it */
+  feedItemIds: string[];
+  whyNow: string;
+  status: ProposalStatus;
+  createdAt: string;
+  decidedBy: string | null;
+  decidedAt: string | null;
+  /** the roadmap step created on approval */
+  createdStepId: string | null;
 }
 
 // ---------- Inputs for writes (validated with zod in lib/engine/validation.ts) ----------
