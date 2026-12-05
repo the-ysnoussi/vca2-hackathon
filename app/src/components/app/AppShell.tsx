@@ -5,14 +5,13 @@ import { AppTabs } from "./AppTabs";
 
 export function EmployeeCard({ overview }: { overview: EmployeeOverview }) {
   return (
-    <aside aria-label="Ma carte de rôle" className="m-4 rounded border p-4">
-      <p className="font-semibold">{overview.role?.card.title ?? overview.user.name}</p>
-      <p className="text-sm">
-        {overview.field ? `${overview.field.name} · ` : ""}Niveau {overview.level}
-        {" · "}
-        {overview.doneCount}/{overview.totalCount} étapes terminées
-      </p>
-    </aside>
+    <p aria-label="Ma carte de rôle" className="px-4 pt-3 text-sm text-[#5B6474]">
+      <span className="font-semibold text-[#2D3442]">{overview.role?.card.title ?? overview.user.name}</span>
+      {" · "}
+      {overview.field ? `${overview.field.name} · ` : ""}Niveau {overview.level}
+      {" · "}
+      {overview.doneCount}/{overview.totalCount} étapes terminées
+    </p>
   );
 }
 

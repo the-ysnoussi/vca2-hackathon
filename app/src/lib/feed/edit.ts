@@ -51,6 +51,7 @@ export function toFeedItem(selected: SelectedEntry, edited: EditedFeedEntry): Fe
     publishedAt: entry.publishedAt,
     stepId: null,
     publishedBy: null,
+    sourceId: source.id,
   };
 }
 

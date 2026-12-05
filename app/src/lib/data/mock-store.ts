@@ -140,6 +140,7 @@ export function createMockStore(): DataStore {
         publishedAt: row.publishedAt ?? new Date().toISOString(),
         stepId: step ? step.id : row.stepId,
         publishedBy: row.publishedBy,
+        sourceId: row.sourceId ?? null,
       };
       s.feed.push(item);
       return copy({ item, step });

@@ -16,7 +16,8 @@
     ],
     "publishedAt": "2026-12-05T13:00:00.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "search-engine-journal"
   },
   {
     "id": "feed-ing-f2a614f396c5",
@@ -35,7 +36,8 @@
     ],
     "publishedAt": "2026-12-04T20:00:06.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "search-engine-journal"
   },
   {
     "id": "feed-ing-b60e4e419183",
@@ -54,7 +56,8 @@
     ],
     "publishedAt": "2026-12-04T18:00:00.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "search-engine-journal"
   },
   {
     "id": "feed-ing-186df5a4f541",
@@ -73,7 +76,8 @@
     ],
     "publishedAt": "2026-12-04T17:08:08.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "search-engine-journal"
   },
   {
     "id": "feed-ing-91d65bce588c",
@@ -92,7 +96,8 @@
     ],
     "publishedAt": "2026-12-04T15:35:08.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "abondance"
   },
   {
     "id": "feed-ing-778dc2b12e9e",
@@ -111,7 +116,8 @@
     ],
     "publishedAt": "2026-12-04T13:30:01.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "hubspot-marketing"
   },
   {
     "id": "feed-ing-dc7c6ffb0bd4",
@@ -130,7 +136,8 @@
     ],
     "publishedAt": "2026-12-04T13:13:00.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "martech"
   },
   {
     "id": "feed-ing-34a3f5b77ae2",
@@ -149,7 +156,8 @@
     ],
     "publishedAt": "2026-12-04T08:24:54.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "abondance"
   },
   {
     "id": "feed-ing-4fe4009bc8c6",
@@ -167,7 +175,8 @@
     ],
     "publishedAt": "2026-12-03T21:42:43.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "social-media-today"
   },
   {
     "id": "feed-ing-0f8ba1e8869e",
@@ -186,7 +195,8 @@
     ],
     "publishedAt": "2026-12-03T19:18:57.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "social-media-today"
   },
   {
     "id": "feed-ing-d632873c3a7a",
@@ -205,7 +215,8 @@
     ],
     "publishedAt": "2026-12-03T12:23:22.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "abondance"
   },
   {
     "id": "feed-ing-a08140673a53",
@@ -224,7 +235,8 @@
     ],
     "publishedAt": "2026-12-03T10:30:00.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "social-media-examiner"
   },
   {
     "id": "feed-ing-99587e4d008d",
@@ -243,7 +255,8 @@
     ],
     "publishedAt": "2026-12-01T11:33:34.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "github"
   },
   {
     "id": "feed-ing-6789840c25aa",
@@ -262,7 +275,8 @@
     ],
     "publishedAt": "2026-12-01T11:00:00.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "social-media-examiner"
   },
   {
     "id": "feed-ing-152bc16414e7",
@@ -281,7 +295,8 @@
     ],
     "publishedAt": "2026-11-26T11:04:41.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "ahrefs"
   },
   {
     "id": "feed-ing-3fdf8b9d5efd",
@@ -300,7 +315,8 @@
     ],
     "publishedAt": "2026-11-25T14:30:00.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "marketing-ai-institute"
   },
   {
     "id": "feed-ing-75228014864f",
@@ -319,7 +335,8 @@
     ],
     "publishedAt": "2026-11-25T08:18:04.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "ahrefs"
   },
   {
     "id": "feed-ing-6a0a50b5064a",
@@ -338,7 +355,8 @@
     ],
     "publishedAt": "2026-11-24T14:28:11.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "ahrefs"
   },
   {
     "id": "feed-ing-2e14e155140d",
@@ -357,6 +375,7 @@
     ],
     "publishedAt": "2026-11-18T08:49:48.000Z",
     "stepId": null,
-    "publishedBy": null
+    "publishedBy": null,
+    "sourceId": "github"
   }
 ]

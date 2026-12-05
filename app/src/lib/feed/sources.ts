@@ -75,7 +75,8 @@ export function buildApiSources(now: Date = new Date()): FeedSource[] {
   const hnSince = Math.floor((now.getTime() - HN_WINDOW_DAYS * 86_400_000) / 1000);
   const ghSince = new Date(now.getTime() - GITHUB_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10);
   const hn: FeedSource[] = HN_QUERIES.map((q) => ({
-    id: `hn-${q.replace(/\s+/g, "-").toLowerCase()}`,
+    // one followable source for all queries (also caps HN items per run, for variety)
+    id: "hacker-news",
     name: "Hacker News",
     kind: "hn-algolia",
     url: hnUrl(q, hnSince),
@@ -84,7 +85,7 @@ export function buildApiSources(now: Date = new Date()): FeedSource[] {
     trust: 1,
   }));
   const gh: FeedSource[] = GITHUB_QUERIES.map((q) => ({
-    id: `github-${q.replace(/\s+/g, "-").toLowerCase()}`,
+    id: "github",
     name: "GitHub",
     kind: "github-search",
     url: githubUrl(q, ghSince),
