@@ -7,9 +7,11 @@ import { logout, resetProgress, useSession } from '@/components/flow/session';
 import styles from './shell.module.css';
 
 const STEPS = [
-  { key: '/cartes', label: 'Ton métier' },
-  { key: '/bilan', label: 'Ton bilan' },
-  { key: '/parcours', label: 'Ton espace' },
+  { key: '/cartes', label: 'Ton rôle' },
+  { key: '/quiz', label: 'Ton quiz' },
+  { key: '/analyse', label: 'L’analyse' },
+  { key: '/parcours', label: 'Ton parcours' },
+  { key: '/pret', label: 'Ta formation' },
 ];
 
 export function Header() {
@@ -26,11 +28,7 @@ export function Header() {
     return () => document.removeEventListener('mousedown', close);
   }, [menu]);
 
-  if (path.startsWith('/bilan')) return null; // the bilan is full screen, like Duolingo
-
-  const stepPath = path.startsWith('/resultat') ? '/bilan' : path.startsWith('/metier') ? '/cartes' : path;
-  const current = STEPS.findIndex((s) => stepPath.startsWith(s.key));
-  const onPath = path.startsWith('/parcours');
+  const current = STEPS.findIndex((s) => path.startsWith(s.key));
   // The front door belongs to nobody: the name appears only once a code is entered.
   const atDoor = path === '/' || path.startsWith('/connexion');
   const person = atDoor ? undefined : session?.person;
@@ -43,13 +41,6 @@ export function Header() {
           <b>Halden &amp; Rocher</b>
           <small>Espace compétences</small>
         </Link>
-        {onPath && (
-          <nav className={styles.tabs} aria-label="Navigation principale">
-            <Link href="/parcours" className={styles.tabOn}>Mon parcours</Link>
-            <a aria-disabled>Catalogue</a>
-            <a aria-disabled>Ma carte</a>
-          </nav>
-        )}
         <div className={styles.who} data-on={!!person} ref={menuRef}>
           {person && (
             <>
@@ -61,7 +52,7 @@ export function Header() {
                 <div className={styles.menu} role="menu">
                   {!person.hr && (
                     <button role="menuitem" onClick={() => { resetProgress(); setMenu(false); router.push('/cartes'); }}>
-                      Refaire mon bilan
+                      Recommencer l’accueil
                     </button>
                   )}
                   <button role="menuitem" onClick={() => { logout(); setMenu(false); router.push('/'); }}>
@@ -73,7 +64,7 @@ export function Header() {
           )}
         </div>
       </header>
-      {current >= 0 && !onPath && (
+      {current >= 0 && (
         <nav className={styles.trail} aria-label="Étapes">
           {STEPS.map((s, i) => (
             <span key={s.key} className={i < current ? styles.done : i === current ? styles.on : undefined}>

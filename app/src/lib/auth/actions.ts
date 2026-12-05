@@ -10,8 +10,16 @@ import { SESSION_TTL_SECONDS, signSession } from "./session";
 
 const UserIdSchema = z.enum(DEMO_PROFILE_IDS);
 
+/** Where an employee may land straight after sign-in (e.g. the first lesson at the end of the onboarding). */
+const NextSchema = z.string().regex(/^\/app\/[\w\-/]*$/);
+
 /** Demo sign-in: the access level always comes from the store, never from the client. */
 export async function signIn(userId: string): Promise<void> {
+  return signInTo(userId);
+}
+
+/** Same, landing an employee on a given page of their space (the first lesson at the end of the onboarding). */
+export async function signInTo(userId: string, next?: string): Promise<void> {
   const parsed = UserIdSchema.safeParse(userId);
   if (!parsed.success) redirect("/");
   const store = getStore();
@@ -32,6 +40,8 @@ export async function signIn(userId: string): Promise<void> {
     maxAge: SESSION_TTL_SECONDS,
   });
 
+  const target = user.access === "employee" ? NextSchema.safeParse(next) : null;
+  if (target?.success) redirect(target.data);
   const hasSurvey = user.access === "employee" ? (await store.getSurvey(user.id)) !== null : undefined;
   redirect(homePathFor(user.access, { hasSurvey }));
 }
