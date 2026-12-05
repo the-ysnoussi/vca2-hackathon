@@ -1,0 +1,362 @@
+[
+  {
+    "id": "feed-ing-16529a5550ef",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Google : Search Console affiche désormais les clics issus des fonctionnalités d'IA, et la documentation détai…",
+    "summary": "Le rapport de performance IA générative de Search Console indique désormais les clics et le taux de clic issus d'AI Overviews et d'AI Mode, en plus des impressions, pour les sites du monde entier, d'après l'annonce de Google du 1er décembre. La documentation de Google explique aussi comment la recherche IA choisit les pages qu'elle cite, et précise ce qui arrive aux pages supprimées. Les sources préférées (Preferred Sources) et les abonnements Discover des lecteurs seront repris dans Favorites, et Business Insider évoque un plan interne de Google pour que l'IA pilote Discover.",
+    "body": "Pourquoi ça compte : Tu peux désormais regarder dans Search Console les clics venant d'AI Overviews et d'AI Mode pour le site du cabinet, ce qui peut enrichir le reporting SEO et leads. La documentation sur les citations IA peut aussi t'aider à revoir la façon dont les pages d'expertise sont structurées.",
+    "sourceUrl": "https://www.searchenginejournal.com/seo-pulse-google-ai-click-data-how-it-picks-sources/600184/",
+    "sourceName": "Search Engine Journal",
+    "tags": [
+      "seo",
+      "search console",
+      "ia générative",
+      "mesure"
+    ],
+    "publishedAt": "2026-12-05T13:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-f2a614f396c5",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "L'intention de recherche n'a jamais été l'étape du tunnel : la recherche IA le rend évident",
+    "summary": "L'auteure estime que la colonne « étape du tunnel » des plans de contenu suppose à tort que l'intention de recherche indique où en est l'acheteur dans son parcours. Selon elle, la recherche par IA rend cette limite difficile à ignorer. Elle propose de séparer intention de recherche et position dans le tunnel, et de planifier les contenus autour des questions auxquelles les acheteurs doivent répondre avant de décider, en s'appuyant sur cinq rôles.",
+    "body": "Pourquoi ça compte : Ça peut te servir à repenser ton planning éditorial pour le site et la newsletter : partir des questions que se posent les décideurs avant de choisir un cabinet, plutôt que d'étiqueter chaque contenu par étape du tunnel. C'est aussi une piste pour ajuster ta façon de lire les leads dans le reporting.",
+    "sourceUrl": "https://www.searchenginejournal.com/query-intent-was-never-funnel-stage-ai-search-makes-it-hard-to-ignore/596720/",
+    "sourceName": "Search Engine Journal",
+    "tags": [
+      "seo",
+      "recherche ia",
+      "stratégie de contenu",
+      "tunnel de conversion"
+    ],
+    "publishedAt": "2026-12-04T20:00:06.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-b60e4e419183",
+    "fieldId": "marketing",
+    "kind": "tool",
+    "title": "Google Search Console affiche désormais les clics et le CTR des AI Overviews et d'AI Mode",
+    "summary": "Google Search Console montre maintenant les clics et le CTR pour les AI Overviews et AI Mode. Marie Haynes partage l'analyse de ses propres données. Elle observe que son CTR issu de l'IA générative est faible, car beaucoup de ses articles servent à alimenter les réponses de l'IA : ils obtiennent des impressions, mais peu de clics. Elle recommande de ne pas se focaliser sur les chiffres bruts, mais de repérer les pages qui obtiennent un CTR plus élevé, jugées assez utiles pour déclencher un clic.",
+    "body": "Pourquoi ça compte : Si tu suis le trafic du site du cabinet, ça peut te servir à repérer quels contenus sont réellement cliqués depuis les réponses IA de Google. Tu peux t'en inspirer pour ajuster les articles existants et les prochains contenus, en comparant tes pages entre elles plutôt qu'à d'autres sites.",
+    "sourceUrl": "https://www.searchenginejournal.com/googles-generative-ai-click-reports-in-gsc-what-you-can-do-with-this-information/600094/",
+    "sourceName": "Search Engine Journal",
+    "tags": [
+      "seo",
+      "search console",
+      "ia générative",
+      "mesure"
+    ],
+    "publishedAt": "2026-12-04T18:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-186df5a4f541",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Google : le balisage schema alimente l'indexation, pas directement AI Mode",
+    "summary": "Lors du Search Central Live de Zurich le 4 décembre, une diapositive de Google, publiée sur X par Aleyda Solis, qualifie de mythe l'idée que AI Mode lit le JSON-LD brut des pages au moment de la requête. Selon le schéma présenté, le balisage schema.org est nettoyé et filtré pour devenir des entités indexées, que AI Overviews et AI Mode utilisent ensuite pour leurs réponses. Google rappelle que les données structurées ne sont pas requises pour la recherche générative, mais qu'elles peuvent aider les pages à obtenir des résultats enrichis. Le post d'Aleyda Solis ne précise pas qui présentait.",
+    "body": "Pourquoi ça compte : Ça peut te servir à cadrer le travail sur le site : le balisage schema.org reste utile pour l'indexation et les résultats enrichis, sans être une condition pour apparaître dans les réponses IA. À garder en tête quand on parle de GEO avec les associés.",
+    "sourceUrl": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/",
+    "sourceName": "Search Engine Journal",
+    "tags": [
+      "seo",
+      "geo",
+      "données structurées",
+      "ia générative"
+    ],
+    "publishedAt": "2026-12-04T17:08:08.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-91d65bce588c",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Site multilingue : les 4 décisions SEO à prendre avant de traduire vos pages",
+    "summary": "L'article d'Abondance présente 4 décisions SEO à prendre avant de traduire un site. Il conseille de partir des données existantes : la Search Console et GA4 montrent déjà quels pays et quelles langues arrivent sur le site. Il recommande aussi de limiter le nombre de marchés : un ou deux suffisent pour un premier déploiement, choisis en croisant la demande, la capacité commerciale et la concurrence.",
+    "body": "Pourquoi ça compte : Si une version du site dans une autre langue est envisagée, tu peux commencer par regarder dans la Search Console et GA4 d'où viennent déjà les visiteurs. Ça peut te servir à cadrer le sujet avant d'engager une traduction.",
+    "sourceUrl": "https://www.abondance.com/20261204-3137516-site-multilingue-decisions-traduction.html",
+    "sourceName": "Abondance",
+    "tags": [
+      "seo",
+      "site multilingue",
+      "search console",
+      "ga4"
+    ],
+    "publishedAt": "2026-12-04T15:35:08.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-778dc2b12e9e",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Trouver les mots-clés de recherche organique dans Google Analytics 4 (guide GA4)",
+    "summary": "Google Analytics 4 n'affiche pas, par défaut, les requêtes que les internautes saisissent dans Google. Pour retrouver ces mots-clés, il faut connecter une propriété Google Search Console vérifiée à un flux de données web GA4, puis publier la collection de rapports Search Console dans GA4.",
+    "body": "Pourquoi ça compte : Ça peut te servir à relier les requêtes qui amènent des visiteurs sur le site du cabinet aux pages vues dans GA4, pour ton reporting de leads et tes choix de contenus SEO. Vérifie avec l'équipe qui administre GA4 et la Search Console que la connexion est déjà en place.",
+    "sourceUrl": "https://blog.hubspot.com/marketing/find-keywords-google-analytics",
+    "sourceName": "HubSpot Marketing Blog",
+    "tags": [
+      "ga4",
+      "seo",
+      "search console",
+      "mesure"
+    ],
+    "publishedAt": "2026-12-04T13:30:01.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-dc7c6ffb0bd4",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Les consommateurs attendent plus que jamais une touche humaine de la part des marques",
+    "summary": "D'après l'étude « Return of Touch: The Human Advantage », réalisée par Harris Poll auprès de 2 004 adultes américains pour Quad (services marketing et imprimeur), trois quarts des Américains disent que les contenus générés par l'IA rendent la confiance plus difficile quand ils achètent en ligne. 80 % estiment que les marques qui paraissent humaines et imparfaites les fidélisent davantage que celles qui visent une perfection générée par l'IA. L'extrait mentionne aussi l'importance du contact physique et du magasin, ainsi que l'attrait des offres envoyées par courrier chez les jeunes acheteurs.",
+    "body": "Pourquoi ça compte : Ça peut t'aider à nuancer l'usage de l'IA pour produire des contenus très lissés, par exemple dans les posts LinkedIn des associés ou la newsletter. Attention : l'étude porte sur des consommateurs américains en contexte d'achat, pas sur des dirigeants en B2B, donc à transposer avec prudence.",
+    "sourceUrl": "https://martech.org/consumers-want-the-human-touch-from-brands-more-than-ever/",
+    "sourceName": "MarTech",
+    "tags": [
+      "ia générative",
+      "confiance",
+      "contenu",
+      "étude"
+    ],
+    "publishedAt": "2026-12-04T13:13:00.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-34a3f5b77ae2",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Au Royaume-Uni, Google tague les clics IA, au risque de fausser les segments",
+    "summary": "Depuis le 1er décembre 2026, Google ajoute le paramètre googsrc=ai-uk aux liens organiques cliqués par des internautes britanniques dans AI Overviews, AI Mode et les fonctionnalités d'IA générative de Discover. La même valeur sert aux trois fonctionnalités et le tag ne concerne que le Royaume-Uni.",
+    "body": "Pourquoi ça compte : Si tu suis le trafic du site dans ton outil de mesure, ces clics peuvent désormais apparaître avec un paramètre d'URL spécifique pour les visiteurs britanniques, ce qui peut jouer sur tes segments. Ça peut te servir à vérifier comment ton reporting de leads et de trafic organique traite ce paramètre.",
+    "sourceUrl": "https://www.abondance.com/20261204-3134866-google-tague-clics-uk.html",
+    "sourceName": "Abondance",
+    "tags": [
+      "seo",
+      "google",
+      "ia générative",
+      "mesure"
+    ],
+    "publishedAt": "2026-12-04T08:24:54.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-4fe4009bc8c6",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Plus de 40 % des publications LinkedIn seraient signalées comme générées par IA",
+    "summary": "Un nouveau rapport de GPTZero (écrit « GTPZero » dans l'extrait) indique qu'environ 20 % de l'ensemble des contenus des réseaux sociaux sont générés par intelligence artificielle. LinkedIn en compterait deux fois plus, avec plus de 40 % de publications signalées comme générées par IA.",
+    "body": "Pourquoi ça compte : Si une part aussi importante du fil est écrite par IA, les posts des associés peuvent gagner à se distinguer par un point de vue, des exemples vécus et une voix reconnaissable. Ça peut te servir à repenser la façon dont vous relisez et personnalisez les brouillons assistés par IA.",
+    "sourceUrl": "https://www.socialmediatoday.com/news/more-than-40-of-linkedin-posts-flagged-as-ai-generated/876372/",
+    "sourceName": "Social Media Today",
+    "tags": [
+      "linkedin",
+      "ia générative",
+      "contenu"
+    ],
+    "publishedAt": "2026-12-03T21:42:43.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-0f8ba1e8869e",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Une étude B2B de LinkedIn, avec Evidenza, fondée uniquement sur des personas générés par IA",
+    "summary": "La dernière enquête B2B de LinkedIn, réalisée en partenariat avec Evidenza, repose entièrement sur de la recherche synthétique. Elle ne contient aucune réponse de personnes réelles.",
+    "body": "Pourquoi ça compte : Si tu cites des chiffres de cette étude dans un post LinkedIn ou la newsletter, ça peut te servir de préciser qu'ils viennent de données synthétiques et non de réponses humaines. C'est aussi un point à garder en tête avant d'utiliser ce type de recherche dans tes propres contenus pour les associés.",
+    "sourceUrl": "https://www.socialmediatoday.com/news/linkedin-report-sourced-from-ai-generated-personas/876362/",
+    "sourceName": "Social Media Today",
+    "tags": [
+      "linkedin",
+      "études b2b",
+      "ia générative",
+      "données synthétiques"
+    ],
+    "publishedAt": "2026-12-03T19:18:57.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-d632873c3a7a",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Aperçus IA : Google mise sur l'expertise, la vidéo et une fonction « favoris »",
+    "summary": "Dans un billet publié le 1er décembre 2026, Danny Sullivan rappelle que AI Overviews et AI Mode reposent sur les systèmes de classement de Google Search et que les conseils SEO existants restent valables. Google recommande des contenus non génériques, fondés sur l'expertise ou l'expérience, ainsi que des images et des vidéos. L'extrait mentionne aussi une fonction « favoris », sans plus de détails.",
+    "body": "Pourquoi ça compte : Ça peut te servir à cadrer les contenus du site et de la newsletter : privilégier des textes qui montrent l'expertise des consultants plutôt que des contenus génériques. Si tu prépares un webinaire, pense aussi aux formats vidéo, que Google recommande.",
+    "sourceUrl": "https://www.abondance.com/20261203-3127389-visibilite-google-aio-expertise-video-favorites.html",
+    "sourceName": "Abondance",
+    "tags": [
+      "seo",
+      "geo",
+      "google",
+      "ia générative"
+    ],
+    "publishedAt": "2026-12-03T12:23:22.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-a08140673a53",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Gestion des Skills d'IA, agents « chief of staff » Grok Bot et actualités du secteur",
+    "summary": "Cette newsletter du jour explique que les Skills créés dans Claude ou ChatGPT s'accumulent vite : après quelques mois, on peut en avoir une douzaine ou plus, dont certains périmés, redondants ou jamais utilisés. Un Skill obsolète peut quand même se déclencher et produire des résultats fondés sur d'anciennes offres ou d'anciennes instructions. Le conseil de départ : demander à Claude ou ChatGPT, dans une nouvelle conversation, la liste complète de tes Skills avec une description de chacun.",
+    "body": "Pourquoi ça compte : Si l'équipe commence à créer des Skills pour les posts LinkedIn ou la newsletter, ça peut te servir à repérer ceux qui reposent sur une offre ou un process qui a changé. Un petit audit régulier évite de réutiliser sans le savoir des consignes dépassées.",
+    "sourceUrl": "https://www.socialmediaexaminer.com/ai-skills-management-grok-bot-chief-of-staff-agents-and-industry-news/",
+    "sourceName": "Social Media Examiner",
+    "tags": [
+      "ia générative",
+      "skills",
+      "claude",
+      "chatgpt"
+    ],
+    "publishedAt": "2026-12-03T10:30:00.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-99587e4d008d",
+    "fieldId": "marketing",
+    "kind": "repo",
+    "title": "dalroot/agentic-seo : un dépôt d'audits SEO et GEO déterministes pour assistants de code IA",
+    "summary": "Agentic SEO est un dépôt GitHub qui regroupe 16 sous-compétences, 10 agents spécialisés, 89 scripts Python et plus de 160 compétences marketing en markdown. Il remplace les approximations d'un modèle de langage par des audits en code déterministe : sondes HTTP sur les codes de statut, les redirections, les canoniques, les sitemaps XML, le robots.txt et les en-têtes de sécurité. Il valide aussi le balisage Schema.org, vérifie le llms.txt, teste les autorisations des bots d'IA, audite les blocs de réponse structurés et se synchronise avec Google Search Console.",
+    "body": "Pourquoi ça compte : Ça peut te servir à auditer le site du cabinet pour le SEO et pour la visibilité dans les moteurs de réponse (ChatGPT Search, Perplexity, Claude, Google AI Overviews). Il s'adresse à des équipes techniques : à tester avec l'appui de l'équipe web avant d'en tirer quoi que ce soit pour le reporting.",
+    "sourceUrl": "https://github.com/dalroot/agentic-seo",
+    "sourceName": "GitHub",
+    "tags": [
+      "seo",
+      "geo",
+      "ia générative",
+      "audit"
+    ],
+    "publishedAt": "2026-12-01T11:33:34.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-6789840c25aa",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Construire un « cerveau IA » central dans Notion pour ne plus rien ré-expliquer à Claude ou ChatGPT",
+    "summary": "L'article explique comment créer une base de connaissances centrale dans Notion, avec Claude, pour donner à l'IA le contexte sur les offres, l'équipe, les processus et les compétences de l'entreprise. La mémoire d'un compte Claude reste propre à ce compte : elle ne suit pas si on change d'outil et n'est pas partagée avec l'équipe, même sur un compte Team. Selon Gemma Bonham-Carter, l'erreur courante est de construire des compétences et des automatisations avant de régler ce problème d'accès à la connaissance.",
+    "body": "Pourquoi ça compte : Si tu ré-expliques à chaque nouveau chat les offres du cabinet, le ton des associés ou les règles de la newsletter, cette méthode peut t'aider à centraliser ce contexte une fois pour toutes. Ça peut aussi servir à l'équipe pour que tout le monde travaille avec les mêmes références, quel que soit l'outil d'IA utilisé.",
+    "sourceUrl": "https://www.socialmediaexaminer.com/how-to-build-an-ai-brain-never-re-explain-repeat-or-re-upload-again/",
+    "sourceName": "Social Media Examiner",
+    "tags": [
+      "ia générative",
+      "notion",
+      "claude",
+      "productivité"
+    ],
+    "publishedAt": "2026-12-01T11:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-152bc16414e7",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "AI Overviews : le CTR chute de 24,4 % en France, bilan à trois mois",
+    "summary": "Selon l'étude de suivi d'Ahrefs, les AI Overviews apparaissent désormais sur 88,5 % des mots-clés français suivis, contre 0 % en juin. Google les a déployés en France le 22 juillet 2026, avec la plus forte progression (35,4 points) en août. Dans une première étude d'août 2026, les sites les plus exposés avaient perdu 23,1 % de taux de clic en 9 jours ; le titre de cette mise à jour fait état d'une baisse de 24,4 %.",
+    "body": "Pourquoi ça compte : Si le trafic organique du site du cabinet baisse, les AI Overviews peuvent en partie l'expliquer, ça peut te servir à relire ton reporting SEO avec ce paramètre en tête. C'est aussi un argument pour suivre ta visibilité dans les réponses générées, pas seulement tes positions et tes clics.",
+    "sourceUrl": "https://ahrefs.com/blog/ai-overviews-ctr-france/",
+    "sourceName": "Ahrefs Blog",
+    "tags": [
+      "seo",
+      "ai overviews",
+      "mesure",
+      "google"
+    ],
+    "publishedAt": "2026-11-26T11:04:41.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-3fdf8b9d5efd",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "La visibilité dans l'IA ne suffit pas : ce qui fait choisir les acheteurs, selon Wil Reynolds (MAICON 2026)",
+    "summary": "Lors de MAICON 2026, Wil Reynolds, fondateur et CEO de Seer Interactive, a expliqué que apparaître dans une réponse d'IA ne garantit pas qu'un acheteur choisira l'entreprise. Son agence a refusé de produire en masse des listes « best of » à sa propre gloire et a perdu face à des concurrents qui l'ont fait pendant 18 mois. Il cite l'exemple d'une grande société de location de vacances citée dans une réponse d'IA mais en pratique déconseillée, et affirme que la recherche IA et Google ne sont que des « proxys de la confiance humaine ».",
+    "body": "Pourquoi ça compte : Si tu travailles la visibilité du cabinet dans les moteurs de réponse, ça peut te servir à ne pas t'arrêter à être cité : la crédibilité du contenu compte aussi. C'est un angle utile pour une newsletter ou un post LinkedIn d'associé sur la confiance plutôt que sur la simple présence.",
+    "sourceUrl": "https://www.marketingaiinstitute.com/blog/ai-that-wins-buyers-maicon-2026",
+    "sourceName": "Marketing AI Institute",
+    "tags": [
+      "geo",
+      "ia générative",
+      "confiance",
+      "seo"
+    ],
+    "publishedAt": "2026-11-25T14:30:00.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-75228014864f",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Analyse de sentiment IA pour les marques : suivre et améliorer ce que les IA disent de vous",
+    "summary": "L'article explique comment suivre la façon dont des assistants comme ChatGPT, Gemini et Copilot décrivent une marque (positive, négative ou neutre) sur de nombreuses réponses. Il présente cette analyse comme un outil d'étude de marché plutôt qu'un score à chercher à maximiser. Le guide détaille comment repérer les objections récurrentes, identifier les pages citées derrière les réponses négatives et décider quoi corriger.",
+    "body": "Pourquoi ça compte : Ça peut te servir à vérifier comment les assistants IA présentent le cabinet et à repérer les pages du site ou les contenus à clarifier. Tu peux aussi t'en inspirer pour nourrir ton reporting et tes choix éditoriaux côté SEO et GEO.",
+    "sourceUrl": "https://ahrefs.com/blog/ai-sentiment-analysis/",
+    "sourceName": "Ahrefs Blog",
+    "tags": [
+      "geo",
+      "seo",
+      "ia générative",
+      "réputation"
+    ],
+    "publishedAt": "2026-11-25T08:18:04.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-6a0a50b5064a",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Comment Google obtient ses informations : sept sources, au-delà du simple crawl du web",
+    "summary": "L'article d'Ahrefs explique que Google Search s'appuie sur sept sources principales, et pas seulement sur l'exploration des pages web. Parmi elles figurent le crawl des pages et l'ingestion de connaissances publiques. L'auteure détaille chaque source, avec des preuves, et indique ce que l'on peut faire, le cas échéant, pour l'influencer. En 2020, Google avait publié sa propre réponse, qui listait cinq sources.",
+    "body": "Pourquoi ça compte : Ça peut te servir à mieux comprendre d'où viennent les informations affichées sur le cabinet dans Google, et à repérer ce que tu peux travailler côté site ou contenus. Utile pour cadrer tes actions SEO, même si l'extrait ne permet pas de savoir lesquelles sont réellement actionnables.",
+    "sourceUrl": "https://ahrefs.com/blog/how-google-gets-information/",
+    "sourceName": "Ahrefs Blog",
+    "tags": [
+      "seo",
+      "google",
+      "référencement",
+      "contenu"
+    ],
+    "publishedAt": "2026-11-24T14:28:11.000Z",
+    "stepId": null,
+    "publishedBy": null
+  },
+  {
+    "id": "feed-ing-2e14e155140d",
+    "fieldId": "marketing",
+    "kind": "repo",
+    "title": "mailchimp-mcp-server : un serveur MCP pour l'API Mailchimp Marketing, avec 227 outils",
+    "summary": "Ce dépôt GitHub propose un serveur MCP (Model Context Protocol) pour l'API Mailchimp Marketing. Il couvre 227 outils : campagnes, audiences, rapports, segments, automatisations et e-commerce. Il gère plusieurs comptes et inclut des garde-fous de sécurité : mode lecture seule, simulation (dry-run), journal d'audit et métadonnées de risque par outil.",
+    "body": "Pourquoi ça compte : Si ta newsletter passe par Mailchimp, ça peut te servir à tester un assistant d'IA comme Claude sur tes campagnes et tes rapports, sans toucher aux envois grâce au mode lecture seule. L'installation demande un peu de technique : à voir avec quelqu'un qui connaît le sujet avant d'essayer.",
+    "sourceUrl": "https://github.com/damientilman/mailchimp-mcp-server",
+    "sourceName": "GitHub",
+    "tags": [
+      "newsletter",
+      "ia générative",
+      "mailchimp",
+      "mcp"
+    ],
+    "publishedAt": "2026-11-18T08:49:48.000Z",
+    "stepId": null,
+    "publishedBy": null
+  }
+]
