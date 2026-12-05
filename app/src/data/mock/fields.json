@@ -1,0 +1,27 @@
+[
+  {
+    "id": "marketing",
+    "name": "Marketing",
+    "family": "creatifs"
+  },
+  {
+    "id": "developpement",
+    "name": "Développement",
+    "family": "tech"
+  },
+  {
+    "id": "conseil",
+    "name": "Conseil",
+    "family": "conseil"
+  },
+  {
+    "id": "commercial",
+    "name": "Commercial",
+    "family": "terrain"
+  },
+  {
+    "id": "operations",
+    "name": "Opérations",
+    "family": "terrain"
+  }
+]

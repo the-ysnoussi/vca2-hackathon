@@ -1,0 +1,94 @@
+[
+  {
+    "id": "role-marketing",
+    "companyId": "co-halden-rocher",
+    "fieldId": "marketing",
+    "title": "Chargée de marketing",
+    "family": "creatifs",
+    "card": {
+      "title": "La Marketeuse",
+      "imageKey": "marketing"
+    },
+    "workflowIds": [
+      "wf-campagne",
+      "wf-veille"
+    ],
+    "tools": [
+      "Canva",
+      "Semrush"
+    ]
+  },
+  {
+    "id": "role-dev",
+    "companyId": "co-halden-rocher",
+    "fieldId": "developpement",
+    "title": "Développeur",
+    "family": "tech",
+    "card": {
+      "title": "Le Développeur",
+      "imageKey": "dev"
+    },
+    "workflowIds": [
+      "wf-delivery"
+    ],
+    "tools": [
+      "GitHub",
+      "VS Code"
+    ]
+  },
+  {
+    "id": "role-conseil",
+    "companyId": "co-halden-rocher",
+    "fieldId": "conseil",
+    "title": "Consultante",
+    "family": "conseil",
+    "card": {
+      "title": "La Consultante",
+      "imageKey": "conseil"
+    },
+    "workflowIds": [
+      "wf-proposition",
+      "wf-veille",
+      "wf-delivery"
+    ],
+    "tools": [
+      "PowerPoint",
+      "Excel"
+    ]
+  },
+  {
+    "id": "role-commercial",
+    "companyId": "co-halden-rocher",
+    "fieldId": "commercial",
+    "title": "Commercial",
+    "family": "terrain",
+    "card": {
+      "title": "Le Commercial",
+      "imageKey": "commercial"
+    },
+    "workflowIds": [
+      "wf-proposition"
+    ],
+    "tools": [
+      "LinkedIn Sales Navigator"
+    ]
+  },
+  {
+    "id": "role-ops",
+    "companyId": "co-halden-rocher",
+    "fieldId": "operations",
+    "title": "Cheffe de projet",
+    "family": "terrain",
+    "card": {
+      "title": "La Cheffe de projet",
+      "imageKey": "ops"
+    },
+    "workflowIds": [
+      "wf-delivery"
+    ],
+    "tools": [
+      "Jira",
+      "Excel"
+    ]
+  }
+]

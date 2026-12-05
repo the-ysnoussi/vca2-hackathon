@@ -1,0 +1,386 @@
+[
+  {
+    "userId": "user-ines",
+    "stepId": "step-mkt-brief-ia",
+    "status": "done",
+    "score": 0.64,
+    "startedAt": "2026-10-29T16:59:38.948Z",
+    "completedAt": "2026-11-01T16:59:38.948Z"
+  },
+  {
+    "userId": "user-ines",
+    "stepId": "step-mkt-voix",
+    "status": "done",
+    "score": 0.72,
+    "startedAt": "2026-11-04T16:59:38.948Z",
+    "completedAt": "2026-11-07T16:59:38.948Z"
+  },
+  {
+    "userId": "user-ines",
+    "stepId": "step-mkt-verifier",
+    "status": "done",
+    "score": 0.8,
+    "startedAt": "2026-11-10T16:59:38.948Z",
+    "completedAt": "2026-11-13T16:59:38.948Z"
+  },
+  {
+    "userId": "user-ines",
+    "stepId": "step-mkt-variantes",
+    "status": "done",
+    "score": 0.68,
+    "startedAt": "2026-11-16T16:59:38.948Z",
+    "completedAt": "2026-11-19T16:59:38.948Z"
+  },
+  {
+    "userId": "user-ines",
+    "stepId": "step-mkt-veille",
+    "status": "done",
+    "score": 0.76,
+    "startedAt": "2026-11-22T16:59:38.948Z",
+    "completedAt": "2026-11-25T16:59:38.948Z"
+  },
+  {
+    "userId": "user-ines",
+    "stepId": "step-mkt-donnees",
+    "status": "done",
+    "score": 0.64,
+    "startedAt": "2026-11-28T16:59:38.948Z",
+    "completedAt": "2026-12-01T16:59:38.948Z"
+  },
+  {
+    "userId": "user-ines",
+    "stepId": "step-mkt-calendrier",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-02T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-brief-ia",
+    "status": "done",
+    "score": 0.8,
+    "startedAt": "2026-10-11T16:59:38.948Z",
+    "completedAt": "2026-10-14T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-voix",
+    "status": "done",
+    "score": 0.88,
+    "startedAt": "2026-10-16T16:59:38.948Z",
+    "completedAt": "2026-10-19T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-verifier",
+    "status": "done",
+    "score": 0.96,
+    "startedAt": "2026-10-21T16:59:38.948Z",
+    "completedAt": "2026-10-24T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-variantes",
+    "status": "done",
+    "score": 0.84,
+    "startedAt": "2026-10-26T16:59:38.948Z",
+    "completedAt": "2026-10-29T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-veille",
+    "status": "done",
+    "score": 0.92,
+    "startedAt": "2026-10-31T16:59:38.948Z",
+    "completedAt": "2026-11-03T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-donnees",
+    "status": "done",
+    "score": 0.8,
+    "startedAt": "2026-11-05T16:59:38.948Z",
+    "completedAt": "2026-11-08T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-visuels",
+    "status": "done",
+    "score": 0.88,
+    "startedAt": "2026-11-10T16:59:38.948Z",
+    "completedAt": "2026-11-13T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-persona",
+    "status": "done",
+    "score": 0.96,
+    "startedAt": "2026-11-15T16:59:38.948Z",
+    "completedAt": "2026-11-18T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-calendrier",
+    "status": "done",
+    "score": 0.84,
+    "startedAt": "2026-11-20T16:59:38.948Z",
+    "completedAt": "2026-11-23T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-prompts",
+    "status": "done",
+    "score": 0.92,
+    "startedAt": "2026-11-25T16:59:38.948Z",
+    "completedAt": "2026-11-28T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-pipeline",
+    "status": "done",
+    "score": 0.8,
+    "startedAt": "2026-11-30T16:59:38.948Z",
+    "completedAt": "2026-12-03T16:59:38.948Z"
+  },
+  {
+    "userId": "user-camille",
+    "stepId": "step-mkt-mesure",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-04T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-thomas",
+    "stepId": "step-mkt-brief-ia",
+    "status": "done",
+    "score": 0.47,
+    "startedAt": "2026-10-30T16:59:38.948Z",
+    "completedAt": "2026-11-02T16:59:38.948Z"
+  },
+  {
+    "userId": "user-thomas",
+    "stepId": "step-mkt-verifier",
+    "status": "done",
+    "score": 0.55,
+    "startedAt": "2026-11-13T16:59:38.948Z",
+    "completedAt": "2026-11-16T16:59:38.948Z"
+  },
+  {
+    "userId": "user-thomas",
+    "stepId": "step-mkt-voix",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-02T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-sarah",
+    "stepId": "step-cons-recherche",
+    "status": "done",
+    "score": 0.78,
+    "startedAt": "2026-10-27T16:59:38.948Z",
+    "completedAt": "2026-10-30T16:59:38.948Z"
+  },
+  {
+    "userId": "user-sarah",
+    "stepId": "step-cons-synthese",
+    "status": "done",
+    "score": 0.86,
+    "startedAt": "2026-11-03T16:59:38.948Z",
+    "completedAt": "2026-11-06T16:59:38.948Z"
+  },
+  {
+    "userId": "user-sarah",
+    "stepId": "step-cons-hypotheses",
+    "status": "done",
+    "score": 0.94,
+    "startedAt": "2026-11-10T16:59:38.948Z",
+    "completedAt": "2026-11-13T16:59:38.948Z"
+  },
+  {
+    "userId": "user-sarah",
+    "stepId": "step-cons-donnees",
+    "status": "done",
+    "score": 0.82,
+    "startedAt": "2026-11-17T16:59:38.948Z",
+    "completedAt": "2026-11-20T16:59:38.948Z"
+  },
+  {
+    "userId": "user-sarah",
+    "stepId": "step-cons-storyline",
+    "status": "done",
+    "score": 0.9,
+    "startedAt": "2026-11-24T16:59:38.948Z",
+    "completedAt": "2026-11-27T16:59:38.948Z"
+  },
+  {
+    "userId": "user-sarah",
+    "stepId": "step-cons-contradicteur",
+    "status": "done",
+    "score": 0.78,
+    "startedAt": "2026-12-01T16:59:38.948Z",
+    "completedAt": "2026-12-04T16:59:38.948Z"
+  },
+  {
+    "userId": "user-sarah",
+    "stepId": "step-cons-livrable",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-04T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-julien",
+    "stepId": "step-cons-recherche",
+    "status": "done",
+    "score": 0.6,
+    "startedAt": "2026-11-08T16:59:38.948Z",
+    "completedAt": "2026-11-11T16:59:38.948Z"
+  },
+  {
+    "userId": "user-julien",
+    "stepId": "step-cons-synthese",
+    "status": "done",
+    "score": 0.68,
+    "startedAt": "2026-11-17T16:59:38.948Z",
+    "completedAt": "2026-11-20T16:59:38.948Z"
+  },
+  {
+    "userId": "user-julien",
+    "stepId": "step-cons-hypotheses",
+    "status": "done",
+    "score": 0.76,
+    "startedAt": "2026-11-26T16:59:38.948Z",
+    "completedAt": "2026-11-29T16:59:38.948Z"
+  },
+  {
+    "userId": "user-julien",
+    "stepId": "step-cons-donnees",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-02T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-nadia",
+    "stepId": "step-com-ciblage",
+    "status": "done",
+    "score": 0.42,
+    "startedAt": "2026-11-08T16:59:38.948Z",
+    "completedAt": "2026-11-11T16:59:38.948Z"
+  },
+  {
+    "userId": "user-nadia",
+    "stepId": "step-com-compte-rendu",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-02T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-antoine",
+    "stepId": "step-com-ciblage",
+    "status": "done",
+    "score": 0.66,
+    "startedAt": "2026-11-05T16:59:38.948Z",
+    "completedAt": "2026-11-08T16:59:38.948Z"
+  },
+  {
+    "userId": "user-antoine",
+    "stepId": "step-com-compte-rendu",
+    "status": "done",
+    "score": 0.74,
+    "startedAt": "2026-11-13T16:59:38.948Z",
+    "completedAt": "2026-11-16T16:59:38.948Z"
+  },
+  {
+    "userId": "user-antoine",
+    "stepId": "step-com-objections",
+    "status": "done",
+    "score": 0.82,
+    "startedAt": "2026-11-21T16:59:38.948Z",
+    "completedAt": "2026-11-24T16:59:38.948Z"
+  },
+  {
+    "userId": "user-antoine",
+    "stepId": "step-com-prospection",
+    "status": "done",
+    "score": 0.7,
+    "startedAt": "2026-11-29T16:59:38.948Z",
+    "completedAt": "2026-12-02T16:59:38.948Z"
+  },
+  {
+    "userId": "user-antoine",
+    "stepId": "step-com-proposition",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-03T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-elodie",
+    "stepId": "step-ops-planning",
+    "status": "done",
+    "score": 0.62,
+    "startedAt": "2026-11-11T16:59:38.948Z",
+    "completedAt": "2026-11-14T16:59:38.948Z"
+  },
+  {
+    "userId": "user-elodie",
+    "stepId": "step-ops-comptes-rendus",
+    "status": "done",
+    "score": 0.7,
+    "startedAt": "2026-11-19T16:59:38.948Z",
+    "completedAt": "2026-11-22T16:59:38.948Z"
+  },
+  {
+    "userId": "user-elodie",
+    "stepId": "step-ops-risques",
+    "status": "done",
+    "score": 0.78,
+    "startedAt": "2026-11-27T16:59:38.948Z",
+    "completedAt": "2026-11-30T16:59:38.948Z"
+  },
+  {
+    "userId": "user-elodie",
+    "stepId": "step-ops-automatisation",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-02T16:59:38.948Z",
+    "completedAt": null
+  },
+  {
+    "userId": "user-maxime",
+    "stepId": "step-dev-assistant",
+    "status": "done",
+    "score": 0.68,
+    "startedAt": "2026-11-07T16:59:38.948Z",
+    "completedAt": "2026-11-10T16:59:38.948Z"
+  },
+  {
+    "userId": "user-maxime",
+    "stepId": "step-dev-revue",
+    "status": "done",
+    "score": 0.76,
+    "startedAt": "2026-11-16T16:59:38.948Z",
+    "completedAt": "2026-11-19T16:59:38.948Z"
+  },
+  {
+    "userId": "user-maxime",
+    "stepId": "step-dev-contexte",
+    "status": "done",
+    "score": 0.84,
+    "startedAt": "2026-11-25T16:59:38.948Z",
+    "completedAt": "2026-11-28T16:59:38.948Z"
+  },
+  {
+    "userId": "user-maxime",
+    "stepId": "step-dev-tests",
+    "status": "in_progress",
+    "score": 0.3,
+    "startedAt": "2026-12-02T16:59:38.948Z",
+    "completedAt": null
+  }
+]
