@@ -14,8 +14,16 @@ for all its employees that, for each role, measures where the person stands, bui
 training path, and keeps it up to date as the job changes.
 
 - **Buyer:** the company (HR / L&D). **User:** every employee.
-- **How we get paid:** a setup by our **forward deployed engineer**, who configures the platform with the
-  company's objectives and roles, then a subscription per employee.
+
+### Business model
+1. **A forward deployed engineer (FDE) goes into the company,** learns how it works (roles, processes,
+   tools, goals) and **configures the platform** to match: roles, objectives, the context of the use cases.
+2. **The company powers the platform with its own AI:** its own API keys (Claude, OpenAI, Mistral…) **or
+   local / on-premise models**. Sovereignty: company data never has to leave its infrastructure, and the
+   company controls its AI costs and its choice of provider.
+3. **We get paid for:** the **installation and configuration** (FDE mission), then a recurring **maintenance**
+   fee (content and market updates, new roles, platform updates) and **customer service / support** fees.
+   We resell no AI usage; our margin is the service and the product.
 - **Our line:** « L'IA fait le travail d'exécution. On fait en sorte que tu restes celui qui apporte la valeur. »
 - **Scope:** all skills, not only AI skills. The common thread: the skills that keep a human valuable
   when AI executes: judgment, briefing, verifying, client context, decision.
@@ -63,8 +71,12 @@ The demo path uses **cached AI answers as a fallback** so it never dies on stage
 ## 5. Tech (shared conventions, read before coding)
 - `app/`: Next.js 16 (App Router, TS, Tailwind 4, Framer Motion). **Read `app/AGENTS.md`**: Next 16
   differs from what agents remember; check `app/node_modules/next/dist/docs/` before writing code.
-- **AI:** Claude API through **server route handlers only** (`app/src/app/api/...`). The key lives in Vercel env
-  vars (`ANTHROPIC_API_KEY`), never in the client or the repo. Latest model.
+- **AI is pluggable (it's the business model):** all AI calls go through **one provider layer**
+  (`app/src/lib/ai/`), never straight to an SDK from a page. The provider is chosen by config: Claude (default
+  for the demo, latest model), any OpenAI-compatible API, or a **local model** (e.g. Ollama / vLLM at a company URL).
+  The company's key / endpoint lives in server env vars (`AI_PROVIDER`, `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`),
+  never in the client or the repo. Calls happen in **server route handlers only** (`app/src/app/api/...`).
+  The demo can show a "Fournisseur IA : Claude · Mistral · Modèle local" setting to make sovereignty visible.
 - **Data:** seeded JSON in `app/src/data/` first (company, roles, employees, modules). Move to Railway
   Postgres only if we need live writes across devices (the HR dashboard seeing a real new result does need it,
   so decide by Saturday evening).
@@ -73,23 +85,36 @@ The demo path uses **cached AI answers as a fallback** so it never dies on stage
   headers, no `dangerouslySetInnerHTML` with AI output, `npm audit` clean. We say it on stage.
 - French UI, English code, comments and commits.
 
-### Folder ownership (so three sessions never edit the same file)
-| Path | Owner lane |
-|---|---|
-| `app/src/app/(employee)/...`: role picker, skill check, path, modules | **Lane A** |
-| `app/src/app/rh/...`, `app/src/app/api/...`, `app/src/lib/ai/...`, `app/src/data/...` | **Lane B** |
-| `app/src/app/pitch/...`, `app/src/components/ui/...`, `app/src/styles`, `design/`, `docs/pitch`, `docs/research` | **Lane C** |
-| `app/src/app/layout.tsx`, `globals.css`, `package.json` | Ask in the chat first, one person at a time |
-
 ## 6. Lanes (who drives what)
-Names are a proposal; swap in the chat if someone prefers another lane.
-- **Lane A: Employee experience (Youssef).** Role picker → skill check → path → hands-on module.
-  Owns the core module and the demo flow.
-- **Lane B: Brain and HR (Ali).** Company/roles/employees data, path generation, grading with Claude,
-  the "new this month" module, HR dashboard, API routes, Ship Clean.
-- **Lane C: Design, story and pitch (Siwar).** Competitor teardown (Coursera/Udemy Business,
-  LinkedIn Learning, 360Learning, Degreed…), art direction (3 directions → pick one → style guide),
-  shared UI components, French copy, `/pitch` page, demo video with subtitles, Q&A answers (market, pricing, FDE model).
+- **Lane A: Design of the platform, on Youssef's computer.** Everything the user sees and touches:
+  art direction (3 directions → pick one → `docs/design/style-guide.md`), Higgsfield art, every screen's
+  layout, motion and UX (employee flow, hands-on module screens, HR dashboard), shared UI components,
+  French copy on screen, the demo flow's look. Mobbin and the teardown tools are on this machine.
+- **Lane B: The learning engine, on Ali's computer.** What the platform *teaches*, built from the employee
+  profile: which courses, which **use cases** the user does, the module types (demo, real hands-on case,
+  tutorial), the skill check content and scoring, generating the personal path, grading the hands-on work,
+  the "new this month" module, the seeded company and employees, the AI provider layer, API routes, Ship Clean.
+- **Lane C: Story, market and pitch (Siwar, to confirm with her).** Competitor teardown (Coursera/Udemy
+  Business, LinkedIn Learning, 360Learning, Degreed…), the business plan (FDE, installation, maintenance,
+  support, sovereignty), market numbers, the `/pitch` page content, demo video with subtitles, jury Q&A answers.
+
+### The contract between design and engine
+Ali's engine and Youssef's screens meet in **one file: `app/src/lib/types.ts`** (Lane B owns it). It defines
+`Company`, `Role`, `EmployeeProfile`, `SkillCheck`, `LearningPath`, `Module` (demo | case | tutorial), `UseCase`,
+`Attempt`, `Grade`, `HrProgress`.
+1. **First thing Lane B does:** commit `types.ts` + realistic mock data (`app/src/data/mock/`) for the Marketing demo.
+2. Lane A builds every screen against the mocks right away; it doesn't wait for the engine.
+3. Lane B exposes the engine as functions in `app/src/lib/engine/` and routes in `app/src/app/api/`; swapping mock
+   → real is a one-line change per screen.
+4. Changing `types.ts` = say it in the chat + one line in `docs/LOG.md`, because it breaks the other lane.
+
+### Folder ownership (so sessions never edit the same file)
+| Path | Owner |
+|---|---|
+| `app/src/app/**` pages and layouts (except `api/` and `pitch/`), `app/src/components/**`, `app/src/app/globals.css`, `app/public/`, `design/`, `docs/design/` | **Lane A (Youssef)** |
+| `app/src/lib/types.ts`, `app/src/lib/engine/`, `app/src/lib/ai/`, `app/src/app/api/`, `app/src/data/` | **Lane B (Ali)** |
+| `app/src/app/pitch/` (content), `docs/pitch/`, `docs/research/`, `docs/business/` | **Lane C (Siwar)** |
+| `app/package.json`, `app/next.config.ts`, `app/src/app/layout.tsx` | Ask in the chat first, one person at a time |
 
 Design is a **gate for everyone**: no screen ships before it matches the style guide (CLAUDE.md design rules).
 
@@ -100,7 +125,7 @@ Design is a **gate for everyone**: no screen ships before it matches the style g
 | Sat 13:30 | Mentors round #1: test the pitch line + the core module idea |
 | Sat 15:00 | Pitch training (Kate): at least one of us attends, notes in `docs/pitch/` |
 | Sat 16:00 | Art direction chosen; skill check format decided |
-| Sat 17:00 | Diag n'Grow × CybeDefend "Ship clean" workshop: Lane B attends |
+| Sat 17:00 | Diag n'Grow × CybeDefend "Ship clean" workshop: Ali (Lane B) attends |
 | **Sat 18:00** | **Checkpoint: the whole demo path works end to end on Vercel (ugly is OK)** |
 | Sat night | Design pass on every screen; HR dashboard real; `/pitch` v1 |
 | Sun 10:00 | Feature freeze on scope; copy final; demo rehearsed |
@@ -115,3 +140,4 @@ Design is a **gate for everyone**: no screen ships before it matches the style g
 - [ ] Core module: validate « L'IA exécute, toi tu décides » or pick another
 - [ ] Art direction
 - [ ] Seeded JSON only, or Railway Postgres for the live HR update
+- [ ] Siwar confirms Lane C
