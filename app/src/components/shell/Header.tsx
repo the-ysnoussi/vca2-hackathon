@@ -7,9 +7,9 @@ import { logout, resetProgress, useSession } from '@/components/flow/session';
 import styles from './shell.module.css';
 
 const STEPS = [
-  { key: '/cartes', label: 'Ta carte' },
+  { key: '/cartes', label: 'Ton métier' },
   { key: '/bilan', label: 'Ton bilan' },
-  { key: '/parcours', label: 'Ton parcours' },
+  { key: '/parcours', label: 'Ton espace' },
 ];
 
 export function Header() {
@@ -28,10 +28,12 @@ export function Header() {
 
   if (path.startsWith('/bilan')) return null; // the bilan is full screen, like Duolingo
 
-  const stepPath = path.startsWith('/resultat') ? '/bilan' : path;
+  const stepPath = path.startsWith('/resultat') ? '/bilan' : path.startsWith('/metier') ? '/cartes' : path;
   const current = STEPS.findIndex((s) => stepPath.startsWith(s.key));
   const onPath = path.startsWith('/parcours');
-  const person = session?.person;
+  // The front door belongs to nobody: the name appears only once a code is entered.
+  const atDoor = path === '/' || path.startsWith('/connexion');
+  const person = atDoor ? undefined : session?.person;
 
   return (
     <>

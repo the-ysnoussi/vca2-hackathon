@@ -5,7 +5,8 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { PEOPLE, roleById, type Person, type Role } from './content';
 
-type Progress = { roleId?: string; bilanDone?: boolean };
+/** scores: per role skill, 0..100, measured by the evaluation */
+type Progress = { roleId?: string; bilanDone?: boolean; scores?: number[] };
 type Store = { current: string | null; progress: Record<string, Progress> };
 
 const KEY = 'hr-demo-v1';
@@ -79,7 +80,7 @@ export function useHydrated() {
   return useSyncExternalStore(noop, () => true, () => false);
 }
 
-export type Session = { person: Person; role: Role | null; bilanDone: boolean } | null;
+export type Session = { person: Person; role: Role | null; bilanDone: boolean; scores: number[] | null } | null;
 
 export function useSession(): Session {
   const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(KEY), () => null);
@@ -94,6 +95,6 @@ export function useSession(): Session {
     const person = s.current ? PEOPLE[s.current] : undefined;
     if (!person) return null;
     const p = s.progress[person.code] ?? {};
-    return { person, role: roleById(p.roleId), bilanDone: !!p.bilanDone };
+    return { person, role: roleById(p.roleId), bilanDone: !!p.bilanDone, scores: p.scores ?? null };
   }, [raw]);
 }

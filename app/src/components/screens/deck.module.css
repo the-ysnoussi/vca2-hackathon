@@ -44,9 +44,18 @@
   opacity: 1;
   transform: translateY(var(--y)) rotate(var(--r));
 }
-.in:hover,
+/* hover lifts the card inside its slot: the hit area stays still, so the hand never jitters */
+.lift {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s var(--ease);
+}
+.in:hover .lift,
+.in:focus-visible .lift {
+  transform: translateY(-16px) rotate(calc(var(--r) * -1));
+}
 .in:focus-visible {
-  transform: translateY(calc(var(--y) - 14px)) rotate(0deg);
   outline: none;
 }
 .wrap[data-chosen="true"] .slot {

@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { RoleCard, roleVars } from '@/components/card/RoleCard';
-import { LEVELS, ROLES, fr, type Gender, type Role } from '@/components/flow/content';
+import { ROLES, type Gender, type Role } from '@/components/flow/content';
 import { saveProgress } from '@/components/flow/session';
 import { useEmployee } from './useEmployee';
 import styles from './deck.module.css';
@@ -11,20 +11,23 @@ import styles from './deck.module.css';
 /** A hand of cards: a slight fan. [rotation°, drop px] */
 const FAN: [number, number][] = [[-7, 26], [-3.5, 8], [0, 0], [3.5, 8], [7, 26]];
 
-/** fly: travels from its slot to the centre · open: flipped · close: flips back and returns. */
-type Pick = { role: Role; from: string; phase: 'fly' | 'open' | 'close' };
+/** The picked card travels from its slot to the centre, then the role page opens. */
+type Pick = { role: Role; from: string; phase: 'fly' };
 
 export function Deck() {
   const router = useRouter();
   const session = useEmployee();
   const [dealt, setDealt] = useState(false);
+  const [settled, setSettled] = useState(false);
   const [pick, setPick] = useState<Pick | null>(null);
   const slots = useRef<Map<string, HTMLButtonElement>>(new Map());
   const bigRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const t = setTimeout(() => setDealt(true), 250);
-    return () => clearTimeout(t);
+    // once dealt, hovering must answer at once: drop the staggered delay
+    const s = setTimeout(() => setSettled(true), 250 + ROLES.length * 120 + 750);
+    return () => { clearTimeout(t); clearTimeout(s); };
   }, []);
 
   // Cards return to the deck when the page is hidden (Activity keeps pages alive across navigations).
@@ -40,15 +43,10 @@ export function Deck() {
       big.style.transition = '';
       big.style.transform = 'none';
     }));
-    const t = setTimeout(() => setPick((p) => (p ? { ...p, phase: 'open' } : p)), 620);
+    // once the card has landed, open the role page
+    const t = setTimeout(() => { saveProgress({ roleId: pick.role.id, bilanDone: false }); router.push('/metier'); }, 700);
     return () => { cancelAnimationFrame(raf); clearTimeout(t); };
-  }, [pick]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && putBack();
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  });
+  }, [pick, router]);
 
   if (!session) return null;
   const gender = session.person.gender as Gender;
@@ -66,25 +64,11 @@ export function Deck() {
     setPick({ role, from, phase: 'fly' });
   }
 
-  function putBack() {
-    if (pick?.phase !== 'open') return;
-    setPick({ ...pick, phase: 'close' });
-    setTimeout(() => {
-      if (bigRef.current) bigRef.current.style.transform = pick.from;
-      setTimeout(() => setPick(null), 600);
-    }, 700);
-  }
-
-  function start(role: Role) {
-    saveProgress({ roleId: role.id, bilanDone: false });
-    router.push('/bilan');
-  }
-
   return (
-    <section className={`enter ${styles.wrap}`} data-chosen={!!pick && pick.phase !== 'close'}>
+    <section className={`enter ${styles.wrap}`} data-chosen={!!pick}>
       <div className={styles.hero}>
-        <h1 className="h-fell">Choisis ta carte</h1>
-        <p className="lede">Ton métier évolue. Ta carte aussi.</p>
+        <h1 className="h-fell">Quel est ton métier ?</h1>
+        <p className="lede">Choisis le rôle qui correspond à ton poste chez Halden &amp; Rocher.</p>
       </div>
       <div className={styles.deck} role="list">
         {ROLES.map((role, i) => (
@@ -93,12 +77,14 @@ export function Deck() {
             role="listitem"
             ref={(el) => { if (el) slots.current.set(role.id, el); }}
             className={`${styles.slot} ${dealt ? styles.in : ''}`}
-            style={{ ...roleVars(role), '--r': `${FAN[i][0]}deg`, '--y': `${FAN[i][1]}px`, transitionDelay: dealt && !pick ? `${i * 120}ms` : '0ms',
+            style={{ ...roleVars(role), '--r': `${FAN[i][0]}deg`, '--y': `${FAN[i][1]}px`, transitionDelay: dealt && !settled && !pick ? `${i * 120}ms` : '0ms',
               visibility: pick?.role.id === role.id ? 'hidden' : undefined } as CSSProperties}
             onClick={() => choose(role, i)}
-            aria-label={`${role.name[gender]} : voir la carte`}
+            aria-label={`${role.name[gender]} : voir ce métier`}
           >
-            <RoleCard role={role} gender={gender} />
+            <span className={styles.lift}>
+              <RoleCard role={role} gender={gender} />
+            </span>
           </button>
         ))}
       </div>
@@ -106,35 +92,10 @@ export function Deck() {
       {pick && (
         <div className={styles.focus} style={roleVars(pick.role)}>
           <div ref={bigRef} className={styles.big}>
-            <RoleCard
-              role={pick.role}
-              gender={gender}
-              flipped={pick.phase === 'open'}
-              className={styles.bigCard}
-              back={<Back role={pick.role} gender={gender} onStart={() => start(pick.role)} onBack={putBack} />}
-            />
+            <RoleCard role={pick.role} gender={gender} className={styles.bigCard} />
           </div>
         </div>
       )}
     </section>
-  );
-}
-
-function Back({ role, gender, onStart, onBack }: { role: Role; gender: Gender; onStart: () => void; onBack: () => void }) {
-  return (
-    <div className={styles.back}>
-      <div className={styles.t}>{role.name[gender]}</div>
-      <div className={`lvl ${styles.lvl}`}>Niveau I · {LEVELS[gender][0]}</div>
-      <h3 className="sec">Ce que Halden &amp; Rocher attend de toi</h3>
-      <ul>
-        {role.goals.map((g) => <li key={g}>{fr(g)}</li>)}
-      </ul>
-      <h3 className="sec">Tes compétences à débloquer</h3>
-      <div className={styles.skills}>
-        {role.skills.map((s) => <div key={s} className={styles.skill}><b />{s}</div>)}
-      </div>
-      <button className={`cta ${styles.go}`} onClick={onStart}>Faire mon bilan <small>· 1 min</small> →</button>
-      <button className="alt" onClick={onBack}>Changer de carte</button>
-    </div>
   );
 }
