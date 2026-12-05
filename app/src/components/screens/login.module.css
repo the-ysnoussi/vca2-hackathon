@@ -1,0 +1,114 @@
+.wrap {
+  padding-bottom: 60px;
+}
+.hero {
+  text-align: center;
+  padding: 58px 20px 0;
+}
+/* the login is a sealed card */
+.gate {
+  width: 380px;
+  margin: 34px auto 0;
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 40px 40px 32px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 1px 0 rgb(45 52 66 / 0.08), 0 30px 60px -30px rgb(45 52 66 / 0.5);
+}
+.gate::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.gate h2 {
+  font: 400 22px var(--font-fell-sc);
+  margin: 0 0 22px;
+}
+.seal {
+  margin: 0 auto 14px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font: 24px var(--font-fell-sc);
+}
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--ink);
+  transform: rotate(45deg);
+}
+.code {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  background: none;
+  text-align: center;
+  font: 700 30px var(--font-red-hat);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 6px 0 10px;
+  outline: none;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.code::placeholder {
+  color: #cfcac0;
+}
+.code:focus {
+  border-color: var(--c);
+}
+.help {
+  font-size: 13.5px;
+  color: var(--soft);
+  margin: 12px 0 24px;
+  min-height: 40px;
+}
+.err {
+  color: var(--alert);
+}
+.go {
+  width: 100%;
+}
+.shake {
+  animation: shake 0.45s;
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+.demo {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+.demo button {
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--soft);
+  margin: 0 6px;
+  cursor: pointer;
+  font: 700 13.5px var(--font-red-hat);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .gate {
+    width: calc(100% - 40px);
+    padding: 34px 28px 28px;
+  }
+}

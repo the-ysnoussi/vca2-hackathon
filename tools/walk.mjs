@@ -1,6 +1,6 @@
 // Walk a clickable mockup step by step and screenshot each state.
 //   node tools/walk.mjs <url-or-path> <out-dir> "<steps>"
-// Steps, separated by ";": click:<css> | type:<css>=<text> | key:<Key> | wait:<ms> | shot:<name>
+// Steps, separated by ";": goto:<path> | url | click:<css> | type:<css>=<text> | key:<Key> | wait:<ms> | shot:<name>
 // Env: VIEWS ("1440x900,393x852"), FULL=1 for full-page shots.
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -29,6 +29,8 @@ for (const [width, height] of views) {
   for (const step of steps.split(';').map((s) => s.trim()).filter(Boolean)) {
     const [op, ...rest] = step.split(':'); const arg = rest.join(':');
     if (op === 'click') await page.click(arg);
+    else if (op === 'goto') await page.goto(new URL(arg, page.url()).href, { waitUntil: 'networkidle' });
+    else if (op === 'url') console.log('url', page.url());
     else if (op === 'type') { const [sel, text] = arg.split('='); await page.fill(sel, text); }
     else if (op === 'key') await page.keyboard.press(arg);
     else if (op === 'wait') await page.waitForTimeout(Number(arg));
