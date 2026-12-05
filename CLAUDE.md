@@ -86,6 +86,18 @@ Each step ends with a **gate**: Claude shows the result, the owner says go.
 
 Python is `C:/Users/ysnou/AppData/Local/Programs/Python/Python311/python.exe` (has cv2).
 
+**On Ali's or Siwar's machine:** the Higgsfield key, the reverse-skill repo, the Python path above and
+the Mobbin connector exist **only on Youssef's computer**. Don't look for them, and don't ask the user for keys.
+If your lane needs an image, a teardown or Mobbin screens, write the exact request (prompt, references,
+what to look for) in `docs/LOG.md` under `REQUEST → Youssef` and carry on with the rest. Everything
+else (Node, the app, `tools/shoot.mjs` after `cd tools && npm i && npx playwright install chromium`) works everywhere.
+
+## First thing every session does
+1. `git pull --rebase`
+2. Read `docs/PLAN.md` (product, demo, **your lane and the folders you own**) and the end of `docs/LOG.md`.
+3. Ask the user which lane they're driving if it's not obvious, and work only in that lane's folders.
+4. Before pushing: `git pull --rebase`, then push small commits. Log decisions in `docs/LOG.md`.
+
 **Higgsfield spending:** quality=low (the default) for all exploration. medium/high only
 for a final the owner approved. Say the count and the rough cost before any batch of more than 10. Save the prompt
 with every render (the tool does it).
