@@ -16,3 +16,8 @@ REQUEST → Ali: in types.ts, give Role a `card` ({ title, numeral/level, imageK
 Sat · Art direction FINAL: faceted 16personalities-style characters doing their real job × clean antique tarot frame, one colour per role family (style guide rewritten) · replaces the woodcut direction
 Sat · Card names are the real jobs (La Marketeuse, Le Développeur, La Consultante…), families: Créatifs yellow, Tech violet, Conseil green, Terrain blue
 REQUEST → Ali (updated): Role needs `family` ('creatifs'|'tech'|'conseil'|'terrain'), `card` ({ title, imageKey }); EmployeeProfile needs `level` (1–5) and per-skill mastery (0–1)
+Sat · PLAN v2 (Ali + Youssef): product = 3 windows per role: Le fil (daily field feed), Ma carte (roadmap tree, steps unlock as the field moves), Le tuteur (AI tutor with company + role + survey context) · old core module dropped
+Sat · Access levels: admin (everything) · supplier/fournisseur (FDE: company setup, publishes feed items, roadmap steps, lessons per field) · hr (own company's progress) · employee
+Sat · Data: Postgres on Railway + Drizzle, mock-mode fallback from app/src/data/mock when DATABASE_URL is missing · several roles write live data
+Sat · Ownership: Lane B (Ali) now owns page structure (routes, data loading, guards); Lane A owns components + look; pages stay thin and render app/src/components/<area>/
+Sat · Youssef's type requests (Role.family, Role.card, level 1–5, per-skill mastery) go into types.ts v1
