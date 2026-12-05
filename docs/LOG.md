@@ -21,3 +21,4 @@ Sat · Access levels: admin (everything) · supplier/fournisseur (FDE: company s
 Sat · Data: Postgres on Railway + Drizzle, mock-mode fallback from app/src/data/mock when DATABASE_URL is missing · several roles write live data
 Sat · Ownership: Lane B (Ali) now owns page structure (routes, data loading, guards); Lane A owns components + look; pages stay thin and render app/src/components/<area>/
 Sat · Youssef's type requests (Role.family, Role.card, level 1–5, per-skill mastery) go into types.ts v1
+Sat · Contract v1 on engine: lib/types.ts (4 access levels, Field, CompanyRole.family/card, EmployeeOverview.level/skills), db schema, DataStore, engine/auth/AI signatures
