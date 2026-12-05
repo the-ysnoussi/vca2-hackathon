@@ -17,3 +17,4 @@ Sat · Art direction FINAL: faceted 16personalities-style characters doing their
 Sat · Card names are the real jobs (La Marketeuse, Le Développeur, La Consultante…), families: Créatifs yellow, Tech violet, Conseil green, Terrain blue
 REQUEST → Ali (updated): Role needs `family` ('creatifs'|'tech'|'conseil'|'terrain'), `card` ({ title, imageKey }); EmployeeProfile needs `level` (1–5) and per-skill mastery (0–1)
 Sat · Added 250-employee Halden & Rocher dataset (company, employees, roles, tasks, workflows, sources) to docs/research/data250/ · Siwar
+Sat · Competitor benchmark added (Skillberg, Udemy Business, 360Learning, Blify, Docebo, Didask): docs/research/2026-12-05-competitor-benchmark.md · Siwar · nobody but us grades real work with AI against company objectives; Udemy's Project Helix (H1 2027) and Blify are the ones to watch
