@@ -115,7 +115,7 @@ with every render (the tool does it).
 - **Stay current:** at the start of each session and before opening a PR, `git fetch && git merge origin/main`.
 - **Merge into `main` with a pull request** (`gh pr create --base main --fill`) every 2–3 hours and before each
   checkpoint (Sat 18:00, Sun 10:00, Sun 14:30). Merge only when the `build` check is green
-  (lint + type check + build). Then the other lanes run `git merge origin/main`.
+  (lint + build, which type-checks). Then the other lanes run `git merge origin/main`.
 - **Never push directly to `main`, never force-push, never rewrite another lane's history.**
 - **Shared files:** whoever adds a package commits `package.json` + `package-lock.json` alone and merges them to `main`
   right away. On a lock-file conflict: take `main`'s version, run `npm install`, commit.
