@@ -4,7 +4,9 @@
  * Hackathon: `npm run db:push` applies it, no migration history.
  */
 import {
+  boolean,
   index,
+  uniqueIndex,
   integer,
   jsonb,
   pgEnum,
@@ -14,7 +16,7 @@ import {
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
-import type { SurveyAnswers, Workflow } from "../types";
+import type { GradeResult, LessonRubricJson, LessonSectionsJson, LessonSourcesJson, SurveyAnswers, Workflow } from "../types";
 
 export const accessLevel = pgEnum("access_level", ["admin", "supplier", "hr", "employee"]);
 export const family = pgEnum("family", ["creatifs", "tech", "conseil", "terrain"]);
@@ -22,6 +24,7 @@ export const feedKind = pgEnum("feed_kind", ["skill", "repo", "prompt", "tool", 
 export const lessonKind = pgEnum("lesson_kind", ["demo", "case", "tutorial"]);
 export const progressStatus = pgEnum("progress_status", ["in_progress", "done"]);
 export const messageRole = pgEnum("message_role", ["user", "assistant"]);
+export const proposalStatus = pgEnum("proposal_status", ["pending", "approved", "rejected"]);
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 
@@ -146,6 +149,7 @@ export const feedItems = pgTable(
     publishedAt: ts("published_at").notNull().defaultNow(),
     stepId: text("step_id").references(() => roadmapSteps.id, { onDelete: "set null" }),
     publishedBy: text("published_by").references(() => users.id, { onDelete: "set null" }),
+    sourceId: text("source_id"),
   },
   (t) => [index("feed_items_field_published_idx").on(t.fieldId, t.publishedAt)],
 );
@@ -179,4 +183,95 @@ export const tutorMessages = pgTable(
     createdAt: ts("created_at").notNull().defaultNow(),
   },
   (t) => [index("tutor_messages_user_idx").on(t.userId, t.createdAt)],
+);
+
+export const feedInteractions = pgTable(
+  "feed_interactions",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    feedItemId: text("feed_item_id")
+      .notNull()
+      .references(() => feedItems.id, { onDelete: "cascade" }),
+    starred: boolean("starred").notNull().default(false),
+    saved: boolean("saved").notNull().default(false),
+    updatedAt: ts("updated_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.feedItemId] }), index("feed_interactions_item_idx").on(t.feedItemId)],
+);
+
+export const sourceFollows = pgTable(
+  "source_follows",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    sourceId: text("source_id").notNull(),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.sourceId] })],
+);
+
+/** One personal lesson per (user, step); regenerating replaces it. */
+export const generatedLessons = pgTable(
+  "generated_lessons",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    stepId: text("step_id")
+      .notNull()
+      .references(() => roadmapSteps.id, { onDelete: "cascade" }),
+    objective: text("objective").notNull(),
+    companyObjective: text("company_objective").notNull(),
+    whyForYou: text("why_for_you").notNull(),
+    sections: jsonb("sections").$type<LessonSectionsJson>().notNull(),
+    rubric: jsonb("rubric").$type<LessonRubricJson>().notNull(),
+    sources: jsonb("sources").$type<LessonSourcesJson>().notNull(),
+    minutes: integer("minutes").notNull(),
+    model: text("model").notNull(),
+    generatedAt: ts("generated_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("generated_lessons_user_step_idx").on(t.userId, t.stepId)],
+);
+
+export const lessonAttempts = pgTable(
+  "lesson_attempts",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    stepId: text("step_id")
+      .notNull()
+      .references(() => roadmapSteps.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id").notNull(),
+    answer: text("answer").notNull(),
+    grade: jsonb("grade").$type<GradeResult | null>(),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("lesson_attempts_user_step_idx").on(t.userId, t.stepId)],
+);
+
+export const curriculumProposals = pgTable(
+  "curriculum_proposals",
+  {
+    id: text("id").primaryKey(),
+    fieldId: text("field_id")
+      .notNull()
+      .references(() => fields.id),
+    title: text("title").notNull(),
+    description: text("description").notNull(),
+    parentIds: jsonb("parent_ids").$type<string[]>().notNull().default([]),
+    feedItemIds: jsonb("feed_item_ids").$type<string[]>().notNull().default([]),
+    whyNow: text("why_now").notNull(),
+    status: proposalStatus("status").notNull().default("pending"),
+    createdAt: ts("created_at").notNull().defaultNow(),
+    decidedBy: text("decided_by").references(() => users.id, { onDelete: "set null" }),
+    decidedAt: ts("decided_at"),
+    createdStepId: text("created_step_id").references(() => roadmapSteps.id, { onDelete: "set null" }),
+  },
+  (t) => [index("curriculum_proposals_field_idx").on(t.fieldId, t.status)],
 );

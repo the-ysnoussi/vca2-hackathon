@@ -156,7 +156,7 @@
     "id": "lesson-mkt-prompts-2",
     "stepId": "step-mkt-prompts",
     "kind": "case",
-    "title": "Le prompt qui marchait chez Camille et pas chez les autres",
+    "title": "Le prompt qui marchait chez une collègue et pas chez les autres",
     "content": "Un même prompt donne des résultats très différents selon qui le colle. Tu cherches pourquoi : contexte oublié, variable mal remplie, version ancienne. Tu en tires une règle de rédaction simple pour que les prompts de l'équipe soient robustes.",
     "minutes": 7,
     "position": 1

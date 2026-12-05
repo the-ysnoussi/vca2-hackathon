@@ -2,10 +2,10 @@
   {
     "id": "co-halden-rocher",
     "name": "Halden & Rocher Conseil",
-    "sector": "Conseil en stratégie et transformation",
+    "sector": "Conseil en stratégie et management",
     "objectives": [
-      "Gagner plus de clients ETI",
-      "Lancer l'offre Transformation IA",
+      "Gagner plus de clients ETI : 32 nouveaux clients en 2027, contre 22 en 2026",
+      "Lancer l'offre Transformation IA : 5 missions signées au 30 juin 2027",
       "Passer de dix à cinq jours entre un brief client et une première proposition",
       "Tenir le même niveau d'exigence éditoriale sur tout ce que le cabinet publie"
     ],
@@ -20,24 +20,29 @@
     ],
     "workflows": [
       {
-        "id": "wf-campagne",
-        "name": "Campagne marketing",
-        "description": "Une campagne part d'un brief d'une page rédigé dans Notion et relu par la directrice marketing. Chaque contenu passe ensuite par une double relecture, éditoriale puis associé, et rien ne sort sans la validation d'un associé."
+        "id": "wf-content",
+        "name": "Publication d'un contenu (post LinkedIn, article, newsletter)",
+        "description": "Chaque mois, le calendrier éditorial lance six étapes : choix du sujet avec un associé, recherche et données, rédaction, relecture par un associé, programmation et publication, puis mesure à 30 jours. Rien ne sort sans la validation d'un associé consignée dans Notion. Huit jours sont prévus entre le sujet validé et la publication, treize sont constatés."
       },
       {
-        "id": "wf-proposition",
-        "name": "Proposition client",
-        "description": "On cadre d'abord avec l'associé, on bâtit la storyline dans Google Slides, puis un second consultant relit en croisé. La cible est de cinq jours ouvrés entre le brief et l'envoi, et chaque opportunité est suivie dans HubSpot."
+        "id": "wf-events",
+        "name": "Événements et webinaires",
+        "description": "Un événement (webinaire, petit-déjeuner client, matinée ETI) suit huit étapes : cadrage avec l'associé sponsor, plan et budget, contenu et intervenants, invitations, relances avec les business developers, jour J, suivi à J+1 et J+2, bilan chiffré."
       },
       {
-        "id": "wf-veille",
-        "name": "Veille sectorielle",
-        "description": "Chaque lundi, une veille sectorielle est partagée dans le canal Slack #veille. Les consultantes y ajoutent leurs lectures, et la synthèse alimente les ateliers clients de la semaine."
+        "id": "wf-leads",
+        "name": "Passage des leads au Développement commercial",
+        "description": "Un contact généré par le marketing est scoré dans HubSpot, devient MQL à 60 points, puis est transmis à un business developer qui le qualifie en SQL. Le statut et le motif reviennent dans HubSpot, et un point pipeline a lieu chaque lundi à 16 h."
       },
       {
-        "id": "wf-delivery",
-        "name": "Pilotage de mission",
-        "description": "Chaque mission a un point hebdomadaire avec le client, suivi d'un compte rendu d'actions envoyé sous 24 heures depuis Notion. Les risques de toutes les missions sont revus au comité interne du jeudi."
+        "id": "wf-mission",
+        "name": "Mission de conseil, de la signature à la livraison",
+        "description": "Une proposition signée déclenche huit étapes : lancement et staffing, collecte d'information, analyse et construction de solutions, revue interne, rédaction des recommandations, contrôle qualité par le PMO, comité de pilotage, clôture et facturation."
+      },
+      {
+        "id": "wf-sales",
+        "name": "Du premier contact à la proposition signée",
+        "description": "Les business developers prospectent, qualifient le besoin (3 jours), rédigent la proposition (5 jours), la font valider avec le prix (2 jours), puis un associé négocie et signe. Le CRM est mis à jour à chaque étape. L'objectif est de passer de dix à cinq jours entre le brief et la proposition."
       }
     ],
     "aiProviderLabel": "Claude (clé API du cabinet)"

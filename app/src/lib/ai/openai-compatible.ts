@@ -32,7 +32,7 @@ export function createOpenAiCompatibleProvider(config: {
             ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}),
           },
           body: JSON.stringify({
-            model: config.model,
+            model: opts.model ?? config.model,
             stream: true,
             max_tokens: opts.maxTokens ?? DEFAULT_MAX_TOKENS,
             messages: [{ role: "system", content: opts.system }, ...messages],

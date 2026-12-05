@@ -36,8 +36,8 @@ export function StepProgressForm({
     <form action={formAction} className={styles.form}>
       {message}
       <input type="hidden" name="stepId" value={stepId} />
-      <button type="submit" name="status" value={status === "available" ? "in_progress" : "done"} className="cta" disabled={pending}>
-        {pending ? "Un instant…" : status === "available" ? "Commencer le cours →" : "J’ai terminé ce cours"}
+      <button type="submit" name="status" value={status === "available" ? "in_progress" : "done"} className="alt" disabled={pending}>
+        {pending ? "Un instant…" : status === "available" ? "Marquer comme commencé" : "J’ai terminé ce cours"}
       </button>
     </form>
   );

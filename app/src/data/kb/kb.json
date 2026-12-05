@@ -1,0 +1,589 @@
+[
+  {
+    "id": "co-clients-and-personas",
+    "title": "Clients idéaux et interlocuteurs types",
+    "department": "company",
+    "tags": [
+      "clients",
+      "personas",
+      "eti",
+      "secteurs",
+      "objections",
+      "ciblage"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "bd_head",
+      "bd",
+      "partner"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Clients idéaux et interlocuteurs types\n\nAucun nom de client réel n'apparaît dans ce wiki, et aucun n'apparaîtra dans un contenu sans accord écrit (voir `mkt-brand-voice`). Les profils ci-dessous sont des types construits par l'équipe Marketing et le Développement commercial. Ce sont des hypothèses de travail, à confronter aux rendez-vous réels.\n\n## Le client idéal\n**Une ETI de 250 à 4 999 salariés**, avec un comité de direction qui décide vite, un sujet qui dépasse la capacité de ses équipes et un budget de mission de l'ordre de quelques dizaines à quelques centaines de milliers d'euros. La cible prioritaire de 2027 est l'ETI qui n'a jamais travaillé avec un grand cabinet : elle cherche un interlocuteur senior, pas une armée de juniors.\n\n### Secteurs prioritaires\n| Secteur | Pourquoi | Sujets fréquents |\n|---|---|---|\n| Industrie (mécanique, agroalimentaire, chimie) | Beaucoup d'ETI, pression sur les coûts et les délais | Excellence opérationnelle, achats, premiers usages IA en production et en maintenance |\n| Distribution et services à la personne | Marges serrées, multisite | Pilotage de la performance, organisation des magasins ou agences |\n| Services financiers (assurance, mutuelles, gestion d'actifs) | Exigences de contrôle fortes | Risques, conformité, gouvernance de l'IA |\n| Services aux entreprises et santé | Croissance par acquisitions | Intégration, structuration des fonctions support |\n\nLe cabinet travaille aussi avec de grandes entreprises, mais le marketing ne leur consacre pas de contenu spécifique en 2027 : elles arrivent par les relations des associés.\n\n## Les quatre interlocuteurs\n\n### Le dirigeant d'ETI (DG ou PDG)\n- **Problème** : décider vite sans se tromper, avec une équipe de direction réduite. Il a l'impression que « tout le monde parle d'IA » et ne sait pas par où commencer.\n- **Ce qu'il lit** : la presse économique généraliste, la presse sectorielle, LinkedIn le matin, parfois un podcast. Il lit peu de contenu long, mais il lit ce que ses pairs recommandent.\n- **Objections** : « un cabinet va me vendre des slides », « je n'ai pas le temps », « mes équipes ne suivront pas ».\n- **Ce qui le convainc** : un associé qui parle concret, un cas d'ETI comparable, un premier résultat en moins de deux mois.\n\n### Le directeur administratif et financier (DAF)\n- **Problème** : tenir le budget, justifier chaque dépense, mesurer un retour. Il bloque les projets dont le gain n'est pas chiffré.\n- **Ce qu'il lit** : la presse financière, les notes de cabinets comptables, les baromètres.\n- **Objections** : « quel est le retour sur investissement ? », « comment je vérifie les chiffres ? ».\n- **Ce qui le convainc** : une méthode de mesure avant/après, des hypothèses écrites, des chiffres avec source et date.\n\n### Le directeur des ressources humaines (DRH)\n- **Problème** : les équipes ont peur pour leur emploi, les managers ne savent pas quoi répondre, les compétences évoluent plus vite que le plan de formation.\n- **Ce qu'il lit** : la presse RH, des études sur les compétences, les retours d'expérience d'autres DRH.\n- **Objections** : « le projet va créer de l'anxiété », « je n'ai pas de budget de formation supplémentaire ».\n- **Ce qui le convainc** : un plan d'accompagnement concret, la formation intégrée dans le travail quotidien, des exemples où les équipes gardent la décision.\n\n### Le directeur des opérations (COO)\n- **Problème** : des processus longs et inégaux d'un site à l'autre, des outils qui ne se parlent pas, des gains attendus par la direction.\n- **Ce qu'il lit** : la presse industrielle ou métier, des benchmarks, les retours de ses homologues.\n- **Objections** : « on a déjà essayé un outil et personne ne l'utilise », « je ne peux pas arrêter la production pour un test ».\n- **Ce qui le convainc** : un pilote limité à un atelier ou une équipe, un gain visible dès le premier mois, un plan de reprise par ses équipes.\n\n## Comment on les approche\n- **Dirigeant et DAF** : LinkedIn via les profils d'associés, événements fermés (petits-déjeuners), études chiffrées.\n- **DRH et COO** : webinaires, articles pratiques, cas d'usage détaillés.\n- Dans tous les cas, un contenu s'adresse à **un seul interlocuteur à la fois**, avec un titre qui nomme son problème.\n\n## Ce qu'on évite\n- Parler de « l'entreprise » en général : on écrit pour un DAF d'ETI industrielle, pas pour « les décideurs ».\n- Citer un client, même anonymisé, avec assez de détails pour le reconnaître.\n- Promettre un gain sans source. Un gain annoncé doit venir d'un cas documenté, daté et validé par l'associé."
+  },
+  {
+    "id": "co-objectives-2027",
+    "title": "Les objectifs du cabinet pour 2027 et la contribution du marketing",
+    "department": "company",
+    "tags": [
+      "objectifs",
+      "2027",
+      "eti",
+      "transformation-ia",
+      "proposition",
+      "exigence-editoriale"
+    ],
+    "roles": [],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Les objectifs du cabinet pour 2027\n\nLe cabinet a quatre objectifs, tels qu'ils figurent dans la configuration de la plateforme. Les formulations viennent de la direction. Les cibles chiffrées sont des estimations de travail, reprises des pages de l'équipe Marketing.\n\n## 1. Gagner plus de clients ETI\n**Cible.** 32 nouveaux clients ETI en 2027, contre 22 en 2026 (toutes sources confondues).\n\n**Qui pilote.** Lina Boyer (Développement commercial) et les associés de practice, avec le marketing en soutien.\n\n**Contribution du marketing.**\n- Faire passer les MQL de 38 à 60 par mois et les SQL de 11 à 17 (voir `mkt-channels-and-kpis`).\n- Publier deux études par an pour les ETI, dont un baromètre.\n- Faire monter le programme « Voix des associés » de 9 à 12 profils actifs.\n- Tenir un fichier de comptes cibles partagé avec le Développement commercial (HubSpot) et le mettre à jour chaque mois.\n\n**Indicateur de succès pour le marketing.** 30 propositions signées issues du marketing en 2027, contre 18 en 2026.\n\n## 2. Lancer l'offre Transformation IA\n**Cible.** Au 30 juin 2027 : 12 opportunités qualifiées, 5 missions signées (diagnostics ou pilotes).\n\n**Qui pilote.** Antoine Royer et Jules Royer, associés sponsors (voir `co-offers`).\n\n**Contribution du marketing.**\n- Un plan de contenu pour les ETI, trois webinaires au premier semestre (janvier, mars, mai), une page dédiée du site.\n- Des publications d'associés qui expliquent le point de vue du cabinet sur l'IA en entreprise.\n- Un travail de visibilité dans les moteurs de réponse : être cité sur 8 questions sur 20 d'ici fin 2027, contre 3 aujourd'hui.\n- Un kit de vente pour les business developers : fiche d'offre, deux cas anonymisés, réponses aux objections.\n\n## 3. Passer de dix à cinq jours entre un brief client et une première proposition\n**Définition.** Dans le workflow wf-sales, le délai entre la qualification du besoin et l'envoi de la proposition validée : qualification (3 jours) + rédaction (5 jours) + validation et prix (2 jours) = 10 jours ouvrés aujourd'hui. L'objectif est de tomber à 5.\n\n**Qui pilote.** Lina Boyer, avec Mathis Garnier (DAF) pour la validation du prix.\n\n**Contribution du marketing.**\n- Fournir une bibliothèque de blocs réutilisables : présentation du cabinet, crédentiales par secteur, fiches d'offres, cas anonymisés, biographies d'associés.\n- Garder cette bibliothèque à jour dans Notion et dire clairement qui est responsable de chaque bloc.\n- Réduire à zéro les demandes de dernière minute au marketing pendant la rédaction d'une proposition.\n\n**Indicateur.** Temps médian de rédaction d'une proposition, mesuré dans HubSpot.\n\n## 4. Tenir le même niveau d'exigence éditoriale sur tout ce que le cabinet publie\n**Cible.** Zéro contenu publié sans validation d'un associé consignée, et au plus une correction factuelle après publication par trimestre.\n\n**Qui pilote.** Léa Marchand (Marketing & Communication), avec Nathan Guerin en arbitre.\n\n**Contribution du marketing.** C'est le cœur de son métier :\n- Appliquer la charte éditoriale (`mkt-brand-voice`) à chaque contenu.\n- Garder une trace de chaque validation d'associé (date, nom, version).\n- Appliquer la politique IA (`mkt-ai-policy`) : tout contenu assisté par IA est relu par un humain et par un associé avant publication.\n- Passer de 13 à 8 jours le délai entre le sujet validé et la publication, sans réduire la qualité de la relecture.\n\n## Pourquoi ces quatre objectifs vont ensemble\nGagner des ETI demande de la visibilité. La visibilité sur l'IA demande une offre claire. Une offre claire demande des propositions rapides. Et rien de tout cela ne tient si les contenus ne sont pas exacts : un chiffre faux dans un post d'associé coûte plus cher qu'un post manqué.\n\n## Comment utiliser cette page\nPour un apprentissage, relie toujours une tâche à l'un de ces objectifs. Exemple : apprendre à relire une sortie d'IA sert l'objectif 4. Apprendre à décliner un message par canal sert l'objectif 2. Si une tâche n'a de lien avec aucun objectif, la question à poser à Léa Marchand est : « Pourquoi on le fait ? »"
+  },
+  {
+    "id": "co-offers",
+    "title": "Les offres du cabinet, practice par practice",
+    "department": "company",
+    "tags": [
+      "offres",
+      "practices",
+      "transformation-ia",
+      "missions",
+      "positionnement"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "bd_head",
+      "bd",
+      "partner"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Les offres du cabinet, practice par practice\n\nLe cabinet a quatre practices. Les noms, effectifs et responsables sont ceux du dataset. Le contenu des offres, les durées et les ordres de grandeur sont des estimations de travail (cabinet fictif) : ne les présente jamais comme des tarifs.\n\n## Practice Stratégie & Opérations (75 personnes)\nResponsable : Ethan Picard, associé, basé à Lyon.\n- **Stratégie de croissance** : où et comment gagner des parts de marché, avec un plan sur trois ans que le comité de direction peut défendre devant ses actionnaires.\n- **Excellence opérationnelle** : réduire les coûts et les délais d'un processus clé (production, achats, logistique), avec des gains mesurés avant la fin de la mission.\n- **Accompagnement d'opérations de croissance externe** : analyse d'une cible, plan d'intégration.\n- Mission type : 8 à 12 semaines, une équipe de 4 à 6 personnes.\n\n## Practice Transformation & Organisation (55 personnes)\nResponsable : Antoine Royer, associé.\n- **Organisation cible et gouvernance** : qui décide de quoi, avec quels rituels.\n- **Conduite du changement** : plans d'adoption, formation des managers, suivi des résistances.\n- **Transformation IA** (nouvelle offre, voir plus bas), portée avec la practice Digital & Data.\n- Mission type : 3 à 6 mois, avec une équipe client mixte.\n\n## Practice Finance & Risques (30 personnes)\nResponsable : Sonia Meunier, associée, basée à Lyon.\n- **Pilotage financier** : budgets, tableaux de bord, trajectoires de trésorerie.\n- **Gestion des risques et conformité** : cartographie des risques, dispositifs de contrôle, préparation aux audits.\n- Mission type : 6 à 10 semaines.\n\n## Practice Digital & Data (25 personnes)\nResponsable : Jules Royer, associé.\n- **Stratégie data** : gouvernance, qualité, feuille de route.\n- **Feuille de route digitale** : choix d'outils, architecture cible, trajectoire de déploiement.\n- **Cas d'usage IA** : repérage, priorisation, preuve de valeur.\n- Mission type : 6 à 12 semaines.\n\n## La nouvelle offre : Transformation IA\n**Ce que l'offre vend.** Aider un comité de direction d'ETI à décider où l'IA crée de la valeur dans son entreprise, à lancer deux ou trois cas d'usage qui fonctionnent, puis à les étendre sans perdre le contrôle (données, qualité, personnes). Le cabinet ne vend pas d'outil et ne revend pas d'accès à des modèles : il vend de la décision, de l'organisation et de l'adoption.\n\n**Pour qui.** ETI de 250 à 4 999 salariés dans l'industrie, la distribution, les services financiers et les services aux entreprises. Interlocuteurs principaux : le DG, le directeur des opérations et le DRH (voir `co-clients-and-personas`).\n\n**Trois formats.**\n| Format | Durée | Contenu | Résultat |\n|---|---|---|---|\n| Diagnostic IA | 3 semaines | Entretiens avec 8 à 10 dirigeants, cartographie de 30 à 40 usages possibles, priorisation | 3 cas d'usage classés, une trajectoire sur 12 mois |\n| Pilote | 8 à 10 semaines | Un cas d'usage à gain visible, avec les équipes concernées et un cadre de contrôle humain | Un cas d'usage en production, gain mesuré |\n| Passage à l'échelle | 4 à 6 mois | Déploiement, formation des managers, gouvernance et suivi | Une feuille de route tenue par les équipes de l'ETI |\n\nOrdres de grandeur internes (estimations) : un diagnostic autour de 35 à 45 k€, un pilote autour de 80 à 120 k€. Les chiffres ne sortent pas de l'entreprise sans accord d'un associé.\n\n**Qui porte l'offre.** Antoine Royer (Transformation & Organisation) et Jules Royer (Digital & Data) en sont les associés sponsors. La production du lancement est assurée par l'équipe Marketing (voir `mkt-strategy` et `mkt-editorial-calendar`).\n\n**Calendrier.** Lancement public début 2027, avec trois webinaires au premier semestre (janvier, mars, mai).\n\n**Ce que le marketing doit toujours dire de l'offre.**\n- Elle part du problème d'un dirigeant (par où commencer, comment éviter les mauvais usages), pas de la technologie.\n- Elle s'appuie sur la même exigence que nos propres usages internes : relecture humaine, source pour chaque chiffre, données client protégées (voir `mkt-ai-policy`).\n- Aucun résultat n'est garanti. Un gain de temps n'est cité que s'il est sourcé et daté.\n\n## Comment décrire une offre sans se tromper\nUne fiche d'offre tient sur une page : le problème du client, ce que nous faisons, la durée, le livrable, un exemple anonymisé, le nom de l'associé qui répond. Une offre se décrit toujours avec la même formule : « Nous aidons [qui] à [décider quoi], grâce à [méthode], avec [livrable]. »"
+  },
+  {
+    "id": "co-org-and-people",
+    "title": "Organisation du cabinet et qui pilote quoi",
+    "department": "company",
+    "tags": [
+      "organisation",
+      "equipes",
+      "responsables",
+      "associes",
+      "rattachements",
+      "collaboration"
+    ],
+    "roles": [],
+    "basis": "dataset",
+    "updated": "2026-12-05",
+    "body": "# Organisation du cabinet et qui pilote quoi\n\nLes noms, titres, effectifs et rattachements de cette page viennent du dataset du cabinet (cabinet fictif).\n\n## La direction\n- **Nathan Guerin**, associé gérant. Les associés de practice, la Responsable marketing, la Responsable du développement commercial, la DAF et la Responsable RH lui sont rattachés.\n- **Julie Girard**, directrice des opérations. Elle supervise les fonctions support : IT, Knowledge, gestion de projet.\n- Deux assistant·es de direction : Bilal Vidal (auprès de Nathan Guerin) et Bastien Haddad (auprès de Julie Girard).\n\n## Les quatre practices de conseil\n| Practice | Responsable (associé·e) | Effectif | Associé·e·s |\n|---|---|---|---|\n| Stratégie & Opérations | Ethan Picard (Lyon) | 75 | 5 |\n| Transformation & Organisation | Antoine Royer | 55 | 4 |\n| Finance & Risques | Sonia Meunier (Lyon) | 30 | 3 |\n| Digital & Data | Jules Royer | 25 | 2 |\n\nLes autres associés de practice : Valentin Dupuis, Lina Caron, Quentin Diallo, Anaïs Perret (Stratégie & Opérations) ; Chloé Royer, Camille Chevalier, Maëlle Benali (Transformation & Organisation) ; Axelle Aubert, Elsa Masson (Finance & Risques) ; Lina Baron (Digital & Data). Chaque practice suit la même pyramide : associé·e, manager, consultant·e senior, consultant·e, consultant·e junior.\n\n## Les équipes de support\n| Équipe | Responsable | Effectif | Rattachement |\n|---|---|---|---|\n| Marketing & Communication | Léa Marchand | 8 | Nathan Guerin |\n| Développement commercial | Lina Boyer | 10 | Nathan Guerin |\n| Finance, RH & Administration | Mathis Garnier (DAF) | 24 | Nathan Guerin |\n| Knowledge & Recherche | Idriss Leclerc | 8 | Julie Girard |\n| IT | Clément Moulin | 11 | Julie Girard |\n\nLa Responsable RH, Clara Perret, dirige les recrutements et les carrières au sein de l'équipe Finance, RH & Administration. Elle est rattachée à Nathan Guerin. Cette équipe compte aussi quatre comptables, quatre chargé·es de recrutement, six assistant·es de direction et huit chef·fes de projet / PMO.\n\n## Comment Marketing travaille avec les autres\n\n### Avec les practices\n- Les associés **choisissent le sujet** avec Léa Marchand (workflow wf-content, étape 1) et **relisent chaque contenu** avant publication (étape 4). Quatorze associés de practice peuvent être sollicités.\n- Chaque practice a un référent contenu côté Marketing (voir `mkt-team`), qui entretient la relation et anticipe les disponibilités.\n- Les consultants fournissent, avec l'accord de leur associé, les cas anonymisés qui nourrissent les contenus.\n\n### Avec le Développement commercial\n- Marketing génère les leads, les business developers les travaillent. Léa Marchand et Lina Boyer se voient chaque lundi pour un point pipeline de 30 minutes (voir `mkt-workflow-leads`).\n- Les business developers sont le premier public de nos contenus : si un contenu ne sert pas à ouvrir un rendez-vous, on se pose la question de sa raison d'être.\n\n### Avec Knowledge & Recherche\n- Les analystes recherche apportent les chiffres et benchmarks sourcés de l'étape « Recherche et données » (wf-content, étape 2). Une demande se fait par message dans le canal de l'équipe Knowledge, avec le sujet, la date limite et l'usage prévu.\n- Ils maintiennent la base de connaissances du cabinet, dont les fiches de retour d'expérience des missions.\n\n### Avec Finance, RH & Administration\n- La DAF valide le budget marketing et les prix. La Responsable RH fournit les éléments sur les équipes et le recrutement, qui alimentent la marque employeur.\n- Les chef·fes de projet / PMO relisent les livrables clients : ils sont consultés quand un contenu cite une mission.\n\n### Avec l'IT\n- L'IT administre les accès et choisit les outils avec les équipes. Toute nouvelle application utilisée par Marketing, y compris un assistant IA, passe par Clément Moulin (voir `mkt-ai-policy`).\n\n## En cas de doute sur « qui décide »\n- Un sujet de contenu : Léa Marchand propose, l'associé concerné valide.\n- Un chiffre : l'équipe Knowledge confirme la source, l'associé valide l'usage.\n- Un différend entre practices : Nathan Guerin tranche."
+  },
+  {
+    "id": "co-overview",
+    "title": "Halden & Rocher Conseil, qui nous sommes",
+    "department": "company",
+    "tags": [
+      "cabinet",
+      "positionnement",
+      "practices",
+      "effectifs",
+      "histoire",
+      "fictif"
+    ],
+    "roles": [],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Halden & Rocher Conseil, qui nous sommes\n\n> Halden & Rocher Conseil est un cabinet fictif créé pour la démo. Aucune donnée d'un cabinet réel.\n\n## En une phrase\nHalden & Rocher Conseil est un cabinet de conseil en stratégie et management, fondé en 2011, qui accompagne les dirigeants d'ETI et de grandes entreprises sur leurs décisions de croissance, d'organisation, de finance et de transformation numérique.\n\n## Les chiffres clés\n- **250 personnes**, soit le plancher de la catégorie ETI (250 à 4 999 salariés). Le cabinet est lui-même une ETI et le dit volontiers à ses clients : il connaît leurs contraintes de l'intérieur.\n- **Deux bureaux** : Paris (siège, 213 personnes) et Lyon (37 personnes).\n- **Quatre practices de conseil**, 185 personnes : Stratégie & Opérations (75), Transformation & Organisation (55), Finance & Risques (30), Digital & Data (25).\n- **Six équipes de support**, 65 personnes : Direction (4), Knowledge & Recherche (8), Marketing & Communication (8), Développement commercial (10), Finance, RH & Administration (24), IT (11).\n- Fondé en 2011, dirigé aujourd'hui par Nathan Guerin, associé gérant.\n\nLes effectifs et l'organisation sont ceux du dataset du cabinet. L'ancienneté, les ratios de pyramide et les durées de workflow sont des estimations de travail.\n\n## Positionnement\nLe cabinet se place **entre les très grands cabinets internationaux et les boutiques spécialisées**. Il propose :\n- des équipes de conseil seniors sur la durée de la mission, avec un associé qui reste présent, pas seulement à la signature ;\n- une taille adaptée aux ETI : des missions de 6 semaines à 6 mois, des livrables que les équipes du client peuvent reprendre seules ;\n- un ancrage en région, avec une practice stratégie très présente à Lyon (16 personnes sur 75).\n\n## Ce qui nous distingue\n1. **L'exigence éditoriale.** Tout ce que le cabinet publie ou envoie a été relu par un associé. Les dirigeants nous lisent parce que nous ne disons pas de choses fausses.\n2. **Des livrables conçus pour être repris.** Nous formons les équipes du client pendant la mission, nous ne les remplaçons pas.\n3. **Un regard sur l'ETI.** Notre cible et notre propre taille se rejoignent. Nous parlons de décisions, de budgets et de comités de direction, pas de grandes théories.\n4. **Une démarche IA assumée en interne.** Le cabinet outille ses propres équipes avant de vendre une offre de transformation IA aux autres. Cette plateforme de formation en est un exemple.\n\n## Comment le cabinet gagne des missions\nLa majorité des missions vient des relations des associés et des clients existants. Le marketing aide à ouvrir de nouvelles portes : environ 22 % des propositions signées partent d'un contact généré par l'équipe Marketing (estimation interne, voir `mkt-channels-and-kpis`). Le parcours commercial va du premier contact à la proposition signée en 25 jours ouvrés environ (workflow wf-sales).\n\n## Les quatre objectifs de l'année 2027\nGagner plus de clients ETI, lancer l'offre Transformation IA, passer de dix à cinq jours entre le brief client et une première proposition, tenir le même niveau d'exigence éditoriale sur tout ce que le cabinet publie. Détail et cibles dans `co-objectives-2027`.\n\n## Pour s'orienter dans ce wiki\n- Offres : `co-offers`. Clients et interlocuteurs : `co-clients-and-personas`. Organisation : `co-org-and-people`.\n- Marketing et communication : tout ce qui commence par `mkt-`.\n- Les autres équipes : tout ce qui commence par `ops-`.\n\n## Règle de lecture\nQuand tu réponds à quelqu'un du cabinet, appuie-toi sur ces pages. Si l'information n'y figure pas, dis-le simplement : ce wiki est volontairement court, et mieux vaut une réponse prudente qu'un détail inventé."
+  },
+  {
+    "id": "mkt-ai-policy",
+    "title": "Politique d'usage de l'IA par l'équipe Marketing",
+    "department": "marketing",
+    "tags": [
+      "ia",
+      "politique",
+      "donnees-client",
+      "anonymisation",
+      "relecture",
+      "divulgation",
+      "outils-approuves",
+      "rgpd"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "partner",
+      "it_lead"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Politique d'usage de l'IA par l'équipe Marketing\n\n**Statut** : politique interne, version 1.2, applicable à toute l'équipe Marketing & Communication, aux alternant·es et aux prestataires qui travaillent pour elle. Rédigée par Léa Marchand, relue par Mathis Garnier (DAF, aspects contractuels) et Clément Moulin (Responsable IT, aspects techniques), approuvée par Nathan Guerin. Cabinet fictif : texte écrit pour la démo, à adapter avant tout usage réel.\n\n## Principe\nL'IA accélère le travail, elle ne décide jamais à notre place. **Nous restons responsables de chaque mot qui sort du cabinet.** Un contenu aidé par l'IA doit être au moins aussi juste, aussi sourcé et aussi bien écrit qu'un contenu écrit à la main.\n\n## Les outils approuvés\n- L'assistant IA du cabinet, branché sur la clé API du cabinet. Le cabinet exige de son fournisseur que les données envoyées ne servent pas à entraîner les modèles ; l'IT le revérifie à chaque renouvellement du contrat.\n- Les fonctions IA intégrées aux outils déjà approuvés (HubSpot, Notion, Google Workspace, Figma) **uniquement si l'IT les a activées** pour le cabinet.\n- Toute autre application, extension de navigateur ou compte personnel est **interdite** pour le travail du cabinet. Pour proposer un outil : demande à Clément Moulin, avec le cas d'usage et les données concernées.\n\n## Ce qui est autorisé\n- Chercher des idées d'angles, de titres, de plans.\n- Faire un premier jet à partir d'un brief et de sources fournies par l'équipe.\n- Reformuler, raccourcir, adapter un texte validé à un autre canal (post, lettre, mail).\n- Résumer des documents publics ou des notes internes non confidentielles.\n- Préparer des analyses de données du cabinet (reporting) en vérifiant les résultats.\n- Relire pour détecter fautes, répétitions, incohérences de ton.\n\n## Ce qui est interdit\n- Coller dans un assistant **un nom de client, un chiffre de mission ou un document confidentiel** sans l'avoir anonymisé.\n- Publier un chiffre, une citation ou un fait donné par l'IA **sans l'avoir vérifié à la source**.\n- Faire parler un associé ou un client **à partir d'une invention** de l'IA (citation, témoignage).\n- Générer des visuels qui imitent une personne réelle ou un style identifiable.\n- Envoyer à l'extérieur un texte non relu par un humain, puis par l'associé concerné.\n- Utiliser l'IA pour répondre à un commentaire ou un message sensible (réclamation, polémique).\n\n## Données client et anonymisation\nAvant d'envoyer un texte à un assistant :\n1. Remplace les noms (clients, interlocuteurs, filiales) par des descriptions génériques (« une ETI industrielle »).\n2. Arrondis ou retire les chiffres qui permettraient de reconnaître la mission.\n3. Retire les dates précises, les lieux et les noms de produits.\n4. Relis ton texte : peut-on retrouver le client ? Si oui, on reprend.\n\nLes données personnelles de contacts (HubSpot) ne sont jamais envoyées à un assistant, même en partie. Un doute : demande à Clément Moulin avant d'envoyer.\n\n## Relecture : deux niveaux obligatoires\n1. **Relecture humaine** par le ou la rédacteur·rice : chaque chiffre, chaque nom, chaque promesse est vérifié(e).\n2. **Validation d'un associé** pour tout contenu publié (workflow wf-content, étape 4), avec la mention du recours à l'IA dans le brief (« premier jet assisté par IA »). L'associé peut exiger une réécriture.\n\nLes corrections se concentrent presque toujours sur les faits, pas sur le style. C'est pourquoi la vérification des chiffres passe avant tout.\n\n## Divulgation\n- Un texte assisté par IA, relu et validé, n'a pas besoin d'une mention particulière quand l'auteur ou l'associé en endosse le fond.\n- Une **image ou une vidéo générée par IA** est toujours signalée par une mention discrète (« visuel généré par IA »).\n- Une étude ou un livre blanc indique dans sa méthodologie les étapes où l'IA a été utilisée (collecte, tri, mise en forme).\n- Si un client ou un partenaire demande comment un contenu a été produit, on répond franchement.\n\n## Si ça tourne mal\n- Une donnée client envoyée par erreur : on prévient **immédiatement** Clément Moulin et Léa Marchand, on ne supprime rien de son côté, on note ce qui a été envoyé.\n- Un chiffre faux publié : on corrige dans l'heure, on prévient l'associé validateur, on ajoute le cas au journal des erreurs (Notion).\n- Un incident ne donne lieu à aucun reproche si on le signale tout de suite. Il y en a si on le cache.\n\n## Bonnes pratiques de l'équipe\n- Donner à l'assistant le brief, la charte (`mkt-brand-voice`) et les sources, plutôt qu'une consigne vague.\n- Lui demander de citer ses sources, puis les ouvrir.\n- Garder les prompts qui marchent dans la bibliothèque de prompts de l'équipe (Notion), avec un nom, un propriétaire, une date de révision.\n- Écrire d'abord ce qu'on pense, ensuite demander à l'IA de contredire ou de compléter.\n\n## Révision\nCette politique est revue tous les six mois, ou plus tôt si un outil change. Prochaine révision prévue : juin 2027."
+  },
+  {
+    "id": "mkt-brand-voice",
+    "title": "La charte éditoriale",
+    "department": "marketing",
+    "tags": [
+      "voix",
+      "ton",
+      "linkedin",
+      "newsletter",
+      "relecture",
+      "vocabulaire",
+      "chiffres",
+      "clients",
+      "exemples"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "partner"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# La charte éditoriale\n\nCette charte s'applique à tout ce que le cabinet publie ou envoie à l'extérieur : posts de la page et des associés, lettre, articles, études, mails d'invitation, pages du site. Elle est portée par Léa Marchand. Nathan Guerin arbitre les cas limites.\n\n## Le ton en quatre mots\n- **Net** : une idée par paragraphe, des phrases courtes, un verbe d'action.\n- **Concret** : un chiffre sourcé, un cas, un exemple plutôt qu'un adjectif.\n- **Posé** : on explique, on ne prétend pas. Pas d'effet de manche.\n- **Respectueux du lecteur** : on s'adresse à un dirigeant pressé, intelligent, qui n'a pas de temps à perdre.\n\nLe cabinet écrit à la première personne du pluriel (« nous ») sur la page, à la première personne du singulier (« je ») sur les profils d'associés. On vouvoie le lecteur dans les contenus publics, on tutoie dans le wiki interne.\n\n## Le vocabulaire\n**On préfère** : décision, arbitrage, comité de direction, gain mesuré, hypothèse, cas d'usage, mise en œuvre, équipes, périmètre.\n\n**On évite** :\n- « révolutionnaire », « disruptif », « booster », « synergie », « solution clé en main » ;\n- « game changer », « incontournable », « à l'ère de l'IA » en ouverture de phrase ;\n- les anglicismes gratuits : on écrit « retour d'expérience » plutôt que « feedback » quand on s'adresse à un client, « tableau de bord » plutôt que « dashboard ».\n- les superlatifs sans preuve : « le meilleur », « le premier », « unique ».\n\n**Interdits** : toute promesse de résultat garanti, toute comparaison nominative avec un concurrent, tout jugement sur une personne.\n\n## Les règles sur les affirmations\n1. **Pas de chiffre sans source.** Chaque chiffre a une source citée (étude, date, taille d'échantillon) ou provient d'un calcul vérifiable par Knowledge & Recherche. Sinon, on l'enlève.\n2. **Pas de client nommé sans accord écrit.** Même anonymisé, un cas ne doit pas permettre de reconnaître le client (secteur trop étroit, taille précise, événement daté). En cas de doute, on généralise.\n3. **Pas de promesse de gain.** On écrit « dans un cas que nous avons accompagné, le délai est passé de X à Y » seulement si le cas est documenté et validé par l'associé de la mission.\n4. **Pas d'opinion politique ou de polémique.** Le cabinet prend position sur des sujets de management, pas sur des sujets de société.\n5. **Les liens sont vérifiés** avant publication, un par un.\n\n## Les formats\n| Format | Longueur | Structure |\n|---|---|---|\n| Post LinkedIn (page) | 600 à 1 000 caractères | Une accroche de deux lignes, un développement, une question ou un lien |\n| Post LinkedIn (associé) | 900 à 1 400 caractères | « Je » + une situation vécue + l'enseignement + une question |\n| Article de blog | 700 à 900 mots | Un titre qui nomme le problème, trois sous-titres, une conclusion avec action |\n| Lettre mensuelle | 4 articles de 120 mots + agenda | Titre précis, une phrase de contexte, un lien |\n| Invitation à un événement | 80 à 120 mots | Qui, quand, pourquoi vous, comment s'inscrire |\n\n## La relecture\n1. **Relecture croisée** entre deux membres de l'équipe : faits, ton, orthographe, liens.\n2. **Relecture par un associé** (étape 4 du workflow wf-content) : justesse du fond, droit de réserve sur toute formulation.\n3. **Validation consignée** : date, nom de l'associé, version, dans Notion. Aucun contenu ne sort sans cette ligne.\n\n## Deux bons exemples\n\n**Post de la page, bon**\n> « Une ETI industrielle de 800 salariés nous demande : par où commencer avec l'IA ? Notre réponse tient en trois questions. Quel processus coûte le plus de temps à vos équipes aujourd'hui ? Qui doit rester décideur ? Comment saurez-vous, dans six semaines, si cela marche ? Le détail dans notre prochain webinaire. »\nPourquoi : un lecteur précis, un problème, trois questions, pas de promesse.\n\n**Post d'associé, bon**\n> « Cette semaine, un directeur financier m'a dit : \"Je ne suis pas contre l'IA, je veux juste savoir ce que ça rapporte.\" Il a raison. Avant tout projet, nous lui demandons d'écrire ce qu'il mesurera avant et après. Si c'est impossible à écrire, c'est que le projet n'est pas prêt. »\nPourquoi : une situation vécue, une position claire, aucun nom, aucun chiffre inventé.\n\n## Deux mauvais exemples\n\n**Mauvais 1**\n> « L'IA révolutionne le conseil ! Grâce à notre offre, boostez votre productivité de 40 % en 3 mois. »\nProblèmes : « révolutionne », « boostez », chiffre sans source, promesse de résultat.\n\n**Mauvais 2**\n> « Chez [nom du client], notre mission a fait passer le délai de livraison de 12 à 4 jours. »\nProblèmes : client nommé (ici un nom fictif entre crochets) sans accord écrit, résultat non documenté, aucun contexte. À réécrire : « Dans une ETI industrielle que nous avons accompagnée, le délai de livraison d'un produit phare est passé de 12 à 4 jours (mesure du client, mars 2026, validée par l'associé de la mission). »\n\n## Quand l'IA écrit un premier jet\nLes règles ci-dessus s'appliquent sans exception. Un texte écrit par un assistant IA est relu comme un texte écrit par un stagiaire brillant mais pressé : on vérifie chaque chiffre, chaque nom, chaque promesse. Voir `mkt-ai-policy`."
+  },
+  {
+    "id": "mkt-channels-and-kpis",
+    "title": "Canaux et indicateurs de l'équipe Marketing",
+    "department": "marketing",
+    "tags": [
+      "linkedin",
+      "newsletter",
+      "site",
+      "evenements",
+      "kpi",
+      "objectifs",
+      "reporting",
+      "leads"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "bd_head",
+      "bd"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Canaux et indicateurs de l'équipe Marketing\n\nCette page est la référence chiffrée de l'équipe Marketing & Communication. Tous les chiffres sont des **estimations internes** (cabinet fictif), arrêtées à fin novembre 2026. Les autres pages du wiki reprennent ces valeurs : si tu les cites, cite-les d'ici, et dis toujours que ce sont des ordres de grandeur.\n\n## Les quatre canaux\n\n### LinkedIn : la page du cabinet\n- 18 400 abonnés. Trois publications par semaine : mardi 8 h 30, jeudi 12 h 15, vendredi 8 h 30.\n- Environ 4 600 impressions par publication, soit 60 000 impressions par mois.\n- Taux d'engagement (réactions + commentaires + partages, divisé par les impressions) : 3,1 %.\n- Responsable du canal : Valentin Faure. Programmation par Clément Brunet.\n\n### LinkedIn : les profils des associés (programme « Voix des associés »)\n- 9 profils actifs : Nathan Guerin et 8 associés de practice, sur 14 associés de practice au total.\n- 52 000 abonnés cumulés, environ 18 publications par mois, engagement moyen de 4,6 %.\n- Une publication d'associé fait en moyenne 1,5 fois plus d'impressions que la page, et génère plus de demandes de rendez-vous. Elle demande aussi plus de travail : un entretien de 20 minutes avec l'associé avant l'écriture.\n\n### Site et blog\n- 11 800 visites par mois, dont 58 % issues de la recherche organique.\n- Deux articles de blog par mois, une étude ou un livre blanc par trimestre.\n- Environ 225 nouveaux contacts par mois (formulaires, téléchargements, inscriptions à la lettre et aux événements), soit un taux de conversion de 1,9 %.\n- Responsable du canal : Victor Meunier.\n\n### Newsletter « La Lettre Halden & Rocher »\n- Mensuelle, envoyée le premier mardi du mois depuis HubSpot. Quatre articles courts et un agenda.\n- 4 200 abonnés. Taux d'ouverture affiché : 41 % (gonflé par les protections de confidentialité des messageries, donc à lire comme une tendance). Taux de clic : 3,4 %. Désabonnements : 0,3 % par envoi.\n- Responsable du canal : Hélène Lambert.\n\n### Événements et webinaires\n- 2026 : 4 webinaires (140 inscrits en moyenne, 48 % de présents), 3 petits-déjeuners clients (2 à Paris, 1 à Lyon, 25 à 30 invités), 1 Matinée ETI à Paris le 13 octobre 2026 (124 participants).\n- Responsable du canal : Nora Nguyen.\n\n## L'entonnoir mensuel (moyenne 2026)\n| Étape | Volume par mois | Passage à l'étape suivante |\n|---|---|---|\n| Nouveaux contacts | 225 | 17 % deviennent MQL |\n| MQL (lead qualifié marketing) | 38 | 29 % deviennent SQL |\n| SQL (lead qualifié commercial) | 11 | 45 % reçoivent une proposition |\n| Propositions envoyées | 5 | 30 % sont signées |\n| Propositions signées | 1,5 | |\n\nLes leads venus du marketing représentent environ 22 % des propositions signées du cabinet (18 sur une centaine par an). Le délai moyen de première réponse d'un business developer à un MQL transmis est de 3,5 jours ouvrés, contre un engagement de 2 jours.\n\n## Production et délais\n- Un contenu met en moyenne **13 jours ouvrés** entre le sujet validé et la publication, pour 8 jours prévus dans le workflow wf-content. L'écart vient surtout de la relecture par un associé (5 jours constatés pour 2 prévus).\n- Budget hors salaires : environ 380 k€ en 2026, dont 45 % pour les événements. Prévision 2027 : 410 k€.\n\n## Visibilité dans les moteurs de réponse (GEO)\nNous testons chaque trimestre 20 questions types posées par des dirigeants d'ETI à des assistants IA (« quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? »). Le cabinet est cité dans **3 réponses sur 20** (15 %) fin 2026.\n\n## Objectifs fin 2027\n| Indicateur | Fin 2026 | Cible fin 2027 |\n|---|---|---|\n| Abonnés page LinkedIn | 18 400 | 26 000 |\n| Engagement page LinkedIn | 3,1 % | 4,0 % |\n| Profils d'associés actifs | 9 | 12 |\n| Visites du site par mois | 11 800 | 18 000 |\n| Part de trafic organique | 58 % | 65 % |\n| Abonnés à la lettre | 4 200 | 6 000 |\n| Ouverture / clic de la lettre | 41 % / 3,4 % | 42 % / 4,5 % |\n| MQL par mois | 38 | 60 |\n| SQL par mois | 11 | 17 |\n| Propositions signées issues du marketing | 18 par an | 30 par an |\n| Délai de réponse aux MQL | 3,5 jours | 1 jour |\n| Délai sujet validé → publication | 13 jours | 8 jours |\n| Questions GEO où le cabinet est cité | 3 sur 20 | 8 sur 20 |\n\n## Comment on lit ces chiffres\nUn indicateur sans date ni source ne se publie jamais. Pour les chiffres internes, la source est le reporting mensuel de Looker Studio, alimenté depuis HubSpot et les exports LinkedIn. Et un objectif de volume (abonnés) ne vaut rien si le nombre de rendez-vous obtenus ne bouge pas : l'équipe est jugée d'abord sur les MQL, les SQL et les propositions signées."
+  },
+  {
+    "id": "mkt-editorial-calendar",
+    "title": "Calendrier éditorial, décembre 2026 à février 2027",
+    "department": "marketing",
+    "tags": [
+      "calendrier",
+      "editorial",
+      "transformation-ia",
+      "webinaire",
+      "lettre",
+      "blog",
+      "linkedin",
+      "evenements"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "partner"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Calendrier éditorial, décembre 2026 à février 2027\n\nCe calendrier est un plan de travail (estimation). Le comité éditorial, le premier mercredi du mois, peut le modifier : le prochain a lieu le mercredi 6 janvier 2027 et le suivant le mercredi 3 février. Un sujet ne passe de « proposé » à « programmé » qu'avec l'accord de l'associé relecteur (wf-content, étape 4).\n\n## Fil rouge des trois mois\n1. **Décembre : préparer** le lancement de l'offre Transformation IA en donnant du contexte (bilan 2026, questions que se posent les ETI).\n2. **Janvier : lancer** l'offre : page du site, premier webinaire, publications d'associés.\n3. **Février : prouver** par un premier cas anonymisé, un petit-déjeuner à Lyon et le lancement de l'enquête du Baromètre ETI 2027.\n\n## Décembre 2026 : préparer\n| Date | Canal | Contenu | Responsable | Associé relecteur | Lien avec |\n|---|---|---|---|---|---|\n| mar. 1er déc. | Lettre | Numéro de décembre (déjà envoyé) | Hélène Lambert | Léa Marchand | Objectif 4 |\n| 8 déc. | LinkedIn page | Retour sur le Baromètre ETI : trois enseignements | Valentin Faure | Antoine Royer | Objectif 1 |\n| 10 déc. | LinkedIn associé | Post d'Antoine Royer : « Par où commencer avec l'IA quand on dirige une ETI ? » | Valentin Faure | Antoine Royer | Objectif 2 |\n| 15 déc. | Blog | « Cinq questions à se poser avant de lancer un premier cas d'usage IA » | Victor Meunier | Jules Royer | Objectif 2, GEO |\n| 17 déc. | LinkedIn page | Les coulisses : l'équipe du cabinet à Lyon et Paris | Valentin Faure | Léa Marchand | Marque employeur |\n| 22 déc. | LinkedIn page | Un seul post de fin d'année (vœux de la direction) | Clément Brunet | Nathan Guerin | Marque |\n| 24 déc. au 3 janv. | Tous | Pause éditoriale, programmation de sécurité seulement | Léa Marchand | | |\n\n## Janvier 2027 : lancer\n| Date | Canal | Contenu | Responsable | Associé relecteur | Lien avec |\n|---|---|---|---|---|---|\n| mar. 5 janv. | Lettre | « 2027 : quatre décisions que les ETI repoussent trop souvent » | Hélène Lambert | Sonia Meunier | Objectif 1 |\n| mer. 6 janv. | Comité éditorial | Validation du calendrier de février | Léa Marchand | Un associé invité | |\n| 12 janv. | Site | Mise en ligne de la page Transformation IA (trois formats, un cas anonymisé, formulaire) | Victor Meunier | Antoine Royer et Jules Royer | Objectif 2 |\n| 12 janv. | LinkedIn page + associés | Annonce de l'offre : un post de la page, un post de chaque associé sponsor | Valentin Faure | Antoine Royer, Jules Royer | Objectif 2 |\n| 14 janv. | Invitation | Mail d'invitation au webinaire du 21 janvier | Hélène Lambert | Léa Marchand | Événements |\n| **jeu. 21 janv.** | **Webinaire n° 1** | « IA et ETI : par où commencer ? » (45 minutes, 12 h 30) | Nora Nguyen | Antoine Royer, Jules Royer | Objectif 2 |\n| 22 janv. | Mail de suivi | Remerciement et supports validés (J+1) | Hélène Lambert | Nora Nguyen | `mkt-workflow-events` |\n| 26 janv. | Blog | Synthèse du webinaire : cinq questions posées par les dirigeants | Victor Meunier | Jules Royer | GEO |\n\n## Février 2027 : prouver\n| Date | Canal | Contenu | Responsable | Associé relecteur | Lien avec |\n|---|---|---|---|---|---|\n| mar. 2 fév. | Lettre | Un premier cas anonymisé de mission IA et la date du prochain webinaire | Hélène Lambert | Antoine Royer | Objectif 2 |\n| mer. 3 fév. | Comité éditorial | Calendrier de mars à mai | Léa Marchand | Un associé invité | |\n| **jeu. 4 fév.** | **Petit-déjeuner à Lyon** | « Piloter les risques d'un projet IA », avec Sonia Meunier et Ethan Picard | Nora Nguyen | Sonia Meunier | Objectif 1 |\n| 9 fév. | LinkedIn associé | Post de Sonia Meunier : les risques d'un premier cas d'usage IA | Valentin Faure | Sonia Meunier | Objectif 2 |\n| 11 fév. | Blog | « Ce qu'un comité de direction doit demander avant de valider un pilote IA » | Victor Meunier | Jules Royer | Objectif 2, GEO |\n| mi-février | Enquête | Lancement de la collecte du Baromètre ETI 2027 (publication prévue en mai) | Mathis Barbier | Ethan Picard | Objectif 1 |\n| 25 fév. | Site | Annonce de la date de la Matinée ETI 2027 (2e semestre) | Nora Nguyen | Nathan Guerin | Événements |\n\nAu-delà : webinaire n° 2 en mars et n° 3 en mai (calendrier précisé le 3 février), publication du baromètre en mai.\n\n## Règles de planification\n- **Maximum trois sujets nouveaux par semaine** sur l'ensemble des canaux, pour que la relecture associée tienne.\n- Un contenu est préparé **au moins 13 jours ouvrés avant sa date** tant que l'objectif de 8 jours n'est pas atteint (`mkt-channels-and-kpis`).\n- Chaque contenu a un seul interlocuteur cible et une seule action (`co-clients-and-personas`).\n- Aucun sujet « polémique » ou qui cite un client n'est programmé sans accord écrit préalable.\n\n## Qui prépare quoi chaque semaine\n- **Lundi** : Léa Marchand confirme les sujets de la semaine. Les rédacteurs envoient les brouillons aux associés.\n- **Mercredi** : relance des relectures en retard.\n- **Jeudi** : veille partagée, ajustements du calendrier.\n- **Vendredi** : Clément Brunet programme les contenus validés de la semaine suivante."
+  },
+  {
+    "id": "mkt-glossary",
+    "title": "Le vocabulaire de l'équipe Marketing",
+    "department": "marketing",
+    "tags": [
+      "glossaire",
+      "vocabulaire",
+      "eti",
+      "mql",
+      "sql",
+      "geo",
+      "seo",
+      "thought-leadership",
+      "definitions"
+    ],
+    "roles": [],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Le vocabulaire de l'équipe Marketing\n\nUn mot, une définition, comme on l'emploie chez Halden & Rocher. Quand un terme a un sens précis pour nous (MQL, SQL, ETI), on s'en tient à cette définition dans tous les documents.\n\n## Entreprises et clients\n- **ETI (entreprise de taille intermédiaire)** : entreprise de 250 à 4 999 salariés (catégorie INSEE). Notre cible principale et, avec 250 personnes, notre propre catégorie.\n- **Compte cible** : une ETI de nos secteurs prioritaires, identifiée dans HubSpot, que marketing et vente cherchent à toucher.\n- **Persona** : un interlocuteur type (dirigeant, DAF, DRH, directeur des opérations), décrit par son problème, ses lectures et ses objections. Voir `co-clients-and-personas`.\n- **Practice** : une des quatre équipes de conseil du cabinet.\n- **Associé relecteur** : l'associé qui valide un contenu avant publication.\n\n## Entonnoir\n- **Contact** : une personne qui a laissé ses coordonnées.\n- **Lead** : un contact avec un intérêt visible pour le cabinet.\n- **Lead qualifié marketing (MQL)** : un contact d'un compte cible avec un score HubSpot d'au moins 60.\n- **Lead qualifié commercial (SQL)** : un MQL rencontré ou appelé par un business developer, avec un besoin, un décideur, un calendrier et un budget probable.\n- **Scoring** : une note sur 100 attribuée par HubSpot selon les comportements (téléchargement, inscription, visites).\n- **Passage de relais** : le moment où le marketing transmet un lead à un business developer. Voir `mkt-workflow-leads`.\n- **Taux de conversion** : part des contacts qui passent à l'étape suivante.\n- **Pipeline** : l'ensemble des opportunités en cours, suivies dans HubSpot.\n\n## Contenu et canaux\n- **Thought leadership** : contenu de point de vue signé par un expert, qui montre comment le cabinet pense, avant de dire ce qu'il vend.\n- **Cas client anonymisé** : une situation réelle racontée sans permettre de reconnaître le client.\n- **Livre blanc / étude** : document long, publié avec sa méthodologie.\n- **Baromètre** : enquête annuelle auprès d'un public précis (ici, les dirigeants d'ETI).\n- **La Lettre** : notre newsletter mensuelle, premier mardi du mois.\n- **Voix des associés** : le programme qui accompagne les associés sur LinkedIn.\n- **Comité éditorial** : réunion du premier mercredi du mois qui valide le calendrier.\n- **Brief d'une page** : le document qui cadre une campagne (objectif, cible, contraintes, critères de réussite).\n- **Charte éditoriale** : les règles de ton, de vocabulaire et d'affirmations. Voir `mkt-brand-voice`.\n\n## Mesure\n- **Impressions** : nombre de fois qu'un contenu est affiché.\n- **Taux d'engagement** : (réactions + commentaires + partages) ÷ impressions.\n- **Taux d'ouverture** : part des destinataires d'une lettre qui l'ouvrent. À lire comme une tendance, car les messageries peuvent ouvrir un mail à la place du lecteur.\n- **Taux de clic** : part des destinataires qui cliquent sur un lien.\n- **Paramètres de suivi (UTM)** : étiquettes ajoutées à un lien pour savoir d'où vient une visite.\n- **Reporting mensuel** : bilan chiffré livré avant le troisième jour ouvré du mois.\n\n## Référencement et IA\n- **SEO** : travail pour apparaître dans les résultats d'un moteur de recherche.\n- **GEO** (generative engine optimization) : travail pour être cité dans les réponses des assistants IA et moteurs de réponse. On le mesure par un test trimestriel de 20 questions types.\n- **Moteur de réponse** : outil qui répond à une question avec un texte de synthèse plutôt qu'une liste de liens.\n- **Prompt** : la consigne donnée à un assistant IA. Les prompts de l'équipe sont conservés dans Notion, avec un propriétaire.\n- **Hallucination** : une information fausse produite avec aplomb par un modèle. C'est la raison pour laquelle chaque chiffre est vérifié à la source.\n- **Anonymisation** : retirer d'un texte tout ce qui permet de reconnaître un client avant de l'envoyer à un assistant. Voir `mkt-ai-policy`.\n\n## Organisation\n- **wf-content, wf-events, wf-leads** : les workflows de publication, d'événements et de passage de relais des leads. Voir `mkt-workflow-content`, `mkt-workflow-events`, `mkt-workflow-leads`.\n- **wf-sales** : le workflow du premier contact à la proposition signée (25 jours ouvrés).\n- **wf-mission** : le workflow d'une mission de conseil, de la signature à la livraison (44 jours ouvrés).\n- **Staffing** : l'affectation des consultants aux missions.\n- **PMO** : bureau de gestion de projet. Les chef·fes de projet / PMO vérifient la qualité avant livraison.\n- **Knowledge** : l'équipe Knowledge & Recherche, qui tient la base de connaissances et fournit benchmarks et chiffres sourcés."
+  },
+  {
+    "id": "mkt-past-campaigns",
+    "title": "Quatre campagnes passées et ce qu'on en a appris",
+    "department": "marketing",
+    "tags": [
+      "campagnes",
+      "bilan",
+      "barometre",
+      "matinee-eti",
+      "lyon",
+      "mailing",
+      "echec",
+      "lecons"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "bd_head",
+      "bd",
+      "partner"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Quatre campagnes passées et ce qu'on en a appris\n\nLes quatre bilans ci-dessous sont des estimations de travail (cabinet fictif), écrites dans le même esprit : un objectif, ce qui a été fait, des résultats chiffrés, une leçon. Une seule est un échec, et c'est celle dont on parle le plus en comité éditorial.\n\n## 1. Baromètre ETI 2026 (mars à mai 2026)\n**Objectif.** Donner aux dirigeants d'ETI un chiffre de référence sur leurs priorités 2026 et ouvrir des rendez-vous.\n\n**Ce qui a été fait.**\n- Enquête auprès de 112 dirigeants et directeurs financiers d'ETI (mars 2026), pilotée par Mathis Barbier avec Knowledge & Recherche.\n- Rapport de 24 pages publié le 19 mai, six posts d'associés, deux articles de blog, un webinaire de restitution.\n- Budget : environ 32 k€ (mise en page, promotion LinkedIn, webinaire).\n\n**Résultats.** 520 téléchargements, dont 310 nouveaux contacts. 74 MQL, 19 SQL, 6 propositions envoyées, 2 signées dans les six mois. Le webinaire a réuni 71 présents.\n\n**Leçons.**\n- Le premier jet de la synthèse avait été préparé avec un assistant IA. Lors de la relecture par l'associé, une inversion de chiffres (36 % lu 63 %) a été repérée. Le chiffre était déjà dans trois visuels. Depuis, **chaque chiffre est recalculé à la main depuis la source avant la relecture associée**, et une personne différente de celle qui a rédigé le vérifie.\n- La méthodologie publiée (échantillon, dates) est la partie la plus citée par les lecteurs.\n\n## 2. Matinée ETI 2026 (13 octobre 2026, Paris)\n**Objectif.** Réunir les ETI cibles pour le rendez-vous annuel du cabinet et ouvrir des rendez-vous avant la fin de l'année.\n\n**Ce qui a été fait.**\n- 16 semaines de préparation, conduite par Nora Nguyen. Trois tables rondes animées par des associés, un témoignage client avec son accord écrit.\n- 210 inscrits, 124 présents. Budget : environ 92 k€.\n\n**Résultats.** 38 rendez-vous obtenus dans les 30 jours, 14 SQL, 4 propositions envoyées au 5 décembre (résultat final non connu).\n\n**Leçons.**\n- Le suivi a glissé : les appels des business developers ont eu lieu à J+5 en moyenne, au lieu de J+2. Les participants avaient déjà oublié l'échange. Règle depuis : remerciement à J+1, appels à J+2, liste des participants prioritaires remise aux business developers avant l'événement.\n- Les questions posées en salle (une trentaine) sont à l'origine de trois sujets du calendrier éditorial de décembre et janvier.\n\n## 3. « Lyon, un an de présence » (septembre à novembre 2026)\n**Objectif.** Installer le cabinet auprès des ETI de la région lyonnaise, où travaillent 37 personnes du cabinet (dont 16 dans la practice Stratégie & Opérations).\n\n**Ce qui a été fait.**\n- Quatre posts d'associés lyonnais (Ethan Picard, Sonia Meunier, Lina Caron, Maëlle Benali), deux articles sur des cas régionaux anonymisés.\n- Un petit-déjeuner à Lyon en novembre : 28 invités.\n- Budget : environ 14 k€.\n\n**Résultats.** 11 rendez-vous obtenus, dont 4 SQL, et 1 proposition en cours.\n\n**Leçons.**\n- Les associés qui connaissent les invités par leur nom ont fait venir presque tous les présents : la relation personnelle compte plus que la page du cabinet.\n- Une présence régionale se construit sur plusieurs trimestres. Un deuxième petit-déjeuner à Lyon est prévu le 4 février 2027.\n\n## 4. Mailing Finance & Risques (février à mars 2026) : l'échec\n**Objectif.** Faire connaître la practice Finance & Risques auprès de directeurs financiers d'ETI, en trois envois.\n\n**Ce qui a été fait.**\n- Un envoi à 2 100 contacts issus d'une liste achetée auprès d'un prestataire, sans accord préalable des personnes.\n- Un message générique, sans personnalisation, envoyé par la page du cabinet.\n\n**Résultats.** Ouverture de 19 %, 8 réponses (0,4 %), 31 désabonnements (1,5 %), trois plaintes pour courrier indésirable. Aucune proposition. Pendant six semaines, le taux d'ouverture de la lettre mensuelle est tombé de 41 % à 33 % : la réputation d'envoi du cabinet avait baissé.\n\n**Leçons.**\n- **Pas de liste achetée, jamais.** Les mailings partent uniquement vers des contacts qui ont donné leur accord ou entretiennent déjà une relation avec le cabinet (`mkt-workflow-events`, `mkt-workflow-leads`).\n- Un message s'adresse à un seul interlocuteur avec un problème précis (`co-clients-and-personas`).\n- Les deux envois suivants ont été annulés. Le bilan a été présenté honnêtement au comité éditorial : c'est cette honnêteté qui nous a permis d'établir la règle.\n\n## Ce que ces quatre campagnes ont en commun\n1. Les contenus portés par des associés, avec des chiffres vérifiés, marchent.\n2. Les événements marchent à condition que le suivi soit immédiat.\n3. Le volume ne remplace pas la pertinence.\n4. Le bilan est présenté par écrit, avec les chiffres, qu'ils soient bons ou mauvais."
+  },
+  {
+    "id": "mkt-stack",
+    "title": "Les outils de l'équipe Marketing",
+    "department": "marketing",
+    "tags": [
+      "outils",
+      "hubspot",
+      "notion",
+      "figma",
+      "slack",
+      "looker-studio",
+      "miro",
+      "canva",
+      "semrush",
+      "acces"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Les outils de l'équipe Marketing\n\nLa liste des outils du cabinet (HubSpot, Notion, Figma, Google Workspace, Slack, Miro, Looker Studio) vient de la configuration de la plateforme ; Canva et Semrush sont les outils propres au métier de chargé·e de marketing. Les usages, accès et limites décrits ici sont des estimations de travail. Les outils sont décrits en termes généraux ; pour le détail d'une fonction, on consulte l'aide officielle de l'outil.\n\nLes accès sont gérés par l'IT (Clément Moulin). Une demande d'accès à un nouvel outil passe par lui, avec l'accord de Léa Marchand.\n\n## HubSpot : CRM et automatisation marketing\n- **Usage** : base de contacts et de comptes cibles, formulaires, envoi de la lettre, scoring des leads, suivi des opportunités partagées avec le Développement commercial.\n- **Accès** : toute l'équipe Marketing ; les 10 personnes du Développement commercial ; lecture seule pour les associés qui le demandent.\n- **Limites connues** : la qualité de la base dépend de la saisie (statuts à jour, doublons à fusionner) ; le scoring est réglé à la main ; les rapports avancés demandent l'aide de Mathis Barbier.\n- **Propriétaire** : Hélène Lambert.\n\n## Notion : documents de travail\n- **Usage** : brief d'une page de chaque campagne, calendrier éditorial, bibliothèque de blocs pour les propositions, journal des validations d'associés, bibliothèque de prompts de l'équipe.\n- **Accès** : équipe Marketing en écriture ; associés et business developers en lecture ou commentaire sur les pages qui les concernent.\n- **Limites** : trop de pages sans responsable. Règle : chaque page a un propriétaire nommé et une date de dernière révision.\n\n## Figma : visuels et modèles\n- **Usage** : modèles de visuels dans la charte graphique (cartes LinkedIn, couvertures d'études, supports d'événements).\n- **Accès** : l'équipe Marketing et les prestataires de design autorisés.\n- **Limites** : l'équipe produit des visuels seulement à partir des modèles validés ; un visuel hors modèle est relu par Léa Marchand.\n\n## Canva : visuels rapides\n- **Usage** : visuels de dernière minute à partir de modèles verrouillés aux couleurs du cabinet.\n- **Accès** : chargé·es de marketing et alternant·es.\n- **Limites** : ne sert pas à créer des identités visuelles ni à modifier le logo.\n\n## Google Workspace : documents, diapositives, stockage\n- **Usage** : rédaction partagée, diapositives de webinaires, tableurs de suivi, Drive pour les supports finaux.\n- **Accès** : tous les collaborateurs du cabinet.\n- **Limites** : les partages hors du cabinet sont limités par l'IT. Pas de document contenant des données client dans un dossier public.\n\n## Slack : coordination\n- **Usage** : canaux #marketing, #veille (veille sectorielle partagée chaque lundi par le cabinet), #relecture-associes (demandes de validation), échanges avec le Développement commercial.\n- **Limites** : une validation d'associé donnée dans un fil Slack doit être reportée dans Notion avec la date et la version ; c'est le journal Notion qui fait foi.\n\n## Miro : ateliers\n- **Usage** : ateliers de cadrage de campagnes, personas, comités éditoriaux à distance.\n- **Accès** : équipe Marketing, associés invités.\n- **Limites** : un tableau reste un support de travail ; ce qui est décidé est reporté dans Notion.\n\n## Looker Studio : tableaux de bord\n- **Usage** : reporting mensuel : LinkedIn, site, lettre, MQL et SQL ; tableau de bord partagé avec la direction.\n- **Propriétaire** : Mathis Barbier, assisté de Maya Rousseau.\n- **Limites** : les exports LinkedIn sont mensuels et manuels ; certains chiffres sont à recalculer à la main avant présentation (règle : trois chiffres recalculés à la main avant tout envoi à la direction).\n\n## Semrush : référencement et veille\n- **Usage** : recherche de mots-clés, suivi du positionnement du site, veille sur les contenus des concurrents.\n- **Accès** : Victor Meunier et Mathis Barbier.\n- **Limites** : les volumes affichés sont des estimations ; on s'en sert pour comparer des sujets entre eux, pas comme une mesure exacte.\n\n## Les assistants IA\nLe cabinet met à disposition un assistant IA approuvé, branché sur la clé API du cabinet (Claude). Seuls les outils approuvés par l'IT et la direction sont autorisés pour le travail du cabinet. Règles d'usage : `mkt-ai-policy`.\n\n## Qui fait quoi dans la chaîne\nContenu → Notion (brief et brouillon) → relecture (Google Docs ou Notion) → validation consignée (Notion) → programmation (HubSpot ou LinkedIn) → mesure (HubSpot, Looker Studio)."
+  },
+  {
+    "id": "mkt-strategy",
+    "title": "Stratégie de contenu et entonnoir avec le Développement commercial",
+    "department": "marketing",
+    "tags": [
+      "strategie",
+      "contenu",
+      "thought-leadership",
+      "etudes",
+      "cas-clients",
+      "entonnoir",
+      "eti"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "bd_head",
+      "bd",
+      "partner"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Stratégie de contenu et entonnoir\n\n## Le principe\nLe marketing du cabinet ne cherche pas la notoriété pour la notoriété. Il cherche à **faire dire oui à un rendez-vous** à un dirigeant d'ETI. Un contenu est bon s'il rend un associé plus crédible devant la bonne personne, au bon moment.\n\nTrois convictions guident les choix de Léa Marchand :\n1. **Un associé qui parle vaut mieux qu'une marque qui parle.** Les profils des associés sont notre premier média.\n2. **Mieux vaut peu de contenus justes que beaucoup de contenus moyens.** Un contenu publié = un associé engagé.\n3. **Chaque contenu s'adresse à une seule personne** (voir `co-clients-and-personas`) et ouvre vers une seule action.\n\n## Les trois lignes éditoriales\n\n### 1. Le point de vue des practices (thought leadership)\nDes analyses signées par les associés, sur des sujets de décision : « Comment arbitrer entre croissance externe et croissance organique ? », « Quels risques une ETI prend-elle en déployant l'IA ? ». Format : post LinkedIn d'associé, article de blog de 700 à 900 mots, intervention en webinaire.\n- Une ligne par practice : Stratégie & Opérations, Transformation & Organisation, Finance & Risques, Digital & Data.\n- Règle : un point de vue défendable, avec une prise de position claire et un exemple concret.\n\n### 2. Les cas clients anonymisés\nUne situation, une décision, un résultat. Aucun nom de client sans accord écrit de sa part (voir `mkt-brand-voice`). Ils servent d'abord aux business developers pendant les rendez-vous, ensuite au site.\n- Source : les fiches de retour d'expérience produites à la clôture des missions (wf-mission, étape 8) et maintenues par l'équipe Knowledge.\n- Règle : chaque cas est relu par l'associé de la mission et par la direction administrative (confidentialité).\n\n### 3. Les études et baromètres\nUne enquête annuelle auprès de dirigeants d'ETI (le Baromètre ETI) et une étude thématique par trimestre. Ce sont nos contenus qui génèrent le plus de contacts qualifiés.\n- Règle : méthodologie publiée, taille d'échantillon et date de collecte indiquées, chiffres arrondis avec prudence.\n\n## Le calendrier en trois temps\n- **Rythme annuel** : un baromètre, une Matinée ETI, trois webinaires de lancement (premier semestre).\n- **Rythme mensuel** : la lettre (premier mardi), deux articles de blog, un comité éditorial.\n- **Rythme hebdomadaire** : trois publications sur la page LinkedIn, environ quatre publications d'associés (18 par mois).\n\nLe détail des trois prochains mois est dans `mkt-editorial-calendar`.\n\n## L'entonnoir avec le Développement commercial\n1. **Attirer** : contenus et événements. Indicateur : nouveaux contacts (225 par mois).\n2. **Qualifier** : un contact devient MQL quand son score dans HubSpot dépasse 60 et que son entreprise a entre 250 et 4 999 salariés. Indicateur : MQL (38 par mois).\n3. **Transmettre** : le MQL est transmis à un business developer, avec le contexte (contenu consulté, événement suivi). Délai d'engagement : deux jours ouvrés.\n4. **Convertir** : le business developer qualifie le besoin lors d'un rendez-vous (wf-sales, étapes 1 et 2). S'il est confirmé, le lead devient SQL. Indicateur : SQL (11 par mois).\n5. **Apprendre** : chaque lundi, Léa Marchand et Lina Boyer regardent les leads qui n'avancent pas et reviennent vers l'équipe contenu.\n\nDétail du passage de relais : `mkt-workflow-leads`.\n\n## Ce que nous ne faisons pas\n- Pas de publicité payante grand public. Un budget limité de promotion LinkedIn est réservé aux études et aux événements.\n- Pas de contenu généré sans relecture, quelle que soit l'urgence.\n- Pas de mailing massif vers des contacts achetés (voir la leçon dans `mkt-past-campaigns`).\n- Pas de contenu pour « faire du volume ». Si le calendrier est vide, il reste vide.\n\n## Priorités 2027\n1. Lancer Transformation IA avec une offre lisible et trois webinaires.\n2. Passer de 9 à 12 associés actifs sur LinkedIn.\n3. Raccourcir le délai de publication de 13 à 8 jours.\n4. Être cités sur 8 questions de dirigeants sur 20 par les assistants IA."
+  },
+  {
+    "id": "mkt-team",
+    "title": "L'équipe Marketing & Communication et qui s'occupe de quoi",
+    "department": "marketing",
+    "tags": [
+      "equipe",
+      "responsabilites",
+      "linkedin",
+      "newsletter",
+      "seo",
+      "evenements",
+      "reporting",
+      "roles"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# L'équipe Marketing & Communication\n\nHuit personnes à Paris, rattachées à Nathan Guerin, associé gérant. Les noms, titres et ancienneté viennent du dataset du cabinet. Le partage des responsabilités est une estimation de travail, cohérente avec les tâches et les parts de temps des fiches de poste.\n\n## Les huit personnes\n| Personne | Titre | Ancienneté | Périmètre principal |\n|---|---|---|---|\n| Léa Marchand | Responsable marketing | 3 ans | Stratégie de marque et de contenu, budget, génération de leads avec le Développement commercial, management |\n| Valentin Faure | Chargé de marketing | 3 ans | LinkedIn (page du cabinet et programme « Voix des associés ») ; référent practice Digital & Data |\n| Hélène Lambert | Chargée de marketing | 2 ans | Newsletter et mailings, HubSpot ; référente practice Transformation & Organisation |\n| Victor Meunier | Chargé de marketing | 3 ans | Site, blog, référencement (SEO) et visibilité dans les moteurs de réponse ; référent practice Finance & Risques |\n| Nora Nguyen | Chargée de marketing | 5 ans | Événements et webinaires, relation avec les petits-déjeuners de Lyon ; référente practice Stratégie & Opérations ; suppléante de Léa Marchand |\n| Mathis Barbier | Chargé de marketing | 2 ans | Études et baromètres, veille concurrentielle, reporting mensuel, lien avec Knowledge & Recherche |\n| Clément Brunet | Alternant marketing | 4 ans (dataset) | Programmation et publication des posts, mise à jour du CRM |\n| Maya Rousseau | Alternante marketing | 4 ans (dataset) | Mise à jour du CRM et des listes, préparation des reportings mensuels, logistique d'événements |\n\nLes périmètres ci-dessous sont des rôles, pas des titres : ils tournent environ tous les six mois entre chargé·es de marketing. Quelqu'un qui rejoint l'équipe reprend un périmètre existant et le tient avec le titulaire actuel pendant un mois.\n\n## Cinq responsabilités à connaître\n\n### LinkedIn\n- Propriétaire : Valentin Faure. Programmation : Clément Brunet. Relais avec les associés ambassadeurs.\n- Cadence et indicateurs : voir `mkt-channels-and-kpis`.\n- Chaque publication d'associé passe par un entretien de 20 minutes, une rédaction par la personne en charge, puis la validation de l'associé.\n\n### Newsletter\n- Propriétaire : Hélène Lambert. Envoi mensuel le premier mardi.\n- Elle assemble les quatre articles, relit les liens et prépare la version d'essai envoyée à Léa Marchand deux jours avant l'envoi.\n\n### Site, blog et SEO\n- Propriétaire : Victor Meunier. Il tient le plan de blog, les pages d'offre et la page de lancement de Transformation IA.\n- Il suit aussi la présence du cabinet dans les réponses des assistants IA (voir `mkt-glossary`, GEO).\n\n### Événements\n- Propriétaire : Nora Nguyen. Elle coordonne les salles, les intervenants et les invitations (avec Hélène Lambert) et prépare le suivi avec les business developers (`mkt-workflow-events`).\n\n### Reporting\n- Propriétaire : Mathis Barbier, assisté de Maya Rousseau. Le reporting mensuel est livré à Léa Marchand avant le troisième jour ouvré du mois, puis présenté à Nathan Guerin.\n\n## Répartition du temps (fiches de poste du dataset)\n**Chargé·e de marketing** : 25 % contenus du cabinet (LinkedIn, site, newsletter), 15 % rapports et visuels de données, 10 % chacun pour : analyse de la position du cabinet, attentes clients et stratégies, repérage de nouveaux marchés, veille concurrentielle, mesure de l'efficacité des campagnes, événements clients.\n\n**Responsable marketing** : 30 % stratégie de marque et de contenu, 30 % génération de leads avec le Développement commercial, 20 % budget et prestataires, 20 % management de l'équipe.\n\n**Alternant·e** : 40 % programmation et publication, 30 % CRM et listes de contacts, 30 % reportings mensuels.\n\n## Rituels de l'équipe\n- **Lundi 9 h 30** : point d'équipe de 30 minutes (calendrier de la semaine, blocages).\n- **Lundi 16 h** : point pipeline avec le Développement commercial (Léa Marchand et Lina Boyer).\n- **Premier mercredi du mois** : comité éditorial, avec un associé invité à tour de rôle, pour valider le calendrier du mois suivant.\n- **Jeudi** : veille partagée dans le canal Slack #veille.\n\n## Qui contacter pour quoi\n- Un sujet ou un angle : le référent de la practice concernée, puis Léa Marchand.\n- Une demande d'événement : Nora Nguyen. Une donnée ou un chiffre : Mathis Barbier.\n- Une erreur à corriger sur le site ou un post : Victor Meunier ou Valentin Faure, immédiatement, et prévenir Léa Marchand."
+  },
+  {
+    "id": "mkt-workflow-content",
+    "title": "Le workflow de publication d'un contenu (wf-content)",
+    "department": "marketing",
+    "tags": [
+      "workflow",
+      "wf-content",
+      "publication",
+      "relecture",
+      "associe",
+      "linkedin",
+      "newsletter",
+      "delais"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "partner",
+      "analyst"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Le workflow de publication d'un contenu (wf-content)\n\n**Nom dans le dataset :** « Publication d'un contenu (post LinkedIn, article, newsletter) ». **Déclencheur :** le calendrier éditorial mensuel. **Équipe propriétaire :** Marketing & Communication. **Durée prévue :** 8 jours ouvrés jusqu'à la publication, puis 30 jours de mesure (38 jours au total).\n\nLes six étapes, leurs propriétaires, entrées, sorties et durées sont celles du dataset. La colonne « Où le temps se perd » est une estimation issue des échanges de l'équipe.\n\n## Vue d'ensemble\n| # | Étape | Propriétaire | Appui | Durée prévue | Durée constatée |\n|---|---|---|---|---|---|\n| 1 | Choix du sujet | Responsable marketing | Associé·e | 1 jour | 1 jour |\n| 2 | Recherche et données | Chargé·e de marketing | Analyste recherche | 2 jours | 3 jours |\n| 3 | Rédaction | Chargé·e de marketing | | 2 jours | 3 jours |\n| 4 | Relecture par un associé | Associé·e (validation) | Responsable marketing | 2 jours | 5 jours |\n| 5 | Programmation et publication | Alternant·e marketing | Chargé·e de marketing | 1 jour | 1 jour |\n| 6 | Mesure des résultats | Chargé·e de marketing | Alternant·e, Business developer | 30 jours | 30 jours |\n\nSujet validé → publication : **8 jours prévus, 13 constatés**.\n\n## Étape 1 : Choix du sujet\n- **Qui** : Léa Marchand (Responsable marketing), avec l'associé concerné.\n- **Entrées** : stratégie de contenu, offres du cabinet. **Sortie** : sujet validé.\n- **Ce qui se passe** : le sujet est choisi lors du comité éditorial mensuel (premier mercredi), avec un angle, un interlocuteur cible et un associé relecteur.\n- **Où le temps se perd** : environ un sujet sur cinq est rouvert après coup, quand l'associé change d'avis sur l'angle. Cela décale tout le reste.\n\n## Étape 2 : Recherche et données\n- **Qui** : un·e chargé·e de marketing, avec un·e analyste de Knowledge & Recherche en appui.\n- **Entrées** : le sujet validé. **Sortie** : notes et chiffres sourcés.\n- **Ce qui se passe** : collecte d'études, de benchmarks, d'exemples, et veille sur ce que disent les concurrents.\n- **Où le temps se perd** : la file d'attente de Knowledge (un jour de plus en moyenne) et la vérification des sources, faite à la main. Un chiffre sans source retourne à l'analyste.\n\n## Étape 3 : Rédaction\n- **Qui** : un·e chargé·e de marketing. **Entrée** : les notes sourcées. **Sortie** : un brouillon.\n- **Ce qui se passe** : écriture selon la charte (`mkt-brand-voice`), relecture croisée entre deux membres de l'équipe.\n- **Où le temps se perd** : l'angle de l'associé, que le texte doit refléter, est mal capté sans entretien. Pour un post d'associé, un entretien de 20 minutes est prévu mais souvent reporté.\n\n## Étape 4 : Relecture par un associé\n- **Qui** : l'associé qui porte le sujet (l'un des 14 associés de practice), avec Léa Marchand en appui. **Validation requise** : associé.\n- **Entrée** : le brouillon. **Sortie** : contenu approuvé.\n- **Ce qui se passe** : l'associé relit, commente, valide. La validation est consignée (date, nom, version).\n- **Où le temps se perd** : c'est la principale perte du workflow. Les associés sont en mission, la relecture attend en moyenne 5 jours au lieu de 2. Les commentaires arrivent en plusieurs tours, par mail et par messagerie, et une version se perd parfois.\n- **Règle à retenir** : rien ne sort sans cette étape. Même en cas d'urgence, on ne publie pas un contenu non validé.\n\n## Étape 5 : Programmation et publication\n- **Qui** : l'alternant·e marketing (Clément Brunet ou Maya Rousseau), appuyé·e par le ou la chargé·e de marketing du canal.\n- **Entrée** : le contenu approuvé. **Sortie** : contenu publié.\n- **Où le temps se perd** : un mauvais format, un lien non vérifié, un paramètre de suivi oublié. Une publication corrigée après coup coûte plus qu'une relecture supplémentaire.\n\n## Étape 6 : Mesure des résultats\n- **Qui** : un·e chargé·e de marketing, avec l'alternant·e et, pour les leads, un business developer.\n- **Entrée** : le contenu publié. **Sorties** : reporting mensuel et leads générés.\n- **Ce qui se passe** : sur 30 jours, on regarde impressions, engagement, clics, contacts créés, rendez-vous obtenus (indicateurs : `mkt-channels-and-kpis`).\n- **Où le temps se perd** : le reporting est assemblé à la main depuis les exports LinkedIn, HubSpot et Looker Studio. Environ 1,5 jour par mois pour l'équipe.\n\n## Ce qui marche, ce qui bloque\n**Ça marche** : un seul propriétaire par étape, une validation obligatoire, des sujets décidés tous ensemble au comité éditorial.\n\n**Ça bloque** : l'attente de la relecture associée, les chiffres à sourcer, le reporting manuel. Ce sont les trois endroits où un outil bien utilisé fait gagner du temps. Un outil ne remplace jamais la validation de l'associé.\n\n## Lien avec la formation\nLes étapes 2 (recherche), 3 (rédaction) et 6 (mesure) sont celles où un assistant IA aide le plus, dans les limites de `mkt-ai-policy`. L'étape 4 reste humaine."
+  },
+  {
+    "id": "mkt-workflow-events",
+    "title": "Le workflow des événements et webinaires (wf-events)",
+    "department": "marketing",
+    "tags": [
+      "workflow",
+      "wf-events",
+      "evenements",
+      "webinaire",
+      "petit-dejeuner",
+      "matinee-eti",
+      "invitations",
+      "suivi"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "partner",
+      "bd"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Le workflow des événements et webinaires (wf-events)\n\nCe workflow n'est pas dans le dataset du cabinet : c'est une estimation de travail, construite pour être cohérente avec la tâche « Organiser les événements clients » (10 % du temps d'un·e chargé·e de marketing) et avec le workflow commercial wf-sales (le marketing est en appui à l'étape de prospection).\n\n## Les formats\n| Format | Fréquence 2026 | Public | Préparation | Objectif |\n|---|---|---|---|---|\n| Webinaire | 4 par an | 140 inscrits en moyenne, 48 % de présents | 6 semaines | Générer des contacts, installer un point de vue |\n| Petit-déjeuner client | 3 par an (Paris 2, Lyon 1) | 25 à 30 invités, dirigeants et DAF | 5 semaines | Entretenir et ouvrir des rendez-vous |\n| Matinée ETI | 1 par an, à Paris | 124 participants en 2026 (13 octobre) | 16 semaines | Rendez-vous annuel avec les ETI cibles |\n\nPropriétaire du canal : Nora Nguyen. Invitations et mailings : Hélène Lambert. Logistique et suivi des inscrits : Maya Rousseau. Associé sponsor : un associé de practice par événement.\n\n## Les étapes\n| # | Étape | Propriétaire | Appui | Sorties | Durée type |\n|---|---|---|---|---|---|\n| 1 | Cadrage | Léa Marchand | Associé sponsor | Objectif, public, thème, date | 2 jours |\n| 2 | Plan et budget | Nora Nguyen | Mathis Garnier (DAF) pour l'accord | Budget validé, lieu ou outil de webinaire réservés | 5 jours |\n| 3 | Contenu et intervenants | Nora Nguyen | Associé sponsor, Knowledge & Recherche | Programme, supports relus | 10 jours |\n| 4 | Invitations | Hélène Lambert | Business developers | Liste cible, mail d'invitation, page d'inscription | 5 jours |\n| 5 | Relances | Business developers | Nora Nguyen | Appels aux comptes prioritaires, rappels | 7 jours |\n| 6 | Jour J | Nora Nguyen | Maya Rousseau | Événement tenu | 1 jour |\n| 7 | Suivi | Hélène Lambert, business developers | Nora Nguyen | Remerciement à J+1, appels à J+2 | 3 jours |\n| 8 | Bilan | Mathis Barbier | Léa Marchand | Bilan chiffré, enseignements | 5 jours |\n\n## Détail et règles\n\n### Cadrage\nUn événement sert un objectif commercial précis (par exemple : « ouvrir 12 rendez-vous avec des DG d'ETI industrielles »). S'il n'y a pas d'objectif, il n'y a pas d'événement. Le thème correspond à une offre ou à un objectif du cabinet (voir `co-objectives-2027`).\n\n### Plan et budget\nLes événements représentent environ 45 % du budget hors salaires (380 k€ en 2026). Toute dépense au-delà de ce qui est prévu au budget passe par Léa Marchand, puis la DAF.\n\n### Contenu et intervenants\nTout support présenté est relu par l'associé sponsor. Tout chiffre présenté a une source indiquée sur la diapositive. Un intervenant client est invité seulement avec son accord écrit et celui de son entreprise (`mkt-brand-voice`).\n\n### Invitations\nLa liste est construite dans HubSpot : comptes cibles, contacts engagés, relations des associés. Pas de contact acheté. Chaque contact a donné son accord pour recevoir des communications du cabinet ; un lien de désinscription figure dans chaque mail.\n\n### Relances\nLes business developers appellent les 20 comptes prioritaires de la liste. Un rappel est envoyé à J-2 à tous les inscrits.\n\n### Jour J\nUn·e membre de l'équipe note les questions posées (elles alimentent le calendrier éditorial). Les enregistrements de webinaires sont relus avant toute diffusion.\n\n### Suivi\n- Un mail de remerciement part le lendemain, avec les supports validés.\n- Les business developers appellent les participants prioritaires sous 48 heures. Les contacts qui ont posé une question sont transmis comme MQL avec le contexte de leur question (`mkt-workflow-leads`).\n\n### Bilan\nInscrits, présents, contacts créés, MQL, rendez-vous obtenus, coût par rendez-vous. Résultat présenté au comité éditorial suivant. Un événement qui n'atteint pas son objectif est analysé, pas répété à l'identique.\n\n## Où le temps se perd\n- L'accord de l'associé sponsor sur le thème et les intervenants (une à deux semaines).\n- La relance téléphonique, quand les business developers sont pris par leurs propres rendez-vous.\n- Le suivi à J+2, qui glisse en moyenne à J+5 : voir la leçon de la Matinée ETI 2026 dans `mkt-past-campaigns`.\n\n## Calendrier\nLes événements des trois prochains mois : `mkt-editorial-calendar`."
+  },
+  {
+    "id": "mkt-workflow-leads",
+    "title": "Le passage de relais des leads au Développement commercial (wf-leads)",
+    "department": "marketing",
+    "tags": [
+      "workflow",
+      "wf-leads",
+      "leads",
+      "mql",
+      "sql",
+      "hubspot",
+      "bizdev",
+      "qualification",
+      "scoring"
+    ],
+    "roles": [
+      "marketing_head",
+      "marketing",
+      "marketing_intern",
+      "bd_head",
+      "bd"
+    ],
+    "basis": "estimate",
+    "updated": "2026-12-05",
+    "body": "# Le passage de relais des leads (wf-leads)\n\nCe workflow est une estimation de travail. Il décrit comment un contact généré par le marketing devient un rendez-vous pour un business developer, et rejoint le workflow commercial du dataset (wf-sales, « Du premier contact à la proposition signée », étapes 1 et 2).\n\nLes deux propriétaires : Léa Marchand (Marketing) et Lina Boyer (Développement commercial). Elles se retrouvent chaque lundi à 16 h pour un point pipeline de 30 minutes.\n\n## Les définitions partagées\n- **Contact** : une personne qui a laissé ses coordonnées (formulaire, événement, abonnement à la lettre).\n- **Compte cible** : une entreprise de 250 à 4 999 salariés dans un secteur prioritaire (`co-clients-and-personas`), listée dans HubSpot.\n- **MQL (lead qualifié marketing)** : un contact d'un compte cible, avec un score HubSpot d'au moins 60 (téléchargement d'une étude, inscription à un événement, visites répétées).\n- **SQL (lead qualifié commercial)** : un MQL que le business developer a rencontré ou appelé, et qui remplit les quatre critères : un besoin identifié, un décideur ou un influenceur identifié, un calendrier, un budget probable.\n- **Proposition** : une proposition commerciale envoyée (wf-sales, étape 3 à 4).\n\n## Les étapes\n| # | Étape | Propriétaire | Délai cible | Sortie |\n|---|---|---|---|---|\n| 1 | Capture | Marketing (HubSpot, formulaires) | Immédiat | Contact créé, source enregistrée |\n| 2 | Scoring et tri | Hélène Lambert | 1 jour | MQL identifié |\n| 3 | Transmission | Marketing → business developer | 1 jour | Tâche créée dans HubSpot avec contexte (contenu lu, événement suivi) |\n| 4 | Première prise de contact | Business developer | 2 jours ouvrés | Appel ou mail, rendez-vous proposé |\n| 5 | Qualification | Business developer, associé en appui | 3 jours | SQL confirmé ou lead refusé avec motif |\n| 6 | Retour au marketing | Business developer | À chaque statut | Statut et motif dans HubSpot |\n| 7 | Point pipeline | Léa Marchand, Lina Boyer | Chaque lundi | Décisions : relance, nouveau contenu, abandon |\n\n## Règles\n1. **Un lead transmis a un nom.** La tâche HubSpot est attribuée à un business developer précis, jamais à l'équipe entière.\n2. **Le contexte accompagne le lead.** Le business developer reçoit : ce que le contact a lu ou suivi, son poste, la taille de son entreprise, et une phrase sur son problème probable. Sans cela, il appelle à froid.\n3. **Deux jours ouvrés** pour la première prise de contact. Au-delà, le lead remonte au point pipeline du lundi.\n4. **Chaque refus a un motif** : hors cible, pas de budget, pas de calendrier, déjà accompagné par un concurrent, contact non joignable. Ces motifs nourrissent le calendrier éditorial.\n5. **Aucune donnée personnelle hors de HubSpot.** Les listes ne circulent pas par mail ni dans des tableurs partagés.\n\n## Où le temps se perd\n- **Transmission sans contexte** : le business developer ne sait pas pourquoi le contact est « chaud ». C'est la première cause d'un délai de réponse de 3,5 jours en moyenne.\n- **Statuts non mis à jour** : un SQL traité par téléphone reste « MQL » dans HubSpot pendant une semaine. Le reporting sous-estime alors le travail commun.\n- **Désaccord sur la qualité** : le marketing mesure des MQL, le commercial veut des rendez-vous. Le lundi sert à confronter les deux regards sur des cas réels.\n\n## Chiffres de référence (estimations)\n38 MQL par mois, 11 SQL (29 %), 5 propositions, 1,5 proposition signée. Objectif 2027 : 60 MQL, 17 SQL, 30 propositions signées issues du marketing sur l'année (`mkt-channels-and-kpis`). Les business developers sont 9, sous la responsabilité de Lina Boyer.\n\n## Ce que le marketing doit à la vente\n- Des contenus qui répondent aux objections entendues en rendez-vous (voir `co-clients-and-personas`).\n- Une bibliothèque de blocs à jour pour les propositions (objectif 3 de `co-objectives-2027`).\n- Un fichier de comptes cibles propre, avec les relations des associés connues.\n\n## Ce que la vente doit au marketing\n- Des statuts à jour dans HubSpot.\n- Des motifs de refus renseignés.\n- Un retour sur les contenus qui aident vraiment en rendez-vous."
+  },
+  {
+    "id": "ops-admin",
+    "title": "Finance, RH & Administration, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "admin",
+    "tags": [
+      "finance",
+      "rh",
+      "administration",
+      "daf",
+      "recrutement",
+      "pmo",
+      "budget"
+    ],
+    "roles": [
+      "cfo",
+      "hr",
+      "recruiter",
+      "accountant",
+      "pmo",
+      "office"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Finance, RH & Administration\n\nLa plus grande équipe de support : 24 personnes. Mathis Garnier (directeur administratif et financier) établit le budget, la facturation et la trésorerie, et suit la rentabilité des missions. Clara Perret (Responsable RH) recrute, gère les carrières et la formation. L'équipe compte aussi quatre comptables, quatre chargé·es de recrutement, six assistant·es de direction et huit chef·fes de projet / PMO, qui vérifient la qualité des livrables avant leur envoi au client (wf-mission, étape 6).\n\n## Ce qu'elle attend du marketing\nUn budget marketing respecté et justifié, une marque employeur crédible pour appuyer le recrutement (contenus sur la vie des équipes, relations avec les écoles) et un strict respect de la confidentialité quand un contenu s'appuie sur une mission. Les PMO souhaitent être consultés quand un cas client est préparé.\n\n## Ce que le marketing demande à l'équipe\nLa validation des dépenses événementielles et du prix des offres, des éléments sur les équipes et le recrutement pour les contenus de marque employeur, et la relecture contractuelle de tout témoignage client. Mathis Garnier est aussi relecteur de la politique IA (`mkt-ai-policy`) pour ses aspects contractuels."
+  },
+  {
+    "id": "ops-bizdev",
+    "title": "Développement commercial, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "bizdev",
+    "tags": [
+      "bizdev",
+      "vente",
+      "pipeline",
+      "prospection",
+      "propositions",
+      "hubspot"
+    ],
+    "roles": [
+      "bd_head",
+      "bd"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Développement commercial\n\nDix personnes : Lina Boyer (Responsable développement commercial, rattachée à Nathan Guerin) et neuf business developers, Ilyes Maillard, Leïla Garnier, Noah Barbier, Jade Rocher, Alice Lopez, Nadia Lambert, Samuel Halden, Candice Royer et Sarah Faure. L'équipe pilote le pipeline commercial, prospecte les ETI cibles, qualifie les besoins en rendez-vous, rédige les propositions et tient le CRM à jour. Elle est propriétaire du workflow wf-sales, du premier contact à la proposition signée (25 jours ouvrés), où le marketing est en appui à l'étape de prospection.\n\n## Ce qu'elle attend du marketing\nDes leads transmis avec leur contexte, des contenus utiles en rendez-vous, une bibliothèque de blocs à jour pour rédiger les propositions plus vite (objectif de passer de dix à cinq jours, `co-objectives-2027`) et un fichier de comptes cibles propre.\n\n## Ce que le marketing demande à la vente\nUne première prise de contact sous deux jours ouvrés, des statuts à jour dans HubSpot, un motif pour chaque lead refusé et un retour sur les contenus qui aident en rendez-vous. Léa Marchand et Lina Boyer se voient chaque lundi à 16 h (`mkt-workflow-leads`)."
+  },
+  {
+    "id": "ops-digital",
+    "title": "Practice Digital & Data, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "digital",
+    "tags": [
+      "practice",
+      "digital",
+      "data",
+      "ia",
+      "cas-usage",
+      "gouvernance"
+    ],
+    "roles": [
+      "partner",
+      "manager",
+      "senior_consultant",
+      "consultant",
+      "junior_consultant"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Practice Digital & Data\n\n25 personnes (2 associé·es, 4 managers, 5 consultant·es senior, 7 consultant·es, 7 consultant·es junior), dont 5 à Lyon. Responsable : Jules Royer, associé. L'autre associée est Lina Baron. La practice travaille sur la stratégie data, les feuilles de route digitales et les cas d'usage IA. Elle est associée à Antoine Royer pour porter l'offre Transformation IA (`co-offers`).\n\n## Ce qu'elle attend du marketing\nQue le cabinet soit crédible sur l'IA sans paraître vendre de la technologie. La practice attend des contenus pédagogiques sur les cas d'usage et la gouvernance de la donnée, et un travail de visibilité dans les moteurs de réponse (GEO) : être cité sur 8 questions de dirigeants sur 20 en 2027, contre 3 aujourd'hui. Le référent côté marketing est Valentin Faure.\n\n## Ce que le marketing demande à la practice\nDes relecteurs techniques rapides, des exemples de cas d'usage anonymisés et la validation des affirmations sur ce que fait l'IA. Un doute sur un fait technique : l'avis de Jules Royer prime sur celui de l'équipe Marketing."
+  },
+  {
+    "id": "ops-direction",
+    "title": "Direction, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "direction",
+    "tags": [
+      "direction",
+      "associe-gerant",
+      "operations",
+      "arbitrage",
+      "budget"
+    ],
+    "roles": [
+      "managing_partner",
+      "coo"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Direction\n\nLa Direction compte quatre personnes : Nathan Guerin (associé gérant), Julie Girard (directrice des opérations) et deux assistant·es de direction, Bilal Vidal et Bastien Haddad. Nathan Guerin définit la stratégie du cabinet, pilote les résultats et le recrutement des associés, entretient les relations avec les grands clients et représente le cabinet auprès de la presse et dans les événements. Julie Girard pilote les opérations et le staffing, supervise les fonctions support (IT, Knowledge, gestion de projet) et suit les indicateurs de performance du cabinet. Les tâches et les parts de temps viennent des fiches de poste du dataset.\n\n## Ce que la Direction attend du marketing\nNathan Guerin est le supérieur hiérarchique de Léa Marchand et arbitre les cas limites de la charte éditoriale (`mkt-brand-voice`). Il attend un reporting mensuel court et fiable : MQL, SQL, propositions signées issues du marketing, et la progression vers les quatre objectifs de 2027 (`co-objectives-2027`). Il est aussi la voix principale du cabinet : ses publications et ses prises de parole sont préparées avec un soin particulier, car une erreur sur son profil engage tout le cabinet.\n\n## Ce que le marketing demande à la Direction\nUn arbitrage rapide quand deux associés ne s'accordent pas sur un angle, l'accord sur le budget annuel (estimé à environ 410 k€ en 2027, hors salaires) et du temps d'agenda pour les prises de parole publiques. Julie Girard intervient quand une demande du marketing dépasse les ressources de Knowledge ou de l'IT."
+  },
+  {
+    "id": "ops-it",
+    "title": "IT, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "it",
+    "tags": [
+      "it",
+      "acces",
+      "securite",
+      "outils",
+      "support",
+      "licences"
+    ],
+    "roles": [
+      "it_lead",
+      "dev",
+      "it_support"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# IT\n\nOnze personnes : Clément Moulin (Responsable IT, rattaché à Julie Girard), cinq développeur·ses (Lou Dupuis, Hélène Diallo, Quentin Lacroix, Laure Brunet, Sonia Gauthier) et cinq technicien·nes support (Mathis Dupuis, Nora Lacroix, Julie Navarro, Gabriel Boyer, Mathis Lopez). L'équipe administre l'environnement bureautique, la sécurité et les accès, gère le parc et le support, choisit et suit les outils, corrige et fait évoluer les outils internes.\n\n## Ce qu'elle attend du marketing\nQue toute nouvelle application ou extension passe par elle avant le premier usage, y compris les assistants IA (`mkt-ai-policy`). Des demandes d'accès précises : outil, personne, durée, raison. Une alerte immédiate en cas d'envoi de données client à un outil non approuvé.\n\n## Ce que le marketing demande à l'IT\nLes accès aux outils de l'équipe (`mkt-stack`), l'activation des fonctions IA intégrées aux outils approuvés, une aide pour relier HubSpot, Looker Studio et les exports LinkedIn, et l'avis technique sur un nouvel outil avant l'achat. Le délai habituel d'une demande d'accès est de deux jours ouvrés."
+  },
+  {
+    "id": "ops-knowledge",
+    "title": "Knowledge & Recherche, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "knowledge",
+    "tags": [
+      "knowledge",
+      "recherche",
+      "benchmarks",
+      "base-de-connaissances",
+      "sources"
+    ],
+    "roles": [
+      "knowledge_head",
+      "analyst"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Knowledge & Recherche\n\nHuit personnes : Idriss Leclerc (Responsable Knowledge, rattaché à Julie Girard) et sept analystes de recherche : Gabriel Roux, Lina Girard, Oscar Leroy, Mélanie Perret, Yanis Guerin, Yanis Mercier et Romane Lacroix. L'équipe mène les recherches documentaires et sectorielles (45 % du temps d'un·e analyste), maintient la base de connaissances du cabinet (30 %) et fournit des benchmarks aux équipes de mission (25 %).\n\n## Ce qu'elle attend du marketing\nDes demandes précises : sujet, date limite, usage (post, étude, événement). Une demande floue est la première cause de retard à l'étape « Recherche et données » de wf-content. Elle attend aussi que le marketing cite toujours la source qu'elle fournit et ne reprenne pas un chiffre sans la lui demander.\n\n## Ce que le marketing demande à Knowledge\nLes chiffres et benchmarks sourcés de l'étape 2 de wf-content, l'appui méthodologique sur le Baromètre ETI et les fiches de retour d'expérience des missions, d'où viennent les cas clients anonymisés. Le référent côté marketing est Mathis Barbier. Une demande se fait dans le canal de l'équipe Knowledge, avec un délai d'un à deux jours ouvrés (constaté : environ un jour de plus)."
+  },
+  {
+    "id": "ops-risques",
+    "title": "Practice Finance & Risques, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "risques",
+    "tags": [
+      "practice",
+      "finance",
+      "risques",
+      "conformite",
+      "lyon",
+      "daf"
+    ],
+    "roles": [
+      "partner",
+      "manager",
+      "senior_consultant",
+      "consultant",
+      "junior_consultant"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Practice Finance & Risques\n\n30 personnes (3 associé·es, 5 managers, 6 consultant·es senior, 8 consultant·es, 8 consultant·es junior), dont 9 à Lyon. Responsable : Sonia Meunier, associée basée à Lyon. Les autres associé·es sont Axelle Aubert et Elsa Masson. La practice intervient sur le pilotage financier, la gestion des risques et la conformité, avec pour interlocuteur principal le directeur administratif et financier (`co-clients-and-personas`).\n\n## Ce qu'elle attend du marketing\nUn public difficile : les DAF lisent peu et croient les chiffres sourcés. Les contenus de cette practice doivent donc être précis, datés et prudents. Elle attend de la rigueur plutôt que du volume, et la leçon du mailing de février 2026 (`mkt-past-campaigns`) est prise très au sérieux. Le référent côté marketing est Victor Meunier.\n\n## Ce que le marketing demande à la practice\nDes associées disponibles pour relire vite les contenus à enjeu juridique ou financier, des angles sur la gouvernance des risques de l'IA (utile pour le lancement de Transformation IA) et un appui lors du petit-déjeuner de Lyon du 4 février 2027."
+  },
+  {
+    "id": "ops-strat",
+    "title": "Practice Stratégie & Opérations, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "strat",
+    "tags": [
+      "practice",
+      "strategie",
+      "operations",
+      "lyon",
+      "associes",
+      "croissance"
+    ],
+    "roles": [
+      "partner",
+      "manager",
+      "senior_consultant",
+      "consultant",
+      "junior_consultant"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Practice Stratégie & Opérations\n\nC'est la plus grande practice du cabinet : 75 personnes (5 associé·es, 9 managers, 14 consultant·es senior, 24 consultant·es, 23 consultant·es junior), dont 16 à Lyon. Elle est dirigée par Ethan Picard, associé basé à Lyon. Les autres associé·es sont Valentin Dupuis, Lina Caron, Quentin Diallo et Anaïs Perret. Elle conduit les missions de stratégie de croissance, d'excellence opérationnelle et d'opérations de croissance externe (`co-offers`).\n\n## Ce qu'elle attend du marketing\nDes contenus qui aident à ouvrir des portes chez les dirigeants d'industrie et de distribution, et une présence régionale à Lyon. Ses associés sont les ambassadeurs les plus naturels du programme « Voix des associés ». La référente côté marketing est Nora Nguyen, qui organise aussi les petits-déjeuners de Lyon (`mkt-workflow-events`).\n\n## Ce que le marketing demande à la practice\nDes relectures dans les deux jours ouvrés (wf-content, étape 4), des cas anonymisés validés par l'associé de la mission et, pour les événements, des intervenants disponibles au moins cinq semaines à l'avance. Les consultants sont sollicités pour des chiffres et des exemples, jamais pour écrire les contenus."
+  },
+  {
+    "id": "ops-transfo",
+    "title": "Practice Transformation & Organisation, ce que fait l'équipe et ce qu'elle attend du marketing",
+    "department": "transfo",
+    "tags": [
+      "practice",
+      "transformation",
+      "organisation",
+      "conduite-du-changement",
+      "transformation-ia"
+    ],
+    "roles": [
+      "partner",
+      "manager",
+      "senior_consultant",
+      "consultant",
+      "junior_consultant"
+    ],
+    "basis": "mixed",
+    "updated": "2026-12-05",
+    "body": "# Practice Transformation & Organisation\n\n55 personnes (4 associé·es, 8 managers, 11 consultant·es senior, 16 consultant·es, 16 consultant·es junior), dont 7 à Lyon. Responsable : Antoine Royer, associé. Les autres associé·es sont Chloé Royer, Camille Chevalier et Maëlle Benali. La practice accompagne les ETI sur l'organisation cible, la gouvernance et la conduite du changement. Elle porte, avec la practice Digital & Data, l'offre Transformation IA (`co-offers`).\n\n## Ce qu'elle attend du marketing\nLe lancement de l'offre Transformation IA au premier trimestre 2027 est sa priorité : page du site, webinaires, publications d'associés et un premier cas anonymisé. Elle attend aussi que le marketing ne promette jamais de résultat garanti sur l'adoption de l'IA : la conduite du changement se joue sur les personnes, pas sur l'outil. La référente côté marketing est Hélène Lambert.\n\n## Ce que le marketing demande à la practice\nUn angle clair sur ce que le cabinet dit de l'IA en entreprise, des associés disponibles pour les entretiens de 20 minutes avant leurs publications, un premier cas documenté (avec accord de son client) et une relecture rapide des contenus liés au lancement."
+  }
+]

@@ -1,0 +1,59 @@
+name: feed-daily
+# Refreshes Le fil every morning with the AI editor (Claude Code on the runner, the team's subscription) and writes
+# the new items to Postgres. Secrets (repo settings > Secrets and variables > Actions):
+#   DATABASE_URL             the Railway Postgres URL (required, else the job skips)
+#   CLAUDE_CODE_OAUTH_TOKEN  from `claude setup-token` (optional: without it the run uses light mode, no AI)
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: feed-daily
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - name: Check secrets
+        id: secrets
+        working-directory: .  # app/ does not exist before checkout
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::DATABASE_URL is not set: nothing to write to, skipping the feed refresh."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::notice::CLAUDE_CODE_OAUTH_TOKEN is not set: running in light mode (no AI)."
+            echo "mode=--light" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        if: steps.secrets.outputs.run == 'true'
+      - name: Install Claude Code
+        if: steps.secrets.outputs.run == 'true' && steps.secrets.outputs.mode == ''
+        run: npm i -g @anthropic-ai/claude-code
+      - name: Ingest the feed
+        if: steps.secrets.outputs.run == 'true'
+        env:
+          AI_PROVIDER: claude-cli
+        run: npx tsx --conditions=react-server scripts/ingest-feed.ts --db --limit 40 ${{ steps.secrets.outputs.mode }}

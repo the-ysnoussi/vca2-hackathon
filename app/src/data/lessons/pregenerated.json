@@ -1,0 +1,339 @@
+[
+  {
+    "id": "lesson-bf13b1aa-81e3-4cf4-8a5d-a02f62dfb982",
+    "userId": "user-nora",
+    "stepId": "step-mkt-calendrier",
+    "objective": "Transformer une ligne du calendrier éditorial en fiche de production qui précise la cible, le prompt de premier jet et les deux validations humaines.",
+    "companyObjective": "Tenir le même niveau d'exigence éditoriale sur tout ce que le cabinet publie",
+    "whyForYou": "Tu rédiges les contenus du cabinet (25 % de ton temps) aux étapes Recherche et Rédaction de wf-content. Avec des fiches complètes, l'IA produit des premiers jets utilisables et les associés corrigent moins. C'est aussi une compétence de pilotage utile quand tu remplaces Léa.",
+    "sections": [
+      {
+        "kind": "hook",
+        "title": "Une ligne de février, et l'IA à côté",
+        "body": "Le calendrier de février prévoit, le mar. 2 fév., une lettre avec « un premier cas anonymisé de mission IA et la date du prochain webinaire ». Hélène Lambert en est responsable et Antoine Royer la relit. L'équipe veut gagner du temps avec l'IA sans prendre de risque sur ce qui est publié.",
+        "question": "Sur cette ligne, à quel moment l'IA fait-elle gagner le plus de temps sans risque ?",
+        "options": [
+          "Dès le départ, pour choisir l'angle et le cas à raconter",
+          "Une fois les notes et les faits vérifiés, pour écrire le premier jet",
+          "Après la validation de l'associé, pour polir le style"
+        ],
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "explain",
+        "title": "Semi-automatisé : ce que l'IA fait, ce que tu gardes",
+        "body": "Un calendrier semi-automatisé ne laisse pas l'IA décider de ce qu'on publie. Il découpe chaque contenu en étapes et confie à l'IA uniquement le premier jet, une fois les faits réunis. Les décisions et les vérifications restent humaines.\n\nTrois choses à retenir :\n- Chaque ligne du calendrier vise une seule personne et ouvre vers une seule action. C'est la règle de la stratégie de contenu : « un contenu publié = un associé engagé ». Sans cible ni action dans la fiche, le premier jet de l'IA sera générique.\n- L'IA intervient entre wf-content s2 (notes et chiffres sourcés) et s3 (brouillon). Elle ne travaille qu'à partir de ce que tu lui donnes, et on lui interdit d'ajouter des chiffres, des noms ou des promesses.\n- Deux relectures sont obligatoires. D'abord la tienne : chaque chiffre, chaque nom, chaque promesse. Ensuite celle de l'associé (wf-content, étape 4), avec la mention « premier jet assisté par IA » dans le brief.\n\nLes corrections portent presque toujours sur les faits, pas sur le style. C'est donc la vérification des faits qu'il faut placer en premier.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "example",
+        "title": "Une ligne du calendrier, avant et après",
+        "body": "Prenons l'article de blog du 11 fév. : « Ce qu'un comité de direction doit demander avant de valider un pilote IA » (Victor Meunier, relu par Jules Royer, Objectif 2 et GEO).\n\nAvant, dans Notion : « 11 fév · Blog · article pilote IA · Victor ». L'IA ne sait ni pour qui elle écrit, ni ce qu'elle a le droit d'affirmer.\n\nAprès, la fiche complète :\n- Cible : le DG d'une ETI de 250 à 4 999 salariés.\n- Action unique : demander un échange sur le format Pilote (8 à 10 semaines).\n- Matière fournie à l'IA : les trois formats de l'offre et le message clé. Le cabinet vend de la décision, de l'organisation et de l'adoption, pas d'outil.\n- Interdits dans le prompt : aucun prix (les 80 à 120 k€ d'un pilote ne sortent pas sans accord d'un associé), aucun nom de client, aucun chiffre absent des notes.\n- Contrôles : Victor relit les faits, puis transmet à Jules Royer avec la mention « premier jet assisté par IA ».\n\nLe raisonnement suit l'ordre de la chaîne : d'abord la cible, ensuite la matière, puis l'IA, et enfin les deux relectures.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "exercise",
+        "title": "À toi : la fiche du petit-déjeuner de Lyon",
+        "body": "Tu es responsable du petit-déjeuner du jeu. 4 fév. à Lyon, « Piloter les risques d'un projet IA », avec Sonia Meunier et Ethan Picard. Sonia Meunier est l'associée relectrice et la ligne sert l'Objectif 1. Tu prépares la fiche Notion qui permettra d'obtenir un premier jet de l'invitation par e-mail aux dirigeants d'ETI.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": {
+          "instructions": "Écris la fiche en trois blocs. Voici une structure suggérée, tu peux l'adapter.\nBloc 1, Cadrage : une seule cible (DG, directeur des opérations ou DRH d'une ETI) et une seule action.\nBloc 2, Prompt de premier jet : donne à l'IA les seuls faits disponibles (date, ville, titre, intervenants, ce que vend l'offre Transformation IA). Indique-lui ce qu'elle n'a pas le droit d'ajouter : chiffre, prix, nom de client, promesse de résultat.\nBloc 3, Contrôles : qui vérifie quoi, dans quel ordre, avant l'envoi, avec la mention à faire figurer.\nN'invente aucune information absente de la leçon. Si un élément te manque (l'adresse, l'heure), écris [à compléter].",
+          "deliverable": "une fiche Notion de 150 à 250 mots en trois blocs (cadrage, prompt, contrôles), à partager avec Sonia Meunier",
+          "workflowStep": "wf-content · s3 Rédaction"
+        }
+      },
+      {
+        "kind": "check",
+        "title": "Pour dans une semaine",
+        "body": "Une question pour vérifier ce qui reste de cette leçon.",
+        "question": "Dans un calendrier éditorial semi-automatisé, où place-t-on l'IA dans la chaîne, et quelles validations humaines restent obligatoires ?",
+        "options": null,
+        "answerKey": "L'IA écrit le premier jet seulement après les notes et faits sourcés (s2 vers s3). Ensuite viennent la relecture du rédacteur ou de la rédactrice sur les chiffres, les noms et les promesses, puis la validation d'un associé avec la mention « premier jet assisté par IA ».",
+        "exercise": null
+      }
+    ],
+    "rubric": [
+      {
+        "id": "cible-action",
+        "criterion": "La fiche vise une seule personne et ouvre vers une seule action",
+        "whatGoodLooksLike": "Le cadrage nomme un seul interlocuteur (par exemple le directeur des opérations d'une ETI) et une seule action, comme s'inscrire au petit-déjeuner du 4 février."
+      },
+      {
+        "id": "ia-apres-faits",
+        "criterion": "Le prompt fournit les faits à l'IA et lui interdit d'en ajouter",
+        "whatGoodLooksLike": "Le prompt contient la date, Lyon, le titre et les deux intervenants. Il interdit explicitement les chiffres, les prix, les noms de clients et les promesses de résultat, et les manques sont marqués [à compléter]."
+      },
+      {
+        "id": "validations-placees",
+        "criterion": "Les deux niveaux de relecture sont placés dans le bon ordre, avec les bonnes personnes",
+        "whatGoodLooksLike": "La fiche prévoit d'abord la relecture de Nora (chiffres, noms, promesses), puis la validation de Sonia Meunier, avec la mention « premier jet assisté par IA »."
+      },
+      {
+        "id": "message-offre",
+        "criterion": "Le contenu demandé reste fidèle à ce que vend l'offre Transformation IA",
+        "whatGoodLooksLike": "Le prompt présente l'offre comme de la décision, de l'organisation et de l'adoption, sans parler d'outil ni d'accès à des modèles."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "kb",
+        "refId": "mkt-editorial-calendar",
+        "label": "Calendrier éditorial, décembre 2026 à février 2027",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "mkt-strategy",
+        "label": "Stratégie de contenu et entonnoir",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "mkt-ai-policy",
+        "label": "Politique d'usage de l'IA du Marketing",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "co-offers",
+        "label": "L'offre Transformation IA",
+        "url": null
+      }
+    ],
+    "minutes": 12,
+    "model": "claude-opus-5-5",
+    "generatedAt": "2026-12-05T19:08:43.033Z"
+  },
+  {
+    "id": "lesson-2edf098b-c0d7-4b32-b7be-327b4b40e8c9",
+    "userId": "user-nora",
+    "stepId": "step-mkt-geo",
+    "objective": "Rédiger des blocs question-réponse que les assistants IA peuvent reprendre tels quels pour répondre à un dirigeant d'ETI, sans rien inventer sur le cabinet.",
+    "companyObjective": "Lancer l'offre Transformation IA : 5 missions signées au 30 juin 2027",
+    "whyForYou": "Tu écris les contenus du cabinet à l'étape Rédaction de wf-content, et c'est 25 % de ton temps. Avec cette leçon, tu écris chaque texte pour qu'il soit lisible par un dirigeant et aussi repris par un assistant IA, en commençant par les pages et les contenus liés au webinaire de janvier sur la Transformation IA.",
+    "sections": [
+      {
+        "kind": "hook",
+        "title": "3 réponses sur 20",
+        "body": "Chaque trimestre, l'équipe pose 20 questions types de dirigeants d'ETI à des assistants IA, par exemple « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Fin 2026, Halden & Rocher Conseil est cité dans 3 réponses sur 20, soit 15 %. Tu prépares justement des contenus sur l'offre Transformation IA pour le webinaire de janvier.",
+        "question": "D'après toi, lequel de ces deux textes un assistant a-t-il le plus de chances de reprendre pour répondre à cette question ?",
+        "options": [
+          "Un texte inspirant qui commence par « L'IA bouleverse tout. Chez nous, nous croyons que chaque entreprise est unique… »",
+          "Un texte titré par la question, qui y répond dès la première phrase en nommant le cabinet, l'offre et le type d'entreprise concerné",
+          "Les deux ont autant de chances : seule l'autorité du site compte"
+        ],
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "explain",
+        "title": "Écrire pour être cité, pas seulement pour être lu",
+        "body": "Un assistant ne lit pas ta page de haut en bas comme un dirigeant le ferait. En général, il découpe la page en passages, garde ceux qui répondent nettement à la question posée, puis les reformule en citant leur source. Ce que l'on sait du secteur, et ce que résume le b.a.-ba partagé dans le fil, va dans le même sens : un passage clair et autonome a plus de chances d'être repris.\n\nTrois choses à retenir :\n- Une question, une réponse. La question du dirigeant sert de titre et la première phrase y répond directement. Le contexte vient ensuite.\n- Un passage autonome. Il doit se comprendre seul, sans « comme vu plus haut ». On y nomme le cabinet, l'offre et la cible en toutes lettres : « Halden & Rocher Conseil accompagne les dirigeants d'ETI… ».\n- Des faits vérifiables, sinon rien. Pas de superlatif, pas de chiffre sans source ni date, et aucun nom de client sans accord écrit. Un assistant reprend aussi ce qui est faux.\n\nC'est la règle maison appliquée à un nouveau lecteur : chaque contenu s'adresse à une seule personne et ouvre vers une seule action.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "example",
+        "title": "Un paragraphe de présentation du webinaire, avant / après",
+        "body": "Avant :\n« Rejoignez-nous en janvier pour un webinaire inspirant sur l'IA ! Nos experts partageront leur vision unique d'une révolution qui change tout. Ne manquez pas ce rendez-vous incontournable. »\n\nCe qui coince :\n- Aucune question n'est posée, donc l'assistant n'a rien à quoi répondre.\n- On ne sait pas pour qui c'est écrit ni qui parle.\n- « Unique », « révolution » et « incontournable » ne disent rien de vérifiable.\n\nAprès :\n« Par où une ETI peut-elle commencer sa transformation IA ?\nC'est la question à laquelle Halden & Rocher Conseil répond lors de son webinaire de janvier, destiné aux dirigeants d'ETI. Les associés y présentent l'approche de l'offre Transformation IA : choisir quelques cas d'usage concrets, préparer les équipes avec la conduite du changement, puis décider de la suite. Le webinaire s'adresse aux DG qui entendent parler d'IA partout sans savoir par où commencer. »\n\nPourquoi c'est mieux :\n- La question sert de titre.\n- La réponse tient en un passage autonome.\n- Elle nomme le cabinet, l'offre et la cible.\n- Elle reprend le problème du dirigeant d'ETI tel que le décrivent nos personas.\n- Elle ne contient aucun chiffre ni nom inventé.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "exercise",
+        "title": "À toi : deux réponses citables pour la page Transformation IA",
+        "body": "La page de l'offre Transformation IA va recevoir le trafic du webinaire de janvier. Elle doit aussi faire monter le score de 3 citations sur 20 au prochain test trimestriel. Ton brouillon partira ensuite dans la suite de wf-content.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": {
+          "instructions": "Rédige un bloc FAQ de deux questions-réponses pour la page de l'offre Transformation IA. Utilise ces deux questions types :\n1) « Quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? »\n2) « Une ETI peut-elle se lancer dans l'IA si ses équipes ont peur de ne pas suivre ? »\n\nPour chaque réponse :\n- La première phrase répond directement et nomme Halden & Rocher Conseil.\n- Le passage se comprend seul.\n- Il répond à une objection réelle du dirigeant d'ETI : « un cabinet va me vendre des slides », « je n'ai pas le temps » ou « mes équipes ne suivront pas ».\n\nUtilise uniquement ces faits sur le cabinet :\n- fondé en 2011 ;\n- accompagne les dirigeants d'ETI et de grandes entreprises sur la croissance, l'organisation, la finance et la transformation numérique ;\n- offres Transformation IA, Cas d'usage IA, Conduite du changement et Stratégie data.\n\nTu n'ajoutes ni chiffre, ni nom de client, ni promesse de résultat. Si tu t'aides d'un assistant, tu n'y colles aucune donnée client ni aucun contact HubSpot.",
+          "deliverable": "un bloc FAQ de 2 questions-réponses, chaque réponse de 60 à 90 mots, prêt à être relu pour la page de l'offre Transformation IA",
+          "workflowStep": "wf-content · s3 Rédaction"
+        }
+      },
+      {
+        "kind": "check",
+        "title": "Pour dans une semaine",
+        "body": "Une question pour vérifier ce qui te reste.",
+        "question": "Qu'est-ce qui rend un passage de contenu « citable » par un assistant IA ?",
+        "options": null,
+        "answerKey": "Il répond directement à une question précise dès sa première phrase, il se comprend seul en nommant le cabinet, l'offre et la cible, et il ne contient que des faits vérifiables, sans chiffre non sourcé ni client nommé.",
+        "exercise": null
+      }
+    ],
+    "rubric": [
+      {
+        "id": "reponse-directe",
+        "criterion": "Chaque réponse répond à la question dès la première phrase",
+        "whatGoodLooksLike": "La première phrase de chaque réponse contient la réponse et le nom Halden & Rocher Conseil. Aucune ne commence par une généralité sur l'IA."
+      },
+      {
+        "id": "passage-autonome",
+        "criterion": "Chaque réponse se comprend sans le reste de la page",
+        "whatGoodLooksLike": "Chaque réponse nomme en toutes lettres le cabinet, l'offre concernée et la cible (ETI, dirigeant). Aucune ne renvoie à un « ci-dessus » ou à « notre approche » sans l'expliquer."
+      },
+      {
+        "id": "objection-dirigeant",
+        "criterion": "Chaque réponse traite une objection réelle du dirigeant d'ETI",
+        "whatGoodLooksLike": "On peut identifier dans chaque réponse l'objection traitée, par exemple « mes équipes ne suivront pas » avec la conduite du changement, et la réponse reste concrète plutôt que promotionnelle."
+      },
+      {
+        "id": "faits-ancres",
+        "criterion": "Le texte ne contient aucun fait inventé ni client nommé",
+        "whatGoodLooksLike": "Seuls les faits fournis apparaissent : 2011, la cible, les offres. Le texte ne contient aucun chiffre de résultat, aucun nom de client ni aucun superlatif du type « leader » ou « unique »."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "feed",
+        "refId": "feed-mkt-geo",
+        "label": "Être cité par les moteurs de réponse : le b.a.-ba",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "mkt-channels-and-kpis",
+        "label": "Canaux et indicateurs : visibilité dans les moteurs de réponse",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "co-clients-and-personas",
+        "label": "Clients idéaux et interlocuteurs types",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "mkt-strategy",
+        "label": "Stratégie de contenu et entonnoir",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "mkt-ai-policy",
+        "label": "Politique d'usage de l'IA : données client",
+        "url": null
+      }
+    ],
+    "minutes": 12,
+    "model": "claude-opus-5-5",
+    "generatedAt": "2026-12-05T19:09:30.038Z"
+  },
+  {
+    "id": "lesson-d04d776b-fe72-4229-af32-a5d01ced77a3",
+    "userId": "user-nora",
+    "stepId": "step-mkt-prompts",
+    "objective": "Transformer un prompt qui marche en fiche réutilisable par toute l'équipe : nommée, datée, avec un propriétaire, ses entrées et ses garde-fous de vérification.",
+    "companyObjective": "Tenir le même niveau d'exigence éditoriale sur tout ce que le cabinet publie",
+    "whyForYou": "Tu rédiges les contenus du cabinet à l'étape Rédaction de wf-content et tu es la suppléante de Léa : une fiche de prompt bien construite permet à n'importe qui de l'équipe de produire un premier jet au même niveau que toi, même quand tu n'es pas là.",
+    "sections": [
+      {
+        "kind": "hook",
+        "title": "Le jour où tu n'es pas là",
+        "body": "Tu as un prompt qui te donne de bons premiers jets de posts LinkedIn pour la page du cabinet. Un lundi, tu es absente et un collègue doit sortir le post de la semaine. Tu lui envoies ton prompt sur Slack.",
+        "question": "D'après toi, qu'est-ce qui l'empêchera le plus d'obtenir un résultat aussi bon que le tien ?",
+        "options": [
+          "La formulation du prompt, qu'il ne comprendra pas",
+          "Ce que tu donnes à l'assistant en plus du prompt (brief, charte, sources), qu'il n'a pas",
+          "Ne pas savoir si le prompt est encore à jour ni à qui poser une question",
+          "La version de l'assistant qu'il utilise"
+        ],
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "explain",
+        "title": "Un prompt seul ne se partage pas, une fiche si",
+        "body": "Un prompt qui marche chez toi marche rarement tel quel chez quelqu'un d'autre. Ce qui fait la qualité du résultat, c'est surtout ce qui l'entoure : la matière que tu fournis et la façon dont tu vérifies ensuite. La politique d'usage de l'IA de l'équipe le dit clairement : donner à l'assistant le brief, la charte (mkt-brand-voice) et les sources plutôt qu'une consigne vague, lui demander de citer ses sources, puis les ouvrir.\n\nC'est pour ça que la bibliothèque de prompts de l'équipe, dans Notion, ne range pas des phrases mais des fiches. Trois choses à retenir :\n- Une fiche a un nom, un propriétaire et une date de révision. C'est la règle de la politique IA et celle de Notion : pas de page sans responsable.\n- Elle liste ses entrées : ce qu'il faut coller avant de lancer le prompt. Le texte du prompt utilise des variables entre crochets, jamais de nom de client ni de donnée réelle.\n- Elle embarque la vérification : demande de sources, rappel de la relecture humaine (chiffres, noms, promesses) et mention « premier jet assisté par IA » pour l'associé à l'étape 4.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "example",
+        "title": "Avant / après : le prompt du reporting mensuel",
+        "body": "Prenons ton étape Mesure des résultats (wf-content s6), qui produit le reporting mensuel.\n\nAvant, le prompt tel qu'on le garde dans un coin :\n« Fais-moi un résumé des stats LinkedIn du mois avec les points clés. »\nUn collègue ne sait pas quelles données coller, l'assistant peut inventer des tendances, et personne ne sait si c'est encore la bonne version.\n\nAprès, la fiche dans la bibliothèque :\n- Nom : Reporting mensuel – synthèse des résultats de contenu\n- Propriétaire : Nora Nguyen · Révision : à revoir chaque trimestre\n- Entrées : [export des résultats du mois], [objectifs du mois], charte mkt-brand-voice\n- Prompt : « À partir uniquement des données ci-dessous [export], rédige une synthèse de 10 lignes pour l'équipe Marketing. Compare aux objectifs [objectifs]. N'ajoute aucun chiffre absent des données. Pour chaque affirmation, indique la ligne de données d'où elle vient. Signale ce que tu ne peux pas conclure. »\n- Vérification : rouvrir chaque ligne citée ; tout chiffre non retrouvé est supprimé.\n\nCe qui a changé : la fiche se comprend sans toi, l'assistant ne peut s'appuyer que sur ce qu'on lui donne, et la vérification est écrite noir sur blanc.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": null
+      },
+      {
+        "kind": "exercise",
+        "title": "À toi : la fiche « post d'invitation au webinaire »",
+        "body": "Pour le webinaire de janvier sur l'offre Transformation IA, il faudra plusieurs posts d'invitation et de relance, et pas forcément tous écrits par toi. Tu vas créer la fiche qui permettra à quelqu'un de l'équipe de produire un premier jet au bon niveau.",
+        "question": null,
+        "options": null,
+        "answerKey": null,
+        "exercise": {
+          "instructions": "Rédige la fiche telle que tu la collerais dans la bibliothèque de prompts Notion. Structure suggérée, à adapter : Nom · Propriétaire · Date de révision · À quoi ça sert · Entrées à coller · Prompt · Vérification avant envoi.\nContraintes :\n- Le prompt utilise des variables entre crochets (par exemple [programme du webinaire], [date et lien d'inscription], [public visé]) : aucun nom de client, aucune donnée réelle.\n- Il demande à l'assistant de s'appuyer sur le brief, la charte mkt-brand-voice et les sources fournies, et de citer ses sources.\n- Il interdit d'ajouter des chiffres ou des promesses absents des entrées.\n- La partie vérification rappelle la relecture humaine (chiffres, noms, promesses) et la mention « premier jet assisté par IA » pour la validation associé.\nN'invente pas le programme du webinaire : laisse-le en variable.",
+          "deliverable": "une fiche de prompt de 150 à 250 mots, prête à être ajoutée à la bibliothèque Notion de l'équipe et réutilisable par un collègue sans ton aide",
+          "workflowStep": "wf-content · s3 Rédaction"
+        }
+      },
+      {
+        "kind": "check",
+        "title": "Pour dans une semaine",
+        "body": "Une question pour vérifier ce qui reste.",
+        "question": "Qu'est-ce qui fait qu'un prompt peut être réutilisé par quelqu'un d'autre de l'équipe avec le même niveau de résultat ?",
+        "options": null,
+        "answerKey": "Il est rangé sous forme de fiche avec un nom, un propriétaire et une date de révision, qui précise les entrées à fournir (brief, charte, sources) et la vérification à faire après. Le texte du prompt seul ne suffit pas.",
+        "exercise": null
+      }
+    ],
+    "rubric": [
+      {
+        "id": "fiche-identifiee",
+        "criterion": "La fiche a un nom explicite, un propriétaire et une date de révision",
+        "whatGoodLooksLike": "Les trois champs sont présents et remplis ; le nom dit à quoi sert le prompt (par exemple « Post LinkedIn – invitation webinaire »), pas « prompt post v2 »."
+      },
+      {
+        "id": "entrees-explicites",
+        "criterion": "La fiche liste les entrées à fournir, dont le brief, la charte mkt-brand-voice et les sources",
+        "whatGoodLooksLike": "Un collègue sait exactement quoi coller avant de lancer le prompt ; le prompt demande à l'assistant de s'appuyer uniquement sur ces entrées."
+      },
+      {
+        "id": "verification-integree",
+        "criterion": "La fiche intègre les garde-fous de la politique IA",
+        "whatGoodLooksLike": "Le prompt demande de citer les sources et interdit les chiffres ou promesses non fournis ; la partie vérification rappelle la relecture des chiffres, noms et promesses et la mention « premier jet assisté par IA »."
+      },
+      {
+        "id": "reutilisable-sans-donnees",
+        "criterion": "Le prompt est réutilisable et ne contient aucune donnée réelle",
+        "whatGoodLooksLike": "Les éléments variables sont entre crochets ; aucun nom de client, aucun contact, aucun programme inventé n'apparaît dans le texte."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "kb",
+        "refId": "mkt-ai-policy",
+        "label": "Politique d'usage de l'IA par l'équipe Marketing",
+        "url": null
+      },
+      {
+        "kind": "kb",
+        "refId": "mkt-stack",
+        "label": "Les outils de l'équipe Marketing : Notion",
+        "url": null
+      }
+    ],
+    "minutes": 12,
+    "model": "claude-opus-5-5",
+    "generatedAt": "2026-12-05T19:10:09.365Z"
+  }
+]

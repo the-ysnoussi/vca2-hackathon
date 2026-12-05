@@ -30,6 +30,7 @@ import type {
   TutorMessage,
   User,
 } from "../types";
+import { createDbExtraMethods } from "./db-extra";
 import type { DataStore, NewFeedItemRow, NewRoadmapStepRow } from "./store";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
@@ -96,6 +97,7 @@ const toFeedItem = (r: typeof feedItems.$inferSelect): FeedItem => ({
   publishedAt: iso(r.publishedAt),
   stepId: r.stepId,
   publishedBy: r.publishedBy,
+  sourceId: r.sourceId,
 });
 
 const toStep = (r: typeof roadmapSteps.$inferSelect, parentIds: string[]): RoadmapStep => ({
@@ -184,6 +186,7 @@ export function createDbStore(db: Db): DataStore {
 
   return {
     kind: "db",
+    ...createDbExtraMethods(db),
 
     // Companies
     async listCompanies() {
@@ -292,6 +295,7 @@ export function createDbStore(db: Db): DataStore {
             ...(item.publishedAt ? { publishedAt: new Date(item.publishedAt) } : {}),
             stepId: step ? step.id : item.stepId,
             publishedBy: item.publishedBy,
+            sourceId: item.sourceId ?? null,
           })
           .returning();
         return { item: toFeedItem(row), step };

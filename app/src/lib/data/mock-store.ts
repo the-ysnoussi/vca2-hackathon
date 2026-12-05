@@ -3,21 +3,35 @@
  * State lives on globalThis so writes survive dev hot reloads and are shared by every request of one server process.
  * Reads return copies, so callers can never mutate the state by accident.
  */
+import ingestedFeed from "../../data/feed/ingested.json";
 import { buildSeedData, type SeedData } from "../../data/seed-data";
 import type {
   Company,
+  FeedItem,
   Lesson,
   Progress,
   RoadmapStep,
   SurveyResponse,
   TutorMessage,
 } from "../types";
+import { mockExtraMethods } from "./mock-extra";
 import type { DataStore, NewFeedItemRow, NewRoadmapStepRow } from "./store";
 
 const globalForMock = globalThis as unknown as { __vcaMockState?: SeedData };
 
+/** Merges the real, ingested feed (scripts/ingest-feed.ts) into the seed feed, skipping ids or source URLs already present. */
+function withIngestedFeed(seed: SeedData): SeedData {
+  const ids = new Set(seed.feed.map((f) => f.id));
+  const urls = new Set(seed.feed.map((f) => f.sourceUrl).filter(Boolean));
+  for (const item of ingestedFeed as FeedItem[]) {
+    if (ids.has(item.id) || (item.sourceUrl && urls.has(item.sourceUrl))) continue;
+    seed.feed.push(item);
+  }
+  return seed;
+}
+
 function state(): SeedData {
-  if (!globalForMock.__vcaMockState) globalForMock.__vcaMockState = buildSeedData();
+  if (!globalForMock.__vcaMockState) globalForMock.__vcaMockState = withIngestedFeed(buildSeedData());
   return globalForMock.__vcaMockState;
 }
 
@@ -43,6 +57,7 @@ function insertStep(s: SeedData, row: NewRoadmapStepRow): RoadmapStep {
 export function createMockStore(): DataStore {
   return {
     kind: "mock",
+    ...mockExtraMethods,
 
     // Companies
     async listCompanies() {
@@ -125,6 +140,7 @@ export function createMockStore(): DataStore {
         publishedAt: row.publishedAt ?? new Date().toISOString(),
         stepId: step ? step.id : row.stepId,
         publishedBy: row.publishedBy,
+        sourceId: row.sourceId ?? null,
       };
       s.feed.push(item);
       return copy({ item, step });

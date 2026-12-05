@@ -6,6 +6,10 @@
  */
 import type {
   Company,
+  CurriculumProposal,
+  FeedInteraction,
+  LessonAttempt,
+  LessonPlan,
   CompanyRole,
   CompanySetupInput,
   FeedItem,
@@ -74,6 +78,34 @@ export interface DataStore {
   // Tutor, oldest first
   listTutorMessages(userId: string, opts?: { limit?: number }): Promise<TutorMessage[]>;
   addTutorMessage(msg: Omit<TutorMessage, "id" | "createdAt">): Promise<TutorMessage>;
+
+  // Feed interactions
+  listFeedInteractions(userId: string): Promise<FeedInteraction[]>;
+  /** Upserts; fields not in the patch keep their value (default false). */
+  setFeedInteraction(userId: string, feedItemId: string, patch: { starred?: boolean; saved?: boolean }): Promise<FeedInteraction>;
+  /** Stars per item, counting only the given users (the viewer's company). */
+  countStars(feedItemIds: string[], userIds: string[]): Promise<Record<string, number>>;
+  listFollowedSources(userId: string): Promise<string[]>;
+  setSourceFollow(userId: string, sourceId: string, follow: boolean): Promise<void>;
+
+  // Personal lessons and attempts
+  getGeneratedLesson(userId: string, stepId: string): Promise<LessonPlan | null>;
+  /** Insert or replace the (user, step) lesson. */
+  saveGeneratedLesson(plan: LessonPlan): Promise<LessonPlan>;
+  /** Newest first. */
+  listAttempts(userId: string, stepId?: string): Promise<LessonAttempt[]>;
+  addAttempt(attempt: Omit<LessonAttempt, "id" | "createdAt">): Promise<LessonAttempt>;
+
+  // Curriculum proposals, newest first
+  listProposals(opts?: { fieldId?: string; status?: CurriculumProposal["status"] }): Promise<CurriculumProposal[]>;
+  getProposal(id: string): Promise<CurriculumProposal | null>;
+  createProposal(
+    p: Omit<CurriculumProposal, "id" | "createdAt" | "status" | "decidedBy" | "decidedAt" | "createdStepId">,
+  ): Promise<CurriculumProposal>;
+  updateProposal(
+    id: string,
+    patch: Partial<Pick<CurriculumProposal, "status" | "decidedBy" | "decidedAt" | "createdStepId">>,
+  ): Promise<CurriculumProposal>;
 
   // Admin
   counts(): Promise<Record<"companies" | "users" | "feedItems" | "steps" | "lessons", number>>;

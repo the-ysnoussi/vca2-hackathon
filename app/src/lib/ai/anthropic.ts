@@ -20,7 +20,7 @@ export function createAnthropicProvider(config: { apiKey: string; model: string;
       try {
         const stream = await client.messages.create(
           {
-            model: config.model,
+            model: opts.model ?? config.model,
             max_tokens: opts.maxTokens ?? DEFAULT_MAX_TOKENS,
             system: opts.system,
             messages,

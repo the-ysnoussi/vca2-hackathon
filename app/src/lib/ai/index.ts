@@ -6,9 +6,14 @@
 import "server-only";
 import { z } from "zod";
 import { createAnthropicProvider } from "./anthropic";
+import { createClaudeCliProvider } from "./claude-cli";
 import { createOpenAiCompatibleProvider } from "./openai-compatible";
 
-export type AiProviderName = "anthropic" | "openai-compatible";
+/** claude-cli: the local `claude` program (Claude Code, logged-in subscription). Dev machines only, never on Vercel. */
+export type AiProviderName = "anthropic" | "openai-compatible" | "claude-cli";
+
+/** Model tier per agent: fast for batch work (feed editing), smart for teaching and grading. */
+export type ModelTier = "fast" | "smart";
 
 export interface AiMessage {
   role: "user" | "assistant";
@@ -19,6 +24,8 @@ export interface ChatOptions {
   system: string;
   maxTokens?: number;
   signal?: AbortSignal;
+  /** Overrides the provider's default model for this call (e.g. per agent tier). */
+  model?: string;
 }
 
 export interface AiProvider {
@@ -37,7 +44,8 @@ export class AiUnavailableError extends Error {
 }
 
 const envSchema = z.object({
-  AI_PROVIDER: z.enum(["anthropic", "openai-compatible"]).default("anthropic"),
+  AI_PROVIDER: z.enum(["anthropic", "openai-compatible", "claude-cli"]).default("anthropic"),
+  CLAUDE_CLI_BIN: z.string().trim().optional(),
   AI_API_KEY: z.string().trim().optional(),
   AI_BASE_URL: z.string().trim().optional(),
   AI_MODEL: z.string().trim().optional(),
@@ -52,9 +60,15 @@ export function getAiProvider(): AiProvider {
     AI_API_KEY: process.env.AI_API_KEY,
     AI_BASE_URL: process.env.AI_BASE_URL,
     AI_MODEL: process.env.AI_MODEL,
+    CLAUDE_CLI_BIN: process.env.CLAUDE_CLI_BIN,
   });
   if (!parsed.success) throw new AiUnavailableError("Invalid AI_* environment configuration");
   const env = parsed.data;
+
+  if (env.AI_PROVIDER === "claude-cli") {
+    if (process.env.VERCEL) throw new AiUnavailableError("claude-cli is not available on Vercel");
+    return createClaudeCliProvider({ model: env.AI_MODEL || DEFAULT_ANTHROPIC_MODEL, bin: env.CLAUDE_CLI_BIN || undefined });
+  }
 
   if (env.AI_PROVIDER === "anthropic") {
     if (!env.AI_API_KEY) throw new AiUnavailableError("AI_API_KEY is missing");

@@ -2,6 +2,7 @@
 // Ma carte: every skill of the employee's field on one map. A spine of tiers (I, II, III…), the skills branch off it,
 // and a click opens the skill's course in a side panel (roadmap.sh's pattern). Each skill has its painted object,
 // each tier a faceted landmark: the map climbs from the first stone to the summit.
+import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import type { LessonKind, Roadmap, RoadmapNode, StepStatus } from '@/lib/types';
 import type { FormState } from '../shared/form-state';
@@ -103,7 +104,12 @@ export function RoadmapView({
   }, [node, close]);
 
   // Hidden pages stay alive (cacheComponents): come back to a closed map.
-  useLayoutEffect(() => () => setOpenId(null), []);
+  useLayoutEffect(() => {
+    // the server's ?step= opens the drawer, also when React re-mounts the page (dev Strict Mode, Activity)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync with the URL on (re)mount only
+    setOpenId(selectedStepId);
+    return () => setOpenId(null);
+  }, [selectedStepId]);
 
   if (nodes.length === 0) return <p className={styles.empty}>Ta carte est vide pour l’instant.</p>;
 
@@ -265,6 +271,11 @@ export function RoadmapView({
             </div>
 
             <footer className={styles.dFoot}>
+              {node.status !== 'locked' && (
+                <Link href={`/app/carte/${encodeURIComponent(node.id)}/lecon`} className={`cta ${styles.lessonCta}`}>
+                  Ouvrir ma leçon →
+                </Link>
+              )}
               <StepProgressForm key={node.id} stepId={node.id} status={node.status} action={action} />
             </footer>
           </aside>

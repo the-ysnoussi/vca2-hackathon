@@ -221,8 +221,8 @@ export function Metier() {
           <footer>
             <span>
               <small>Validée par</small>
-              <b className={styles.sign}>Claire Vasseur</b>
-              <small>Directrice des ressources humaines</small>
+              <b className={styles.sign}>Clara Perret</b>
+              <small>Responsable RH</small>
             </span>
             <span className={styles.stamp} aria-hidden>
               Validée

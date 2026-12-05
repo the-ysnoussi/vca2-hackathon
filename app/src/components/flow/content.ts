@@ -23,9 +23,9 @@ export function fr(s: string): string {
 }
 
 export const PEOPLE: Record<string, Person> = {
-  'F-2048': { code: 'F-2048', name: 'Inès Morel', gender: 'F', hr: false, userId: 'user-ines' },
-  'H-3117': { code: 'H-3117', name: 'Hugo Lambert', gender: 'H', hr: false, userId: 'user-hugo' },
-  'RH-1000': { code: 'RH-1000', name: 'Claire Vasseur', gender: null, hr: true, userId: 'user-claire' },
+  'F-2048': { code: 'F-2048', name: 'Nora Nguyen', gender: 'F', hr: false, userId: 'user-nora' },
+  'H-3117': { code: 'H-3117', name: 'Clément Brunet', gender: 'H', hr: false, userId: 'user-clement' },
+  'RH-1000': { code: 'RH-1000', name: 'Clara Perret', gender: null, hr: true, userId: 'user-clara' },
   'FO-1000': { code: 'FO-1000', name: 'Malik Benali', gender: null, hr: false, userId: 'user-malik' },
   'AD-1000': { code: 'AD-1000', name: 'Équipe plateforme', gender: null, hr: false, userId: 'user-admin' },
 };
