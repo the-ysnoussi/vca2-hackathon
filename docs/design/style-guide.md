@@ -1,84 +1,81 @@
-# Style guide: direction A, "Le Jeu des Métiers" (hand-coloured woodcut)
+# Style guide: "Le Jeu des Métiers" (faceted characters × antique tarot cards)
 
-Chosen by Youssef on Sat 5 Dec. One world, carved by one hand. **No asset is made outside this guide.**
+Chosen by Youssef on Sat 5 Dec (direction "A · Épuré", then made role-specific). One world, one hand.
+**No asset is made outside this guide.** Inspiration: the clarity of 16personalities.com (white UI, faceted characters,
+one colour per family) mixed with antique tarot cards. We take the *kind* of style, never their art.
 
 ## 1. The look in one sentence
-An old deck of tarot cards from a 15th-century print shop: thick carved black lines, flat hand-applied colours
-(ochre, brick red, faded blue, green) on aged parchment. Every role is a card in the deck, every employee is a
-character who levels up. The interface around the cards stays light, calm and clear, like a sober table where
-the cards are the only rich objects.
+A clean white platform where every role is a collectible tarot card: a friendly low-poly faceted character doing
+their real job (phone and ring light, laptop, slide deck), standing on a small faceted hill inside a thin antique card frame.
+Modern people, an antique card, a game feel.
 
 ## 2. References (every generation uses them)
 | Use | File |
 |---|---|
-| Master reference (style + frame) | `design/cards/heraut/output-1.png` |
-| Validation of consistency | `design/cards/artificier/output-1.png`, `design/cards/stratege/output-1.png` |
-| Deck mock | `design/cards/deck.html` |
+| **Master reference** (style, frame, composition) | `design/cards/v2-marketing/output-1.png` |
+| Same deck, other families | `design/cards/v2-dev/output-1.png`, `design/cards/v2-conseil/output-1.png` |
+| Deck mock (UI + cards) | `design/cards/deck-v2.html` |
 
-**Prompt core (always, with `--ref design/cards/heraut/output-1.png`):**
-> Antique tarot card exactly in the style of the reference image: a 15th-century hand-coloured woodcut print,
-> thick black carved lines, flat colours of ochre yellow, brick red, faded blue and green on aged cream parchment
-> with stains and worn edges, same bold black border, same empty top band and same empty bottom title plate,
-> same rolling-hills ground. No text, no letters, no numbers anywhere.
+**Prompt core (always, with `--ref design/cards/v2-marketing/output-1.png`):**
+> Exactly the same style, card frame and composition as the reference image: stylized low-poly faceted vector character
+> built from flat geometric facets with soft pastel shading, simple friendly face with dot eyes, standing on a small faceted
+> hill with two tiny faceted trees, inside an off-white antique tarot card with a thin double ink border, small corner notches,
+> an empty band at the top and an empty title plate at the bottom, lots of white space. No text, no letters, no numbers anywhere, no logos.
 
-Then one sentence: "The card shows <the class>: <figure>, holding <the role's object>, <one or two scene details>."
-Text (numeral, name) is **never** in the image: we set it in HTML so it's crisp and in French.
-Small objects and icons: same prompt core, "a single object on plain parchment", then cut out.
-Generate at quality low for tests; final cards at medium only after the owner says OK.
+Then: "The character is a modern <role>: <who, outfit>, <doing the job with the obvious object>, a few floating faceted
+icons: <3 role objects>. Palette: <family colour> with slate grey."
+**Text (numeral, name) is never in the image:** we set it in HTML (crisp, French). Quality low for tests; medium for finals
+after the owner's OK. Small objects/icons: same core, "a single faceted object on plain white", then cut out.
 
-## 3. The deck (roles as classes)
-| Role | Card | Object (what makes it readable) |
-|---|---|---|
-| Marketing | **Le Héraut** / La Héraut | Trumpet with a banner (announces, makes known) |
-| Développement | **L'Artificier** | Glowing mechanical book (the laptop), gears, brass bird |
-| Conseil | **La Stratège** | Map and golden compass, roads and a tower |
-| Commercial | **Le Marchand** (to make) | Scales and a purse, a handshake |
-| Opérations | **Le Bâtisseur** (to make) | Plumb line, square, stones |
-| RH | **La Gardienne** (to make) | Keys and a lantern |
+## 3. The deck
+| Family (colour) | Role | Card name | Objects |
+|---|---|---|---|
+| Créatifs (yellow) | Marketing | **La Marketeuse / Le Marketeur** | Phone filming, ring light, megaphone, like bubble, rising chart |
+| Tech (violet) | Développement | **Le Développeur / La Développeuse** | Laptop, `{ }`, gear, bug, headphones |
+| Conseil (green) | Conseil | **La Consultante / Le Consultant** | Tablet, presentation board, target, lightbulb, briefcase |
+| Terrain (blue) | Commercial | **Le Commercial** (to make) | Handshake, phone call, deal folder, rising arrow |
+| Terrain (blue) | Opérations | **La Cheffe de projet** (to make) | Checklist board, calendar, gears, boxes |
+| Créatifs (yellow) | Design | **Le Designer** (to make) | Stylus, colour swatches, frames |
 
-## 4. Progress = the card gets coloured
-Printers hand-coloured woodcuts after printing. We do the same:
-- **Level = Roman numeral in the top band** (I → V).
-- A new employee's card is **ink only on parchment** (CSS: grayscale + sepia). Each skill mastered **paints a part of the card**
-  (colour revealed with an animated brush-stroke mask). A full-colour card = the role mastered for now.
-- When the job changes ("Nouveau ce mois-ci"), a **new empty slot** appears: the card never stays finished, because the job never does.
-- HR sees the team as a spread of cards, coloured or not, readable in one glance.
+## 4. Progress (the game)
+- **Level = Roman numeral** in the top band (I → V).
+- **The card changes as you grow:** level I is this clean card. Each skill mastered lights a part of the frame in the family colour;
+  at the top level the card turns into its **"rare" version** (ornate engraved gold frame, sun behind the character:
+  see `design/direction/poly-ornate`). The rare card is the reward moment of the demo.
+- When the job changes ("Nouveau ce mois-ci"), a **new skill slot** appears on the card: it's never finished, because the job isn't.
+- HR sees the team as a spread of cards, readable in one glance.
 
-## 5. Palette (sampled from the cards)
+## 5. Palette
 | Role | Hex | Where |
 |---|---|---|
-| Parchment light | `#F7F3EA` | page background |
-| Parchment | `#EADBB8` | surfaces, card backs, selected states |
-| Parchment deep | `#D8BF8C` | borders, dividers, inactive |
-| Ink | `#2A1D12` | text, lines, icons |
-| Ink soft | `#6B5136` | secondary text |
-| Ochre | `#D49A2A` | primary accent: main button, progress, level |
-| Brick red | `#B4472A` | alerts, wrong answers, "à revoir" |
-| Faded blue | `#4E7487` | links, info, secondary accent |
-| Leaf green | `#6E7B35` | success, "maîtrisé" |
+| White | `#FFFFFF` | page background |
+| Mist | `#F4F2EE` | bands and sections (angled edges) |
+| Card paper | `#FBF8F1` | card face, quiet surfaces |
+| Ink | `#2D3442` | headings, text |
+| Ink soft | `#5B6474` | secondary text |
+| Line | `#E4E0D8` | dividers, borders |
+| Créatifs yellow | `#D79A1E` (tint `#FBF5E4`) | Marketing/Design family + **primary buttons on their screens** |
+| Tech violet | `#8A63A6` (tint `#F1ECF6`) | Dev/Data family |
+| Conseil green | `#4F9A6E` (tint `#EAF4EE`) | Consulting family |
+| Terrain blue | `#4A8DB3` (tint `#E8F2F8`) | Sales/Ops family |
+| Alert | `#C9553D` | errors, "à revoir" |
 
-No other colours. No gradients except a very subtle parchment grain. No neon, no glass, no purple.
+The whole screen takes the colour of the employee's family (buttons, progress, accents). No gradients, no glass, no neon.
 
 ## 6. Typography
-- **Display:** IM Fell English SC (card names, titles, numerals): carved, period-true.
-- **Voice / accents:** IM Fell English italic (short quotes, role subtitles).
-- **Text and UI:** EB Garamond 400/500 for body, labels and buttons, minimum 16px. Data in the HR view uses
-  EB Garamond lining figures (`font-variant-numeric: lining-nums tabular-nums`).
-Clarity beats decoration: long reading text is never in the display font.
+- **Headings and UI:** Red Hat Display 700/800 (rounded, friendly, very readable on a projector).
+- **Text:** Inter 400/500, min 16px.
+- **Card titles and numerals only:** IM Fell English SC (the antique touch, never for reading text).
 
 ## 7. Interface rules
-- Background parchment light, generous space, content centred, one primary action per screen.
-- **Main button:** an ink-bordered plate filled with ochre, small-caps label, like a stamped seal. On press it sinks 1px
-  and darkens. **Secondary:** ink underline text.
-- **Cards** are the hero objects: real shadow, slight tilt on hover, flip animation to reveal a skill/result (the back
-  = parchment with an ornamental woodcut pattern, to generate).
-- Frames and dividers are thin double ink lines with small corner notches, like the card frame. No default rounded grey boxes.
-- Icons: small woodcut objects (generated), never stock icon sets, never emoji.
-- Motion: cards deal in (slide + rotate from a stack), flip to reveal, colour paints in with a brush mask. Ease
-  `cubic-bezier(.2,.8,.2,1)`, 250–600 ms. Nothing jumps.
+- White page, sections on mist bands with **angled edges**, centred content, generous space, one primary action per screen.
+- **Primary button:** pill, filled with the family colour, white bold label, arrow →. **Secondary:** text link with underline.
+- **Cards are the hero objects:** real shadow, tilt + lift on hover, deal-in animation from a stack, flip to reveal.
+- Icons: small faceted objects from the same generator, never stock icon sets, never emoji.
+- Motion: ease `cubic-bezier(.2,.8,.2,1)`, 250–600 ms. Nothing jumps.
 
 ## 8. Voice (French)
-Tutoiement. Short, warm, a little epic but never kitsch. The game words stay light ("ta carte", "ton niveau",
-"nouvelle compétence débloquée"); the work words stay concrete ("brief", "campagne", "client").
-Examples: « Choisis ta carte. » · « Ton métier a changé ce mois-ci. Ta carte aussi. » · « L'IA exécute. Toi, tu décides. »
+Tutoiement. Short, warm, a little playful, never kitsch. Game words light ("ta carte", "ton niveau", "compétence débloquée"),
+work words concrete ("brief", "campagne", "client").
+Examples: « Choisis ta carte. » · « Ton métier évolue. Ta carte aussi. » · « L'IA exécute. Toi, tu décides. »
 Never: "révolutionnaire", "boostez", "synergie", guaranteed results.

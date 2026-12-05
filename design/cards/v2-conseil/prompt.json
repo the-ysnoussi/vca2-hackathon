@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "2:3",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same style, card frame and composition as the reference image: stylized low-poly faceted vector character built from flat geometric facets with soft pastel shading, simple friendly face with dot eyes, standing on a small faceted hill with two tiny faceted trees, inside an off-white antique tarot card with a thin double ink border, small corner notches, an empty band at the top and an empty title plate at the bottom, lots of white space. No text, no letters, no numbers anywhere, no logos. The character is a modern management consultant: a woman in a sharp blazer and trousers, holding a tablet and pointing to a floating faceted presentation board with a simple chart, a small briefcase at her feet, floating faceted icons: a lightbulb, a target. Palette: sage and emerald green with slate grey.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/512561f7-12ce-4f97-ae67-4a52cccfe987.png"
+  ]
+}
