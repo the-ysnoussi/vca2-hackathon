@@ -1,0 +1,7 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "2:3",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Antique tarot card in the style of a 15th-century hand-coloured woodcut print: thick black carved lines, flat colours of ochre yellow, brick red, faded blue and green on aged cream parchment with stains and worn edges. The card shows a herald, a young woman in a medieval tunic and cape, raising a long golden trumpet with a hanging banner, announcing to the world; small sun and birds around her, rolling hills. Bold black border with an empty top band and an empty bottom title plate. No text, no letters, no numbers anywhere: leave the top band and the bottom title plate empty."
+}
