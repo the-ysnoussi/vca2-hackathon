@@ -31,7 +31,7 @@ export function Login() {
     login(person.code);
     // First visit: cards then bilan. Afterwards: straight to the training menu.
     const p = progressOf(person.code);
-    router.push(person.hr ? '/rh' : p.bilanDone && p.roleId ? '/parcours' : '/cartes');
+    router.push(person.hr ? '/' : p.bilanDone && p.roleId ? '/parcours' : '/cartes');
   }
 
   function submit(e: FormEvent) {

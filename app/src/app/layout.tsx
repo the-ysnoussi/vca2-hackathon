@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { IM_Fell_English, IM_Fell_English_SC, Inter, Red_Hat_Display } from "next/font/google";
-import { Header } from "@/components/shell/Header";
-import { World } from "@/components/shell/World";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -18,9 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${inter.variable} ${redHat.variable} ${fellSc.variable} ${fell.variable}`}>
       <body>
-        <World />
-        <Header />
-        <main className="relative z-[2]">{children}</main>
+        {children}
       </body>
     </html>
   );

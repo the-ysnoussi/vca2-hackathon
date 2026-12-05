@@ -1,0 +1,590 @@
+[
+  {
+    "id": "feed-mkt-prompt-brief",
+    "fieldId": "marketing",
+    "kind": "prompt",
+    "title": "Prompt : un brief de campagne en six questions",
+    "summary": "Un prompt à coller dans ton assistant pour sortir d'un échange avec l'associé avec un vrai brief d'une page. Il pose les six questions que l'on oublie toujours, dans le bon ordre.",
+    "body": "Tu es consultant marketing senior dans un cabinet de conseil. Je prépare une campagne et je veux un brief d'une page que je pourrai valider avec un associé.\n\nPose-moi UNE question à la fois, dans cet ordre, et attends ma réponse avant de continuer :\n1. Quel est l'objectif business (et pas l'objectif de communication) ?\n2. Qui est la cible, décrite par son problème et non par sa catégorie ?\n3. Qu'est-ce qui doit être vrai à la fin pour que ce soit un succès ? Donne-moi trois critères mesurables.\n4. Quelles sont les contraintes : ton, budget, délai, mentions interdites ?\n5. Quel exemple de contenu admires-tu, et lequel refuses-tu ?\n6. Qui valide, et sur quel critère ?\n\nQuand tu as les six réponses, rédige le brief en une page, avec un titre par section. Termine par les deux hypothèses les plus fragiles du brief, à vérifier avant de lancer la production.",
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "brief",
+      "campagne",
+      "prompt"
+    ],
+    "publishedAt": "2026-12-05T12:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-tool-crm",
+    "fieldId": "marketing",
+    "kind": "tool",
+    "title": "Les CRM intègrent des assistants IA : à tester sur une séquence, pas sur toute la base",
+    "summary": "HubSpot et ses concurrents proposent désormais des fonctions d'IA générative directement dans les mails et les séquences. Teste-les sur une petite séquence, compare avec tes versions habituelles et garde la validation d'un humain avant envoi.",
+    "body": null,
+    "sourceUrl": "https://www.hubspot.com",
+    "sourceName": "HubSpot",
+    "tags": [
+      "CRM",
+      "HubSpot",
+      "séquences"
+    ],
+    "publishedAt": "2026-12-04T20:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-cons-prompt-contradicteur",
+    "fieldId": "conseil",
+    "kind": "prompt",
+    "title": "Prompt : un directeur financier sceptique relit ta recommandation",
+    "summary": "À lancer avant le comité : l'assistant joue le rôle d'un directeur financier qui cherche la faille. Tu repars avec trois objections à préparer.",
+    "body": "Tu es directeur financier d'une ETI industrielle, sceptique et précis. Voici la recommandation que je vais présenter demain : [coller la recommandation].\n\nFais trois choses.\n1. Donne les trois objections les plus dures que tu poserais, chacune en une phrase.\n2. Pour chaque objection, indique le chiffre ou la preuve qui te ferait changer d'avis.\n3. Dis quelle partie de la recommandation te paraît la moins solide et pourquoi.\n\nNe me flatte pas, ne reformule pas ma recommandation et ne propose pas d'alternative : je veux seulement savoir où ça casse.",
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "recommandation",
+      "comité",
+      "revue critique"
+    ],
+    "publishedAt": "2026-12-04T12:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-skill-relecture",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Relire un texte IA comme un rédacteur en chef",
+    "summary": "Cinq vérifications à faire dans cet ordre : chiffres, noms propres, dates, citations, causalité. Un texte fluide n'est pas un texte exact, et c'est la relecture qui fait la différence entre les deux.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "relecture",
+      "qualité",
+      "vérification"
+    ],
+    "publishedAt": "2026-12-04T10:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-dev-repo-trending",
+    "fieldId": "developpement",
+    "kind": "repo",
+    "title": "GitHub Trending : le thermomètre quotidien des outils pour développeurs",
+    "summary": "La page des dépôts du moment est le moyen le plus rapide de voir ce qui bouge côté agents, outils de test et frameworks. Regarde la dernière activité et le nombre de contributeurs avant d'adopter quoi que ce soit.",
+    "body": null,
+    "sourceUrl": "https://github.com/trending",
+    "sourceName": "GitHub",
+    "tags": [
+      "veille",
+      "open source",
+      "outillage"
+    ],
+    "publishedAt": "2026-12-04T06:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-com-prompt-rdv",
+    "fieldId": "commercial",
+    "kind": "prompt",
+    "title": "Prompt : la fiche de préparation d'un rendez-vous en quinze minutes",
+    "summary": "À utiliser la veille d'un premier rendez-vous. L'assistant structure ce que tu as trouvé sur le compte et te pose les questions que tu n'as pas pensé à te poser.",
+    "body": "Je rencontre demain le [fonction] d'une entreprise de [secteur]. Voici ce que je sais d'elle : [coller notes et liens].\n\nPrépare-moi une fiche d'une page :\n1. Ce que j'ai compris de sa situation, en cinq lignes.\n2. Trois hypothèses sur ses enjeux, avec ce qui les appuie.\n3. Cinq questions ouvertes à poser, de la plus importante à la moins importante.\n4. Ce que je ne dois pas affirmer parce que je ne l'ai pas vérifié.\n\nN'invente aucune information sur l'entreprise. Si un point manque, écris « à confirmer ».",
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "rendez-vous",
+      "préparation"
+    ],
+    "publishedAt": "2026-12-04T02:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-news-aiact",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Règlement européen sur l'IA : former ses équipes n'est plus optionnel",
+    "summary": "Le règlement européen sur l'IA (AI Act) demande aux entreprises qui utilisent l'IA de s'assurer que leurs équipes la maîtrisent suffisamment. Pour un cabinet, c'est un argument commercial autant qu'une obligation.",
+    "body": null,
+    "sourceUrl": "https://artificialintelligenceact.eu",
+    "sourceName": "AI Act, texte et analyses",
+    "tags": [
+      "réglementation",
+      "AI Act",
+      "formation"
+    ],
+    "publishedAt": "2026-12-03T18:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-ops-prompt-compte-rendu",
+    "fieldId": "operations",
+    "kind": "prompt",
+    "title": "Prompt : du compte rendu brut à la liste d'actions",
+    "summary": "À donner avec la transcription ou tes notes d'un comité. L'assistant sort décisions, actions et risques, avec un nom et une date pour chaque action.",
+    "body": "Voici la transcription ou les notes d'un comité de projet : [coller le texte].\n\nProduis un compte rendu en trois parties :\n1. Décisions prises (une phrase chacune).\n2. Actions : qui, quoi, pour quand. Si le responsable ou la date n'est pas dit, écris « à confirmer ».\n3. Risques ou points ouverts évoqués.\n\nN'attribue aucune action à quelqu'un qui ne l'a pas explicitement acceptée. Cite entre guillemets la phrase d'origine pour chaque décision.",
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "comité",
+      "compte rendu",
+      "actions"
+    ],
+    "publishedAt": "2026-12-03T10:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-project-lancement",
+    "fieldId": "marketing",
+    "kind": "project",
+    "title": "Cas documenté : un lancement d'offre préparé en deux jours au lieu de six",
+    "summary": "Une équipe marketing de cabinet a préparé le lancement d'une nouvelle offre en enchaînant brief, déclinaisons par canal et relecture. Le gain de temps est réel, mais les deux tiers des corrections ont porté sur des faits, pas sur le style.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": "Équipe contenu de la plateforme",
+    "tags": [
+      "lancement",
+      "cas client",
+      "déclinaisons"
+    ],
+    "publishedAt": "2026-12-03T08:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-geo",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Être cité par les moteurs de réponse : le b.a.-ba",
+    "summary": "De plus en plus de décideurs posent leurs questions à un assistant avant de lancer une recherche web. Les pages qui y sont citées répondent clairement à une question précise, avec des définitions nettes, des sources et un auteur identifiable. Une nouvelle étape de ta carte te guide pas à pas.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "GEO",
+      "contenu",
+      "visibilité"
+    ],
+    "publishedAt": "2026-12-02T16:59:38.948Z",
+    "stepId": "step-mkt-geo",
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-cons-skill-synthese",
+    "fieldId": "conseil",
+    "kind": "skill",
+    "title": "Synthétiser un dossier sans lisser les contradictions",
+    "summary": "Demande toujours à l'assistant de signaler ce qui se contredit entre deux documents, au lieu de proposer un résumé qui arrondit les angles. C'est dans les contradictions que se cachent les vrais sujets du client.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "synthèse",
+      "dossier client",
+      "analyse"
+    ],
+    "publishedAt": "2026-12-02T10:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-dev-prompt-revue",
+    "fieldId": "developpement",
+    "kind": "prompt",
+    "title": "Prompt : relire un diff comme un collègue exigeant",
+    "summary": "À donner à un assistant avec un diff, pour une première relecture avant celle d'un humain. Il cherche les cas limites oubliés, les erreurs silencieuses et les noms trompeurs.",
+    "body": "Voici un diff : [coller le diff].\n\nRelis-le comme un développeur senior exigeant.\n1. Liste les cas limites non gérés.\n2. Signale toute erreur avalée silencieusement ou tout comportement qui change sans test.\n3. Relève les noms de variables ou de fonctions qui induisent en erreur.\n4. Dis si une dépendance ajoutée est nécessaire.\n\nPour chaque remarque, cite la ligne concernée. Si tu n'es pas sûr, écris « à vérifier » plutôt que d'affirmer.",
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "revue de code",
+      "qualité"
+    ],
+    "publishedAt": "2026-12-02T04:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-tool-figma",
+    "fieldId": "marketing",
+    "kind": "tool",
+    "title": "Figma : construire un gabarit qui encaisse dix déclinaisons",
+    "summary": "Avant de demander quoi que ce soit à l'IA, il faut un gabarit propre : composants, variables de couleur, zones de texte contraintes. C'est ce qui protège la charte quand on produit vite.",
+    "body": null,
+    "sourceUrl": "https://www.figma.com",
+    "sourceName": "Figma",
+    "tags": [
+      "Figma",
+      "charte",
+      "gabarits"
+    ],
+    "publishedAt": "2026-12-02T02:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-repo-trending",
+    "fieldId": "marketing",
+    "kind": "repo",
+    "title": "Repérer les dépôts open source qui comptent, sans lire du code",
+    "summary": "La page des dépôts du moment sur GitHub est un excellent thermomètre : les outils d'automatisation, les générateurs de contenus et les agents qui montent y apparaissent avant la presse. Regarde le titre, la description et la date de dernière activité, rien de plus.",
+    "body": null,
+    "sourceUrl": "https://github.com/trending",
+    "sourceName": "GitHub",
+    "tags": [
+      "veille",
+      "open source",
+      "outils"
+    ],
+    "publishedAt": "2026-12-01T11:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-com-skill-objections",
+    "fieldId": "commercial",
+    "kind": "skill",
+    "title": "S'entraîner aux objections avec une assistante qui joue le client",
+    "summary": "Cinq objections, un retour franc de l'assistant, puis tu recommences. Dix minutes d'entraînement valent mieux que la préparation passive la veille d'un rendez-vous important.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "objections",
+      "entraînement"
+    ],
+    "publishedAt": "2026-12-01T08:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-ops-skill-automatisation",
+    "fieldId": "operations",
+    "kind": "skill",
+    "title": "Choisir la bonne tâche à automatiser",
+    "summary": "Fréquente, simple à décrire, peu risquée : trois critères suffisent. Commence par une tâche où une erreur coûte peu, et garde un point de validation humaine avant tout envoi externe.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "automatisation",
+      "méthode"
+    ],
+    "publishedAt": "2026-12-01T04:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-prompt-cibles",
+    "fieldId": "marketing",
+    "kind": "prompt",
+    "title": "Prompt : reformuler un message pour trois cibles",
+    "summary": "Un même message validé, décliné pour un directeur financier, un directeur des opérations et un dirigeant d'ETI. Le prompt garde l'idée centrale intacte et change l'angle, pas les faits.",
+    "body": "Voici un message validé par mon associé : [coller le message].\n\nRéécris-le trois fois, sans changer aucun fait ni aucun chiffre :\n- pour un directeur financier d'ETI (angle : risque, retour sur investissement, délai) ;\n- pour un directeur des opérations (angle : charge de travail, mise en œuvre, équipes) ;\n- pour un dirigeant d'ETI (angle : positionnement, concurrence, décision à prendre).\n\nContraintes : ton sobre et direct, pas de superlatifs, pas de formule toute faite, 80 mots maximum par version.\n\nÀ la fin, liste les mots que tu as dû changer pour adapter le ton, et signale tout endroit où tu as hésité à modifier un fait.",
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "déclinaison",
+      "ciblage",
+      "prompt"
+    ],
+    "publishedAt": "2026-11-30T20:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-news-modeles",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Des modèles plus petits, installés chez l'entreprise : la tendance de fond",
+    "summary": "Mistral AI et d'autres éditeurs proposent des modèles que l'on peut faire tourner sur ses propres serveurs. Pour les cabinets, c'est la possibilité de garder les données des clients à la maison, avec un contrôle total des coûts.",
+    "body": null,
+    "sourceUrl": "https://mistral.ai",
+    "sourceName": "Mistral AI",
+    "tags": [
+      "souveraineté",
+      "modèles locaux",
+      "confidentialité"
+    ],
+    "publishedAt": "2026-11-30T06:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-cons-news-gouvernance",
+    "fieldId": "conseil",
+    "kind": "news",
+    "title": "Les directions générales veulent un cadre pour l'IA : l'occasion d'une mission",
+    "summary": "Entre l'AI Act et la pression des équipes, de plus en plus de comités de direction demandent une politique d'usage claire. C'est un point d'entrée naturel pour l'offre Transformation IA auprès des ETI.",
+    "body": null,
+    "sourceUrl": "https://artificialintelligenceact.eu",
+    "sourceName": "AI Act, texte et analyses",
+    "tags": [
+      "gouvernance",
+      "ETI",
+      "offre"
+    ],
+    "publishedAt": "2026-11-30T04:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-skill-voix",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Écrire dans la voix de la marque : la charte comme consigne",
+    "summary": "Une charte éditoriale en PDF ne sert à rien tant qu'elle n'est pas réduite à cinq règles courtes. Ce guide t'apprend à les extraire, à les tester sur un texte et à les partager à toute l'équipe.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "voix de marque",
+      "charte",
+      "consigne"
+    ],
+    "publishedAt": "2026-11-29T16:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-dev-skill-secrets",
+    "fieldId": "developpement",
+    "kind": "skill",
+    "title": "Les secrets n'entrent jamais dans un prompt",
+    "summary": "Clés d'API, mots de passe, jetons : on ne les colle ni dans un assistant ni dans un dépôt. Le bon réflexe est de passer par des variables d'environnement et de vérifier le diff avant chaque envoi.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "sécurité",
+      "bonnes pratiques"
+    ],
+    "publishedAt": "2026-11-29T08:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-com-tool-hubspot",
+    "fieldId": "commercial",
+    "kind": "tool",
+    "title": "HubSpot : des comptes rendus de rendez-vous qui se transforment en actions",
+    "summary": "Un compte rendu qui reste dans un document ne sert pas. L'enjeu est que chaque action ait un propriétaire et une date dans le CRM, sans ressaisie. Teste-le sur un seul compte avant de l'étendre.",
+    "body": null,
+    "sourceUrl": "https://www.hubspot.com",
+    "sourceName": "HubSpot",
+    "tags": [
+      "CRM",
+      "suivi",
+      "HubSpot"
+    ],
+    "publishedAt": "2026-11-29T06:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-tool-notion",
+    "fieldId": "marketing",
+    "kind": "tool",
+    "title": "Notion : transformer ta base de contenus en calendrier éditorial exploitable",
+    "summary": "Une base avec un statut, un propriétaire, un angle et une date de validation. Chaque ligne devient un brief pour l'assistant, chaque brouillon revient à « à relire ». Les contrôles humains deviennent visibles.",
+    "body": null,
+    "sourceUrl": "https://www.notion.so",
+    "sourceName": "Notion",
+    "tags": [
+      "Notion",
+      "calendrier éditorial",
+      "process"
+    ],
+    "publishedAt": "2026-11-29T00:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-ops-tool-automatisation",
+    "fieldId": "operations",
+    "kind": "tool",
+    "title": "Les outils d'automatisation sans code gagnent des assistants intégrés",
+    "summary": "Zapier, Make et n8n permettent d'enchaîner des étapes entre outils sans programmer, et proposent désormais des étapes d'IA. Commence par un flux de trois étapes que tu comprends entièrement.",
+    "body": null,
+    "sourceUrl": "https://zapier.com",
+    "sourceName": "Zapier",
+    "tags": [
+      "no-code",
+      "automatisation",
+      "flux"
+    ],
+    "publishedAt": "2026-11-28T08:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-project-reporting",
+    "fieldId": "marketing",
+    "kind": "project",
+    "title": "Cas documenté : un reporting mensuel de campagne préparé en une heure",
+    "summary": "Une chargée de marketing a relié ses données de campagne à un tableau de bord et a fait rédiger les commentaires par un assistant. Elle a conservé une règle : trois chiffres recalculés à la main avant chaque envoi à la direction.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": "Équipe contenu de la plateforme",
+    "tags": [
+      "reporting",
+      "Looker Studio",
+      "cas client"
+    ],
+    "publishedAt": "2026-11-28T04:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-prompt-critique",
+    "fieldId": "marketing",
+    "kind": "prompt",
+    "title": "Prompt : analyse critique d'un brief client avant de commencer",
+    "summary": "Avant de produire quoi que ce soit, demande à l'assistant de chercher ce qui manque ou se contredit dans le brief reçu. Dix minutes bien placées, et trois aller-retours en moins avec le client.",
+    "body": "Voici un brief reçu d'un client : [coller le brief].\n\nAgis comme un directeur de création exigeant. Ne propose aucune idée pour l'instant.\n1. Liste les informations qui manquent pour travailler sérieusement.\n2. Relève les contradictions ou les ambiguïtés, en citant les phrases exactes.\n3. Dis ce que tu comprends être l'objectif réel, en une phrase, et ce qui te fait hésiter.\n4. Propose cinq questions à poser au client, de la plus importante à la moins importante.\n\nSi une information est absente, écris « non précisé » plutôt que de la déduire.",
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "brief",
+      "client",
+      "prompt"
+    ],
+    "publishedAt": "2026-11-27T16:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-cons-project-livrable",
+    "fieldId": "conseil",
+    "kind": "project",
+    "title": "Cas documenté : une feuille de route data livrée en trois jours",
+    "summary": "Une équipe de conseil a bouclé un cadrage qui prenait une semaine en répartissant clairement les rôles : l'assistant pour balayer et structurer, les consultantes pour trancher, l'associé pour signer. Le temps gagné est allé dans l'écoute du client.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": "Équipe contenu de la plateforme",
+    "tags": [
+      "livrable",
+      "data",
+      "cas client"
+    ],
+    "publishedAt": "2026-11-27T10:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-dev-news-modeles",
+    "fieldId": "developpement",
+    "kind": "news",
+    "title": "Les modèles qui tournent en local deviennent assez bons pour de vrais usages",
+    "summary": "Pour un cabinet, faire tourner un modèle en interne évite d'envoyer les données des clients à l'extérieur. Il faut compter la maintenance, mais le compromis devient sérieux à regarder.",
+    "body": null,
+    "sourceUrl": "https://huggingface.co/papers",
+    "sourceName": "Hugging Face, papiers du jour",
+    "tags": [
+      "modèles locaux",
+      "souveraineté"
+    ],
+    "publishedAt": "2026-11-27T02:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-news-complaisance",
+    "fieldId": "marketing",
+    "kind": "news",
+    "title": "Papiers du jour : pourquoi les assistants ont tendance à te donner raison",
+    "summary": "Plusieurs travaux de recherche décrivent un biais bien connu : les modèles ont tendance à abonder dans le sens de l'utilisateur. Pour toi, la règle est simple : demande-leur toujours le meilleur argument contre ton idée.",
+    "body": null,
+    "sourceUrl": "https://huggingface.co/papers",
+    "sourceName": "Hugging Face, papiers du jour",
+    "tags": [
+      "recherche",
+      "biais",
+      "esprit critique"
+    ],
+    "publishedAt": "2026-11-26T20:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-com-news-eti",
+    "fieldId": "commercial",
+    "kind": "news",
+    "title": "Les ETI cherchent des interlocuteurs qui parlent d'usage, pas de technologie",
+    "summary": "Les directions d'ETI demandent des cas d'usage concrets et des garanties sur les données avant tout. Un argumentaire qui commence par la confidentialité et finit par un premier gain visible fonctionne mieux qu'une démonstration de fonctionnalités.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": "Équipe contenu de la plateforme",
+    "tags": [
+      "ETI",
+      "argumentaire",
+      "marché"
+    ],
+    "publishedAt": "2026-11-26T12:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-ops-project-adoption",
+    "fieldId": "operations",
+    "kind": "project",
+    "title": "Cas documenté : une adoption de l'IA relancée en trois actions",
+    "summary": "Six semaines après le déploiement, l'usage stagnait. L'équipe projet a nommé un référent par service, choisi un premier cas d'usage visible et libéré une heure par semaine pour s'y exercer. L'usage a redémarré en quelques semaines.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": "Équipe contenu de la plateforme",
+    "tags": [
+      "adoption",
+      "conduite du changement",
+      "cas client"
+    ],
+    "publishedAt": "2026-11-26T10:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-skill-mesure",
+    "fieldId": "marketing",
+    "kind": "skill",
+    "title": "Mesurer sans tout croire : trois pièges des tableaux de bord de campagne",
+    "summary": "Un indicateur sans décision associée n'est que de la décoration. Les trois pièges à connaître : la moyenne qui masque tout, la corrélation prise pour une cause, et la période comparée qui n'est pas comparable.",
+    "body": null,
+    "sourceUrl": null,
+    "sourceName": null,
+    "tags": [
+      "mesure",
+      "reporting",
+      "analyse"
+    ],
+    "publishedAt": "2026-11-26T08:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  },
+  {
+    "id": "feed-mkt-tool-workspace",
+    "fieldId": "marketing",
+    "kind": "tool",
+    "title": "Google Workspace : la relecture croisée à plusieurs, avec l'IA comme premier lecteur",
+    "summary": "Docs et Sheets intègrent désormais des assistants. Utilise-les comme premier lecteur pour repérer les incohérences, puis laisse un collègue faire la vraie relecture. L'IA prépare le terrain, elle ne signe pas.",
+    "body": null,
+    "sourceUrl": "https://workspace.google.com",
+    "sourceName": "Google Workspace",
+    "tags": [
+      "relecture",
+      "collaboration",
+      "Google Workspace"
+    ],
+    "publishedAt": "2026-11-25T20:59:38.948Z",
+    "stepId": null,
+    "publishedBy": "user-malik"
+  }
+]

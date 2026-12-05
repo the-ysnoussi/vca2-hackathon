@@ -1,0 +1,45 @@
+[
+  {
+    "id": "co-halden-rocher",
+    "name": "Halden & Rocher Conseil",
+    "sector": "Conseil en stratégie et transformation",
+    "objectives": [
+      "Gagner plus de clients ETI",
+      "Lancer l'offre Transformation IA",
+      "Passer de dix à cinq jours entre un brief client et une première proposition",
+      "Tenir le même niveau d'exigence éditoriale sur tout ce que le cabinet publie"
+    ],
+    "stack": [
+      "HubSpot",
+      "Notion",
+      "Figma",
+      "Google Workspace",
+      "Slack",
+      "Miro",
+      "Looker Studio"
+    ],
+    "workflows": [
+      {
+        "id": "wf-campagne",
+        "name": "Campagne marketing",
+        "description": "Une campagne part d'un brief d'une page rédigé dans Notion et relu par la directrice marketing. Chaque contenu passe ensuite par une double relecture, éditoriale puis associé, et rien ne sort sans la validation d'un associé."
+      },
+      {
+        "id": "wf-proposition",
+        "name": "Proposition client",
+        "description": "On cadre d'abord avec l'associé, on bâtit la storyline dans Google Slides, puis un second consultant relit en croisé. La cible est de cinq jours ouvrés entre le brief et l'envoi, et chaque opportunité est suivie dans HubSpot."
+      },
+      {
+        "id": "wf-veille",
+        "name": "Veille sectorielle",
+        "description": "Chaque lundi, une veille sectorielle est partagée dans le canal Slack #veille. Les consultantes y ajoutent leurs lectures, et la synthèse alimente les ateliers clients de la semaine."
+      },
+      {
+        "id": "wf-delivery",
+        "name": "Pilotage de mission",
+        "description": "Chaque mission a un point hebdomadaire avec le client, suivi d'un compte rendu d'actions envoyé sous 24 heures depuis Notion. Les risques de toutes les missions sont revus au comité interne du jeudi."
+      }
+    ],
+    "aiProviderLabel": "Claude (clé API du cabinet)"
+  }
+]

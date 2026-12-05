@@ -49,7 +49,7 @@ export function Header() {
   return (
     <>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Halden & Rocher, accueil">
+        <Link href="/connexion" className={styles.brand} aria-label="Halden & Rocher, accueil">
           <span className={styles.seal}>H</span>
           <b>Halden &amp; Rocher</b>
           <small>Espace compétences</small>
@@ -75,7 +75,7 @@ export function Header() {
                       Refaire mon bilan
                     </button>
                   )}
-                  <button role="menuitem" onClick={() => { logout(); setMenu(false); router.push('/'); }}>
+                  <button role="menuitem" onClick={() => { logout(); setMenu(false); router.push('/connexion'); }}>
                     Se déconnecter
                   </button>
                 </div>
