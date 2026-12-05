@@ -18,3 +18,4 @@ Sat · Card names are the real jobs (La Marketeuse, Le Développeur, La Consulta
 REQUEST → Ali (updated): Role needs `family` ('creatifs'|'tech'|'conseil'|'terrain'), `card` ({ title, imageKey }); EmployeeProfile needs `level` (1–5) and per-skill mastery (0–1)
 Sat · Card frame drawn in code (no generated plates/boxes); characters generated on white only
 Sat · Card variant 2 chosen: single hairline + pale family-colour arch behind the character
+- 17:29 Sat · App re-themed into the cards' world (owner: UI looked generic): page = landscape sky #FDFBF4, faceted landscape as the table, hairline header/steps, IM Fell titles, fanned hand of cards. Commercial redrawn (char-commercial2, one right hand). Mobbin patterns picked for quiz/results/path. Mockup: design/mockups/flow.html.

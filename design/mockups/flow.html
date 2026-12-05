@@ -1,82 +1,126 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Maquette · Choisis ta carte</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Inter:wght@400;500;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Inter:wght@400;500;600&family=IM+Fell+English+SC&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2D3442;--soft:#5B6474;--paper:#FBF8F1;--mist:#F4F2EE;--line:#E4E0D8;--ease:cubic-bezier(.2,.8,.2,1)}
+/* Page = the sky of the landscape (#FDFBF4), so the world has no seam. Every UI line is a card hairline. */
+:root{--ink:#2D3442;--soft:#5B6474;--sky:#FDFBF4;--paper:#FBF8F1;--line:#E4E0D8;--c:#2D3442;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;font-family:Inter,system-ui;color:var(--ink);overflow-x:hidden}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 36px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font:800 18px 'Red Hat Display'}
-.brand i{width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center;color:#fff;font:700 13px 'Red Hat Display';font-style:normal}
-.brand small{font:500 14px Inter;color:var(--soft);margin-left:6px;padding-left:12px;border-left:1px solid var(--line)}
-.who{font-size:14px;color:var(--soft)}
-.hero{text-align:center;padding:42px 20px 0;transition:opacity .4s var(--ease),transform .4s var(--ease)}
-h1{font:800 46px/1.1 'Red Hat Display';margin:0 0 10px}
-.hero p{margin:0;color:var(--soft);font-size:18px}
-.table{position:relative;margin-top:34px;background:var(--mist);clip-path:polygon(0 9%,28% 0,62% 8%,100% 0,100% 100%,0 100%);min-height:600px;padding:80px 20px 40px}
-.deck{display:flex;justify-content:center;gap:26px;perspective:1600px}
-/* --- card --- */
-.slot{width:220px;height:330px;position:relative;cursor:pointer;opacity:0;transform:translateY(-140px) rotate(-8deg) scale(.9);
- transition:transform .6s var(--ease),opacity .5s var(--ease)}
-.slot.in{opacity:1;transform:none}
-.slot.in:hover .card{transform:translateY(-10px) rotate(-1.5deg);box-shadow:0 34px 50px -22px rgba(45,52,66,.5)}
-.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s var(--ease),box-shadow .45s var(--ease);border-radius:14px;
- box-shadow:0 22px 40px -20px rgba(45,52,66,.45)}
-.face{position:absolute;inset:0;border-radius:14px;background:var(--paper);backface-visibility:hidden;overflow:hidden}
-.face::before{content:"";position:absolute;inset:8px;border:1px solid var(--ink);border-radius:8px;opacity:.6;pointer-events:none}
-.arch{position:absolute;left:24px;right:24px;top:42px;bottom:56px;border-radius:999px 999px 8px 8px;background:var(--t)}
-.art{position:absolute;left:24px;right:24px;top:42px;bottom:56px;background-size:contain;background-repeat:no-repeat;background-position:center bottom;mix-blend-mode:multiply}
-.num{position:absolute;top:15px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:9px;font:17px 'IM Fell English SC'}
-.num::before,.num::after{content:"";width:26px;height:1px;background:var(--ink);opacity:.5}
-.name{position:absolute;bottom:17px;left:0;right:0;text-align:center;font:16px 'IM Fell English SC';letter-spacing:.05em}
-.name::before{content:"";display:block;width:5px;height:5px;margin:0 auto 6px;background:var(--c);transform:rotate(45deg)}
-.fam{text-align:center;margin-top:14px;font:600 14px Inter;color:var(--soft);transition:opacity .3s}.fam i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c)}
-/* back of the card */
-.back{transform:rotateY(180deg);padding:30px 30px 26px;display:flex;flex-direction:column}
-.back .t{font:22px 'IM Fell English SC';text-align:center}
-.back .lvl{text-align:center;font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:4px 0 18px}
-.back h3{font:700 13px 'Red Hat Display';letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+html,body{margin:0;min-height:100%}
+body{background:var(--sky);font-family:Inter,system-ui;color:var(--ink);overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+/* header: a double hairline like the card border */
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 40px 16px;position:relative;z-index:5}
+header::after{content:"";position:absolute;left:40px;right:40px;bottom:0;height:4px;border-top:1px solid rgba(45,52,66,.55);border-bottom:1px solid rgba(45,52,66,.18)}
+.brand{display:flex;align-items:center;gap:14px}
+.seal{width:34px;height:34px;display:grid;place-items:center;position:relative;font:17px 'IM Fell English SC';color:var(--ink)}
+.seal::before{content:"";position:absolute;inset:4px;border:1px solid var(--ink);transform:rotate(45deg)}
+.brand b{font:19px 'IM Fell English SC';letter-spacing:.02em;font-weight:400}
+.brand small{font:600 11px 'Red Hat Display';letter-spacing:.18em;text-transform:uppercase;color:var(--soft);padding-left:14px;border-left:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;font:500 14px Inter;color:var(--soft)}
+.who i{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:13px 'IM Fell English SC';font-style:normal;color:var(--ink)}
+/* the three steps, as a trail */
+.trail{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px 0 0;font:600 12px 'Red Hat Display';letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae;transition:opacity .4s var(--ease)}
+.trail span{display:flex;align-items:center;gap:8px}
+.trail span::before{content:"";width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
+.trail span.on{color:var(--ink)}.trail span.on::before{background:var(--ink)}
+.trail em{width:38px;height:1px;background:#d6d2c9}
+.hero{text-align:center;padding:20px 20px 0;transition:opacity .4s var(--ease),transform .4s var(--ease);position:relative;z-index:2}
+h1{font:400 58px/1 'IM Fell English SC';margin:0 0 12px;letter-spacing:.01em}
+.hero p{margin:0;color:var(--soft);font:italic 21px 'IM Fell English'}
+/* the table = the landscape */
+.table{position:relative;flex:1;min-height:560px;margin-top:8px;display:flex;align-items:flex-start;justify-content:center;
+ background:url(../world/landscape/table.jpg) center bottom/max(100%,1500px) auto no-repeat}
+.deck{display:flex;justify-content:center;align-items:flex-end;gap:22px;perspective:1600px;padding:40px 20px 0;position:relative;z-index:2}
+.slot{width:200px;height:300px;position:relative;cursor:pointer;opacity:0;--r:0deg;--y:0px;
+ transform:translateY(-160px) rotate(-10deg) scale(.9);transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.slot.in{opacity:1;transform:translateY(var(--y)) rotate(var(--r))}
+.slot.in:hover{transform:translateY(calc(var(--y) - 14px)) rotate(0deg)}
+.slot::after{content:"";position:absolute;left:10%;right:10%;bottom:-22px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(45,52,66,.22),transparent);transition:opacity .4s,transform .4s var(--ease)}
+.slot.in:hover::after{opacity:.6;transform:scale(.85)}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s var(--ease),box-shadow .45s var(--ease);border-radius:12px;
+ box-shadow:0 1px 0 rgba(45,52,66,.08),0 18px 34px -18px rgba(45,52,66,.45)}
+.slot.in:hover .card{box-shadow:0 1px 0 rgba(45,52,66,.08),0 34px 46px -22px rgba(45,52,66,.5)}
+.face{position:absolute;inset:0;border-radius:12px;background:var(--paper);backface-visibility:hidden;overflow:hidden}
+.face::before{content:"";position:absolute;inset:8px;border:1px solid var(--ink);border-radius:7px;opacity:.6;pointer-events:none;z-index:3}
+.arch{position:absolute;left:22px;right:22px;top:40px;bottom:52px;border-radius:999px 999px 6px 6px;background:var(--t)}
+.art{position:absolute;left:22px;right:22px;top:40px;bottom:52px;background-size:contain;background-repeat:no-repeat;background-position:center bottom;mix-blend-mode:multiply}
+.num{position:absolute;top:14px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:9px;font:16px 'IM Fell English SC'}
+.num::before,.num::after{content:"";width:24px;height:1px;background:var(--ink);opacity:.5}
+.name{position:absolute;bottom:15px;left:0;right:0;text-align:center;font:15px 'IM Fell English SC';letter-spacing:.05em}
+.name::before{content:"";display:block;width:5px;height:5px;margin:0 auto 5px;background:var(--c);transform:rotate(45deg)}
+/* back of the card: a tarot back, not a form */
+.back{transform:rotateY(180deg);padding:34px 34px 28px;display:flex;flex-direction:column}
+.back::after{content:"";position:absolute;left:0;right:0;top:0;height:126px;background:var(--t);clip-path:ellipse(75% 100% at 50% 0);z-index:0}
+.back>*{position:relative;z-index:1}
+.back .t{font:26px 'IM Fell English SC';text-align:center}
+.back .lvl{display:flex;align-items:center;justify-content:center;gap:10px;font:600 11px 'Red Hat Display';letter-spacing:.18em;text-transform:uppercase;color:var(--c);margin:6px 0 30px}
+.back .lvl::before,.back .lvl::after{content:"";width:22px;height:1px;background:var(--c);opacity:.6}
+.back h3{display:flex;align-items:center;gap:10px;font:400 15px 'IM Fell English SC';letter-spacing:.04em;color:var(--soft);margin:0 0 10px}
+.back h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .back ul{list-style:none;margin:0 0 20px;padding:0}
-.back li{display:flex;gap:10px;font-size:15px;line-height:1.4;margin-bottom:10px}
+.back li{display:flex;gap:11px;font-size:14.5px;line-height:1.4;margin-bottom:9px}
 .back li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;background:var(--c);transform:rotate(45deg)}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:auto}
-.skill{display:flex;align-items:center;gap:9px;font-size:13.5px;padding:9px 10px;border:1px dashed #cfc9bd;border-radius:10px;color:var(--soft)}
-.skill b{flex:none;width:16px;height:16px;border:1.5px solid var(--c);transform:rotate(45deg);border-radius:2px}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;background:var(--c);color:#fff;border:0;border-radius:999px;
- font:700 17px 'Red Hat Display';padding:15px 22px;cursor:pointer;transition:transform .2s var(--ease),filter .2s}
+.skills{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-bottom:auto}
+.skill{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.skill b{flex:none;width:11px;height:11px;border:1px solid var(--c);transform:rotate(45deg);position:relative}
+.skill b::after{content:"";position:absolute;inset:2px;border:1px dotted var(--c);opacity:.6}
+/* primary button: pill in the family colour with an inner hairline, like the card */
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;background:var(--c);color:#fff;border:0;border-radius:999px;
+ font:700 17px 'Red Hat Display';padding:16px 22px;cursor:pointer;transition:transform .2s var(--ease),filter .2s}
+.cta::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.5);border-radius:999px;pointer-events:none}
 .cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .cta small{font:500 13px Inter;opacity:.85}
-.alt{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-top:10px;cursor:pointer}
-/* chosen state: the picked card flies into its own layer, full size, then flips */
+.alt{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-top:12px;cursor:pointer}
+/* chosen: the card flies into its own layer, full size, then flips */
 body.chosen .hero{opacity:0;transform:translateY(-20px)}
-body.chosen .slot{opacity:0;transform:translateY(60px) scale(.92);pointer-events:none}
-.focus{position:fixed;inset:0;display:grid;place-items:center;z-index:20;pointer-events:none;perspective:2000px}
+body.chosen .trail{opacity:.35}
+body.chosen .slot{opacity:0;transform:translateY(80px) scale(.9);pointer-events:none}
+.focus{position:fixed;inset:0;display:grid;place-items:center;z-index:20;pointer-events:none;perspective:2000px;padding-top:40px}
 .focus .big{position:relative;width:400px;height:600px;pointer-events:auto;transition:transform .6s var(--ease)}
-.focus .big .card{transition:transform .7s var(--ease)}
+.focus .big .card{transition:transform .7s var(--ease);box-shadow:0 1px 0 rgba(45,52,66,.08),0 40px 70px -30px rgba(45,52,66,.55)}
 .focus .big.flip .card{transform:rotateY(180deg)}
 .focus .num{top:22px;font-size:24px}.focus .num::before,.focus .num::after{width:40px}
 .focus .arch,.focus .art{left:40px;right:40px;top:64px;bottom:84px}
 .focus .name{bottom:26px;font-size:23px}
-.focus .back{padding:38px 36px 30px}
-.note{position:fixed;bottom:14px;right:16px;font-size:12px;color:#9aa0a8}
+.note{position:fixed;bottom:12px;right:16px;font-size:12px;color:#8f949b;z-index:30}
+/* phone: the deck becomes a swipeable row, like any card carousel */
+@media (max-width:700px){
+ header{padding:16px 18px 12px}header::after{left:18px;right:18px}
+ .brand small,.who span{display:none}
+ .trail{gap:8px;font-size:10px;letter-spacing:.1em}.trail em{width:16px}
+ h1{font-size:40px}.hero p{font-size:18px}
+ .table{min-height:520px;background-size:1100px auto}
+ .deck{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 40px 40px;gap:18px;width:100%;scrollbar-width:none}
+ .slot{flex:none;width:180px;height:270px;scroll-snap-align:center}
+ .slot.in{transform:none}
+ .table{flex:1;min-height:0;background-size:auto 340px}
+ .focus .big{width:344px;height:540px}
+ .focus .back{padding:24px 22px 16px}.back .t{font-size:23px}.back .lvl{margin:4px 0 22px}.back::after{height:96px}
+ .back h3{font-size:13.5px;margin-bottom:8px}.back li{font-size:13.5px;margin-bottom:7px}.back ul{margin-bottom:14px}
+ .skill{font-size:12.5px;padding:7px 0;gap:8px}.cta{font-size:16px;padding:13px 18px;margin-top:16px}.alt{margin-top:8px}
+ .focus .arch,.focus .art{left:32px;right:32px;top:56px;bottom:74px}
+}
 </style></head><body>
-<header><div class="brand"><i>H</i>Halden &amp; Rocher<small>Espace compétences</small></div><div class="who">Camille Moreau</div></header>
+<header><div class="brand"><div class="seal">H</div><b>Halden &amp; Rocher</b><small>Espace compétences</small></div><div class="who"><span>Camille Moreau</span><i>C</i></div></header>
+<nav class="trail"><span class="on">Ta carte</span><em></em><span>Ton bilan</span><em></em><span>Ton chemin</span></nav>
 <section class="hero"><h1>Choisis ta carte</h1><p>Ton métier évolue. Ta carte aussi.</p></section>
 <section class="table"><div class="deck" id="deck"></div></section>
 <div class="note">Maquette · clique une carte · Échap pour revenir</div>
 <script>
 const roles=[
- {id:'marketing',name:'La Marketeuse',fam:'Marketing',c:'#D79A1E',t:'#FBF0D6',img:'../cards/char-marketing/output-1.png',
+ {name:'La Marketeuse',c:'#D79A1E',t:'#FBF0D6',img:'../cards/char-marketing/output-1.png',
   goals:['Faire connaître l’offre « Transformation IA » auprès des ETI','Doubler les leads entrants venus de LinkedIn d’ici juin','Publier une étude de référence chaque trimestre'],
   skills:['Brief & stratégie','Contenu avec l’IA','Mesure & data','Jugement de marque']},
- {id:'dev',name:'Le Développeur',fam:'Développement',c:'#8A63A6',t:'#EEE6F5',img:'../cards/char-dev/output-1.png'},
- {id:'conseil',name:'La Consultante',fam:'Conseil',c:'#4F9A6E',t:'#E3F1E8',img:'../cards/char-conseil/output-1.png'},
- {id:'commercial',name:'Le Commercial',fam:'Commercial',c:'#4A8DB3',t:'#E3EFF6',img:'../cards/char-commercial/output-1.png'},
- {id:'ops',name:'La Cheffe de projet',fam:'Opérations',c:'#4A8DB3',t:'#E3EFF6',img:'../cards/char-ops/output-1.png'},
+ {name:'Le Développeur',c:'#8A63A6',t:'#EEE6F5',img:'../cards/char-dev/output-1.png'},
+ {name:'La Consultante',c:'#4F9A6E',t:'#E3F1E8',img:'../cards/char-conseil/output-1.png'},
+ {name:'Le Commercial',c:'#4A8DB3',t:'#E3EFF6',img:'../cards/char-commercial2/output-1.png'},
+ {name:'La Cheffe de projet',c:'#4A8DB3',t:'#E3EFF6',img:'../cards/char-ops/output-1.png'},
 ];
+// a hand of cards: slight fan
+const fan=[[-7,26],[-3.5,8],[0,0],[3.5,8],[7,26]];
 const deck=document.getElementById('deck');
 roles.forEach((r,i)=>{
- const s=document.createElement('div');s.className='slot';s.style.cssText=`--c:${r.c};--t:${r.t}`;
+ const s=document.createElement('div');s.className='slot';
+ s.style.cssText=`--c:${r.c};--t:${r.t};--r:${fan[i][0]}deg;--y:${fan[i][1]}px`;
  const g=r.goals||['Objectif 1','Objectif 2','Objectif 3'], k=r.skills||['Compétence 1','Compétence 2','Compétence 3','Compétence 4'];
  s.innerHTML=`<div class="card">
   <div class="face"><div class="num">I</div><div class="arch"></div><div class="art" style="background-image:url(${r.img})"></div><div class="name">${r.name}</div></div>
@@ -84,7 +128,7 @@ roles.forEach((r,i)=>{
    <h3>Ce que Halden &amp; Rocher attend de toi</h3><ul>${g.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h3>Tes compétences à débloquer</h3><div class="skills">${k.map(x=>`<div class="skill"><b></b>${x}</div>`).join('')}</div>
    <button class="cta">Faire mon bilan <small>· 1 min</small> →</button><button class="alt">Changer de carte</button></div>
- </div><div class="fam"><i></i>${r.fam}</div>`;
+ </div>`;
  deck.appendChild(s);
  setTimeout(()=>s.classList.add('in'),250+i*120);
  s.addEventListener('click',()=>pick(s));
@@ -92,12 +136,12 @@ roles.forEach((r,i)=>{
 let cur=null;
 function pick(s){
  if(cur) return;
- const r=s.getBoundingClientRect();
+ const r=s.querySelector('.card').getBoundingClientRect();
  const f=document.createElement('div');f.className='focus';f.style.cssText=s.style.cssText;
  f.innerHTML=`<div class="big">${s.querySelector('.card').outerHTML}</div>`;document.body.appendChild(f);
  const big=f.querySelector('.big'), b=big.getBoundingClientRect();
  const sc=r.width/b.width, dx=r.left+r.width/2-(b.left+b.width/2), dy=r.top+r.height/2-(b.top+b.height/2);
- big.style.transition='none';big.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
+ big.style.transition='none';big.style.transform=`translate(${dx}px,${dy}px) scale(${sc}) rotate(${getComputedStyle(s).getPropertyValue('--r')})`;
  s.style.visibility='hidden';document.body.classList.add('chosen');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{big.style.transition='';big.style.transform='none'}));
  setTimeout(()=>big.classList.add('flip'),620);
@@ -106,7 +150,7 @@ function pick(s){
 }
 function reset(){ if(!cur) return; const {s,f,big,dx,dy,sc}=cur;
  big.classList.remove('flip');
- setTimeout(()=>{big.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;document.body.classList.remove('chosen');
+ setTimeout(()=>{big.style.transform=`translate(${dx}px,${dy}px) scale(${sc}) rotate(${getComputedStyle(s).getPropertyValue('--r')})`;document.body.classList.remove('chosen');
   setTimeout(()=>{s.style.visibility='';f.remove();cur=null},600)},700);
 }
 addEventListener('keydown',e=>e.key==='Escape'&&reset());

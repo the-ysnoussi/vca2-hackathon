@@ -39,8 +39,8 @@ after the owner's OK. Small objects/icons: same core, "a single faceted object o
 | Créatifs (yellow) | Marketing | **La Marketeuse / Le Marketeur** | Phone filming, ring light, megaphone, like bubble, rising chart |
 | Tech (violet) | Développement | **Le Développeur / La Développeuse** | Laptop, `{ }`, gear, bug, headphones |
 | Conseil (green) | Conseil | **La Consultante / Le Consultant** | Tablet, presentation board, target, lightbulb, briefcase |
-| Terrain (blue) | Commercial | **Le Commercial** (to make) | Handshake, phone call, deal folder, rising arrow |
-| Terrain (blue) | Opérations | **La Cheffe de projet** (to make) | Checklist board, calendar, gears, boxes |
+| Terrain (blue) | Commercial | **Le Commercial** (`char-commercial2`) | Handshake, phone call, deal folder, rising arrow |
+| Terrain (blue) | Opérations | **La Cheffe de projet** (`char-ops`) | Checklist board, calendar, gears, boxes |
 | Créatifs (yellow) | Design | **Le Designer** (to make) | Stylus, colour swatches, frames |
 
 ## 4. Progress (the game)
@@ -54,8 +54,8 @@ after the owner's OK. Small objects/icons: same core, "a single faceted object o
 ## 5. Palette
 | Role | Hex | Where |
 |---|---|---|
-| White | `#FFFFFF` | page background |
-| Mist | `#F4F2EE` | bands and sections (angled edges) |
+| Sky | `#FDFBF4` | page background (= landscape sky) |
+| Mist | `#F4F2EE` | quiet surfaces only |
 | Card paper | `#FBF8F1` | card face, quiet surfaces |
 | Ink | `#2D3442` | headings, text |
 | Ink soft | `#5B6474` | secondary text |
@@ -73,12 +73,27 @@ The whole screen takes the colour of the employee's family (buttons, progress, a
 - **Text:** Inter 400/500, min 16px.
 - **Card titles and numerals only:** IM Fell English SC (the antique touch, never for reading text).
 
-## 7. Interface rules
-- White page, sections on mist bands with **angled edges**, centred content, generous space, one primary action per screen.
-- **Primary button:** pill, filled with the family colour, white bold label, arrow →. **Secondary:** text link with underline.
-- **Cards are the hero objects:** real shadow, tilt + lift on hover, deal-in animation from a stack, flip to reveal.
+## 7. Interface rules (the app lives in the cards' world, owner Sat 5 Dec: "the app needs the same theme as the cards")
+Reference mockup: `design/mockups/flow.html` (screens `design/mockups/v2-a`, `v2-b`).
+- **Page = the sky of the world:** background `#FDFBF4` (sampled from the landscape), never pure white or grey bands.
+- **The table = the landscape** `design/world/landscape/table.jpg` (faceted hills, a winding path) anchored to the bottom
+  of the screen; cards stand above it with a soft ground shadow. The **path in the landscape is the learning path** later.
+- **Every UI line is a card hairline:** header underlined by a double rule (1px ink 55% + 1px ink 18%, 3px apart); section
+  titles in IM Fell English SC followed by a hairline; lists with diamond bullets in the family colour; no grey boxes,
+  no dashed rounded chips, no default cards.
+- **Type:** page titles in **IM Fell English SC** (56px desktop / 40px phone), the tagline in IM Fell English italic,
+  UI labels in Red Hat Display caps with letter-spacing, reading text in Inter.
+- **Brand mark:** the letter in IM Fell inside a hairline diamond. Avatar: initial in a hairline circle.
+- **Steps:** a "trail" of diamonds (filled = current) joined by hairlines: Ta carte · Ton bilan · Ton chemin.
+- **Primary button:** pill filled with the family colour **with an inner white hairline** (like the card border), bold
+  label, arrow →. **Secondary:** underlined text link.
+- **Cards:** dealt in as a slightly fanned hand; hover = straighten + lift; pick = fly to centre, grow, flip.
+- **Phone:** the hand becomes a swipeable row (scroll-snap); the landscape stays pinned at the bottom.
+- **Familiar patterns (Mobbin, Sat 5 Dec):** skill check = Duolingo/Calm quiz (close top-left, progress bar, one question,
+  numbered answers with 1-2-3 keys, bottom bar Passer / Valider); results = Uxcel/Codecademy "before → after" bar per skill;
+  path = Duolingo/Brilliant winding trail with one highlighted « Commencer ».
 - Icons: small faceted objects from the same generator, never stock icon sets, never emoji.
-- Motion: ease `cubic-bezier(.2,.8,.2,1)`, 250–600 ms. Nothing jumps.
+- Motion: ease `cubic-bezier(.2,.8,.2,1)`, 250–700 ms. Nothing jumps.
 
 ## 8. Voice (French)
 Tutoiement. Short, warm, a little playful, never kitsch. Game words light ("ta carte", "ton niveau", "compétence débloquée"),

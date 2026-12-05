@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "3:4",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same style as the reference image: stylized low-poly faceted vector illustration built from flat geometric facets with soft pastel shading. No text, no letters, no numbers, no logos, no frame, no border. The character is a modern salesman: a young man in a navy suit jacket and open-collar shirt, standing relaxed and smiling, holding a smartphone to his ear with his left hand, his right hand resting on his hip. Anatomically correct: exactly one left hand and one right hand. Standing on a small faceted hill with two tiny faceted trees. Floating faceted icons around him: a handshake, a signed contract folder, a rising arrow. Palette: soft sky blue and steel blue with slate grey. Isolated on a pure plain white background.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/4de14da5-b0d4-4b9b-91a2-1fffbe3bb382.png"
+  ]
+}
