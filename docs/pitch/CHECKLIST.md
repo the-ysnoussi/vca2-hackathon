@@ -1,8 +1,9 @@
 # Pitch and demo checklist
 
 Format and duration: **announced at the brief → write them here immediately.**
-- Duration: ___ min (demo included)
-- Support format: ___ (non-compliant = eliminated)
+- **Battle:** 1 min problem + solution, then 2 min demo. **Final:** 5 min pitch + demo, then 5 min of questions.
+- **Support format:** a public URL opened on THEIR computer (no PC on stage). Our pitch lives at `/pitch`
+  in the app itself, with the demo video embedded. **No sound → subtitles.** A dead link = eliminated.
 
 ## Story (one line per beat)
 1. **Hook:** a person and a pain the room recognizes in 10 seconds.
