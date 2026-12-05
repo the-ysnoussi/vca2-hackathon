@@ -52,7 +52,8 @@ async function pool<T>(items: T[], limit: number, worker: (item: T) => Promise<v
 }
 
 async function main(): Promise<void> {
-  const { user, steps } = parseArgs(process.argv.slice(2));
+  const { user, steps } = parseArgs(process.argv.slice(2).filter((a) => a !== "--fill"));
+  const fill = process.argv.includes("--fill");
   const store = getStore();
   const found = await store.getUser(user);
   if (!found || found.access !== "employee") throw new Error(`${user} is not an employee`);
@@ -62,13 +63,26 @@ async function main(): Promise<void> {
   const data = readExisting();
   for (const stepId of steps) {
     const started = Date.now();
-    const map = await planLesson(stepId, admin, { regenerate: true, forUserId: found.id });
-    data.maps = [...data.maps.filter((m) => !(m.userId === map.userId && m.stepId === map.stepId)), map];
-    data.teachings = data.teachings.filter((t) => !(t.userId === map.userId && t.stepId === map.stepId));
-    save(data);
-    console.log(`map  ${stepId}: ${map.stations.length} stations, ${map.minutes} min (${Math.round((Date.now() - started) / 1000)} s)`);
-
-    const jobs = map.stations.flatMap((s) => s.opening.options.map((o) => ({ stationId: s.id, optionId: o.id })));
+    // --fill keeps the saved map and only generates the teachings it is missing (e.g. after a usage limit cut a run).
+    const saved = fill ? data.maps.find((m) => m.userId === found.id && m.stepId === stepId) : undefined;
+    let map: LessonMap;
+    if (saved) {
+      map = saved;
+      await store.saveLessonMap(saved);
+      console.log(`map  ${stepId}: kept the saved map (${saved.stations.length} stations)`);
+    } else {
+      map = await planLesson(stepId, admin, { regenerate: true, forUserId: found.id });
+      data.maps = [...data.maps.filter((m) => !(m.userId === map.userId && m.stepId === map.stepId)), map];
+      data.teachings = data.teachings.filter((t) => !(t.userId === map.userId && t.stepId === map.stepId));
+      save(data);
+      console.log(`map  ${stepId}: ${map.stations.length} stations, ${map.minutes} min (${Math.round((Date.now() - started) / 1000)} s)`);
+    }
+    const have = new Set(
+      data.teachings.filter((t) => t.userId === map.userId && t.stepId === map.stepId).map((t) => `${t.stationId}/${t.openingOptionId}`),
+    );
+    const jobs = map.stations
+      .flatMap((s) => s.opening.options.map((o) => ({ stationId: s.id, optionId: o.id })))
+      .filter((j) => !have.has(`${j.stationId}/${j.optionId}`));
     await pool(jobs, CONCURRENCY, async ({ stationId, optionId }) => {
       const t0 = Date.now();
       try {
