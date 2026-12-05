@@ -1,5 +1,10 @@
 .wrap {
   min-height: calc(100vh - 140px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.wrap[data-leaving] {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.98);
 }
 .hero {
   text-align: center;
