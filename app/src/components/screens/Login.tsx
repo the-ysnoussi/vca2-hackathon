@@ -1,15 +1,15 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
-import { DEMO_CODES, PEOPLE, fr, normalizeCode } from '@/components/flow/content';
-import { eraseDemo, login, progressOf } from '@/components/flow/session';
+import { useState, useTransition, type FormEvent } from 'react';
+import { BACKSTAGE_CODES, DEMO_CODES, PEOPLE, fr, normalizeCode } from '@/components/flow/content';
+import { eraseDemo, login } from '@/components/flow/session';
+import { signIn } from '@/lib/auth/actions';
 import styles from './login.module.css';
 
 const HELP = 'Il est sur ton badge et dans ton mail d’arrivée.';
 
 export function Login() {
-  const router = useRouter();
+  const [pending, startTransition] = useTransition();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [shake, setShake] = useState(0);
@@ -29,9 +29,8 @@ export function Login() {
       return;
     }
     login(person.code);
-    // First visit: cards then bilan. Afterwards: straight to the training menu.
-    const p = progressOf(person.code);
-    router.push(person.hr ? '/' : p.bilanDone && p.roleId ? '/parcours' : '/cartes');
+    // The engine opens the session and sends each access level to its home (employee, onboarding, RH, supplier, admin).
+    startTransition(() => signIn(person.userId));
   }
 
   function submit(e: FormEvent) {
@@ -63,17 +62,23 @@ export function Login() {
         <p id="code-help" className={`${styles.help} ${error ? styles.err : ''}`} role={error ? 'alert' : undefined}>
           {fr(error ?? HELP)}
         </p>
-        <button className={`cta ${styles.go}`} type="submit">Entrer →</button>
+        <button className={`cta ${styles.go}`} type="submit" disabled={pending}>{pending ? 'Ouverture…' : 'Entrer →'}</button>
       </form>
       <p className={styles.demo}>
         {fr('Codes de démo :')}
         {DEMO_CODES.map((c) => (
           <button key={c} type="button" onClick={() => { setCode(c); enter(c); }}>{c}</button>
         ))}
+        <span className={styles.backstage}>
+          {fr('Coulisses :')}
+          {BACKSTAGE_CODES.map((c) => (
+            <button key={c} type="button" onClick={() => { setCode(c); enter(c); }}>{c}</button>
+          ))}
+        </span>
       </p>
       <div className={styles.reset}>
         <span>{fr('Effacer les données :')}</span>
-        {DEMO_CODES.filter((c) => !PEOPLE[c].hr).map((c) => (
+        {DEMO_CODES.filter((c) => PEOPLE[c].gender).map((c) => (
           <button key={c} type="button" onClick={() => erase(c)}>{c}</button>
         ))}
         <button type="button" onClick={() => erase()}>Tout</button>

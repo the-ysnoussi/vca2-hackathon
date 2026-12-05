@@ -17,7 +17,7 @@ export function useEmployee({ needRole = false } = {}) {
 
   useEffect(() => {
     if (!hydrated) return;
-    if (!ok) router.replace('/connexion');
+    if (!ok) router.replace('/');
     else if (missingRole) router.replace('/cartes');
   }, [hydrated, ok, missingRole, router]);
 

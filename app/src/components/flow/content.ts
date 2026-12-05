@@ -4,7 +4,8 @@
 
 export type Gender = 'F' | 'H';
 
-export type Person = { code: string; name: string; gender: Gender | null; hr: boolean };
+/** A demo access code. `userId` is the engine's account the code opens (lib/auth DEMO_PROFILE_IDS). */
+export type Person = { code: string; name: string; gender: Gender | null; hr: boolean; userId: string };
 
 export type Role = {
   id: string;
@@ -22,16 +23,20 @@ export function fr(s: string): string {
 }
 
 export const PEOPLE: Record<string, Person> = {
-  'F-2048': { code: 'F-2048', name: 'Camille Moreau', gender: 'F', hr: false },
-  'H-3117': { code: 'H-3117', name: 'Lucas Bernard', gender: 'H', hr: false },
-  'RH-1000': { code: 'RH-1000', name: 'Sophie Laurent', gender: null, hr: true },
+  'F-2048': { code: 'F-2048', name: 'Inès Morel', gender: 'F', hr: false, userId: 'user-ines' },
+  'H-3117': { code: 'H-3117', name: 'Hugo Lambert', gender: 'H', hr: false, userId: 'user-hugo' },
+  'RH-1000': { code: 'RH-1000', name: 'Claire Vasseur', gender: null, hr: true, userId: 'user-claire' },
+  'FO-1000': { code: 'FO-1000', name: 'Malik Benali', gender: null, hr: false, userId: 'user-malik' },
+  'AD-1000': { code: 'AD-1000', name: 'Équipe plateforme', gender: null, hr: false, userId: 'user-admin' },
 };
 
 export const DEMO_CODES = ['F-2048', 'H-3117', 'RH-1000'];
+/** Backstage codes for the jury tour: supplier console and admin. */
+export const BACKSTAGE_CODES = ['FO-1000', 'AD-1000'];
 
 /** "f 2048", "F2048", "f-2048" → "F-2048"; anything else → null. */
 export function normalizeCode(raw: string): string | null {
-  const m = raw.toUpperCase().replace(/\s/g, '').match(/^(RH|F|H)-?(\d{4})$/);
+  const m = raw.toUpperCase().replace(/\s/g, '').match(/^(RH|FO|AD|F|H)-?(\d{4})$/);
   return m ? `${m[1]}-${m[2]}` : null;
 }
 

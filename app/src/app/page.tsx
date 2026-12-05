@@ -1,21 +1,13 @@
-import { Suspense } from "react";
-import { ProfilePicker } from "@/components/home/ProfilePicker";
-import { getDemoProfiles } from "@/lib/auth";
+import { Login } from "@/components/screens/Login";
+import { FlowShell } from "@/components/shell/FlowShell";
 
-export const metadata = { title: "Choisis un profil" };
+export const metadata = { title: "Connexion · Halden & Rocher" };
 
-async function Profiles() {
-  return <ProfilePicker profiles={await getDemoProfiles()} />;
-}
-
+// The front door: the access code opens the engine's session (Youssef, Sat 5 Dec: the jury logs in with a code).
 export default function HomePage() {
   return (
-    <main className="mx-auto w-full max-w-xl p-6">
-      <h1 className="mb-2 text-2xl font-semibold">Qui es-tu aujourd&apos;hui ?</h1>
-      <p className="mb-6">Choisis un profil de démonstration pour entrer dans la plateforme.</p>
-      <Suspense fallback={<p role="status">Chargement des profils…</p>}>
-        <Profiles />
-      </Suspense>
-    </main>
+    <FlowShell>
+      <Login />
+    </FlowShell>
   );
 }

@@ -158,3 +158,13 @@
   color: var(--ink);
   font-weight: 600;
 }
+/* supplier and admin codes, for the jury's backstage tour */
+.backstage {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+.backstage button {
+  font-size: 12px;
+  color: var(--soft);
+}
