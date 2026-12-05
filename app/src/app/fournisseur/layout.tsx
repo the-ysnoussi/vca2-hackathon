@@ -15,6 +15,7 @@ async function SupplierGuard({ children }: { children: React.ReactNode }) {
         <Link href="/fournisseur/entreprises">Entreprises</Link>
         <Link href="/fournisseur/fil">Fil</Link>
         <Link href="/fournisseur/carte">Carte</Link>
+        <Link href="/fournisseur/propositions">Propositions de l&apos;IA</Link>
       </nav>
       <div className="p-4">{children}</div>
     </div>

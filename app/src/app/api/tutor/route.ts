@@ -2,7 +2,9 @@ import { z } from "zod";
 import { AiUnavailableError, getAiProvider, type AiMessage } from "@/lib/ai";
 import { getSession } from "@/lib/auth";
 import { getStore } from "@/lib/data";
-import { buildTutorSystemPrompt, fallbackAnswer, loadTutorContext } from "@/lib/engine/tutor";
+import { getAgentSpec } from "@/lib/agents/registry";
+import { modelForTier } from "@/lib/agents/run";
+import { buildTutorSystem, fallbackAnswer, loadTutorContext } from "@/lib/engine/tutor";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 const bodySchema = z.object({ message: z.string().trim().min(1).max(2000) });
@@ -49,6 +51,12 @@ export async function POST(request: Request): Promise<Response> {
     console.error("[tutor] failed to save user message", error);
   });
 
+  // Built before streaming starts: context, KB passages and the active lesson are all resolved here (v2).
+  const system = await buildTutorSystem(session, message, context).catch((error) => {
+    console.error("[tutor] failed to build the prompt", error);
+    return null;
+  });
+
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -59,9 +67,13 @@ export async function POST(request: Request): Promise<Response> {
       };
       try {
         try {
+          if (!system) throw new AiUnavailableError("Tutor prompt unavailable");
           const provider = getAiProvider();
           for await (const chunk of provider.chat(messages, {
-            system: buildTutorSystemPrompt(context),
+            system,
+            maxTokens: getAgentSpec("tutor").maxTokens,
+            // Tier models are Claude ids: an OpenAI-compatible / local model keeps its own.
+            model: provider.name === "openai-compatible" ? undefined : modelForTier("smart"),
             signal: request.signal,
           })) {
             send(chunk);

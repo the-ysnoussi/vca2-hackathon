@@ -17,13 +17,13 @@ export function fallbackAnswer(message: string, ctx: TutorContext): string {
   const step = nextStep(ctx);
   const workflow = ctx.company.workflows.find((w) => ctx.role.workflowIds.includes(w.id)) ?? ctx.company.workflows[0];
   const latest = ctx.latestFeed[0];
-  const intro = "Je n'arrive pas à joindre mon moteur IA à l'instant, alors je te réponds avec ce que je sais de ton parcours.";
+  const intro = "Je n'arrive pas à joindre mon moteur IA à l'instant : je te réponds avec ce que je sais de ton parcours, en plus court.";
 
   if (matches(text, ["utilise ici", "utiliser ici", "chez nous", "dans mon quotidien", "concretement"])) {
     return [
       intro,
       workflow
-        ? `Le plus simple est de partir d'un vrai processus de ${ctx.company.name}, par exemple « ${workflow.name} ». Choisis une tâche de ce processus que tu refais souvent et essaie de la déléguer à l'IA en lui donnant le contexte complet.`
+        ? `Le plus simple est de partir d'un vrai processus de ${ctx.company.name}, par exemple « ${workflow.name} ». Quelle tâche de ce processus tu refais le plus souvent ? Prends-la, et essaie de la confier à l'IA en lui donnant le contexte complet : tu me montres ton essai ensuite.`
         : `Le plus simple est de partir d'une tâche que tu refais souvent chez ${ctx.company.name} et de la confier à l'IA avec le contexte complet.`,
       step ? `L'étape « ${step.title} » de ta carte est faite pour ça.` : "",
     ]
@@ -45,7 +45,7 @@ export function fallbackAnswer(message: string, ctx: TutorContext): string {
 
   return [
     intro,
-    "Peux-tu me dire plus précisément ce que tu veux faire, et sur quelle tâche ? Je pourrai alors te répondre plus utilement dès que ma connexion revient.",
+    "Dis-moi en une phrase ce que tu essaies de faire, et sur quelle tâche : dès que ma connexion revient, je pourrai t'aider pas à pas.",
     step ? `En attendant, ta prochaine étape sur la carte est « ${step.title} ».` : "",
   ]
     .filter(Boolean)
