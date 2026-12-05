@@ -14,7 +14,6 @@ async function Feed() {
 export default function FeedPage() {
   return (
     <main>
-      <h1 className="mb-4 text-xl font-semibold">Le fil</h1>
       <Suspense fallback={<p role="status">Chargement du fil…</p>}>
         <Feed />
       </Suspense>

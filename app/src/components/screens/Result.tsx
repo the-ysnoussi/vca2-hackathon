@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useTransition } from 'react';
+import { signIn } from '@/lib/auth/actions';
 import { RoleCard } from '@/components/card/RoleCard';
 import { LEVELS, RESULT, type Gender } from '@/components/flow/content';
 import { useEmployee } from './useEmployee';
@@ -11,6 +11,7 @@ export function Result() {
   const session = useEmployee({ needRole: true });
   // The reveal: bars fill, then the card goes up a level and lights its strongest skill.
   const [revealed, setRevealed] = useState(false);
+  const [pending, startTransition] = useTransition();
   useEffect(() => {
     const t = setTimeout(() => setRevealed(true), 700);
     return () => { clearTimeout(t); setRevealed(false); };
@@ -53,7 +54,10 @@ export function Result() {
           Ton point fort, c’est ton <b>{role.skills[RESULT.strength].toLowerCase()}</b>. Ce qui te fera progresser le plus vite&#8239;:{' '}
           <b>{role.skills[RESULT.focus].toLowerCase()}</b>.
         </p>
-        <Link href="/parcours" className="cta">Voir mon parcours →</Link>
+        {/* Into the platform: the engine opens the real session and lands on the employee's space. */}
+        <button className="cta" disabled={pending} onClick={() => startTransition(() => signIn(session.person.userId))}>
+          {pending ? 'Ouverture de ton espace…' : 'Entrer dans mon espace →'}
+        </button>
       </div>
     </section>
   );

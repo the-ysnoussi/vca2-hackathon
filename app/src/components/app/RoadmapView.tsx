@@ -114,7 +114,7 @@ export function RoadmapView({
       <header className={styles.top}>
         <div>
           <div className="eyebrow">Ma carte · {field.name}</div>
-          <h2 className="h-fell">Tes compétences</h2>
+          <h1 className="h-fell">Tes compétences</h1>
           <p className="lede">Choisis une compétence pour ouvrir son cours.</p>
         </div>
         <div className={styles.sum}>

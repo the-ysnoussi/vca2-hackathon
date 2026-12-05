@@ -23,7 +23,6 @@ async function Roadmap({ searchParams }: { searchParams: PageProps<"/app/carte">
 export default function RoadmapPage(props: PageProps<"/app/carte">) {
   return (
     <main>
-      <h1 className="mb-4 text-xl font-semibold">Ma carte</h1>
       <Suspense fallback={<p role="status">Chargement de ta carte…</p>}>
         <Roadmap searchParams={props.searchParams} />
       </Suspense>

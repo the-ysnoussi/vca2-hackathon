@@ -14,7 +14,6 @@ async function Tutor() {
 export default function TutorPage() {
   return (
     <main>
-      <h1 className="mb-4 text-xl font-semibold">Le tuteur</h1>
       <Suspense fallback={<p role="status">Chargement…</p>}>
         <Tutor />
       </Suspense>

@@ -1,20 +1,10 @@
-// placeholder: Lane A restyles
+// The employee's space: shared header with the three tabs, then the page.
 import type { EmployeeOverview } from "@/lib/types";
 import { AreaHeader } from "../shared/AreaHeader";
 import { AppTabs } from "./AppTabs";
+import styles from "./shell.module.css";
 
-export function EmployeeCard({ overview }: { overview: EmployeeOverview }) {
-  return (
-    <aside aria-label="Ma carte de rôle" className="m-4 rounded border p-4">
-      <p className="font-semibold">{overview.role?.card.title ?? overview.user.name}</p>
-      <p className="text-sm">
-        {overview.field ? `${overview.field.name} · ` : ""}Niveau {overview.level}
-        {" · "}
-        {overview.doneCount}/{overview.totalCount} étapes terminées
-      </p>
-    </aside>
-  );
-}
+const ROMAN = ["I", "II", "III", "IV", "V"];
 
 export function AppShell({
   overview,
@@ -25,12 +15,11 @@ export function AppShell({
   userName: string;
   children: React.ReactNode;
 }) {
+  const meta = overview?.role ? `${overview.role.card.title} · Niveau ${ROMAN[overview.level - 1] ?? overview.level}` : undefined;
   return (
-    <div>
-      <AreaHeader title="Espace employé" userName={userName} />
-      {overview ? <EmployeeCard overview={overview} /> : null}
-      <AppTabs />
-      <div className="p-4">{children}</div>
+    <div className={styles.shell}>
+      <AreaHeader title="Espace compétences" userName={userName} meta={meta} homeHref="/app/fil" nav={<AppTabs />} />
+      <div className={styles.page}>{children}</div>
     </div>
   );
 }

@@ -2,13 +2,15 @@
 
 import { useState, useTransition, type FormEvent } from 'react';
 import { BACKSTAGE_CODES, DEMO_CODES, PEOPLE, fr, normalizeCode } from '@/components/flow/content';
-import { eraseDemo, login } from '@/components/flow/session';
+import { eraseDemo, login, progressOf } from '@/components/flow/session';
+import { useRouter } from 'next/navigation';
 import { signIn } from '@/lib/auth/actions';
 import styles from './login.module.css';
 
 const HELP = 'Il est sur ton badge et dans ton mail d’arrivée.';
 
 export function Login() {
+  const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -29,8 +31,10 @@ export function Login() {
       return;
     }
     login(person.code);
-    // The engine opens the session and sends each access level to its home (employee, onboarding, RH, supplier, admin).
-    startTransition(() => signIn(person.userId));
+    // First visit of an employee: the deck and the bilan, then the platform. Everyone else goes straight in:
+    // the engine opens the session and sends each access level to its home (employee, RH, supplier, admin).
+    if (person.gender && !progressOf(person.code).bilanDone) router.push('/cartes');
+    else startTransition(() => signIn(person.userId));
   }
 
   function submit(e: FormEvent) {
