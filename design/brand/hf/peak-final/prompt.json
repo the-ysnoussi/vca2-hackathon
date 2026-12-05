@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "1:1",
+  "resolution": "2k",
+  "quality": "medium",
+  "prompt": "Exactly the same mountain as the reference image, same shape, same facets, same colours, same snow cap, only cleaner and sharper: stylized low-poly faceted vector illustration built from flat geometric facets with soft shading, a single isolated mountain peak, centered, used as a logo mark. Palette: slate grey and deep ink blue-grey with off-white snow. Isolated on a pure plain black background: no ground, no hills, no trees, no sky, no frame, no border. No text, no letters, no numbers anywhere, no logos.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/cb9e3f6c-13c7-492d-83bf-45c31d22939d.png"
+  ]
+}

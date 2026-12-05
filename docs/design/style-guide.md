@@ -115,10 +115,10 @@ work words concrete ("brief", "campagne", "client").
 Examples: « Choisis ta carte. » · « Ton métier évolue. Ta carte aussi. » · « L'IA exécute. Toi, tu décides. »
 Never: "révolutionnaire", "boostez", "synergie", guaranteed results.
 
-## Brand: Pretia (chosen by Youssef, Sat 5 Dec, direction C « Le sentier »)
-- **Mark:** a faceted peak (slate `#5B6474` light face, ink `#2D3442` shadow face) with a sand path `#D7B062` that climbs
-  to the summit, wide in front, thin at the top. Files: `design/brand/pretia-mark.svg` (light backgrounds),
-  `pretia-mark-dark.svg` (dark backgrounds). Never redraw it, never add effects.
+## Brand: Pretia (chosen by Youssef: direction C, then « Peint 4 », Sun 6 Dec)
+- **Mark:** a painted low-poly mountain with a snow cap (Higgsfield, same hand as the landscape; prompt in `design/brand/hf/peak-final/prompt.json`).
+  Files: `design/brand/pretia-mark.png` (1024, transparent), `app/public/brand/pretia-mark.png`, `app/src/app/icon.png`.
+  No path, no gold on the mark (owner, Sun 6 Dec). Never redraw it, never add effects.
 - **Name:** always lowercase « pretia », Instrument Sans 600, letter-spacing -0.035em. Mark to the left, gap = 1/3 of the mark.
 - **Tagline:** « Ton métier change. Ta formation aussi. » in IM Fell English italic.
 - **In the app:** `components/shared/Brand.tsx` (mark + name + the client firm in small caps). The client firm keeps its own seal
