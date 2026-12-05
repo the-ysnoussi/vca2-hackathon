@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Pretia · export</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent;font-family:"Instrument Sans"}
+.lock{display:inline-flex;align-items:center;gap:22px;padding:24px 34px 24px 24px}
+.lock img{width:96px;height:96px}
+.lock span{font:600 88px/1 "Instrument Sans";letter-spacing:-.035em;color:#2D3442;transform:translateY(-6px)}
+#logo-blanc span{color:#FBF8F1}
+.scene{position:relative;overflow:hidden;background:#FDFBF4;display:flex;flex-direction:column;align-items:center;text-align:center}
+.scene .land{position:absolute;left:0;right:0;bottom:0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%);background:url(../../app/public/world/landscape.webp) center bottom / cover no-repeat}
+.scene .wm{display:flex;align-items:center;color:#2D3442;font-weight:600;letter-spacing:-.035em;line-height:1}
+.scene .tag{font-family:"IM Fell English";font-style:italic;color:#2D3442}
+.meta{position:absolute;top:56px;font:600 17px "Instrument Sans";letter-spacing:.18em;text-transform:uppercase;color:#9A6B17}
+#cover{width:1920px;height:1080px;padding-top:190px;box-sizing:border-box}
+#cover .land{height:470px}
+#cover .wm{font-size:190px;gap:34px}
+#cover .wm img{width:190px;height:190px}
+#cover .tag{font-size:58px;margin-top:34px}
+#og{width:1200px;height:630px;padding-top:110px;box-sizing:border-box}
+#og .land{height:270px}
+#og .wm{font-size:124px;gap:22px}
+#og .wm img{width:124px;height:124px}
+#og .tag{font-size:38px;margin-top:20px}
+#icon{width:180px;height:180px;background:#FDFBF4;display:grid;place-items:center}
+#icon img{width:136px;height:136px}
+</style></head><body>
+<div id="logo" class="lock"><img src="pretia-mark.svg" alt=""><span>pretia</span></div><br>
+<div id="logo-blanc" class="lock"><img src="pretia-mark-dark.svg" alt=""><span>pretia</span></div><br>
+<div id="mark" style="display:inline-block;width:512px;height:512px"><img src="pretia-mark.svg" alt="" style="width:512px;height:512px"></div><br>
+<div id="icon"><img src="pretia-mark.svg" alt=""></div>
+<div id="cover" class="scene"><div class="land"></div>
+  <div class="meta" style="left:64px">Arène 1 · L’éducation de demain</div>
+  <div class="meta" style="right:64px;color:#5B6474;letter-spacing:.08em;text-transform:none;font-weight:500">Vibe Coding Arena II · Lille</div>
+  <div class="wm"><img src="pretia-mark.svg" alt="">pretia</div>
+  <div class="tag">Ton métier change. Ta formation aussi.</div></div>
+<div id="og" class="scene"><div class="land"></div>
+  <div class="wm"><img src="pretia-mark.svg" alt="">pretia</div>
+  <div class="tag">Ton métier change. Ta formation aussi.</div></div>
+</body></html>
