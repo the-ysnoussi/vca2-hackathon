@@ -2,11 +2,11 @@
   {
     "id": "user-admin",
     "name": "Équipe plateforme",
-    "email": "equipe@plateforme.example",
+    "email": "equipe.plateforme@plateforme.example",
     "access": "admin",
     "companyId": null,
     "roleId": null,
-    "createdAt": "2026-05-19T16:59:38.948Z"
+    "createdAt": "2026-05-19T18:46:57.750Z"
   },
   {
     "id": "user-malik",
@@ -15,105 +15,150 @@
     "access": "supplier",
     "companyId": null,
     "roleId": null,
-    "createdAt": "2026-06-08T16:59:38.948Z"
+    "createdAt": "2026-06-08T18:46:57.750Z"
   },
   {
-    "id": "user-claire",
-    "name": "Claire Vasseur",
-    "email": "claire.vasseur@haldenrocher.example",
+    "id": "user-clara",
+    "name": "Clara Perret",
+    "email": "clara.perret@halden-rocher.example",
     "access": "hr",
     "companyId": "co-halden-rocher",
     "roleId": null,
-    "createdAt": "2026-07-08T16:59:38.948Z"
+    "createdAt": "2026-07-08T18:46:57.750Z"
   },
   {
-    "id": "user-ines",
-    "name": "Inès Morel",
-    "email": "ines.morel@haldenrocher.example",
+    "id": "user-lea",
+    "name": "Léa Marchand",
+    "email": "lea.marchand@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-marketing_head",
+    "createdAt": "2026-06-28T18:46:57.750Z"
+  },
+  {
+    "id": "user-valentin",
+    "name": "Valentin Faure",
+    "email": "valentin.faure@halden-rocher.example",
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing",
-    "createdAt": "2026-08-07T16:59:38.948Z"
+    "createdAt": "2026-07-28T18:46:57.750Z"
   },
   {
-    "id": "user-hugo",
-    "name": "Hugo Lambert",
-    "email": "hugo.lambert@haldenrocher.example",
+    "id": "user-helene",
+    "name": "Hélène Lambert",
+    "email": "helene.lambert@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-marketing",
+    "createdAt": "2026-08-02T18:46:57.750Z"
+  },
+  {
+    "id": "user-victor",
+    "name": "Victor Meunier",
+    "email": "victor.meunier@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-marketing",
+    "createdAt": "2026-08-07T18:46:57.750Z"
+  },
+  {
+    "id": "user-nora",
+    "name": "Nora Nguyen",
+    "email": "nora.nguyen@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-marketing",
+    "createdAt": "2026-08-07T18:46:57.750Z"
+  },
+  {
+    "id": "user-mathis",
+    "name": "Mathis Barbier",
+    "email": "mathis.barbier@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-marketing",
+    "createdAt": "2026-08-17T18:46:57.750Z"
+  },
+  {
+    "id": "user-clement",
+    "name": "Clément Brunet",
+    "email": "clement.brunet@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-marketing_intern",
+    "createdAt": "2026-12-03T18:46:57.750Z"
+  },
+  {
+    "id": "user-maya",
+    "name": "Maya Rousseau",
+    "email": "maya.rousseau@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-marketing_intern",
+    "createdAt": "2026-08-27T18:46:57.750Z"
+  },
+  {
+    "id": "user-eva",
+    "name": "Eva Blanc",
+    "email": "eva.blanc@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-consultant",
+    "createdAt": "2026-08-08T18:46:57.750Z"
+  },
+  {
+    "id": "user-oscar",
+    "name": "Oscar Picard",
+    "email": "oscar.picard@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-consultant",
+    "createdAt": "2026-08-17T18:46:57.750Z"
+  },
+  {
+    "id": "user-melanie",
+    "name": "Mélanie Picard",
+    "email": "melanie.picard@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-consultant",
+    "createdAt": "2026-08-19T18:46:57.750Z"
+  },
+  {
+    "id": "user-ilyes",
+    "name": "Ilyes Maillard",
+    "email": "ilyes.maillard@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-bd",
+    "createdAt": "2026-08-12T18:46:57.750Z"
+  },
+  {
+    "id": "user-leila",
+    "name": "Leïla Garnier",
+    "email": "leila.garnier@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-bd",
+    "createdAt": "2026-08-27T18:46:57.750Z"
+  },
+  {
+    "id": "user-lou",
+    "name": "Lou Dupuis",
+    "email": "lou.dupuis@halden-rocher.example",
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-dev",
-    "createdAt": "2026-12-03T16:59:38.948Z"
+    "createdAt": "2026-08-22T18:46:57.750Z"
   },
   {
-    "id": "user-camille",
-    "name": "Camille Fournier",
-    "email": "camille.fournier@haldenrocher.example",
+    "id": "user-julie",
+    "name": "Julie Morel",
+    "email": "julie.morel@halden-rocher.example",
     "access": "employee",
     "companyId": "co-halden-rocher",
-    "roleId": "role-marketing",
-    "createdAt": "2026-08-09T16:59:38.948Z"
-  },
-  {
-    "id": "user-thomas",
-    "name": "Thomas Girard",
-    "email": "thomas.girard@haldenrocher.example",
-    "access": "employee",
-    "companyId": "co-halden-rocher",
-    "roleId": "role-marketing",
-    "createdAt": "2026-09-06T16:59:38.948Z"
-  },
-  {
-    "id": "user-sarah",
-    "name": "Sarah Benchetrit",
-    "email": "sarah.benchetrit@haldenrocher.example",
-    "access": "employee",
-    "companyId": "co-halden-rocher",
-    "roleId": "role-conseil",
-    "createdAt": "2026-08-08T16:59:38.948Z"
-  },
-  {
-    "id": "user-julien",
-    "name": "Julien Roche",
-    "email": "julien.roche@haldenrocher.example",
-    "access": "employee",
-    "companyId": "co-halden-rocher",
-    "roleId": "role-conseil",
-    "createdAt": "2026-08-17T16:59:38.948Z"
-  },
-  {
-    "id": "user-nadia",
-    "name": "Nadia Haddad",
-    "email": "nadia.haddad@haldenrocher.example",
-    "access": "employee",
-    "companyId": "co-halden-rocher",
-    "roleId": "role-commercial",
-    "createdAt": "2026-08-27T16:59:38.948Z"
-  },
-  {
-    "id": "user-antoine",
-    "name": "Antoine Marchand",
-    "email": "antoine.marchand@haldenrocher.example",
-    "access": "employee",
-    "companyId": "co-halden-rocher",
-    "roleId": "role-commercial",
-    "createdAt": "2026-08-12T16:59:38.948Z"
-  },
-  {
-    "id": "user-elodie",
-    "name": "Élodie Perrin",
-    "email": "elodie.perrin@haldenrocher.example",
-    "access": "employee",
-    "companyId": "co-halden-rocher",
-    "roleId": "role-ops",
-    "createdAt": "2026-08-15T16:59:38.948Z"
-  },
-  {
-    "id": "user-maxime",
-    "name": "Maxime Duval",
-    "email": "maxime.duval@haldenrocher.example",
-    "access": "employee",
-    "companyId": "co-halden-rocher",
-    "roleId": "role-dev",
-    "createdAt": "2026-08-22T16:59:38.948Z"
+    "roleId": "role-pmo",
+    "createdAt": "2026-08-15T18:46:57.750Z"
   }
 ]

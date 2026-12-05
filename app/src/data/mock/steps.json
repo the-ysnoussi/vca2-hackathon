@@ -6,8 +6,8 @@
     "description": "Transformer une idée floue en brief d'une page que l'IA peut exécuter : objectif, cible, contraintes, critères de réussite.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-mkt-voix",
@@ -16,8 +16,8 @@
     "description": "Donner à l'assistant les règles de style du cabinet pour que ses textes ressemblent à Halden & Rocher, pas à tout le monde.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-mkt-verifier",
@@ -26,8 +26,8 @@
     "description": "Repérer les chiffres inventés, les sources approximatives et les affirmations trop lisses avant qu'un texte ne parte chez un client.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-mkt-variantes",
@@ -39,8 +39,8 @@
       "step-mkt-voix"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-mkt-veille",
@@ -51,8 +51,8 @@
       "step-mkt-verifier"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-mkt-donnees",
@@ -63,8 +63,8 @@
       "step-mkt-verifier"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-mkt-visuels",
@@ -75,8 +75,8 @@
       "step-mkt-variantes"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-mkt-persona",
@@ -87,8 +87,8 @@
       "step-mkt-veille"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-mkt-calendrier",
@@ -100,8 +100,8 @@
       "step-mkt-veille"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-mkt-prompts",
@@ -113,8 +113,8 @@
       "step-mkt-donnees"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-mkt-geo",
@@ -126,8 +126,8 @@
       "step-mkt-variantes"
     ],
     "depth": 2,
-    "availableFrom": "2026-12-02T16:59:38.948Z",
-    "createdAt": "2026-12-01T16:59:38.948Z"
+    "availableFrom": "2026-12-02T18:46:57.750Z",
+    "createdAt": "2026-12-01T18:46:57.750Z"
   },
   {
     "id": "step-mkt-pipeline",
@@ -139,8 +139,8 @@
       "step-mkt-prompts"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-mkt-agents",
@@ -152,8 +152,8 @@
       "step-mkt-prompts"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-mkt-mesure",
@@ -165,8 +165,8 @@
       "step-mkt-calendrier"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-mkt-gouvernance",
@@ -178,8 +178,8 @@
       "step-mkt-donnees"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-cons-recherche",
@@ -188,8 +188,8 @@
     "description": "Cartographier un sujet en une heure au lieu d'une journée, en gardant la trace de chaque source.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-cons-synthese",
@@ -198,8 +198,8 @@
     "description": "Résumer cinquante pages de documents internes en une page utile, sans perdre ce qui fâche.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-cons-hypotheses",
@@ -211,8 +211,8 @@
       "step-cons-synthese"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-cons-donnees",
@@ -223,8 +223,8 @@
       "step-cons-recherche"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-cons-storyline",
@@ -235,8 +235,8 @@
       "step-cons-hypotheses"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-cons-contradicteur",
@@ -248,8 +248,8 @@
       "step-cons-donnees"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-cons-livrable",
@@ -261,8 +261,8 @@
       "step-cons-contradicteur"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-cons-changement",
@@ -273,8 +273,8 @@
       "step-cons-contradicteur"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-dev-assistant",
@@ -283,8 +283,8 @@
     "description": "Découper un problème pour que l'assistant le résolve bien, et reprendre la main au bon moment.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-dev-revue",
@@ -295,8 +295,8 @@
       "step-dev-assistant"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-dev-contexte",
@@ -307,8 +307,8 @@
       "step-dev-assistant"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-dev-tests",
@@ -319,8 +319,8 @@
       "step-dev-revue"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-dev-securite",
@@ -331,8 +331,8 @@
       "step-dev-revue"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-dev-agents",
@@ -344,8 +344,8 @@
       "step-dev-tests"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-dev-integration",
@@ -356,8 +356,8 @@
       "step-dev-contexte"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-com-ciblage",
@@ -366,8 +366,8 @@
     "description": "Arriver en rendez-vous en connaissant le compte, son actualité et les questions qui comptent.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-com-compte-rendu",
@@ -376,8 +376,8 @@
     "description": "Transformer des notes brutes en compte rendu clair et en prochaines actions enregistrées dans le CRM.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-com-objections",
@@ -386,8 +386,8 @@
     "description": "Répéter les objections d'un directeur financier ou d'une DSI face à une assistante qui joue le rôle du client.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-com-prospection",
@@ -398,8 +398,8 @@
       "step-com-ciblage"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-com-proposition",
@@ -411,8 +411,8 @@
       "step-com-compte-rendu"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-com-previsions",
@@ -423,8 +423,8 @@
       "step-com-compte-rendu"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-com-negociation",
@@ -436,8 +436,8 @@
       "step-com-objections"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-ops-planning",
@@ -446,8 +446,8 @@
     "description": "Découper une mission en lots, estimer et ordonner, puis relire le planning avec l'œil de quelqu'un qui connaît l'équipe.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-ops-comptes-rendus",
@@ -456,8 +456,8 @@
     "description": "Sortir d'un comité un compte rendu fidèle et des actions assignées sous 24 heures.",
     "parentIds": [],
     "depth": 0,
-    "availableFrom": "2026-08-07T16:59:38.948Z",
-    "createdAt": "2026-08-06T16:59:38.948Z"
+    "availableFrom": "2026-08-07T18:46:57.750Z",
+    "createdAt": "2026-08-06T18:46:57.750Z"
   },
   {
     "id": "step-ops-risques",
@@ -468,8 +468,8 @@
       "step-ops-planning"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-ops-automatisation",
@@ -480,8 +480,8 @@
       "step-ops-comptes-rendus"
     ],
     "depth": 1,
-    "availableFrom": "2026-08-21T16:59:38.948Z",
-    "createdAt": "2026-08-20T16:59:38.948Z"
+    "availableFrom": "2026-08-21T18:46:57.750Z",
+    "createdAt": "2026-08-20T18:46:57.750Z"
   },
   {
     "id": "step-ops-reporting",
@@ -493,8 +493,8 @@
       "step-ops-automatisation"
     ],
     "depth": 2,
-    "availableFrom": "2026-09-04T16:59:38.948Z",
-    "createdAt": "2026-09-03T16:59:38.948Z"
+    "availableFrom": "2026-09-04T18:46:57.750Z",
+    "createdAt": "2026-09-03T18:46:57.750Z"
   },
   {
     "id": "step-ops-arbitrage",
@@ -506,8 +506,8 @@
       "step-ops-reporting"
     ],
     "depth": 3,
-    "availableFrom": "2026-09-18T16:59:38.948Z",
-    "createdAt": "2026-09-17T16:59:38.948Z"
+    "availableFrom": "2026-09-18T18:46:57.750Z",
+    "createdAt": "2026-09-17T18:46:57.750Z"
   },
   {
     "id": "step-ops-pilotage-ia",
@@ -518,7 +518,7 @@
       "step-ops-arbitrage"
     ],
     "depth": 4,
-    "availableFrom": "2026-10-02T16:59:38.948Z",
-    "createdAt": "2026-10-01T16:59:38.948Z"
+    "availableFrom": "2026-10-02T18:46:57.750Z",
+    "createdAt": "2026-10-01T18:46:57.750Z"
   }
 ]

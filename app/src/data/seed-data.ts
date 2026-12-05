@@ -34,7 +34,7 @@ export interface SeedData {
 }
 
 export const COMPANY_ID = "co-halden-rocher";
-export const DEMO_USER_ID = "user-ines";
+export const DEMO_USER_ID = "user-nora";
 
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
@@ -50,38 +50,44 @@ function ago(now: Date, days: number, hours = 0): string {
 const company: Company = {
   id: COMPANY_ID,
   name: "Halden & Rocher Conseil",
-  sector: "Conseil en stratégie et transformation",
+  sector: "Conseil en stratégie et management",
   objectives: [
-    "Gagner plus de clients ETI",
-    "Lancer l'offre Transformation IA",
+    "Gagner plus de clients ETI : 32 nouveaux clients en 2027, contre 22 en 2026",
+    "Lancer l'offre Transformation IA : 5 missions signées au 30 juin 2027",
     "Passer de dix à cinq jours entre un brief client et une première proposition",
     "Tenir le même niveau d'exigence éditoriale sur tout ce que le cabinet publie",
   ],
   stack: ["HubSpot", "Notion", "Figma", "Google Workspace", "Slack", "Miro", "Looker Studio"],
   workflows: [
     {
-      id: "wf-campagne",
-      name: "Campagne marketing",
+      id: "wf-content",
+      name: "Publication d'un contenu (post LinkedIn, article, newsletter)",
       description:
-        "Une campagne part d'un brief d'une page rédigé dans Notion et relu par la directrice marketing. Chaque contenu passe ensuite par une double relecture, éditoriale puis associé, et rien ne sort sans la validation d'un associé.",
+        "Chaque mois, le calendrier éditorial lance six étapes : choix du sujet avec un associé, recherche et données, rédaction, relecture par un associé, programmation et publication, puis mesure à 30 jours. Rien ne sort sans la validation d'un associé consignée dans Notion. Huit jours sont prévus entre le sujet validé et la publication, treize sont constatés.",
     },
     {
-      id: "wf-proposition",
-      name: "Proposition client",
+      id: "wf-events",
+      name: "Événements et webinaires",
       description:
-        "On cadre d'abord avec l'associé, on bâtit la storyline dans Google Slides, puis un second consultant relit en croisé. La cible est de cinq jours ouvrés entre le brief et l'envoi, et chaque opportunité est suivie dans HubSpot.",
+        "Un événement (webinaire, petit-déjeuner client, matinée ETI) suit huit étapes : cadrage avec l'associé sponsor, plan et budget, contenu et intervenants, invitations, relances avec les business developers, jour J, suivi à J+1 et J+2, bilan chiffré.",
     },
     {
-      id: "wf-veille",
-      name: "Veille sectorielle",
+      id: "wf-leads",
+      name: "Passage des leads au Développement commercial",
       description:
-        "Chaque lundi, une veille sectorielle est partagée dans le canal Slack #veille. Les consultantes y ajoutent leurs lectures, et la synthèse alimente les ateliers clients de la semaine.",
+        "Un contact généré par le marketing est scoré dans HubSpot, devient MQL à 60 points, puis est transmis à un business developer qui le qualifie en SQL. Le statut et le motif reviennent dans HubSpot, et un point pipeline a lieu chaque lundi à 16 h.",
     },
     {
-      id: "wf-delivery",
-      name: "Pilotage de mission",
+      id: "wf-mission",
+      name: "Mission de conseil, de la signature à la livraison",
       description:
-        "Chaque mission a un point hebdomadaire avec le client, suivi d'un compte rendu d'actions envoyé sous 24 heures depuis Notion. Les risques de toutes les missions sont revus au comité interne du jeudi.",
+        "Une proposition signée déclenche huit étapes : lancement et staffing, collecte d'information, analyse et construction de solutions, revue interne, rédaction des recommandations, contrôle qualité par le PMO, comité de pilotage, clôture et facturation.",
+    },
+    {
+      id: "wf-sales",
+      name: "Du premier contact à la proposition signée",
+      description:
+        "Les business developers prospectent, qualifient le besoin (3 jours), rédigent la proposition (5 jours), la font valider avec le prix (2 jours), puis un associé négocie et signe. Le CRM est mis à jour à chaque étape. L'objectif est de passer de dix à cinq jours entre le brief et la proposition.",
     },
   ],
   aiProviderLabel: "Claude (clé API du cabinet)",
@@ -95,67 +101,87 @@ const fields: Field[] = [
   { id: "operations", name: "Opérations", family: "terrain" },
 ];
 
+// Role ids are "role-<dataset role id>" (docs/research/data250/roles.json).
 const roles: CompanyRole[] = [
+  {
+    id: "role-marketing_head",
+    companyId: COMPANY_ID,
+    fieldId: "marketing",
+    title: "Responsable marketing",
+    family: "creatifs",
+    card: { title: "La Directrice de la plume", imageKey: "marketing" },
+    workflowIds: ["wf-content", "wf-events", "wf-leads"],
+    tools: ["Canva", "Semrush"],
+  },
   {
     id: "role-marketing",
     companyId: COMPANY_ID,
     fieldId: "marketing",
-    title: "Chargée de marketing",
+    title: "Chargé·e de marketing",
     family: "creatifs",
     card: { title: "La Marketeuse", imageKey: "marketing" },
-    workflowIds: ["wf-campagne", "wf-veille"],
+    workflowIds: ["wf-content", "wf-events", "wf-leads"],
     tools: ["Canva", "Semrush"],
+  },
+  {
+    id: "role-marketing_intern",
+    companyId: COMPANY_ID,
+    fieldId: "marketing",
+    title: "Alternant·e marketing",
+    family: "creatifs",
+    card: { title: "L'Apprenti·e de la plume", imageKey: "marketing" },
+    workflowIds: ["wf-content", "wf-leads"],
+    tools: ["Canva"],
+  },
+  {
+    id: "role-consultant",
+    companyId: COMPANY_ID,
+    fieldId: "conseil",
+    title: "Consultant·e",
+    family: "conseil",
+    card: { title: "La Consultante", imageKey: "conseil" },
+    workflowIds: ["wf-mission"],
+    tools: ["PowerPoint", "Excel"],
+  },
+  {
+    id: "role-bd",
+    companyId: COMPANY_ID,
+    fieldId: "commercial",
+    title: "Business developer",
+    family: "terrain",
+    card: { title: "Le Commercial", imageKey: "commercial" },
+    workflowIds: ["wf-sales", "wf-leads", "wf-events"],
+    tools: ["LinkedIn Sales Navigator"],
   },
   {
     id: "role-dev",
     companyId: COMPANY_ID,
     fieldId: "developpement",
-    title: "Développeur",
+    title: "Développeur·se",
     family: "tech",
     card: { title: "Le Développeur", imageKey: "dev" },
-    workflowIds: ["wf-delivery"],
+    workflowIds: [],
     tools: ["GitHub", "VS Code"],
   },
   {
-    id: "role-conseil",
-    companyId: COMPANY_ID,
-    fieldId: "conseil",
-    title: "Consultante",
-    family: "conseil",
-    card: { title: "La Consultante", imageKey: "conseil" },
-    workflowIds: ["wf-proposition", "wf-veille", "wf-delivery"],
-    tools: ["PowerPoint", "Excel"],
-  },
-  {
-    id: "role-commercial",
-    companyId: COMPANY_ID,
-    fieldId: "commercial",
-    title: "Commercial",
-    family: "terrain",
-    card: { title: "Le Commercial", imageKey: "commercial" },
-    workflowIds: ["wf-proposition"],
-    tools: ["LinkedIn Sales Navigator"],
-  },
-  {
-    id: "role-ops",
+    id: "role-pmo",
     companyId: COMPANY_ID,
     fieldId: "operations",
-    title: "Cheffe de projet",
+    title: "Chef·fe de projet / PMO",
     family: "terrain",
     card: { title: "La Cheffe de projet", imageKey: "ops" },
-    workflowIds: ["wf-delivery"],
+    workflowIds: ["wf-mission"],
     tools: ["Jira", "Excel"],
   },
 ];
 
 // ---------------------------------------------------------------------------
-// Users, surveys
+// Users, surveys (real people of the firm's dataset, docs/research/data250/employees.json)
 // ---------------------------------------------------------------------------
 
 interface UserSpec {
   id: string;
   name: string;
-  email: string;
   access: User["access"];
   companyId: string | null;
   roleId: string | null;
@@ -163,25 +189,51 @@ interface UserSpec {
   accountAgeDays: number;
 }
 
+const emp = (id: string, name: string, roleId: string, accountAgeDays: number): UserSpec => ({
+  id,
+  name,
+  access: "employee",
+  companyId: COMPANY_ID,
+  roleId,
+  accountAgeDays,
+});
+
 const userSpecs: UserSpec[] = [
-  { id: "user-admin", name: "Équipe plateforme", email: "equipe@plateforme.example", access: "admin", companyId: null, roleId: null, accountAgeDays: 200 },
-  { id: "user-malik", name: "Malik Benali", email: "malik.benali@plateforme.example", access: "supplier", companyId: null, roleId: null, accountAgeDays: 180 },
-  { id: "user-claire", name: "Claire Vasseur", email: "claire.vasseur@haldenrocher.example", access: "hr", companyId: COMPANY_ID, roleId: null, accountAgeDays: 150 },
-  { id: "user-ines", name: "Inès Morel", email: "ines.morel@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-marketing", accountAgeDays: 120 },
-  { id: "user-hugo", name: "Hugo Lambert", email: "hugo.lambert@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-dev", accountAgeDays: 2 },
-  { id: "user-camille", name: "Camille Fournier", email: "camille.fournier@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-marketing", accountAgeDays: 118 },
-  { id: "user-thomas", name: "Thomas Girard", email: "thomas.girard@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-marketing", accountAgeDays: 90 },
-  { id: "user-sarah", name: "Sarah Benchetrit", email: "sarah.benchetrit@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-conseil", accountAgeDays: 119 },
-  { id: "user-julien", name: "Julien Roche", email: "julien.roche@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-conseil", accountAgeDays: 110 },
-  { id: "user-nadia", name: "Nadia Haddad", email: "nadia.haddad@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-commercial", accountAgeDays: 100 },
-  { id: "user-antoine", name: "Antoine Marchand", email: "antoine.marchand@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-commercial", accountAgeDays: 115 },
-  { id: "user-elodie", name: "Élodie Perrin", email: "elodie.perrin@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-ops", accountAgeDays: 112 },
-  { id: "user-maxime", name: "Maxime Duval", email: "maxime.duval@haldenrocher.example", access: "employee", companyId: COMPANY_ID, roleId: "role-dev", accountAgeDays: 105 },
+  { id: "user-admin", name: "Équipe plateforme", access: "admin", companyId: null, roleId: null, accountAgeDays: 200 },
+  { id: "user-malik", name: "Malik Benali", access: "supplier", companyId: null, roleId: null, accountAgeDays: 180 },
+  { id: "user-clara", name: "Clara Perret", access: "hr", companyId: COMPANY_ID, roleId: null, accountAgeDays: 150 },
+  // Marketing & Communication: the eight people of the department
+  emp("user-lea", "Léa Marchand", "role-marketing_head", 160),
+  emp("user-valentin", "Valentin Faure", "role-marketing", 130),
+  emp("user-helene", "Hélène Lambert", "role-marketing", 125),
+  emp("user-victor", "Victor Meunier", "role-marketing", 120),
+  emp("user-nora", "Nora Nguyen", "role-marketing", 120),
+  emp("user-mathis", "Mathis Barbier", "role-marketing", 110),
+  emp("user-clement", "Clément Brunet", "role-marketing_intern", 2),
+  emp("user-maya", "Maya Rousseau", "role-marketing_intern", 100),
+  // Other departments, so HR sees several fields
+  emp("user-eva", "Eva Blanc", "role-consultant", 119),
+  emp("user-oscar", "Oscar Picard", "role-consultant", 110),
+  emp("user-melanie", "Mélanie Picard", "role-consultant", 108),
+  emp("user-ilyes", "Ilyes Maillard", "role-bd", 115),
+  emp("user-leila", "Leïla Garnier", "role-bd", 100),
+  emp("user-lou", "Lou Dupuis", "role-dev", 105),
+  emp("user-julie", "Julie Morel", "role-pmo", 112),
 ];
 
-/** Everyone except Hugo (who must still do the onboarding survey in the demo). */
+/** `firstname.lastname@halden-rocher.example`, no accents. */
+function emailFor(name: string, access: User["access"]): string {
+  const slug = name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z]+/g, ".");
+  return access === "admin" || access === "supplier" ? `${slug}@plateforme.example` : `${slug}@halden-rocher.example`;
+}
+
+/** Everyone except Clément (who must still do the onboarding survey in the demo). */
 const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }> = {
-  "user-ines": {
+  "user-nora": {
     daysAgo: 28,
     answers: {
       experience: "3to7",
@@ -191,10 +243,10 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       goal: "strategy",
       learning_style: "doing",
       context:
-        "Le lancement de l'offre Transformation IA : plan de contenus pour les ETI et trois webinaires au premier semestre.",
+        "Le webinaire de janvier sur l'offre Transformation IA : programme, invitations et relances avec les business developers. Je suis aussi la suppléante de Léa.",
     },
   },
-  "user-camille": {
+  "user-lea": {
     daysAgo: 30,
     answers: {
       experience: "gt7",
@@ -203,13 +255,37 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       time_sinks: ["reporting", "research"],
       goal: "evolve",
       learning_style: "doing",
-      context: "Un tableau de bord de suivi des campagnes pour la direction.",
+      context: "Faire passer de treize à huit jours le délai entre un sujet validé et sa publication, sans réduire la relecture.",
     },
   },
-  "user-thomas": {
+  "user-valentin": {
+    daysAgo: 27,
+    answers: {
+      experience: "3to7",
+      ai_comfort: 4,
+      ai_tools: ["chat_assistant", "writing", "image_gen"],
+      time_sinks: ["writing", "production"],
+      goal: "faster",
+      learning_style: "doing",
+      context: "Le programme « Voix des associés » sur LinkedIn : passer de neuf à douze profils actifs.",
+    },
+  },
+  "user-helene": {
     daysAgo: 26,
     answers: {
-      experience: "lt1",
+      experience: "1to3",
+      ai_comfort: 3,
+      ai_tools: ["chat_assistant", "writing"],
+      time_sinks: ["writing", "reporting"],
+      goal: "new_skills",
+      learning_style: "reading",
+      context: "La newsletter du premier mardi et le scoring des leads dans HubSpot.",
+    },
+  },
+  "user-victor": {
+    daysAgo: 26,
+    answers: {
+      experience: "1to3",
       ai_comfort: 2,
       ai_tools: ["chat_assistant"],
       time_sinks: ["writing", "production"],
@@ -217,7 +293,30 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       learning_style: "watching",
     },
   },
-  "user-sarah": {
+  "user-mathis": {
+    daysAgo: 25,
+    answers: {
+      experience: "1to3",
+      ai_comfort: 3,
+      ai_tools: ["chat_assistant", "data"],
+      time_sinks: ["reporting", "research"],
+      goal: "new_skills",
+      learning_style: "doing",
+      context: "Le baromètre ETI et le reporting mensuel dans Looker Studio.",
+    },
+  },
+  "user-maya": {
+    daysAgo: 24,
+    answers: {
+      experience: "lt1",
+      ai_comfort: 2,
+      ai_tools: ["none"],
+      time_sinks: ["reporting", "production"],
+      goal: "faster",
+      learning_style: "watching",
+    },
+  },
+  "user-eva": {
     daysAgo: 29,
     answers: {
       experience: "3to7",
@@ -229,7 +328,7 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       context: "Une mission de cadrage de feuille de route data pour un industriel de taille intermédiaire.",
     },
   },
-  "user-julien": {
+  "user-oscar": {
     daysAgo: 24,
     answers: {
       experience: "1to3",
@@ -240,21 +339,21 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       learning_style: "doing",
     },
   },
-  "user-nadia": {
-    daysAgo: 22,
+  "user-melanie": {
+    daysAgo: 23,
     answers: {
-      experience: "1to3",
-      ai_comfort: 2,
-      ai_tools: ["none"],
-      time_sinks: ["meetings", "writing"],
-      goal: "faster",
-      learning_style: "watching",
+      experience: "3to7",
+      ai_comfort: 4,
+      ai_tools: ["chat_assistant", "data"],
+      time_sinks: ["research", "production"],
+      goal: "evolve",
+      learning_style: "doing",
     },
   },
-  "user-antoine": {
+  "user-ilyes": {
     daysAgo: 27,
     answers: {
-      experience: "gt7",
+      experience: "1to3",
       ai_comfort: 3,
       ai_tools: ["chat_assistant", "writing"],
       time_sinks: ["writing", "reporting"],
@@ -263,7 +362,29 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       context: "La refonte de nos propositions commerciales pour les ETI.",
     },
   },
-  "user-elodie": {
+  "user-leila": {
+    daysAgo: 22,
+    answers: {
+      experience: "lt1",
+      ai_comfort: 2,
+      ai_tools: ["none"],
+      time_sinks: ["meetings", "writing"],
+      goal: "faster",
+      learning_style: "watching",
+    },
+  },
+  "user-lou": {
+    daysAgo: 23,
+    answers: {
+      experience: "3to7",
+      ai_comfort: 4,
+      ai_tools: ["chat_assistant", "automation", "data"],
+      time_sinks: ["production", "research"],
+      goal: "new_skills",
+      learning_style: "doing",
+    },
+  },
+  "user-julie": {
     daysAgo: 25,
     answers: {
       experience: "3to7",
@@ -273,17 +394,6 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       goal: "faster",
       learning_style: "doing",
       context: "Le passage des comptes rendus de comité en actions suivies automatiquement.",
-    },
-  },
-  "user-maxime": {
-    daysAgo: 23,
-    answers: {
-      experience: "1to3",
-      ai_comfort: 4,
-      ai_tools: ["chat_assistant", "automation", "data"],
-      time_sinks: ["production", "research"],
-      goal: "new_skills",
-      learning_style: "doing",
     },
   },
 };
@@ -497,7 +607,7 @@ const marketingSteps: StepSpec[] = [
       ],
       [
         "case",
-        "Le prompt qui marchait chez Camille et pas chez les autres",
+        "Le prompt qui marchait chez une collègue et pas chez les autres",
         7,
         "Un même prompt donne des résultats très différents selon qui le colle. Tu cherches pourquoi : contexte oublié, variable mal remplie, version ancienne. Tu en tires une règle de rédaction simple pour que les prompts de l'équipe soient robustes.",
       ],
@@ -1491,95 +1601,52 @@ interface ProgressPlan {
   baseScore: number;
 }
 
+const MKT_ORDER = [
+  "step-mkt-brief-ia",
+  "step-mkt-voix",
+  "step-mkt-verifier",
+  "step-mkt-variantes",
+  "step-mkt-veille",
+  "step-mkt-donnees",
+  "step-mkt-visuels",
+  "step-mkt-persona",
+  "step-mkt-calendrier",
+  "step-mkt-prompts",
+  "step-mkt-pipeline",
+];
+const CONS_ORDER = ["step-cons-recherche", "step-cons-synthese", "step-cons-hypotheses", "step-cons-donnees", "step-cons-storyline", "step-cons-contradicteur"];
+
 const progressPlans: ProgressPlan[] = [
+  // Nora (the hero): six steps done (about 40% of the map), one in progress
+  { userId: "user-nora", done: MKT_ORDER.slice(0, 6), inProgress: "step-mkt-calendrier", lastDoneDaysAgo: 4, paceDays: 6, baseScore: 0.72 },
+  // Ahead
+  { userId: "user-lea", done: MKT_ORDER, inProgress: "step-mkt-mesure", lastDoneDaysAgo: 2, paceDays: 5, baseScore: 0.88 },
+  { userId: "user-valentin", done: MKT_ORDER.slice(0, 9), inProgress: "step-mkt-prompts", lastDoneDaysAgo: 3, paceDays: 6, baseScore: 0.82 },
+  // In between
+  { userId: "user-helene", done: MKT_ORDER.slice(0, 7), inProgress: "step-mkt-persona", lastDoneDaysAgo: 5, paceDays: 7, baseScore: 0.74 },
+  { userId: "user-mathis", done: MKT_ORDER.slice(0, 5), inProgress: "step-mkt-donnees", lastDoneDaysAgo: 6, paceDays: 8, baseScore: 0.7 },
+  // Behind
+  { userId: "user-victor", done: ["step-mkt-brief-ia", "step-mkt-verifier"], inProgress: "step-mkt-voix", lastDoneDaysAgo: 19, paceDays: 14, baseScore: 0.55 },
+  { userId: "user-maya", done: ["step-mkt-brief-ia"], inProgress: "step-mkt-verifier", lastDoneDaysAgo: 21, paceDays: 14, baseScore: 0.5 },
+  // Other departments
+  { userId: "user-eva", done: CONS_ORDER, inProgress: "step-cons-livrable", lastDoneDaysAgo: 1, paceDays: 7, baseScore: 0.86 },
+  { userId: "user-oscar", done: CONS_ORDER.slice(0, 3), inProgress: "step-cons-donnees", lastDoneDaysAgo: 6, paceDays: 9, baseScore: 0.68 },
+  { userId: "user-melanie", done: CONS_ORDER.slice(0, 4), inProgress: "step-cons-storyline", lastDoneDaysAgo: 4, paceDays: 8, baseScore: 0.78 },
+  { userId: "user-leila", done: ["step-com-ciblage"], inProgress: "step-com-compte-rendu", lastDoneDaysAgo: 24, paceDays: 10, baseScore: 0.5 },
   {
-    userId: "user-ines",
-    done: ["step-mkt-brief-ia", "step-mkt-voix", "step-mkt-verifier", "step-mkt-variantes", "step-mkt-veille", "step-mkt-donnees"],
-    inProgress: "step-mkt-calendrier",
-    lastDoneDaysAgo: 4,
-    paceDays: 6,
-    baseScore: 0.72,
-  },
-  {
-    userId: "user-camille",
-    done: [
-      "step-mkt-brief-ia",
-      "step-mkt-voix",
-      "step-mkt-verifier",
-      "step-mkt-variantes",
-      "step-mkt-veille",
-      "step-mkt-donnees",
-      "step-mkt-visuels",
-      "step-mkt-persona",
-      "step-mkt-calendrier",
-      "step-mkt-prompts",
-      "step-mkt-pipeline",
-    ],
-    inProgress: "step-mkt-mesure",
-    lastDoneDaysAgo: 2,
-    paceDays: 5,
-    baseScore: 0.88,
-  },
-  {
-    userId: "user-thomas",
-    done: ["step-mkt-brief-ia", "step-mkt-verifier"],
-    inProgress: "step-mkt-voix",
-    lastDoneDaysAgo: 19,
-    paceDays: 14,
-    baseScore: 0.55,
-  },
-  {
-    userId: "user-sarah",
-    done: ["step-cons-recherche", "step-cons-synthese", "step-cons-hypotheses", "step-cons-donnees", "step-cons-storyline", "step-cons-contradicteur"],
-    inProgress: "step-cons-livrable",
-    lastDoneDaysAgo: 1,
-    paceDays: 7,
-    baseScore: 0.86,
-  },
-  {
-    userId: "user-julien",
-    done: ["step-cons-recherche", "step-cons-synthese", "step-cons-hypotheses"],
-    inProgress: "step-cons-donnees",
-    lastDoneDaysAgo: 6,
-    paceDays: 9,
-    baseScore: 0.68,
-  },
-  {
-    userId: "user-nadia",
-    done: ["step-com-ciblage"],
-    inProgress: "step-com-compte-rendu",
-    lastDoneDaysAgo: 24,
-    paceDays: 10,
-    baseScore: 0.5,
-  },
-  {
-    userId: "user-antoine",
+    userId: "user-ilyes",
     done: ["step-com-ciblage", "step-com-compte-rendu", "step-com-objections", "step-com-prospection"],
     inProgress: "step-com-proposition",
     lastDoneDaysAgo: 3,
     paceDays: 8,
     baseScore: 0.74,
   },
-  {
-    userId: "user-elodie",
-    done: ["step-ops-planning", "step-ops-comptes-rendus", "step-ops-risques"],
-    inProgress: "step-ops-automatisation",
-    lastDoneDaysAgo: 5,
-    paceDays: 8,
-    baseScore: 0.7,
-  },
-  {
-    userId: "user-maxime",
-    done: ["step-dev-assistant", "step-dev-revue", "step-dev-contexte"],
-    inProgress: "step-dev-tests",
-    lastDoneDaysAgo: 7,
-    paceDays: 9,
-    baseScore: 0.76,
-  },
+  { userId: "user-julie", done: ["step-ops-planning", "step-ops-comptes-rendus", "step-ops-risques"], inProgress: "step-ops-automatisation", lastDoneDaysAgo: 5, paceDays: 8, baseScore: 0.7 },
+  { userId: "user-lou", done: ["step-dev-assistant", "step-dev-revue", "step-dev-contexte"], inProgress: "step-dev-tests", lastDoneDaysAgo: 7, paceDays: 9, baseScore: 0.76 },
 ];
 
 // ---------------------------------------------------------------------------
-// Tutor messages (Inès's earlier exchange)
+// Tutor messages (Nora's earlier exchange)
 // ---------------------------------------------------------------------------
 
 const tutorScript: { role: TutorMessage["role"]; daysAgo: number; hoursAgo: number; content: string }[] = [
@@ -1588,40 +1655,40 @@ const tutorScript: { role: TutorMessage["role"]; daysAgo: number; hoursAgo: numb
     daysAgo: 2,
     hoursAgo: 3,
     content:
-      "Je dois préparer le plan de contenus pour l'offre Transformation IA. Je ne sais pas par où commencer, tu m'aides ?",
+      "Je prépare le webinaire de janvier sur l'offre Transformation IA. Je dois écrire le programme et l'invitation. Je ne sais pas par où commencer, tu m'aides ?",
   },
   {
     role: "assistant",
     daysAgo: 2,
     hoursAgo: 3,
     content:
-      "Oui. Commence par le brief, c'est ce que tu viens de travailler sur ta carte. Pour cette offre, l'objectif business est clair : ouvrir des rendez-vous avec des ETI. Écris-le en une phrase, puis nomme ta cible par son problème (« une direction qui veut s'y mettre sans savoir par où »), pas par sa taille.\n\nUne fois le brief posé dans Notion et relu par ta directrice marketing, on décline : un message, trois canaux. Tu veux qu'on écrive le brief ensemble ?",
+      "Oui. Commence par l'étape 1 de ton workflow d'événement, le cadrage : objectif, public, thème, date. Pour ce webinaire, l'objectif business est clair : ouvrir des rendez-vous avec des ETI. Écris-le en une phrase, puis nomme ton public par son problème (« une direction qui veut s'y mettre sans savoir par où »), pas par sa taille.\n\nSi tu as ces deux phrases, le programme se décide presque tout seul. Tu veux qu'on les écrive ensemble ?",
   },
   {
     role: "user",
     daysAgo: 2,
     hoursAgo: 2,
-    content: "Oui. Je peux coller un extrait du dernier appel d'offres d'un client pour m'aider ?",
+    content: "Oui. Je peux coller un extrait du dernier appel d'offres d'un client pour m'aider à cibler ?",
   },
   {
     role: "assistant",
     daysAgo: 2,
     hoursAgo: 2,
     content:
-      "Pas tel quel. Tu viens de voir dans « Protéger les données clients » qu'un document de client doit d'abord être anonymisé : retire le nom de l'entreprise, arrondis les chiffres et enlève ce qui permettrait de la reconnaître. Ensuite, oui, on peut s'en servir.\n\nGarde l'esprit : ce qui nous intéresse, c'est le type de problème que les ETI formulent, pas leur identité. Donne-moi trois phrases anonymisées et je te propose les deux angles les plus prometteurs pour tes premiers contenus.",
+      "Pas tel quel. Dans la politique IA du cabinet, un document de client doit d'abord être anonymisé : retire le nom de l'entreprise, arrondis les chiffres et enlève ce qui permettrait de la reconnaître. Ensuite, oui, on peut s'en servir.\n\nGarde l'esprit : ce qui nous intéresse, c'est le type de problème que les ETI formulent, pas leur identité. Donne-moi trois phrases anonymisées et je te propose les deux angles les plus prometteurs pour le programme.",
   },
   {
     role: "user",
     daysAgo: 1,
     hoursAgo: 4,
-    content: "Merci, ça m'a débloquée. Je pense à un post LinkedIn et à un webinaire. C'est assez ?",
+    content: "Merci, ça m'a débloquée. Je pense à une invitation mail et à un post LinkedIn de l'associé sponsor. C'est assez ?",
   },
   {
     role: "assistant",
     daysAgo: 1,
     hoursAgo: 4,
     content:
-      "C'est un bon départ, mais regarde ton objectif : un rendez-vous obtenu, pas une audience. Le post attire, le webinaire convainc, il manque l'étape qui déclenche le rendez-vous. Un mail court de suivi, envoyé par un commercial le lendemain du webinaire, fait ce travail. Tu pourras mesurer le tout dans HubSpot.\n\nTa prochaine étape sur la carte, le calendrier éditorial, va justement t'aider à organiser ces trois temps sur trois mois.",
+      "C'est un bon départ, mais regarde ton objectif : un rendez-vous obtenu, pas des inscrits. L'invitation remplit la salle, la relance par les business developers (étape 5) fait le reste. Prévois aussi le suivi à J+1, un remerciement court envoyé par Hélène, et l'appel à J+2.\n\nTa prochaine étape sur la carte, le calendrier éditorial, va justement t'aider à placer ces trois temps sur trois mois. Mesure le tout dans HubSpot.",
   },
 ];
 
@@ -1732,7 +1799,7 @@ function buildProgress(now: Date): Progress[] {
 
 function buildTutorMessages(now: Date): TutorMessage[] {
   return tutorScript.map((m, i) => ({
-    id: `msg-ines-${i + 1}`,
+    id: `msg-nora-${i + 1}`,
     userId: DEMO_USER_ID,
     role: m.role,
     content: m.content,
@@ -1747,7 +1814,7 @@ export function buildSeedData(now: Date = new Date()): SeedData {
   const users: User[] = userSpecs.map((u) => ({
     id: u.id,
     name: u.name,
-    email: u.email,
+    email: emailFor(u.name, u.access),
     access: u.access,
     companyId: u.companyId,
     roleId: u.roleId,

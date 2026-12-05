@@ -42,6 +42,11 @@ async function seedPostgres(seed: SeedData, url: string): Promise<void> {
   try {
     await db.transaction(async (tx) => {
       // Children first, so foreign keys never complain.
+      await tx.delete(schema.curriculumProposals);
+      await tx.delete(schema.lessonAttempts);
+      await tx.delete(schema.generatedLessons);
+      await tx.delete(schema.sourceFollows);
+      await tx.delete(schema.feedInteractions);
       await tx.delete(schema.tutorMessages);
       await tx.delete(schema.progress);
       await tx.delete(schema.feedItems);
