@@ -34,7 +34,7 @@
   transform: rotate(-45deg);
 }
 .count {
-  font: 700 14px var(--font-red-hat);
+  font: 700 14px var(--font-ui);
   color: var(--soft);
   min-width: 40px;
   text-align: right;
@@ -45,7 +45,7 @@
   padding: 54px 24px 0;
 }
 .q h2 {
-  font: 800 30px/1.2 var(--font-red-hat);
+  font: 800 30px/1.2 var(--font-ui);
   margin: 0 0 8px;
 }
 .hint {
@@ -71,7 +71,7 @@
   border-bottom: 1px solid var(--line);
   padding: 17px 14px;
   cursor: pointer;
-  font: 500 17px var(--font-inter);
+  font: 500 17px var(--font-ui);
   position: relative;
   transition: background 0.25s, padding 0.25s var(--ease);
 }
@@ -94,7 +94,7 @@
   height: 26px;
   display: grid;
   place-items: center;
-  font: 700 12px var(--font-red-hat);
+  font: 700 12px var(--font-ui);
   color: var(--soft);
   position: relative;
   isolation: isolate;
@@ -145,74 +145,71 @@
   border-color: var(--alert);
 }
 
-/* 16personalities-style agreement scale */
+/* agreement: a 1–5 segmented rating, filled up to the choice */
 .scale {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   padding: 26px 0 8px;
+  max-width: 520px;
 }
-.scale small {
-  font: 600 14px var(--font-red-hat);
-  width: 90px;
+.seg {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
 }
-.scale small:first-child {
-  color: var(--soft);
-  text-align: right;
-}
-.scale small:last-child {
-  color: var(--c);
-}
-.dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  flex: 1;
-}
-.dot {
-  border-radius: 50%;
-  border: 2px solid var(--c);
+.cell {
+  height: 56px;
+  border: 0;
+  border-left: 1px solid var(--line);
   background: none;
   cursor: pointer;
-  padding: 0;
-  transition: background 0.2s, transform 0.2s var(--ease);
+  font: 600 17px var(--font-ui);
+  color: var(--soft);
+  transition: background 0.2s, color 0.2s;
 }
-.dot:hover {
-  transform: scale(1.08);
-  background: color-mix(in srgb, var(--c) 14%, transparent);
+.cell:first-child {
+  border-left: 0;
 }
-.neg {
-  border-color: #8d94a0;
+.cell:hover {
+  background: var(--t);
+  color: var(--ink);
 }
-.neg:hover {
-  background: #8d94a022;
+.cellFill {
+  background: var(--t);
+  color: var(--c);
 }
-.mid {
-  border-color: #c3c7cc;
+.cellSel {
+  background: var(--ink);
+  color: #fbf8f1;
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgb(232 205 150 / 0.5);
 }
-.dotSel {
-  background: var(--c);
+.cellSel:hover {
+  background: var(--ink);
+  color: #fbf8f1;
 }
-.neg.dotSel {
-  background: #8d94a0;
+.ends small {
+  font-size: inherit;
 }
-.mid.dotSel {
-  background: #c3c7cc;
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font: 500 13px var(--font-ui);
+  color: var(--soft);
 }
 
 /* the AI deliverable, shown as a paper document */
 .doc {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 20px 22px 18px;
   margin: 0 0 24px;
   position: relative;
   font-size: 15.5px;
   line-height: 1.55;
-  box-shadow: 0 14px 30px -22px rgb(45 52 66 / 0.4);
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.1);
 }
 .doc p {
   margin: 0;
@@ -222,7 +219,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
-  font: 600 13px var(--font-inter);
+  font: 600 13px var(--font-ui);
 }
 .by i {
   width: 30px;
@@ -236,14 +233,14 @@
 }
 .by small {
   display: block;
-  font: 400 12px var(--font-inter);
+  font: 400 12px var(--font-ui);
   color: var(--mute);
 }
 .ai {
   position: absolute;
   top: 16px;
   right: 16px;
-  font: 600 11px var(--font-red-hat);
+  font: 600 11px var(--font-ui);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--soft);
@@ -271,10 +268,10 @@
   text-align: left;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 18px;
   cursor: pointer;
-  font: 400 15px/1.5 var(--font-inter);
+  font: 400 15px/1.5 var(--font-ui);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
 }
 .brief b {
@@ -284,7 +281,7 @@
 }
 .brief:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -22px rgb(45 52 66 / 0.5);
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.1);
 }
 .brief.sel {
   background: #fff;
@@ -374,13 +371,6 @@
   }
   .briefs {
     grid-template-columns: 1fr;
-  }
-  .scale small {
-    width: 56px;
-    font-size: 12px;
-  }
-  .dots {
-    gap: 8px;
   }
   .ai {
     position: static;

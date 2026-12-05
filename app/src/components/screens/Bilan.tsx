@@ -10,7 +10,7 @@ import styles from './bilan.module.css';
 type Answer = number | Set<number> | null;
 type Verdict = { ok: boolean; title: string; text: string } | null;
 
-const SCALE = [46, 38, 30, 24, 30, 38, 46]; // 16personalities-style: big at both ends
+const SCALE = ['1', '2', '3', '4', '5']; // a plain 1–5 rating, read left to right
 
 export function Bilan() {
   const router = useRouter();
@@ -62,12 +62,12 @@ export function Bilan() {
     } else setAnswer(i);
   }
 
-  // Keyboard: 1–7 pick an answer, Enter validates.
+  // Keyboard: 1–7 pick an answer (1–5 on the scale), Enter validates.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const n = Number(e.key);
       if (n >= 1 && n <= 7) {
-        const count = !q ? 0 : q.kind === 'scale' ? 7 : 'options' in q ? q.options.length : 0;
+        const count = !q ? 0 : q.kind === 'scale' ? SCALE.length : 'options' in q ? q.options.length : 0;
         if (n <= count) choose(n - 1);
       }
       if (e.key === 'Enter' && (hasAnswer || verdict)) check();
@@ -127,16 +127,17 @@ export function Bilan() {
           )}
 
           {q.kind === 'scale' && (
-            <div className={styles.scale} role="radiogroup">
-              <small>Pas du tout</small>
-              <div className={styles.dots}>
-                {SCALE.map((size, i) => (
-                  <button key={i} role="radio" aria-checked={isSel(i)} aria-label={`${i + 1} sur 7`}
-                    className={`${styles.dot} ${i < 3 ? styles.neg : i === 3 ? styles.mid : ''} ${isSel(i) ? styles.dotSel : ''}`}
-                    style={{ width: size, height: size }} onClick={() => choose(i)} />
+            <div className={styles.scale}>
+              <div className={styles.seg} role="radiogroup" aria-label="De 1 (pas du tout) à 5 (tout à fait)">
+                {SCALE.map((n, i) => (
+                  <button key={n} role="radio" aria-checked={isSel(i)} aria-label={`${n} sur 5`}
+                    className={`${styles.cell} ${isSel(i) ? styles.cellSel : ''} ${typeof answer === 'number' && i < answer ? styles.cellFill : ''}`}
+                    onClick={() => choose(i)}>
+                    {n}
+                  </button>
                 ))}
               </div>
-              <small>Tout à fait</small>
+              <div className={styles.ends}><small>Pas du tout</small><small>Tout à fait</small></div>
             </div>
           )}
 

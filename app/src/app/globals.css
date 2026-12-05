@@ -11,14 +11,17 @@
   --sand: #ebddb2;
   --track: #ece8df;
   --alert: #c9553d;
-  --c: #d79a1e; /* family colour of the chosen role */
-  --t: #fbf0d6; /* its tint */
+  /* the interface accent is brass, the same for everyone.
+     Family colours live only inside the role card (roleVars). */
+  --c: #9a6b17;
+  --t: #f3ead6;
+  --radius: 4px; /* corner radius for controls; panels use 6px */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-red-hat);
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-ui);
   --font-fell: var(--font-fell-sc);
 }
 
@@ -29,7 +32,7 @@ body {
 body {
   background: var(--sky);
   color: var(--ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-ui), system-ui, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -57,7 +60,7 @@ button {
   line-height: 1.35;
 }
 .eyebrow {
-  font: 600 12px var(--font-red-hat);
+  font: 600 12px var(--font-ui);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--c);
@@ -94,7 +97,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font: 600 11px var(--font-red-hat);
+  font: 600 11px var(--font-ui);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--c);
@@ -109,34 +112,39 @@ button {
 }
 
 /* ---------- buttons ---------- */
-/* primary: pill in the family colour with an inner hairline, like the card border */
+/* primary: an ink plate with the card's inner hairline. Square-ish, never a pill. */
 .cta {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: var(--c);
-  color: #fff;
+  background: var(--ink);
+  color: #fbf8f1;
   border: 0;
-  border-radius: 999px;
-  font: 700 17px var(--font-red-hat);
+  border-radius: var(--radius);
+  font: 600 16px var(--font-ui);
+  letter-spacing: 0.01em;
   padding: 16px 30px;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.2s var(--ease), filter 0.2s, background 0.3s;
+  transition: background 0.2s, box-shadow 0.2s var(--ease);
 }
 .cta::before {
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  border-radius: 999px;
+  border: 1px solid rgb(232 205 150 / 0.45);
+  border-radius: 2px;
   pointer-events: none;
+  transition: border-color 0.2s;
 }
 .cta:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
+  background: #1f2532;
+  box-shadow: 0 0 0 1px var(--c);
+}
+.cta:hover::before {
+  border-color: rgb(232 205 150 / 0.8);
 }
 .cta:focus-visible,
 .alt:focus-visible {
@@ -145,12 +153,15 @@ button {
 }
 .cta[disabled] {
   background: #d9d5cc;
+  color: #8f8a80;
   cursor: default;
-  transform: none;
-  filter: none;
+  box-shadow: none;
+}
+.cta[disabled]::before {
+  border-color: rgb(255 255 255 / 0.5);
 }
 .cta small {
-  font: 500 13px var(--font-inter);
+  font: 500 13px var(--font-ui);
   opacity: 0.85;
 }
 /* secondary: underlined text link */
@@ -167,8 +178,8 @@ button {
 
 /* ---------- progress bar with a diamond head ---------- */
 .bar {
-  height: 8px;
-  border-radius: 9px;
+  height: 6px;
+  border-radius: 1px;
   background: var(--track);
   position: relative;
   flex: 1;
@@ -178,7 +189,7 @@ button {
   left: 0;
   top: 0;
   bottom: 0;
-  border-radius: 9px;
+  border-radius: 1px;
   background: var(--c);
   transition: width 0.6s var(--ease);
 }
@@ -186,15 +197,15 @@ button {
   content: "";
   position: absolute;
   right: -6px;
-  top: -3px;
-  width: 14px;
-  height: 14px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
   background: var(--c);
   transform: rotate(45deg);
   border: 2px solid var(--sky);
 }
 .bar.thin {
-  height: 6px;
+  height: 4px;
 }
 .bar.thin > i::after {
   display: none;
@@ -203,18 +214,19 @@ button {
 /* ---------- framed paper panel ---------- */
 .panel {
   background: var(--paper);
-  border-radius: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
   padding: 22px 22px 20px;
   position: relative;
-  box-shadow: 0 1px 0 rgb(45 52 66 / 0.06), 0 18px 34px -26px rgb(45 52 66 / 0.45);
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.06);
 }
 .panel::before {
   content: "";
   position: absolute;
   inset: 6px;
   border: 1px solid var(--ink);
-  border-radius: 8px;
-  opacity: 0.28;
+  border-radius: 3px;
+  opacity: 0.22;
   pointer-events: none;
 }
 

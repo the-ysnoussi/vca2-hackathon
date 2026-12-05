@@ -74,7 +74,7 @@
   transition: transform 0.6s var(--ease);
 }
 .bigCard {
-  box-shadow: 0 1px 0 rgb(45 52 66 / 0.08), 0 40px 70px -30px rgb(45 52 66 / 0.55);
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.08), 0 12px 24px -18px rgb(45 52 66 / 0.35);
 }
 
 /* back of the card: a tarot back, not a form */

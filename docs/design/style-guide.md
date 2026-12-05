@@ -68,11 +68,11 @@ A counterpart is made with the existing card as `--ref` and "same scene, only th
 | Terrain blue | `#4A8DB3` (tint `#E8F2F8`) | Sales/Ops family |
 | Alert | `#C9553D` | errors, "à revoir" |
 
-The whole screen takes the colour of the employee's family (buttons, progress, accents). No gradients, no glass, no neon.
+**Family colours live only inside the role card** (frame, numerals, background of the art). The interface itself is ink
+`#2D3442` + brass `#9A6B17` (tint `#F3EAD6`), the same for everyone (owner, Sat 5 Dec: no 16personalities-like UI). No gradients, no glass, no neon.
 
 ## 6. Typography
-- **Headings and UI:** Red Hat Display 700/800 (rounded, friendly, very readable on a projector).
-- **Text:** Inter 400/500, min 16px.
+- **UI and text:** Instrument Sans 400–700, min 16px for reading text. (Red Hat Display was dropped: it is 16personalities' font.)
 - **Card titles and numerals only:** IM Fell English SC (the antique touch, never for reading text).
 
 ## 7. Interface rules (the app lives in the cards' world, owner Sat 5 Dec: "the app needs the same theme as the cards")
@@ -84,11 +84,15 @@ Reference mockup: `design/mockups/flow.html` (screens `design/mockups/v2-a`, `v2
   titles in IM Fell English SC followed by a hairline; lists with diamond bullets in the family colour; no grey boxes,
   no dashed rounded chips, no default cards.
 - **Type:** page titles in **IM Fell English SC** (56px desktop / 40px phone), the tagline in IM Fell English italic,
-  UI labels in Red Hat Display caps with letter-spacing, reading text in Inter.
+  UI labels in Instrument Sans caps with letter-spacing, reading text in Instrument Sans.
 - **Brand mark:** the letter in IM Fell inside a hairline diamond. Avatar: initial in a hairline circle.
 - **Steps:** a "trail" of diamonds (filled = current) joined by hairlines: Ta carte · Ton bilan · Ton chemin.
-- **Primary button:** pill filled with the family colour **with an inner white hairline** (like the card border), bold
-  label, arrow →. **Secondary:** underlined text link.
+- **Primary button:** an ink plate, 4px corners, **with an inner brass hairline** (like the card border), semibold label,
+  arrow →. Never a pill, never in a family colour. **Secondary:** underlined text link.
+- **Corners and shadows:** controls 4px, panels 6px with a 1px line border and a 1–2px shadow. No large soft shadows,
+  no 12px+ rounded boxes.
+- **Agreement questions:** a 1–5 segmented rating (ink frame, filled in brass tint up to the choice, the choice in ink),
+  « Pas du tout » / « Tout à fait » under the ends. Never the 7-circle agree/disagree scale.
 - **Cards:** dealt in as a slightly fanned hand; hover = straighten + lift; pick = fly to centre, grow, flip.
 - **Web app, desktop first** (1440×900 is the reference). Phone is a responsive fallback only: the hand becomes a swipeable row.
 - **Familiar patterns (Mobbin, Sat 5 Dec):** skill check = Duolingo/Calm quiz (close top-left, progress bar, one question,

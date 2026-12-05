@@ -19,19 +19,6 @@ export function Header() {
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // The whole screen takes the colour of the employee's family.
-  const role = session?.role;
-  useEffect(() => {
-    const root = document.documentElement.style;
-    if (role) {
-      root.setProperty('--c', role.color);
-      root.setProperty('--t', role.tint);
-    } else {
-      root.removeProperty('--c');
-      root.removeProperty('--t');
-    }
-  }, [role]);
-
   useEffect(() => {
     if (!menu) return;
     const close = (e: MouseEvent) => !menuRef.current?.contains(e.target as Node) && setMenu(false);
