@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { RoleCard, roleVars } from '@/components/card/RoleCard';
 import { ROLES, type Gender, type Role } from '@/components/flow/content';
 import { saveProgress } from '@/components/flow/session';
+import { setWorldScene } from '@/components/shell/World';
 import { useEmployee } from './useEmployee';
 import styles from './deck.module.css';
 
@@ -20,6 +21,7 @@ export function Deck() {
   const [dealt, setDealt] = useState(false);
   const [settled, setSettled] = useState(false);
   const [pick, setPick] = useState<Pick | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const slots = useRef<Map<string, HTMLButtonElement>>(new Map());
   const bigRef = useRef<HTMLDivElement>(null);
 
@@ -31,7 +33,13 @@ export function Deck() {
   }, []);
 
   // Cards return to the deck when the page is hidden (Activity keeps pages alive across navigations).
-  useLayoutEffect(() => () => setPick(null), []);
+  useLayoutEffect(
+    () => () => {
+      setPick(null);
+      setLeaving(false);
+    },
+    [],
+  );
 
   // FLIP: the picked card starts exactly where its slot is, then flies to the centre and flips.
   useLayoutEffect(() => {
@@ -43,9 +51,12 @@ export function Deck() {
       big.style.transition = '';
       big.style.transform = 'none';
     }));
-    // once the card has landed, open the role page
-    const t = setTimeout(() => { saveProgress({ roleId: pick.role.id, bilanDone: false }); router.push('/quiz'); }, 700);
-    return () => { cancelAnimationFrame(raf); clearTimeout(t); };
+    // The landscape sinks while the card flies; once the card has landed, the page fades, then the quiz opens
+    // on plain paper (nothing left to disappear there).
+    setWorldScene('gone');
+    const f = setTimeout(() => setLeaving(true), 900);
+    const t = setTimeout(() => { saveProgress({ roleId: pick.role.id, bilanDone: false }); router.push('/quiz'); }, 1250);
+    return () => { cancelAnimationFrame(raf); clearTimeout(f); clearTimeout(t); };
   }, [pick, router]);
 
   if (!session) return null;
@@ -65,7 +76,7 @@ export function Deck() {
   }
 
   return (
-    <section className={`enter ${styles.wrap}`} data-chosen={!!pick}>
+    <section className={`enter ${styles.wrap}`} data-chosen={!!pick} data-leaving={leaving || undefined}>
       <div className={styles.hero}>
         <h1 className="h-fell">Quel est ton métier ?</h1>
         <p className="lede">Choisis le rôle qui correspond à ton poste chez Halden &amp; Rocher.</p>
