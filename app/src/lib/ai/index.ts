@@ -4,6 +4,9 @@
  * or a local model (Ollama / vLLM expose an OpenAI-compatible endpoint). Server-only; keys from env.
  */
 import "server-only";
+import { z } from "zod";
+import { createAnthropicProvider } from "./anthropic";
+import { createOpenAiCompatibleProvider } from "./openai-compatible";
 
 export type AiProviderName = "anthropic" | "openai-compatible";
 
@@ -33,7 +36,41 @@ export class AiUnavailableError extends Error {
   }
 }
 
-/** Builds the provider from env (AI_PROVIDER, AI_API_KEY, AI_BASE_URL, AI_MODEL). */
+const envSchema = z.object({
+  AI_PROVIDER: z.enum(["anthropic", "openai-compatible"]).default("anthropic"),
+  AI_API_KEY: z.string().trim().optional(),
+  AI_BASE_URL: z.string().trim().optional(),
+  AI_MODEL: z.string().trim().optional(),
+});
+
+const DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5";
+
+/** Builds the provider from env (AI_PROVIDER, AI_API_KEY, AI_BASE_URL, AI_MODEL). Throws AiUnavailableError when misconfigured. */
 export function getAiProvider(): AiProvider {
-  throw new AiUnavailableError("not implemented: B4 (getAiProvider)");
+  const parsed = envSchema.safeParse({
+    AI_PROVIDER: process.env.AI_PROVIDER || undefined,
+    AI_API_KEY: process.env.AI_API_KEY,
+    AI_BASE_URL: process.env.AI_BASE_URL,
+    AI_MODEL: process.env.AI_MODEL,
+  });
+  if (!parsed.success) throw new AiUnavailableError("Invalid AI_* environment configuration");
+  const env = parsed.data;
+
+  if (env.AI_PROVIDER === "anthropic") {
+    if (!env.AI_API_KEY) throw new AiUnavailableError("AI_API_KEY is missing");
+    return createAnthropicProvider({
+      apiKey: env.AI_API_KEY,
+      model: env.AI_MODEL || DEFAULT_ANTHROPIC_MODEL,
+      baseUrl: env.AI_BASE_URL,
+    });
+  }
+
+  if (!env.AI_BASE_URL || !env.AI_MODEL) {
+    throw new AiUnavailableError("AI_BASE_URL and AI_MODEL are required for openai-compatible");
+  }
+  return createOpenAiCompatibleProvider({
+    apiKey: env.AI_API_KEY || undefined,
+    model: env.AI_MODEL,
+    baseUrl: env.AI_BASE_URL,
+  });
 }
