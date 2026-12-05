@@ -63,8 +63,16 @@ function Ring({ done, total }: { done: number; total: number }) {
 
 export function LessonSession(props: LessonSessionProps) {
   // « Recommencer la leçon » remounts the screen so every local trace is dropped.
+  // Remount only once the refreshed (empty) session has arrived from the server: remounting on the old props
+  // would rebuild the old progress.
   const [epoch, setEpoch] = useState(0);
-  return <Session key={epoch} {...props} onRestarted={() => setEpoch((e) => e + 1)} />;
+  const [restarting, setRestarting] = useState(false);
+  const fresh = props.view.passedCount === 0 && Object.keys(props.view.openingAnswers).length === 0;
+  if (restarting && fresh) {
+    setRestarting(false);
+    setEpoch((e) => e + 1);
+  }
+  return <Session key={epoch} {...props} onRestarted={() => setRestarting(true)} />;
 }
 
 function Session({ view, stepTitle, artSrc, actions, tutorEndpoint, stepId, onRestarted }: LessonSessionProps & { onRestarted: () => void }) {

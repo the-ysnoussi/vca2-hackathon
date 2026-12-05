@@ -5,8 +5,8 @@ import type { LessonMap, LessonStation, StationKind, StationStatus } from "@/lib
 import styles from "./session.module.css";
 
 const MAP_W = 340;
-const NODE_H = 70;
-const ROW = 108;
+const NODE_H = 84;
+const ROW = 122;
 const PAD = 10;
 
 const KIND_LABEL: Record<StationKind, string> = { foundation: "Fondation", station: "Station", goal: "Objectif" };
@@ -173,7 +173,8 @@ export function MapDrawer({ open, onClose, map, statuses, artSrc, onPickPassed, 
                 <>
                   <span className={styles.nodeKind}>
                     <i className={styles.nodeDot} data-status={status} aria-hidden />
-                    {KIND_LABEL[station.kind]} · {STATUS_LABEL[status]}
+                    {/* plain stations sit three to a row: their status alone fits; foundations and the goal keep their kind */}
+                    {station.kind === "station" ? STATUS_LABEL[status] : `${KIND_LABEL[station.kind]} · ${STATUS_LABEL[status]}`}
                   </span>
                   <span className={styles.nodeTitle}>{station.title}</span>
                   {goal ? (
