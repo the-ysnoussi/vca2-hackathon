@@ -1,5 +1,45 @@
 [
   {
+    "fieldId": "marketing",
+    "sourceUrl": "https://dev.to/natalyineu/multi-touch-attribution-for-small-business-data-guide-6ha",
+    "sourceName": "DEV Community · #marketing",
+    "publishedAt": "2026-12-05T18:56:44.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "devto-marketing",
+    "id": "feed-ing-61144858d060",
+    "kind": "skill",
+    "title": "Attribution multi-touch : guide chiffré pour les petits annonceurs",
+    "summary": "L'attribution multi-touch répartit le crédit d'une vente ou d'un lead entre plusieurs points de contact, au lieu de tout attribuer à un seul. L'article indique que GA4 propose 3 modèles (basé sur les données, dernier clic payant et organique, dernier clic des canaux payants Google), les autres ayant disparu en novembre 2023, et que les visites directes n'y reçoivent pas de crédit sauf si tout le parcours est direct. Il recommande d'utiliser l'attribution comme indicateur d'orientation, en la complétant par des contrôles simples : codes promo, question « comment nous avez-vous connus ? » et suivi des appels.",
+    "body": "Pourquoi ça compte : Ça peut te servir à cadrer le reporting des leads : lire les données GA4 comme une tendance, pas comme une vérité, et les recouper avec la question posée aux prospects à l'inscription d'un webinaire ou lors d'un premier rendez-vous. Utile aussi pour expliquer aux associés pourquoi les outils de mesure ne donnent pas les mêmes résultats.",
+    "tags": [
+      "discussion",
+      "mesure",
+      "attribution",
+      "ga4"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://dev.to/natalyineu/multi-touch-attribution-for-small-business-data-guide-6ha",
+    "sourceName": "DEV Community · #marketing",
+    "publishedAt": "2026-12-05T18:56:44.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "devto-marketing",
+    "id": "feed-ing-p-61144858d060",
+    "kind": "prompt",
+    "title": "Prompt à essayer : Recoupement d'attribution des leads",
+    "summary": "Un prompt prêt à l'emploi qui applique la méthode de « Attribution multi-touch : guide chiffré pour les petits annonceurs » (DEV Community · #marketing). Remplace ce qui est entre crochets avant de l'utiliser.",
+    "body": "Tu es analyste marketing dans un cabinet de conseil qui s'adresse à des dirigeants d'ETI et de grandes entreprises. Le ton est sobre et factuel. Je te donne les sources de leads vues dans GA4 pour [période] : [liste des canaux et nombre de leads par canal], ainsi que les réponses à la question « comment nous avez-vous connus ? » pour la même période : [réponses recueillies par formulaire ou en rendez-vous]. Procède pas à pas : 1) mets en regard les deux sources canal par canal ; 2) repère les écarts importants, par exemple un canal absent de GA4 mais cité par les prospects ; 3) propose deux explications possibles pour chaque écart, sans en présenter aucune comme certaine ; 4) indique ce que la mesure permet de conclure et ce qu'elle ne permet pas de conclure ; 5) rédige une note de [5 lignes] pour [associé·e destinataire] qui présente la tendance et les limites de la mesure. N'invente aucun chiffre : si une donnée manque, signale-le.",
+    "tags": [
+      "prompt",
+      "proposé par l'ia",
+      "mesure",
+      "attribution"
+    ]
+  },
+  {
     "id": "feed-ing-16529a5550ef",
     "fieldId": "marketing",
     "kind": "news",
@@ -100,6 +140,26 @@
     "sourceId": "abondance"
   },
   {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.searchenginejournal.com/google-brings-search-ai-slop-signals-to-discover/600238/",
+    "sourceName": "Search Engine Journal",
+    "publishedAt": "2026-12-04T15:20:38.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "search-engine-journal",
+    "id": "feed-ing-27bb21489817",
+    "kind": "news",
+    "title": "Google applique à Discover les signaux de Search contre le « AI slop »",
+    "summary": "D'après des diapositives présentées au Search Central Live de Zurich le 4 décembre, Discover s'appuie désormais sur les signaux de Search qui ciblent le « AI slop », c'est-à-dire le contenu généré par IA de faible qualité. Une « Eligibility Gate » filtre avant l'affichage dans le fil les contenus qui enfreignent les règles ou échouent à un contrôle qualité nommé « Quality – EEAT ». Google indique que les signalements des utilisateurs et les interactions négatives ont « fortement diminué », sans chiffre ni date. Ces diapositives viennent de photos partagées sur X par des participants.",
+    "body": "Pourquoi ça compte : Si tu publies des articles ou des analyses du cabinet sur le site, ça peut te servir de rappel : un contenu rédigé trop vite avec une IA, sans expertise visible, risque d'être écarté de Discover. À garder en tête quand l'équipe définit comment relire et signer les textes produits avec des outils d'IA.",
+    "tags": [
+      "seo",
+      "google discover",
+      "ia générative",
+      "qualité"
+    ]
+  },
+  {
     "id": "feed-ing-778dc2b12e9e",
     "fieldId": "marketing",
     "kind": "skill",
@@ -140,6 +200,26 @@
     "sourceId": "martech"
   },
   {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.webmarketing-com.com/reglages-wordpress-bloquent-indexation",
+    "sourceName": "Webmarketing & co'm",
+    "publishedAt": "2026-12-04T13:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "webmarketing-com",
+    "id": "feed-ing-445d412bf573",
+    "kind": "skill",
+    "title": "Réglages WordPress qui bloquent l'indexation sans qu'on s'en aperçoive",
+    "summary": "L'auteur décrit un scénario courant : un site WordPress en ligne qui n'apparaît pas dans Google quand on cherche le nom de l'entreprise. La cause est rarement spectaculaire : une case restée cochée, deux extensions qui entrent en conflit, ou des centaines de pages non voulues. Il partage l'ordre de ses vérifications, dont la première est la case de discrétion activée pendant la construction du site (Réglages, puis Lecture) et oubliée après la mise en ligne.",
+    "body": "Pourquoi ça compte : Si le site du cabinet tourne sur WordPress, ça peut te servir de check-list rapide pour vérifier que les pages de services et les contenus liés à tes webinaires ou à ta newsletter sont bien indexés. Ces vérifications ne demandent ni développeur ni budget, d'après l'auteur.",
+    "tags": [
+      "seo",
+      "wordpress",
+      "indexation",
+      "site web"
+    ]
+  },
+  {
     "id": "feed-ing-34a3f5b77ae2",
     "fieldId": "marketing",
     "kind": "news",
@@ -158,6 +238,26 @@
     "stepId": null,
     "publishedBy": null,
     "sourceId": "abondance"
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://zapier.com/blog/best-url-shorteners",
+    "sourceName": "Zapier Blog",
+    "publishedAt": "2026-12-04T06:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "zapier",
+    "id": "feed-ing-a873e52e57bf",
+    "kind": "tool",
+    "title": "Les 7 meilleurs raccourcisseurs d'URL en 2027",
+    "summary": "L'article explique qu'un bon raccourcisseur d'URL ne se limite plus à raccourcir un lien, un problème résolu depuis des années. Il permet de créer des liens de marque et des QR codes plus faciles à suivre, d'savoir qui a cliqué et d'où viennent les visiteurs, et potentiellement de suivre si un clic mène à une vente ou une inscription. L'extrait rappelle aussi que Google URL Shortener a longtemps été une option simple et gratuite.",
+    "body": "Pourquoi ça compte : Ça peut te servir à mieux suivre les clics de tes liens dans la newsletter, les posts LinkedIn ou les invitations à un webinaire. Les liens de marque et les QR codes peuvent aussi être utiles pour un événement, à condition de vérifier le détail des outils dans l'article complet.",
+    "tags": [
+      "mesure",
+      "liens de suivi",
+      "qr code",
+      "newsletter"
+    ]
   },
   {
     "id": "feed-ing-4fe4009bc8c6",
@@ -239,6 +339,146 @@
     "sourceId": "social-media-examiner"
   },
   {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.youtube.com/watch?v=z2cfgmKY6WM",
+    "sourceName": "Semrush (YouTube)",
+    "publishedAt": "2026-12-02T15:00:38.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "yt-semrush",
+    "id": "feed-ing-48e6b26565b6",
+    "kind": "skill",
+    "title": "J'ai lu 17 brevets Google pour comprendre le fonctionnement de la recherche par IA",
+    "summary": "La vidéo présente cinq enseignements tirés de 17 brevets Google par Brian Dean, fondateur de Backlinko et Exploding Topics, avec une action concrète pour chacun. Elle aborde le query fanout (une recherche transformée en 8 à 10 sous-requêtes), la mise en concurrence des passages entre eux, la vérification des affirmations avant citation et les scores d'information gain. Elle rappelle aussi qu'un brevet ne prouve pas l'existence d'un facteur de classement actif.",
+    "body": "Pourquoi ça compte : Ça peut te servir à retravailler les pages du site et les articles du cabinet pour qu'ils aient plus de chances d'être cités par les moteurs de réponse : passages autonomes, affirmations claires, contenu original. À garder en tête : la vidéo est publiée par Semrush, qui promeut son propre outil, et les brevets ne valent pas preuve.",
+    "tags": [
+      "vidéo",
+      "geo",
+      "seo",
+      "ia générative"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.youtube.com/watch?v=z2cfgmKY6WM",
+    "sourceName": "Semrush (YouTube)",
+    "publishedAt": "2026-12-02T15:00:38.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "yt-semrush",
+    "id": "feed-ing-p-48e6b26565b6",
+    "kind": "prompt",
+    "title": "Prompt à essayer : Audit d'un passage pour la citation par les IA",
+    "summary": "Un prompt prêt à l'emploi qui applique la méthode de « J'ai lu 17 brevets Google pour comprendre le fonctionnement de la recherche par IA » (Semrush (YouTube)). Remplace ce qui est entre crochets avant de l'utiliser.",
+    "body": "Tu es spécialiste du référencement dans les moteurs de réponse (GEO) pour un cabinet de conseil qui s'adresse à des dirigeants d'ETI et de grandes entreprises. Le ton reste sobre et factuel. Voici un passage de notre site : [texte du passage]. Le sujet visé est : [sujet ou question posée par un dirigeant]. Procède pas à pas. 1) Vérifie si le passage se comprend seul, sans le reste de la page, et signale ce qui dépend du contexte. 2) Repère les formulations hésitantes ou vagues et propose des versions plus directes. 3) Liste les affirmations qui devraient être étayées par une source ou un chiffre, sans en inventer : indique seulement où j'ai besoin de compléter avec [donnée ou source à fournir]. 4) Suggère un apport original que seul notre cabinet peut ajouter, par exemple [expertise ou retour d'expérience de l'associé·e]. 5) Propose une réécriture finale du passage en moins de [nombre] mots.",
+    "tags": [
+      "prompt",
+      "proposé par l'ia",
+      "geo",
+      "seo"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://github.com/AlemTuzlak/skills",
+    "sourceName": "GitHub",
+    "publishedAt": "2026-12-01T17:19:37.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github",
+    "id": "feed-ing-0828f06ef699",
+    "kind": "repo",
+    "title": "AlemTuzlak/skills : compétences d'agents IA pour produire du contenu marketing, des présentations et des vidé…",
+    "summary": "Ce dépôt GitHub rassemble des « skills » personnelles pour des agents IA (Claude Code, Copilot, Codex, Gemini, Cursor). Selon sa description, elles permettent de transformer une PR ou une idée en contenu marketing, en présentations techniques Slidev, en cours, en changelogs et en vidéos rendues.",
+    "body": "Pourquoi ça compte : Ça peut te servir à voir comment structurer des tâches répétitives de création de contenu pour un agent IA, par exemple pour décliner une idée en plusieurs formats. L'orientation est technique (Slidev, PR, changelogs) : il faudra sans doute l'aide d'un profil à l'aise avec le code pour l'adapter à votre travail.",
+    "tags": [
+      "ia générative",
+      "agents ia",
+      "contenu",
+      "automatisation"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.youtube.com/watch?v=cOjE1u4Zlw4",
+    "sourceName": "HubSpot Marketing (YouTube)",
+    "publishedAt": "2026-12-01T16:00:20.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "yt-hubspot-marketing",
+    "id": "feed-ing-19015649f917",
+    "kind": "skill",
+    "title": "Grok Bot : monter une équipe de cinq agents IA pour produire des brouillons de contenu",
+    "summary": "Ce tutoriel vidéo montre comment créer un premier Grok Bot, puis relier cinq Bots (Monitor, Ideas, Taste, Research, Draft) pour surveiller YouTube, trouver des idées, les documenter et rédiger des premiers jets. Il explique aussi pourquoi trois fichiers texte (creator.md, audience.md, taste.md) évitent que les Bots devinent, et comment décliner un script en plusieurs formats, dont un post LinkedIn. Le présentateur précise que les brouillons ont quand même demandé une relecture humaine et signale ce qui n'a pas fonctionné.",
+    "body": "Pourquoi ça compte : Si tu testes l'IA pour la production de contenu, l'idée des fichiers de contexte et de l'agent de vérification des faits peut t'inspirer pour tes posts LinkedIn et ta newsletter. La vidéo est aussi un support pour la guide gratuit de HubSpot, donc garde un regard critique sur l'outil.",
+    "tags": [
+      "vidéo",
+      "ia générative",
+      "agents ia",
+      "linkedin"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.youtube.com/watch?v=cOjE1u4Zlw4",
+    "sourceName": "HubSpot Marketing (YouTube)",
+    "publishedAt": "2026-12-01T16:00:20.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "yt-hubspot-marketing",
+    "id": "feed-ing-p-19015649f917",
+    "kind": "prompt",
+    "title": "Prompt à essayer : Fichiers de contexte pour cadrer une IA éditoriale",
+    "summary": "Un prompt prêt à l'emploi qui applique la méthode de « Grok Bot : monter une équipe de cinq agents IA pour produire des brouillons de contenu » (HubSpot Marketing (YouTube)). Remplace ce qui est entre crochets avant de l'utiliser.",
+    "body": "Tu aides l'équipe Marketing & Communication d'un cabinet de conseil qui s'adresse à des dirigeants d'ETI et de grandes entreprises. Le ton est sobre, factuel, jamais promotionnel. Rédige trois courts documents que l'équipe collera avant chaque demande de contenu à une IA. 1) Créateur : qui parle, [associé·e qui signe], son expertise [domaine] et sa façon de s'exprimer. 2) Audience : les lecteurs visés, [profil des dirigeants], leurs préoccupations et leur niveau de connaissance du sujet. 3) Goût : ce qui est accepté ou refusé dans nos contenus, avec [exemples de posts appréciés] et [formulations à éviter]. Pour chaque document, pose-moi d'abord les questions qui te manquent, puis rédige une version de dix lignes maximum. N'invente aucun chiffre ni nom de client.",
+    "tags": [
+      "prompt",
+      "proposé par l'ia",
+      "ia générative",
+      "agents ia"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.youtube.com/watch?v=YKfYI2hc2ks",
+    "sourceName": "Google Search Central (YouTube)",
+    "publishedAt": "2026-12-01T13:30:24.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "yt-google-search-central",
+    "id": "feed-ing-440989920db2",
+    "kind": "tool",
+    "title": "Analyser la performance des contenus sociaux et vidéo dans la Search Console",
+    "summary": "Dans cet épisode de Search Console Training, Daniel Waisberg et John Mueller montrent comment suivre la performance de contenus publiés sur TikTok, Instagram, X et YouTube dans la Search Console. Même sans site web, ces publications peuvent être trouvées via Google Search, Discover et Google News. La vidéo passe en revue l'ajout et la vérification des propriétés de plateforme, les rapports Insights, Performance et Generative AI performance, les groupes de requêtes, la vue sur 24 heures, les groupes de propriétés, les annotations et Google Trends.",
+    "body": "Pourquoi ça compte : Ça peut te servir à voir comment les contenus vidéo et sociaux du cabinet (par exemple des extraits de webinaires sur YouTube) apparaissent dans les résultats de Google. Tu peux aussi t'en inspirer pour compléter le reporting existant et repérer les requêtes qui montent.",
+    "tags": [
+      "vidéo",
+      "search console",
+      "seo",
+      "mesure"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://www.youtube.com/watch?v=MRLTVCSz3sI",
+    "sourceName": "Google Search Central (YouTube)",
+    "publishedAt": "2026-12-01T13:29:58.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "yt-google-search-central",
+    "id": "feed-ing-c48c1b4abadb",
+    "kind": "tool",
+    "title": "Search Console : les rapports de performance et d'insights sur l'IA générative",
+    "summary": "La vidéo montre, avec Daniel Waisberg et John Mueller, les rapports de performance et d'insights sur l'IA générative dans Search Console. Elle couvre les AI Overviews et l'AI Mode dans Google Search, ainsi que les fonctions d'IA générative dans Google Discover. Elle explique les contrôles de données, les métriques des graphiques (clics, impressions, CTR), les dimensions des tableaux, et l'exploration des groupes de requêtes et de la part d'impressions dans le rapport Insights.",
+    "body": "Pourquoi ça compte : Si tu suis le trafic du site du cabinet, ces rapports peuvent te servir à voir comment tes contenus apparaissent dans les réponses générées par l'IA de Google. Ça peut aussi nourrir ton reporting SEO et tes réflexions sur la visibilité des publications du cabinet.",
+    "tags": [
+      "vidéo",
+      "seo",
+      "search console",
+      "ia générative"
+    ]
+  },
+  {
     "id": "feed-ing-99587e4d008d",
     "fieldId": "marketing",
     "kind": "repo",
@@ -277,6 +517,46 @@
     "stepId": null,
     "publishedBy": null,
     "sourceId": "social-media-examiner"
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://podcast.ausha.co/le-cafe-du-market/198-blanding-pourquoi-toutes-les-marques-se-ressemblent-avec-julien-riou-brand-content-manager-chez-lucca",
+    "sourceName": "Le café du market'",
+    "publishedAt": "2026-12-01T06:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "cafe-du-market",
+    "id": "feed-ing-abe7a3a2d261",
+    "kind": "news",
+    "title": "Blanding : pourquoi toutes les marques se ressemblent, avec Julien Riou (Lucca)",
+    "summary": "L'épisode parle du blanding, phénomène qui pousse les marques tech à adopter la même police, les mêmes couleurs sages et la même promesse de simplicité. Julien Riou, Brand Content Manager chez Lucca, y aborde l'effet de la culture du KPI, les rebrandings qui dérivent quand les C-level s'en mêlent, ce que les grands comptes entendent par une marque « sérieuse et fiable », l'exemple de Nike, et la façon dont Lucca garde une identité forte depuis plus de 20 ans sans grand rebranding.",
+    "body": "Pourquoi ça compte : Ça peut te servir de point de départ pour réfléchir à ce qui distingue la voix du cabinet sur LinkedIn et dans la newsletter, alors que beaucoup de marques B2B tendent à se ressembler. Le sujet des grands comptes qui attendent une marque « sérieuse » rejoint directement ta cible de dirigeants.",
+    "tags": [
+      "podcast",
+      "branding",
+      "marque",
+      "contenu b2b"
+    ]
+  },
+  {
+    "fieldId": "marketing",
+    "sourceUrl": "https://copyblogger.com/search-engine-optimization/",
+    "sourceName": "Copyblogger",
+    "publishedAt": "2026-11-29T14:05:55.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "copyblogger",
+    "id": "feed-ing-dc1177c82ed8",
+    "kind": "skill",
+    "title": "SEO : le guide complet pour les dirigeants et responsables marketing",
+    "summary": "Copyblogger propose un guide du SEO destiné aux dirigeants et responsables marketing, pas aux spécialistes techniques. Il explique comment les moteurs de recherche classent les pages, les principaux types de SEO et un processus en huit étapes. Il aborde aussi l'évolution du travail depuis que Google et ChatGPT rédigent leurs propres réponses.",
+    "body": "Pourquoi ça compte : Ça peut te servir de base commune pour remettre à plat le SEO du site du cabinet et pour discuter avec les associés de la visibilité dans les réponses générées par l'IA. Le guide vise les entreprises qui vendent de l'expertise, ce qui correspond à votre situation.",
+    "tags": [
+      "seo",
+      "geo",
+      "site web",
+      "ia générative"
+    ]
   },
   {
     "id": "feed-ing-152bc16414e7",

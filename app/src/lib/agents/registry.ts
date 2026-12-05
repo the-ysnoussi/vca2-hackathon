@@ -8,7 +8,7 @@ import { shared } from "./prompts/shared";
 import { fragments as tutor } from "./prompts/tutor";
 
 export const AGENTS: Record<AgentId, AgentSpec> = {
-  "feed-editor": { id: "feed-editor", tier: "fast", maxTokens: 900, fragments: [shared, ...feedEditor] },
+  "feed-editor": { id: "feed-editor", tier: "fast", maxTokens: 1600, fragments: [shared, ...feedEditor] },
   "curriculum-scout": { id: "curriculum-scout", tier: "smart", maxTokens: 2500, fragments: [shared, ...curriculumScout] },
   "lesson-architect": { id: "lesson-architect", tier: "smart", maxTokens: 4000, fragments: [shared, ...lessonArchitect] },
   grader: { id: "grader", tier: "smart", maxTokens: 2000, fragments: [shared, ...grader] },

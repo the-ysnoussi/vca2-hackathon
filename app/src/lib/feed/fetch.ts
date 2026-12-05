@@ -53,6 +53,8 @@ export function stripHtml(html: string): string {
 function toExcerpt(html: string): string {
   const text = stripHtml(html)
     .replace(/(The post .{0,300}? appeared first on .{0,80}?\.?|Cet article .{0,300}? est apparu en premier sur .{0,80}?\.?)\s*$/i, "")
+    .replace(/\s*Discussion\s*\|\s*Link\s*$/i, "") // Product Hunt's trailing links
+    .replace(/(\s#[\p{L}\p{N}_]+)+\s*$/u, "") // trailing hashtags (YouTube descriptions)
     .trim();
   return text.length > MAX_EXCERPT ? `${text.slice(0, MAX_EXCERPT - 1).trimEnd()}…` : text;
 }
@@ -68,6 +70,17 @@ export function canonicalUrl(raw: string): string | null {
     return url.toString();
   } catch {
     return null;
+  }
+}
+
+/** Same story, different tracking: host without www + path without trailing slash, lowercased (YouTube keeps ?v=). */
+export function urlKey(raw: string): string {
+  try {
+    const url = new URL(raw);
+    const query = /(^|\.)youtube\.com$/i.test(url.hostname) ? url.search : "";
+    return `${url.hostname.replace(/^www\./i, "")}${url.pathname.replace(/\/+$/, "")}${query}`.toLowerCase();
+  } catch {
+    return raw.toLowerCase();
   }
 }
 
@@ -119,8 +132,15 @@ export function parseFeed(xml: string, sourceId: string): RawFeedEntry[] {
       isAtom ? (firstTag(block, "published") ?? firstTag(block, "updated")) : (firstTag(block, "pubDate") ?? firstTag(block, "dc:date")),
     );
     if (!title || !url || !publishedAt) continue;
+    if (/youtube\.com\/shorts\//i.test(url)) continue; // Shorts carry a hashtag line, nothing to learn from
     const body =
-      firstRawTag(block, "description") ?? firstRawTag(block, "summary") ?? firstRawTag(block, "content:encoded") ?? firstRawTag(block, "content") ?? "";
+      firstRawTag(block, "description") ??
+      firstRawTag(block, "summary") ??
+      firstRawTag(block, "content:encoded") ??
+      firstRawTag(block, "content") ??
+      firstRawTag(block, "media:description") ??
+      "";
+    const views = /<media:statistics\b[^>]*\bviews="(\d+)"/i.exec(block);
     entries.push({
       sourceId,
       url,
@@ -128,7 +148,7 @@ export function parseFeed(xml: string, sourceId: string): RawFeedEntry[] {
       excerpt: toExcerpt(body),
       publishedAt,
       author: stripHtml(firstTag(block, "dc:creator") ?? firstTag(block, "author") ?? "") || null,
-      score: null,
+      score: views ? Number(views[1]) : null,
     });
   }
   return entries;
@@ -199,24 +219,24 @@ export function parseGithub(json: unknown, sourceId: string): RawFeedEntry[] {
 
 // ---------- fetching ----------
 
-async function getText(url: string, accept: string): Promise<string> {
+async function getText(url: string, accept: string, timeoutMs = TIMEOUT_MS): Promise<string> {
   const res = await fetch(url, {
     headers: { "User-Agent": FEED_USER_AGENT, Accept: accept },
     redirect: "follow",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.text();
 }
 
-export async function fetchSource(source: FeedSource): Promise<FetchResult> {
+export async function fetchSource(source: FeedSource, timeoutMs = TIMEOUT_MS): Promise<FetchResult> {
   try {
     if (source.kind === "rss" || source.kind === "atom") {
-      const xml = await getText(source.url, "application/rss+xml, application/atom+xml, application/xml, text/xml");
+      const xml = await getText(source.url, "application/rss+xml, application/atom+xml, application/xml, text/xml", timeoutMs);
       if (!/<(rss|feed)[\s>]/i.test(xml.slice(0, 3000))) throw new Error("not a feed");
       return { source, entries: parseFeed(xml, source.id), error: null };
     }
-    const json: unknown = JSON.parse(await getText(source.url, "application/json"));
+    const json: unknown = JSON.parse(await getText(source.url, "application/json", timeoutMs));
     const entries = source.kind === "hn-algolia" ? parseHn(json, source.id) : parseGithub(json, source.id);
     return { source, entries, error: null };
   } catch (err) {
@@ -226,14 +246,14 @@ export async function fetchSource(source: FeedSource): Promise<FetchResult> {
 }
 
 /** Fetches all sources with a small concurrency (4 GitHub searches stay far under its 10/min unauthenticated limit). */
-export async function fetchAll(sources: FeedSource[], concurrency = 4): Promise<FetchResult[]> {
+export async function fetchAll(sources: FeedSource[], concurrency = 6, timeoutMs = TIMEOUT_MS): Promise<FetchResult[]> {
   const results: FetchResult[] = new Array(sources.length);
   let next = 0;
   async function worker(): Promise<void> {
     while (next < sources.length) {
       const index = next++;
       const source = sources[index];
-      results[index] = await fetchSource(source);
+      results[index] = await fetchSource(source, timeoutMs);
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, sources.length) }, worker));
@@ -244,12 +264,12 @@ export async function fetchAll(sources: FeedSource[], concurrency = 4): Promise<
  * HN gives no excerpt. For those entries only, read the article page's own meta description (og:description or
  * description): one normal page load, public pages only. Returns "" when the page has none or can't be read.
  */
-export async function fetchMetaDescription(url: string): Promise<string> {
+export async function fetchMetaDescription(url: string, timeoutMs = TIMEOUT_MS): Promise<string> {
   try {
     const res = await fetch(url, {
       headers: { "User-Agent": FEED_USER_AGENT, Accept: "text/html" },
       redirect: "follow",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok || !/html/i.test(res.headers.get("content-type") ?? "")) return "";
     const head = (await res.text()).slice(0, 200_000);
@@ -273,12 +293,12 @@ export function urlHash(url: string): string {
  * A fuller excerpt for entries whose feed text is too short to edit: the page's meta description plus its first
  * substantial paragraphs, from one normal page load of a public article. Returns "" when nothing usable is found.
  */
-export async function fetchArticleExcerpt(url: string): Promise<string> {
+export async function fetchArticleExcerpt(url: string, timeoutMs = TIMEOUT_MS): Promise<string> {
   try {
     const res = await fetch(url, {
       headers: { "User-Agent": FEED_USER_AGENT, Accept: "text/html" },
       redirect: "follow",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok || !/html/i.test(res.headers.get("content-type") ?? "")) return "";
     const html = (await res.text()).slice(0, 600_000);
