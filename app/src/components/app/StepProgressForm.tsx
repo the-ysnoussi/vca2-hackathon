@@ -1,9 +1,9 @@
 "use client";
-// placeholder: Lane A restyles
+// The one action of a skill's panel: start the course, then mark it done.
 import { useActionState } from "react";
 import type { StepStatus } from "@/lib/types";
-import { FormMessage } from "../shared/FormMessage";
 import { IDLE, type FormState } from "../shared/form-state";
+import styles from "./carte.module.css";
 
 type ProgressAction = (prev: FormState, formData: FormData) => Promise<FormState>;
 
@@ -16,22 +16,29 @@ export function StepProgressForm({
   status: StepStatus;
   action: ProgressAction;
 }) {
-  const [state, formAction] = useActionState(action, IDLE);
-  if (status === "locked") return <p>Termine d&apos;abord les étapes précédentes pour débloquer celle-ci.</p>;
-  if (status === "done") return <p>Tu as terminé cette étape.</p>;
+  const [state, formAction, pending] = useActionState(action, IDLE);
+  const message =
+    state.status !== "idle" && state.message ? (
+      <p role={state.status === "error" ? "alert" : "status"} className={styles.msg} data-error={state.status === "error" || undefined}>
+        {state.message}
+      </p>
+    ) : null;
+
+  if (status === "locked") return <p className={styles.note}>Termine d’abord les compétences du palier précédent.</p>;
+  if (status === "done")
+    return (
+      <>
+        {message}
+        <p className={styles.note}>Compétence acquise. Le cours reste ouvert si tu veux le revoir.</p>
+      </>
+    );
   return (
-    <form action={formAction} className="flex flex-wrap items-center gap-3">
+    <form action={formAction} className={styles.form}>
+      {message}
       <input type="hidden" name="stepId" value={stepId} />
-      {status === "available" ? (
-        <button type="submit" name="status" value="in_progress" className="rounded border px-4 py-2">
-          Je commence
-        </button>
-      ) : null}
-      <button type="submit" name="status" value="done" className="rounded border px-4 py-2">
-        J&apos;ai terminé
+      <button type="submit" name="status" value={status === "available" ? "in_progress" : "done"} className="cta" disabled={pending}>
+        {pending ? "Un instant…" : status === "available" ? "Commencer le cours →" : "J’ai terminé ce cours"}
       </button>
-      <FormMessage state={state} />
     </form>
   );
 }
-
