@@ -2,7 +2,7 @@
 // The quiz before the analysis: five work situations from the firm, so the platform knows what the employee already
 // masters and can write a training for them. In the demo it is skipped with « Passer le quiz »; it is there to show it.
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { QUIZ } from '@/components/flow/assessment';
 import { useEmployee } from './useEmployee';
 import styles from './quiz.module.css';
@@ -14,6 +14,16 @@ export function Quiz() {
   const session = useEmployee({ needRole: true });
   const [index, setIndex] = useState(0);
   const [pick, setPick] = useState<Pick>(null);
+  const [leaving, setLeaving] = useState(false);
+  // Next keeps hidden pages alive: start the quiz over (and visible) each time it is shown again.
+  useLayoutEffect(
+    () => () => {
+      setLeaving(false);
+      setIndex(0);
+      setPick(null);
+    },
+    [],
+  );
   const item = QUIZ[index];
   const total = QUIZ.length;
   const hasPick = Array.isArray(pick) ? pick.length > 0 : pick !== null;
@@ -24,10 +34,16 @@ export function Quiz() {
       setPick(list.includes(i) ? list.filter((x) => x !== i) : [...list, i]);
     } else setPick(i);
   }
+  /** The quiz fades out, then the analysis comes in (no hard cut). */
+  function leave() {
+    if (leaving) return;
+    setLeaving(true);
+    setTimeout(() => router.push('/analyse'), 280);
+  }
   function next() {
     setPick(null);
     if (index + 1 < total) setIndex(index + 1);
-    else router.push('/analyse');
+    else leave();
   }
 
   // 1–9 choose, Enter validates
@@ -45,7 +61,7 @@ export function Quiz() {
   const on = (i: number) => (Array.isArray(pick) ? pick.includes(i) : pick === i);
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-leaving={leaving || undefined}>
       <ol className={styles.steps} aria-label={`Question ${index + 1} sur ${total}`}>
         {QUIZ.map((_, i) => (
           <li key={i} data-state={i < index ? 'done' : i === index ? 'now' : undefined} />
@@ -84,13 +100,13 @@ export function Quiz() {
         )}
       </section>
 
-      <footer className={styles.foot}>
+      <footer className={styles.foot} data-leaving={leaving || undefined}>
         <div className={styles.footIn}>
-          <button className="alt" onClick={() => router.push('/analyse')}>
+          <button className="alt" onClick={leave}>
             Passer le quiz →
           </button>
           <span className={styles.why}>Tes réponses disent à l’analyse ce que tu maîtrises déjà.</span>
-          <button className="cta" disabled={!hasPick} onClick={next}>
+          <button className="cta" disabled={!hasPick || leaving} onClick={next}>
             {index + 1 < total ? 'Valider' : 'Terminer'}
           </button>
         </div>

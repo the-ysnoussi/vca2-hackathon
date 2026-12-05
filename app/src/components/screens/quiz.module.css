@@ -37,6 +37,17 @@
   transform: scaleX(0.35);
   background: var(--c);
 }
+.page,
+.foot {
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+.page[data-leaving] {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+.foot[data-leaving] {
+  opacity: 0;
+}
 .q {
   animation: qIn 0.45s var(--ease) both;
 }

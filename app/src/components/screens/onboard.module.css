@@ -14,6 +14,7 @@
   font-size: 40px;
 }
 .scale {
+  animation: fadeUp 0.6s var(--ease) 0.15s both;
   display: grid;
   grid-template-columns: 1fr 220px 1fr;
   align-items: center;
@@ -74,7 +75,7 @@
   place-items: center;
 }
 .beam img {
-  width: 200px;
+  width: 180px;
   height: 200px;
   object-fit: contain;
   animation: weigh 1.3s ease-in-out infinite alternate;
@@ -94,6 +95,7 @@
   }
 }
 .progress {
+  animation: fadeUp 0.6s var(--ease) 0.35s both;
   max-width: 460px;
   margin: 48px auto 0;
 }
@@ -102,6 +104,9 @@
   font: 400 21px var(--font-fell);
   font-style: italic;
   animation: fadeUp 0.45s var(--ease) both;
+}
+.progress :global(.bar) {
+  display: block;
 }
 .progress :global(.bar) i {
   transition: width 1.2s var(--ease);
