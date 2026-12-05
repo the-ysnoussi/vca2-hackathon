@@ -1,7 +1,7 @@
 'use client';
 // Ma carte: every skill of the employee's field on one map. A spine of tiers (I, II, III…), the skills branch off it,
-// and a click opens the skill's course in a side panel (the familiar roadmap.sh pattern, drawn in our card world).
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+// and a click opens the skill's course in a side panel (roadmap.sh's pattern). Every skill is a small card of the deck.
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import type { LessonKind, Roadmap, RoadmapNode, StepStatus } from '@/lib/types';
 import type { FormState } from '../shared/form-state';
 import { StepProgressForm } from './StepProgressForm';
@@ -14,6 +14,8 @@ const TIERS = ['Les fondations', 'Le quotidien', 'À l’échelle', 'Piloter', '
 const STATUS: Record<StepStatus, string> = { done: 'Acquise', in_progress: 'En cours', available: 'À faire', locked: 'Verrouillée' };
 const KIND: Record<LessonKind, string> = { demo: 'Démo', case: 'Cas réel', tutorial: 'Tuto' };
 const ORDER: StepStatus[] = ['done', 'in_progress', 'available', 'locked'];
+/** Skills with their faceted object painted (public/skills/<stepId>.webp). */
+const ART = new Set(['step-mkt-brief-ia', 'step-mkt-voix', 'step-mkt-geo']);
 
 const minutes = (n: RoadmapNode) => n.lessons.reduce((t, l) => t + l.minutes, 0);
 const lessonCount = (n: number) => `${n} leçon${n > 1 ? 's' : ''}`;
@@ -38,6 +40,20 @@ export function Mark({ status, className }: { status: StepStatus; className?: st
   );
 }
 
+/** The skill's faceted object, or the tier's diamond until it is painted. */
+function Art({ id, depth }: { id: string; depth: number }) {
+  return (
+    <span className={styles.art}>
+      {ART.has(id) ? (
+        // eslint-disable-next-line @next/next/no-img-element -- small static art, multiply-blended on paper
+        <img src={`/skills/${id}.webp`} alt="" />
+      ) : (
+        <span className={styles.artEmpty}>{ROMAN[depth]}</span>
+      )}
+    </span>
+  );
+}
+
 function tiersOf(nodes: RoadmapNode[]) {
   const rows = new Map<number, RoadmapNode[]>();
   for (const n of nodes) rows.set(n.depth, [...(rows.get(n.depth) ?? []), n]);
@@ -57,8 +73,6 @@ export function RoadmapView({
   const [openId, setOpenId] = useState<string | null>(selectedStepId);
   const [closing, setClosing] = useState(false);
   const [lesson, setLesson] = useState(0);
-  const mapRef = useRef<HTMLDivElement>(null);
-  const [wires, setWires] = useState<{ id: string; d: string; locked: boolean }[]>([]);
 
   const node = nodes.find((n) => n.id === openId) ?? null;
   const done = nodes.filter((n) => n.status === 'done').length;
@@ -89,34 +103,6 @@ export function RoadmapView({
 
   // Hidden pages stay alive (cacheComponents): come back to a closed map.
   useLayoutEffect(() => () => setOpenId(null), []);
-
-  // Dotted wires from each tier's hub on the spine to its skills, measured from the real layout.
-  useLayoutEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    const draw = () => {
-      const box = map.getBoundingClientRect();
-      const next: typeof wires = [];
-      map.querySelectorAll<HTMLElement>('[data-id]').forEach((el) => {
-        const hub = map.querySelector<HTMLElement>(`[data-hub="${el.dataset.depth}"]`);
-        if (!hub) return;
-        const h = hub.getBoundingClientRect();
-        const r = el.getBoundingClientRect();
-        const left = el.dataset.side === 'l';
-        const hx = (left ? h.left : h.right) - box.left;
-        const hy = h.top + h.height / 2 - box.top;
-        const nx = (left ? r.right : r.left) - box.left;
-        const ny = r.top + r.height / 2 - box.top;
-        const mx = (hx + nx) / 2;
-        next.push({ id: el.dataset.id!, d: `M${hx},${hy} C${mx},${hy} ${mx},${ny} ${nx},${ny}`, locked: el.dataset.status === 'locked' });
-      });
-      setWires(next);
-    };
-    draw();
-    const ro = new ResizeObserver(draw);
-    ro.observe(map);
-    return () => ro.disconnect();
-  }, [nodes]);
 
   if (nodes.length === 0) return <p className={styles.empty}>Ta carte est vide pour l’instant.</p>;
 
@@ -160,46 +146,46 @@ export function RoadmapView({
         </div>
       )}
 
-      <div className={styles.map} ref={mapRef}>
-        <svg className={styles.wires} aria-hidden>
-          {wires.map((w) => (
-            <path key={w.id} d={w.d} data-locked={w.locked || undefined} />
-          ))}
-        </svg>
+      <div className={styles.map}>
         {tiersOf(nodes).map(([depth, row]) => {
           const sides = { l: row.filter((_, i) => i % 2 === 0), r: row.filter((_, i) => i % 2 === 1) };
-          const tile = (n: RoadmapNode, side: 'l' | 'r') => (
+          const tile = (n: RoadmapNode) => (
             <button
               key={n.id}
-              data-id={n.id}
-              data-depth={depth}
-              data-side={side}
               data-status={n.status}
               data-new={n.isNew || undefined}
               aria-current={n.id === openId ? 'step' : undefined}
-              className={styles.node}
+              aria-label={`${n.title}, ${STATUS[n.status].toLowerCase()}`}
+              className={styles.card}
               onClick={() => openStep(n.id)}
             >
-              <Mark status={n.status} />
-              <span>
-                <b>{n.title}</b>
-                <small>
-                  {STATUS[n.status]} · {lessonCount(n.lessons.length)} · {minutes(n)} min
-                </small>
-              </span>
+              {n.status === 'locked' ? (
+                <span className={styles.lock}>
+                  <Mark status="locked" />
+                </span>
+              ) : (
+                <>
+                  <Mark status={n.status} className={styles.cardMark} />
+                  <Art id={n.id} depth={depth} />
+                </>
+              )}
+              <b className={styles.name}>{n.title}</b>
+              <small className={styles.meta}>
+                {n.status === 'in_progress' ? 'En cours' : `${lessonCount(n.lessons.length)} · ${minutes(n)} min`}
+              </small>
               {n.isNew && <em className={styles.tag}>Nouveau</em>}
             </button>
           );
           return (
             <section key={depth} className={styles.tier} aria-label={`Palier ${ROMAN[depth]}`}>
-              <div className={styles.side} data-side="l">{sides.l.map((n) => tile(n, 'l'))}</div>
+              <div className={styles.side} data-side="l">{sides.l.map(tile)}</div>
               <div className={styles.hubCol}>
                 <span className={styles.hub} data-hub={depth}>
                   <span>{ROMAN[depth] ?? depth + 1}</span>
                 </span>
                 <small>{TIERS[depth] ?? ''}</small>
               </div>
-              <div className={styles.side} data-side="r">{sides.r.map((n) => tile(n, 'r'))}</div>
+              <div className={styles.side} data-side="r">{sides.r.map(tile)}</div>
             </section>
           );
         })}
@@ -221,6 +207,9 @@ export function RoadmapView({
             </header>
 
             <div className={styles.dScroll} key={node.id}>
+              <div className={styles.dArt} data-status={node.status}>
+                <Art id={node.id} depth={node.depth} />
+              </div>
               <p className={styles.state} data-status={node.status}>
                 <Mark status={node.status} />
                 {STATUS[node.status]}

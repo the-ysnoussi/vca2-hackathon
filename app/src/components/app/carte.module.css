@@ -110,53 +110,46 @@
   background: var(--ink);
   opacity: 0.45;
 }
-.wires {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.wires path {
-  fill: none;
-  stroke: var(--c);
-  stroke-width: 2.2;
-  stroke-dasharray: 0 6;
-  stroke-linecap: round;
-}
-.wires path[data-locked] {
-  stroke: var(--mute);
-  opacity: 0.6;
-}
+/* each tier hangs on a thread across the spine */
 .tier {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 180px 1fr;
+  grid-template-columns: 1fr 150px 1fr;
   align-items: center;
-  padding: 26px 0;
+  padding: 34px 0;
+}
+.tier::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  border-top: 1px solid rgb(45 52 66 / 0.35);
+  border-bottom: 1px solid rgb(45 52 66 / 0.12);
 }
 .side {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 .side[data-side="l"] {
-  align-items: flex-end;
+  justify-content: flex-end;
 }
 .side[data-side="r"] {
-  align-items: flex-start;
+  justify-content: flex-start;
 }
 .hubCol {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   position: relative;
   z-index: 1;
 }
 .hub {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
   position: relative;
@@ -164,15 +157,15 @@
 .hub::before {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: 8px;
   background: var(--sky);
   border: 1px solid var(--ink);
   transform: rotate(45deg);
-  box-shadow: 0 0 0 4px var(--sky), 0 0 0 5px rgb(45 52 66 / 0.25);
+  box-shadow: 0 0 0 4px var(--sky), 0 0 0 5px rgb(45 52 66 / 0.3);
 }
 .hub span {
   position: relative;
-  font: 400 15px var(--font-fell-sc);
+  font: 400 16px var(--font-fell-sc);
 }
 .hubCol small {
   font: 400 14px var(--font-fell-sc);
@@ -182,89 +175,187 @@
   padding: 2px 6px;
 }
 
-/* a skill */
-.node {
+/* ---------- a skill = a small card of the deck ---------- */
+.card {
+  --tilt: 0deg;
+  --lift: 0px;
   position: relative;
   z-index: 1;
+  flex: none;
+  width: 148px;
+  aspect-ratio: 7 / 10;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  width: 100%;
-  max-width: 330px;
-  text-align: left;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px 10px;
   background: var(--paper);
   border: 1px solid var(--ink);
-  border-radius: var(--radius);
-  padding: 13px 16px 12px 14px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+  text-align: center;
+  transform: translateY(var(--lift)) rotate(var(--tilt));
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.12), 0 12px 20px -16px rgb(45 52 66 / 0.6);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
   animation: enter 0.5s var(--ease) both;
 }
-.node .mark {
-  margin-top: 2px;
-}
-.node b {
-  display: block;
-  font: 600 15px/1.3 var(--font-ui);
-  color: var(--ink);
-}
-.node small {
-  display: block;
-  margin-top: 4px;
-  font: 500 12.5px var(--font-ui);
-  color: var(--soft);
-}
-.node:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px -12px rgb(45 52 66 / 0.55);
-}
-.node:focus-visible,
-.node[aria-current] {
-  outline: 2px solid var(--c);
-  outline-offset: 3px;
-}
-.node[data-status="done"] {
-  background: var(--t);
-  border-color: color-mix(in srgb, var(--c) 45%, transparent);
-}
-/* the skill being learned: the ink plate of the primary button */
-.node[data-status="in_progress"] {
-  background: var(--ink);
-}
-.node[data-status="in_progress"]::before {
+/* the inner hairline of the role card */
+.card::before {
   content: "";
   position: absolute;
-  inset: 3px;
-  border: 1px solid rgb(232 205 150 / 0.45);
+  inset: 4px;
+  border: 1px solid rgb(45 52 66 / 0.35);
   border-radius: 2px;
   pointer-events: none;
 }
-.node[data-status="in_progress"] b {
-  color: #fbf8f1;
+.card:hover {
+  --lift: -8px;
+  --tilt: 0deg;
+  box-shadow: 0 1px 2px rgb(45 52 66 / 0.12), 0 22px 26px -18px rgb(45 52 66 / 0.6);
 }
-.node[data-status="in_progress"] small {
-  color: rgb(232 205 150 / 0.9);
+.card:focus-visible,
+.card[aria-current] {
+  outline: 2px solid var(--c);
+  outline-offset: 4px;
 }
-.node[data-status="in_progress"] .mark {
+.cardMark {
+  width: 13px;
+  height: 13px;
+}
+.art {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  margin: 4px 0 2px;
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: filter 0.35s var(--ease), opacity 0.35s;
+}
+.artEmpty {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font: 400 15px var(--font-fell-sc);
+  color: var(--mute);
+  position: relative;
+}
+.artEmpty::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+.name {
+  font: 600 12.5px/1.25 var(--font-ui);
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.meta {
+  margin-top: 5px;
+  font: 500 10.5px var(--font-ui);
+  color: var(--soft);
+}
+/* to do: the art waits in grey, colour comes back on hover */
+.card[data-status="available"] .art img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.card[data-status="available"]:hover .art img {
+  filter: none;
+  opacity: 1;
+}
+/* in progress: the card already lifts out of the row */
+.card[data-status="in_progress"] {
+  --lift: -12px;
+  border-color: var(--c);
+  box-shadow: 0 0 0 3px var(--sky), 0 0 0 4px var(--c), 0 24px 30px -20px rgb(45 52 66 / 0.6);
+}
+.card[data-status="in_progress"]:hover {
+  --lift: -16px;
+}
+.card[data-status="in_progress"] .meta {
+  align-self: stretch;
+  margin: 6px -4px -4px;
+  padding: 4px 0;
+  border-radius: 2px;
+  background: var(--ink);
+  color: #f3e3bd;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* locked: the card lies face down, the back of the deck */
+.card[data-status="locked"] {
+  background-color: var(--ink);
+  background-image: repeating-linear-gradient(45deg, transparent 0 11px, rgb(232 205 150 / 0.16) 11px 12px),
+    repeating-linear-gradient(-45deg, transparent 0 11px, rgb(232 205 150 / 0.16) 11px 12px);
+  border-color: var(--ink);
+}
+.card[data-status="locked"]::before {
+  border-color: rgb(232 205 150 / 0.5);
+}
+.lock {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.lock .mark {
+  width: 22px;
+  height: 22px;
+  padding: 9px;
+  box-sizing: content-box;
   color: #e8cd96;
+  background: var(--ink);
+  border: 1px solid rgb(232 205 150 / 0.5);
 }
-.node[data-status="locked"] {
-  background: var(--sky);
-  border-color: var(--line);
+.card[data-status="locked"] .name {
+  color: rgb(251 248 241 / 0.85);
+  background: var(--ink);
+  padding: 2px 4px;
 }
-.node[data-status="locked"] b {
-  color: var(--mute);
+.card[data-status="locked"] .meta {
+  color: rgb(232 205 150 / 0.75);
+  background: var(--ink);
+  padding: 0 4px;
 }
-.node[data-status="locked"] small {
-  color: var(--mute);
+/* new this month: dealt on top, slightly askew */
+.card[data-new] {
+  --tilt: -3deg;
+  box-shadow: 0 0 0 3px var(--sky), 0 0 0 4px var(--c), 0 16px 24px -18px rgb(45 52 66 / 0.6);
 }
-.node[data-new] {
-  box-shadow: 0 0 0 3px var(--sky), 0 0 0 4px var(--c);
-}
-.node > .tag {
+.card > .tag {
   position: absolute;
   top: -10px;
-  right: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* the drawer shows the skill's object large */
+.dArt {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  margin: -6px 0 14px;
+}
+.dArt .art {
+  width: 150px;
+  height: 150px;
+  margin: 0;
+}
+.dArt[data-status="available"] img,
+.dArt[data-status="locked"] img {
+  filter: grayscale(1);
+  opacity: 0.5;
 }
 
 /* ---------- the course panel ---------- */
@@ -492,7 +583,7 @@
     width: auto;
   }
   .map::before,
-  .wires {
+  .tier::before {
     display: none;
   }
   .tier {
@@ -505,10 +596,8 @@
     flex-direction: row;
   }
   .side[data-side] {
-    align-items: stretch;
-  }
-  .node {
-    max-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
   }
   .drawer {
     width: 100%;
