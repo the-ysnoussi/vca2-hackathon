@@ -42,6 +42,13 @@ function StepPanel({ node, nodes, action }: { node: RoadmapNode; nodes: RoadmapN
           ))}
         </ol>
       )}
+      {node.status !== "locked" ? (
+        <p className="mt-4">
+          <Link href={`/app/carte/${encodeURIComponent(node.id)}/lecon`} className="underline">
+            Ma leçon
+          </Link>
+        </p>
+      ) : null}
       <div className="mt-4">
         <StepProgressForm stepId={node.id} status={node.status} action={action} />
       </div>
