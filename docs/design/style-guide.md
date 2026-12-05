@@ -33,15 +33,17 @@ icons: <3 role objects>. Palette: <family colour> with slate grey."
 **Text (numeral, name) is never in the image:** we set it in HTML (crisp, French). Quality low for tests; medium for finals
 after the owner's OK. Small objects/icons: same core, "a single faceted object on plain white", then cut out.
 
-## 3. The deck
-| Family (colour) | Role | Card name | Objects |
+## 3. The deck (one card per role, in the employee's gender: the code's letter F or H decides)
+| Family (colour) | Role | Femme | Homme |
 |---|---|---|---|
-| Créatifs (yellow) | Marketing | **La Marketeuse / Le Marketeur** | Phone filming, ring light, megaphone, like bubble, rising chart |
-| Tech (violet) | Développement | **Le Développeur / La Développeuse** | Laptop, `{ }`, gear, bug, headphones |
-| Conseil (green) | Conseil | **La Consultante / Le Consultant** | Tablet, presentation board, target, lightbulb, briefcase |
-| Terrain (blue) | Commercial | **Le Commercial** (`char-commercial2`) | Handshake, phone call, deal folder, rising arrow |
-| Terrain (blue) | Opérations | **La Cheffe de projet** (`char-ops`) | Checklist board, calendar, gears, boxes |
-| Créatifs (yellow) | Design | **Le Designer** (to make) | Stylus, colour swatches, frames |
+| Créatifs (yellow) | Marketing | La Marketeuse · `char-marketing` | Le Marketeur · `char-marketing-h` |
+| Tech (violet) | Développement | La Développeuse · `char-dev-f` | Le Développeur · `char-dev` |
+| Conseil (green) | Conseil | La Consultante · `char-conseil` | Le Consultant · `char-conseil-h` |
+| Terrain (blue) | Commercial | La Commerciale · `char-commercial-f` | Le Commercial · `char-commercial2` |
+| Terrain (blue) | Opérations | La Cheffe de projet · `char-ops` | Le Chef de projet · `char-ops-h` |
+
+Level names follow the gender: Débutante/Débutant, Initiée/Initié, Confirmée/Confirmé, Experte/Expert, Référence.
+A counterpart is made with the existing card as `--ref` and "same scene, only the person changes".
 
 ## 4. Progress (the game)
 - **Level = Roman numeral** in the top band (I → V).

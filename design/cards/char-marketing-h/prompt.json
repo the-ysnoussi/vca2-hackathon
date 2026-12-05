@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "3:4",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same scene, style, colours, pose, objects and floating faceted icons as the reference image, same small faceted hill with two tiny faceted trees, same low-poly faceted vector style with soft pastel shading and dot eyes. Only the person changes: the person is now a young man with short brown hair and a light beard, in the same mustard jacket style over a white t-shirt and grey trousers, filming himself with his phone next to the ring light. Anatomically correct: exactly two arms, one left hand and one right hand. Isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates. No text, no letters, no numbers, no logos.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/bb4c56e9-4abd-48cd-b65e-8cec6adbb3ba.png"
+  ]
+}

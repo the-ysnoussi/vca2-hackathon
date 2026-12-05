@@ -1,0 +1,542 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Maquette · Halden &amp; Rocher · Espace compétences</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Inter:wght@400;500;600&family=IM+Fell+English+SC&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2D3442;--soft:#5B6474;--mute:#9AA0A8;--sky:#FDFBF4;--paper:#FBF8F1;--line:#E4E0D8;--sand:#EBDDB2;--alert:#C9553D;--c:#D79A1E;--t:#FBF0D6;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--sky);font-family:Inter,system-ui;color:var(--ink);overflow-x:hidden;min-height:100vh}
+button{font:inherit;color:inherit}
+/* ---------- the world (landscape) ---------- */
+.world{position:fixed;left:0;right:0;bottom:0;height:48vh;z-index:0;pointer-events:none;
+ background:url(../world/landscape/table.jpg) center bottom/max(100%,1500px) auto no-repeat;transition:transform .8s var(--ease),opacity .8s var(--ease)}
+body[data-s=quiz] .world{transform:translateY(55%);opacity:0}
+body[data-s=path] .world{opacity:0;transform:translateY(30%)}
+.horizon{height:300px;margin-top:-120px;background:url(../world/landscape/table.jpg) center top/max(100%,1500px) auto no-repeat;position:relative;z-index:1}
+/* ---------- header ---------- */
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 40px 16px;position:relative;z-index:6;transition:opacity .4s}
+header::after{content:"";position:absolute;left:40px;right:40px;bottom:0;height:4px;border-top:1px solid rgba(45,52,66,.55);border-bottom:1px solid rgba(45,52,66,.18)}
+body[data-s=quiz] header{display:none}
+.brand{display:flex;align-items:center;gap:14px}
+.seal{width:34px;height:34px;display:grid;place-items:center;position:relative;font:17px 'IM Fell English SC'}
+.seal::before{content:"";position:absolute;inset:4px;border:1px solid var(--ink);transform:rotate(45deg)}
+.brand b{font:400 19px 'IM Fell English SC';letter-spacing:.02em}
+.brand small{font:600 11px 'Red Hat Display';letter-spacing:.18em;text-transform:uppercase;color:var(--soft);padding-left:14px;border-left:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;font:500 14px Inter;color:var(--soft);opacity:0;transition:opacity .4s}
+.who.on{opacity:1}
+.who i{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:13px 'IM Fell English SC';font-style:normal;color:var(--ink)}
+.trail{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px 0 0;font:600 12px 'Red Hat Display';letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae;position:relative;z-index:2}
+.trail span{display:flex;align-items:center;gap:8px;transition:color .4s}
+.trail span::before{content:"";width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg);transition:background .4s}
+.trail span.on{color:var(--ink)}.trail span.on::before{background:var(--ink)}
+.trail span.done{color:var(--c)}.trail span.done::before{background:var(--c)}
+.trail em{width:38px;height:1px;background:#d6d2c9}
+body[data-s=login] .trail,body[data-s=path] .trail,body[data-s=hr] .trail,body[data-s=quiz] .trail{display:none}
+.tabs{display:none;gap:30px;font:700 14px 'Red Hat Display'}
+.tabs a{color:var(--soft);text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent;cursor:pointer}
+.tabs a.on{color:var(--ink);border-color:var(--c)}
+body[data-s=path] .tabs{display:flex}
+/* ---------- screens ---------- */
+.screen{display:none;position:relative;z-index:2}
+.screen.on{display:block;animation:in .55s var(--ease) both}
+.screen.out{display:block;animation:out .3s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@keyframes out{to{opacity:0;transform:translateY(-14px)}}
+h1{font:400 56px/1.02 'IM Fell English SC';margin:0 0 12px;letter-spacing:.01em}
+.lede{margin:0;color:var(--soft);font:italic 21px/1.35 'IM Fell English'}
+.hero{text-align:center;padding:22px 20px 0}
+/* ---------- primary / secondary ---------- */
+.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--c);color:#fff;border:0;border-radius:999px;
+ font:700 17px 'Red Hat Display';padding:16px 30px;cursor:pointer;transition:transform .2s var(--ease),filter .2s,opacity .3s,background .3s}
+.cta::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.5);border-radius:999px;pointer-events:none}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.cta[disabled]{background:#D9D5CC;cursor:default;transform:none}
+.cta small{font:500 13px Inter;opacity:.85}
+.alt{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:14px;cursor:pointer;padding:6px}
+/* ---------- LOGIN: a sealed card ---------- */
+#login .hero{padding-top:58px}
+.gate{width:380px;margin:34px auto 0;background:var(--paper);border-radius:14px;padding:40px 40px 32px;position:relative;text-align:center;
+ box-shadow:0 1px 0 rgba(45,52,66,.08),0 30px 60px -30px rgba(45,52,66,.5)}
+.gate::before{content:"";position:absolute;inset:9px;border:1px solid var(--ink);border-radius:8px;opacity:.6;pointer-events:none}
+.gate .seal{margin:0 auto 14px;width:48px;height:48px;font-size:24px}
+.gate .seal::before{inset:6px}
+.gate h2{font:400 22px 'IM Fell English SC';margin:0 0 22px}
+.code{width:100%;border:0;border-bottom:1.5px solid var(--ink);background:none;text-align:center;font:700 30px 'Red Hat Display';letter-spacing:.22em;text-transform:uppercase;
+ padding:6px 0 10px;outline:none;color:var(--ink)}
+.code::placeholder{color:#cfcac0;letter-spacing:.22em}
+.code:focus{border-color:var(--c)}
+.gate .help{font-size:13.5px;color:var(--soft);margin:12px 0 24px;min-height:20px}
+.gate .help.err{color:var(--alert)}
+.gate .cta{width:100%}
+.gate.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.demo{margin-top:22px;text-align:center;font-size:13.5px;color:var(--soft)}
+.demo button{background:none;border:0;border-bottom:1px dotted var(--soft);margin:0 6px;cursor:pointer;font:700 13.5px 'Red Hat Display';letter-spacing:.08em;color:var(--ink)}
+/* ---------- CARDS ---------- */
+.table{min-height:540px;display:flex;justify-content:center;align-items:flex-start}
+.deck{display:flex;justify-content:center;align-items:flex-end;gap:22px;perspective:1600px;padding:44px 20px 0}
+.slot{width:200px;height:300px;position:relative;cursor:pointer;opacity:0;--r:0deg;--y:0px;flex:none;
+ transform:translateY(-160px) rotate(-10deg) scale(.9);transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.slot.in{opacity:1;transform:translateY(var(--y)) rotate(var(--r))}
+.slot.in:hover{transform:translateY(calc(var(--y) - 14px)) rotate(0deg)}
+.slot::after{content:"";position:absolute;left:10%;right:10%;bottom:-22px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(45,52,66,.22),transparent)}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--ease),box-shadow .45s var(--ease);border-radius:12px;
+ box-shadow:0 1px 0 rgba(45,52,66,.08),0 18px 34px -18px rgba(45,52,66,.45)}
+.face{position:absolute;inset:0;border-radius:12px;background:var(--paper);backface-visibility:hidden;overflow:hidden}
+.face::before{content:"";position:absolute;inset:8px;border:1px solid var(--ink);border-radius:7px;opacity:.6;pointer-events:none;z-index:3}
+.arch{position:absolute;left:11%;right:11%;top:13%;bottom:17%;border-radius:999px 999px 6px 6px;background:var(--t)}
+.art{position:absolute;left:11%;right:11%;top:13%;bottom:17%;background-size:contain;background-repeat:no-repeat;background-position:center bottom;mix-blend-mode:multiply}
+.num{position:absolute;top:4.6%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:9px;font:16px 'IM Fell English SC';transition:color .4s}
+.num::before,.num::after{content:"";width:24px;height:1px;background:var(--ink);opacity:.5}
+.name{position:absolute;bottom:5%;left:0;right:0;text-align:center;font:15px 'IM Fell English SC';letter-spacing:.05em}
+.name::before{content:"";display:block;width:5px;height:5px;margin:0 auto 5px;background:var(--c);transform:rotate(45deg)}
+/* skill gems on the frame corners: lit = mastered */
+.gem{position:absolute;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--ink);background:var(--paper);z-index:4;opacity:.7;transition:background .5s,border-color .5s,box-shadow .5s}
+.gem:nth-of-type(1){left:4px;top:4px}.gem:nth-of-type(2){right:4px;top:4px}.gem:nth-of-type(3){left:4px;bottom:4px}.gem:nth-of-type(4){right:4px;bottom:4px}
+.gem.lit{background:var(--c);border-color:var(--c);opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.back{transform:rotateY(180deg);padding:34px 34px 28px;display:flex;flex-direction:column}
+.back::after{content:"";position:absolute;left:0;right:0;top:0;height:126px;background:var(--t);clip-path:ellipse(75% 100% at 50% 0);z-index:0}
+.back>*{position:relative;z-index:1}
+.back .t{font:26px 'IM Fell English SC';text-align:center}
+.lvl{display:flex;align-items:center;justify-content:center;gap:10px;font:600 11px 'Red Hat Display';letter-spacing:.18em;text-transform:uppercase;color:var(--c);margin:6px 0 30px}
+.lvl::before,.lvl::after{content:"";width:22px;height:1px;background:var(--c);opacity:.6}
+.back h3,.sec{display:flex;align-items:center;gap:10px;font:400 15px 'IM Fell English SC';letter-spacing:.04em;color:var(--soft);margin:0 0 10px}
+.back h3::after,.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.back ul{list-style:none;margin:0 0 20px;padding:0}
+.back li{display:flex;gap:11px;font-size:14.5px;line-height:1.4;margin-bottom:9px}
+.back li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;background:var(--c);transform:rotate(45deg)}
+.skills{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-bottom:auto}
+.skill{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.skill b{flex:none;width:11px;height:11px;border:1px solid var(--c);transform:rotate(45deg)}
+.back .cta{margin-top:22px;width:100%}.back .alt{margin-top:8px}
+body.chosen #deal .hero{opacity:0;transform:translateY(-20px);transition:.4s var(--ease)}
+body.chosen .slot{opacity:0;transform:translateY(80px) scale(.9);pointer-events:none}
+.focus{position:fixed;inset:0;display:grid;place-items:center;z-index:20;pointer-events:none;perspective:2000px;padding-top:40px;transition:opacity .35s}
+.focus .big{position:relative;width:400px;height:600px;pointer-events:auto;transition:transform .6s var(--ease)}
+.focus .big.flip .card{transform:rotateY(180deg)}
+.focus .card{box-shadow:0 1px 0 rgba(45,52,66,.08),0 40px 70px -30px rgba(45,52,66,.55)}
+.focus .num{font-size:24px}.focus .num::before,.focus .num::after{width:40px}
+.focus .name{font-size:23px}
+/* ---------- QUIZ (Duolingo / Calm pattern) ---------- */
+#quiz{min-height:100vh;padding-bottom:130px}
+.qtop{display:flex;align-items:center;gap:22px;max-width:980px;margin:0 auto;padding:28px 40px 0}
+.x{width:36px;height:36px;border:0;background:none;cursor:pointer;position:relative;flex:none}
+.x::before,.x::after{content:"";position:absolute;left:8px;right:8px;top:17px;height:1.5px;background:var(--soft);transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+.bar{flex:1;height:8px;border-radius:9px;background:#ECE8DF;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--c);transition:width .6s var(--ease)}
+.bar i::after{content:"";position:absolute;right:-6px;top:-3px;width:14px;height:14px;background:var(--c);transform:rotate(45deg);border:2px solid var(--sky)}
+.qcount{font:700 14px 'Red Hat Display';color:var(--soft);min-width:40px;text-align:right}
+.q{max-width:680px;margin:0 auto;padding:54px 24px 0}
+.q.swap{animation:in .5s var(--ease) both}
+.eyebrow{font:600 12px 'Red Hat Display';letter-spacing:.16em;text-transform:uppercase;color:var(--c);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--c);transform:rotate(45deg)}
+.q h2{font:800 30px/1.2 'Red Hat Display';margin:0 0 8px}
+.q .hint{color:var(--soft);font-size:15px;margin:0 0 26px}
+.opts{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:17px 14px;cursor:pointer;font:500 17px Inter;
+ position:relative;transition:background .25s,padding .25s var(--ease)}
+.opt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);transition:width .25s var(--ease)}
+.opt:hover{background:color-mix(in srgb,var(--t) 55%,transparent)}
+.opt .k{flex:none;width:26px;height:26px;display:grid;place-items:center;font:700 12px 'Red Hat Display';color:var(--soft);position:relative;isolation:isolate}
+.opt .k::before{content:"";position:absolute;z-index:-1;inset:3px;border:1px solid #c9c4b9;transform:rotate(45deg);transition:.25s}
+.opt.sel{background:color-mix(in srgb,var(--c) 13%,var(--sky));padding-left:22px}.opt.sel::before{width:3px}
+.opt.sel .k{color:#fff}.opt.sel .k::before{background:var(--c);border-color:var(--c)}
+.opt.right{background:color-mix(in srgb,var(--c) 16%,var(--sky))}
+.opt.wrong{background:#F7E6E1}.opt.wrong::before{background:var(--alert);width:3px}.opt.wrong .k::before{background:var(--alert);border-color:var(--alert)}
+.opt span{position:relative}
+/* 16personalities-style agreement scale */
+.scale{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:26px 0 8px}
+.scale small{font:600 14px 'Red Hat Display';width:90px}
+.scale small:first-child{color:var(--soft);text-align:right}.scale small:last-child{color:var(--c)}
+.dots{display:flex;align-items:center;justify-content:center;gap:16px;flex:1}
+.dot{border-radius:50%;border:2px solid var(--c);background:none;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.dot:hover{transform:scale(1.08);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.dot.neg{border-color:#8D94A0}.dot.neg:hover{background:#8D94A022}.dot.mid{border-color:#C3C7CC}
+.dot.sel{background:var(--c)}.dot.neg.sel{background:#8D94A0}.dot.mid.sel{background:#C3C7CC}
+/* the AI deliverable, shown as a paper document */
+.doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px 18px;margin:0 0 24px;position:relative;font-size:15.5px;line-height:1.55;
+ box-shadow:0 14px 30px -22px rgba(45,52,66,.4)}
+.doc .by{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:600 13px Inter}
+.doc .by i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:12px 'IM Fell English SC';font-style:normal;border:1px solid var(--ink)}
+.doc .by small{display:block;font:400 12px Inter;color:var(--mute)}
+.doc .ai{position:absolute;top:16px;right:16px;font:600 11px 'Red Hat Display';letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:flex;gap:6px;align-items:center}
+.doc .ai::before{content:"";width:6px;height:6px;border:1px solid var(--soft);transform:rotate(45deg)}
+.doc p{margin:0}
+.briefs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.brief{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;cursor:pointer;font:400 15px/1.5 Inter;position:relative;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.brief b{display:block;font:400 18px 'IM Fell English SC';margin-bottom:8px}
+.brief:hover{transform:translateY(-2px);box-shadow:0 14px 30px -22px rgba(45,52,66,.5)}
+.brief.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.brief.wrong{border-color:var(--alert);box-shadow:0 0 0 1px var(--alert)}
+.brief.right{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+/* bottom bar (Duolingo): skip left, check right; turns into feedback */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--sky);transition:background .35s,transform .45s var(--ease);transform:translateY(110%)}
+body[data-s=quiz] .foot{transform:none}
+body:not([data-s=quiz]) .foot{visibility:hidden;transition:visibility 0s .45s,transform .45s var(--ease)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-top:1px solid rgba(45,52,66,.4);border-bottom:1px solid rgba(45,52,66,.14)}
+.foot .in{max-width:980px;margin:0 auto;padding:22px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:100px}
+.fb{display:none;flex:1}
+.fb b{display:block;font:400 24px 'IM Fell English SC';color:var(--c);margin-bottom:2px}
+.fb p{margin:0;font-size:15px;line-height:1.45;color:var(--ink);max-width:620px}
+.foot.good{background:color-mix(in srgb,var(--c) 12%,var(--sky))}
+.foot.bad{background:#F8EAE5}.foot.bad .fb b{color:var(--alert)}.foot.bad .cta{background:var(--alert)}
+.foot.good .fb,.foot.bad .fb{display:block;animation:in .4s var(--ease)}
+.foot.good .skip,.foot.bad .skip{display:none}
+/* ---------- RESULT ---------- */
+#result .wrap{display:grid;grid-template-columns:auto 1fr;gap:70px;max-width:1080px;margin:0 auto;padding:46px 40px 60px;align-items:center}
+.rcard{width:300px;height:450px;position:relative}
+.rcard .num{font-size:20px}.rcard .name{font-size:18px}
+.rhead h1{font-size:48px;text-align:left}
+.rhead .lvl{justify-content:flex-start;margin:0 0 26px}.rhead .lvl::before{display:none}
+.meters{margin:6px 0 24px}
+.meter{display:grid;grid-template-columns:180px 1fr 54px;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.meter span{font:600 15px Inter}
+.meter em{font:700 14px 'Red Hat Display';font-style:normal;color:var(--soft);text-align:right}
+.track{height:10px;border-radius:9px;background:#ECE8DF;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--c);width:0;transition:width 1.1s var(--ease)}
+.track u{position:absolute;top:-6px;width:2px;height:22px;background:var(--ink);opacity:0;transition:opacity .4s .9s}
+.track u::after{content:"";position:absolute;left:-4px;top:-6px;width:8px;height:8px;background:var(--sky);border:1.5px solid var(--ink);transform:rotate(45deg)}
+.legend{display:flex;gap:22px;font-size:13px;color:var(--soft);margin-bottom:10px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend .y::before{content:"";width:18px;height:8px;border-radius:9px;background:var(--c)}
+.legend .r::before{content:"";width:7px;height:7px;border:1.5px solid var(--ink);transform:rotate(45deg)}
+.insight{font:italic 19px/1.45 'IM Fell English';color:var(--ink);margin:0 0 28px;max-width:560px}
+.insight b{font-style:normal;font-family:'Red Hat Display';font-weight:700;font-size:16px;color:var(--c)}
+/* ---------- PATH (training menu) ---------- */
+#path .wrap{display:grid;grid-template-columns:280px 1fr 300px;gap:44px;max-width:1280px;margin:0 auto;padding:36px 40px 0}
+.side{display:flex;flex-direction:column;gap:22px}
+.panel{background:var(--paper);border-radius:12px;padding:22px 22px 20px;position:relative;box-shadow:0 1px 0 rgba(45,52,66,.06),0 18px 34px -26px rgba(45,52,66,.45)}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);border-radius:8px;opacity:.28;pointer-events:none}
+.mini{width:150px;height:225px;margin:4px auto 16px;position:relative}
+.mini .num{font-size:14px}.mini .name{font-size:12.5px}.mini .gem{width:7px;height:7px}
+.pname{text-align:center;font:400 20px 'IM Fell English SC'}
+.panel .lvl{margin:2px 0 16px}
+.xp{font:600 13px Inter;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:8px}
+.xp b{color:var(--ink);font-family:'Red Hat Display'}
+.streak{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.streak .days{display:flex;gap:5px}
+.streak .days i{width:12px;height:12px;transform:rotate(45deg);border:1px solid var(--c)}
+.streak .days i.on{background:var(--c)}
+.sk{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sk:last-child{border:0}
+.pips{display:flex;gap:4px}.pips i{width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--c)}.pips i.on{background:var(--c)}
+.main h1{font-size:46px;text-align:left}
+.main .lede{margin-bottom:12px}
+.overall{display:flex;align-items:center;gap:14px;margin:18px 0 6px;font:600 14px Inter;color:var(--soft)}
+.overall .bar{max-width:340px}
+.road{position:relative;height:760px;margin-top:20px}
+.road svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;cursor:pointer;z-index:2}
+.node .d{position:absolute;inset:8px;transform:rotate(45deg);background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;transition:transform .25s var(--ease)}
+.node:hover .d{transform:rotate(45deg) scale(1.08)}
+.node .n{position:absolute;inset:0;display:grid;place-items:center;font:18px 'IM Fell English SC'}
+.node.done .d{background:var(--c);border-color:var(--c)}.node.done .n{color:#fff}
+.node.lock .d{border-color:#cfcac0;background:var(--sky)}.node.lock .n{color:#b9b4aa}
+.node.now{width:76px;height:76px;margin:-38px 0 0 -38px}
+.node.now .d{background:var(--c);border-color:var(--c);box-shadow:0 0 0 6px var(--sky),0 0 0 7.5px var(--c)}
+.node.now .n{color:#fff;font-size:24px}
+.node.now::after{content:"";position:absolute;inset:-6px;border:1.5px solid var(--c);transform:rotate(45deg);border-radius:6px;animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{0%{opacity:.7;transform:rotate(45deg) scale(.85)}100%{opacity:0;transform:rotate(45deg) scale(1.35)}}
+.lab{position:absolute;transform:translateY(-50%);width:250px;z-index:2}
+.lab .ty{font:600 11px 'Red Hat Display';letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.lab b{display:block;font:700 16px/1.3 'Red Hat Display';margin:3px 0 2px}
+.lab small{color:var(--soft);font-size:13px}
+.lab.lock .ty,.lab.lock b,.lab.lock small{color:#aaa59b}
+.pop{position:absolute;width:320px;animation:in .5s .3s var(--ease) both;background:var(--paper);border-radius:12px;padding:18px 20px 18px;z-index:3;
+ box-shadow:0 1px 0 rgba(45,52,66,.08),0 24px 40px -22px rgba(45,52,66,.5)}
+.pop::before{content:"";position:absolute;inset:6px;border:1px solid var(--c);border-radius:8px;opacity:.5;pointer-events:none}
+.pop::after{content:"";position:absolute;left:52px;top:-7px;width:14px;height:14px;background:var(--paper);transform:rotate(45deg)}
+.pop b{display:block;font:700 18px/1.3 'Red Hat Display';margin:4px 0 6px}
+.pop p{margin:0 0 14px;font-size:14px;color:var(--soft);line-height:1.45}
+.pop .cta{width:100%;padding:13px 20px;font-size:16px}
+.quest{padding:12px 0;border-bottom:1px solid var(--line)}
+.quest:last-child{border:0;padding-bottom:2px}
+.quest div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.quest em{font:700 13px 'Red Hat Display';font-style:normal;color:var(--soft)}
+.quest .bar{height:6px}.quest .bar i::after{display:none}
+.new{position:relative;overflow:hidden}
+.new .tag{display:inline-flex;align-items:center;gap:7px;font:600 11px 'Red Hat Display';letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--ink);padding:5px 10px 5px 9px;border-radius:999px}
+.new .tag::before{content:"";width:6px;height:6px;background:var(--c);transform:rotate(45deg)}
+.new b{display:block;font:700 16px/1.35 'Red Hat Display';margin:12px 0 6px}
+.new p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.new a{font:700 14px 'Red Hat Display';color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* ---------- HR placeholder ---------- */
+#hr .hero{padding-top:90px}
+.note{position:fixed;bottom:12px;right:16px;font-size:12px;color:#8f949b;z-index:30}
+body[data-s=quiz] .note{display:none}
+/* ---------- phone ---------- */
+@media (max-width:760px){
+ header{padding:16px 18px 12px}header::after{left:18px;right:18px}
+ .brand small,.who span,.tabs{display:none!important}
+ .trail{gap:8px;font-size:10px;letter-spacing:.1em}.trail em{width:16px}
+ h1{font-size:40px}.lede{font-size:18px}
+ .world{height:36vh;background-size:auto 100%}
+ .gate{width:calc(100% - 40px);padding:34px 28px 28px}
+ .deck{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 40px 40px;gap:18px;width:100%;scrollbar-width:none}
+ .slot{width:180px;height:270px;scroll-snap-align:center}.slot.in{transform:none}
+ .focus .big{width:344px;height:540px}
+ .focus .back{padding:24px 22px 16px}.back .t{font-size:23px}.back .lvl{margin:4px 0 22px}.back::after{height:96px}
+ .back h3{font-size:13.5px}.back li{font-size:13.5px;margin-bottom:7px}.back ul{margin-bottom:14px}.skill{font-size:12.5px;padding:7px 0}
+ .qtop{padding:18px 18px 0;gap:14px}.q{padding:34px 20px 0}.q h2{font-size:24px}
+ .briefs{grid-template-columns:1fr}.scale small{width:56px;font-size:12px}.dots{gap:8px}
+ .foot .in{padding:16px 18px;flex-wrap:wrap;gap:12px}.foot .cta{flex:1}.foot.good .fb,.foot.bad .fb{flex-basis:100%}
+ body[data-s=result] .world{opacity:0}
+ .doc .ai{position:static;margin-bottom:10px}
+ #result .wrap{grid-template-columns:1fr;gap:30px;padding:24px 20px 60px;justify-items:center}
+ .rcard{width:220px;height:330px}.rhead h1{font-size:36px}.meter{grid-template-columns:120px 1fr 40px;gap:10px}
+ #path .wrap{grid-template-columns:1fr;padding:20px 18px 200px}.side.l{order:2}.side.r{order:3}
+ .lab{width:170px}.pop{width:230px}
+}
+</style></head><body data-s="login">
+<div class="world"></div>
+<header><div class="brand"><div class="seal">H</div><b>Halden &amp; Rocher</b><small>Espace compétences</small></div>
+ <nav class="tabs"><a class="on">Mon parcours</a><a>Catalogue</a><a>Ma carte</a></nav>
+ <div class="who" id="who"><span id="whoName"></span><i id="whoInit"></i></div></header>
+<nav class="trail" id="trail"><span data-k="deal">Ta carte</span><em></em><span data-k="quiz">Ton bilan</span><em></em><span data-k="path">Ton parcours</span></nav>
+
+<!-- 1 · LOGIN -->
+<section class="screen on" id="login">
+ <div class="hero"><h1>Ton espace compétences</h1><p class="lede">Entre le code que ton équipe RH t’a envoyé.</p></div>
+ <form class="gate" id="gate" autocomplete="off">
+  <div class="seal">H</div><h2>Code d’accès</h2>
+  <input class="code" id="code" placeholder="F-0000" maxlength="7" aria-label="Code d’accès" autofocus>
+  <div class="help" id="help">Il est sur ton badge et dans ton mail d’arrivée.</div>
+  <button class="cta" type="submit">Entrer →</button>
+ </form>
+ <div class="demo">Codes de démo : <button data-c="F-2048">F-2048</button><button data-c="H-3117">H-3117</button><button data-c="RH-1000">RH-1000</button></div>
+</section>
+
+<!-- 2 · CARDS -->
+<section class="screen" id="deal">
+ <div class="hero"><h1>Choisis ta carte</h1><p class="lede">Ton métier évolue. Ta carte aussi.</p></div>
+ <div class="table"><div class="deck" id="deck"></div></div>
+</section>
+
+<!-- 3 · BILAN -->
+<section class="screen" id="quiz">
+ <div class="qtop"><button class="x" aria-label="Quitter le bilan" id="quit"></button><div class="bar"><i id="qbar" style="width:0"></i></div><div class="qcount" id="qcount"></div></div>
+ <div class="q" id="q"></div>
+</section>
+
+<!-- 4 · RESULT -->
+<section class="screen" id="result"><div class="wrap">
+ <div class="rcard" id="rcard"></div>
+ <div class="rhead">
+  <div class="eyebrow">Ton bilan est prêt</div>
+  <h1 id="rTitle"></h1><div class="lvl" id="rLvl"></div>
+  <div class="legend"><span class="y">Toi aujourd’hui</span><span class="r">Ce que ton rôle demande en 2026</span></div>
+  <div class="meters" id="meters"></div>
+  <p class="insight" id="insight"></p>
+  <button class="cta" id="toPath">Voir mon parcours →</button>
+ </div>
+</div></section>
+
+<!-- 5 · PATH -->
+<section class="screen" id="path"><div class="wrap">
+ <aside class="side l">
+  <div class="panel"><div class="mini" id="pcard"></div><div class="pname" id="pName"></div><div class="lvl" id="pLvl"></div>
+   <div class="xp"><span>Vers le niveau III</span><b>320 / 500</b></div><div class="bar"><i style="width:64%"></i></div>
+   <div class="streak"><div class="days"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span><b>3 jours</b> d’affilée</span></div>
+  </div>
+  <div class="panel"><div class="sec">Tes compétences</div><div id="pSkills"></div></div>
+ </aside>
+ <div class="main">
+  <div class="eyebrow">Mon parcours</div>
+  <h1>Ton chemin, construit pour toi</h1>
+  <p class="lede">À partir de ton bilan et des objectifs de Halden &amp; Rocher pour 2026.</p>
+  <div class="overall"><div class="bar"><i style="width:18%"></i></div><span>1 module sur 6</span></div>
+  <div class="road" id="road"></div>
+ </div>
+ <aside class="side r">
+  <div class="panel new"><span class="tag">Nouveau ce mois-ci</span>
+   <b>Étiqueter un contenu fait avec l’IA</b>
+   <p>Depuis août 2026, l’AI Act impose de signaler certains contenus générés. Ton métier a changé : ta carte gagne une compétence.</p>
+   <a>Ajouter à mon parcours →</a></div>
+  <div class="panel"><div class="sec">Cette semaine</div>
+   <div class="quest"><div><span>Termine 2 modules</span><em>1 / 2</em></div><div class="bar"><i style="width:50%"></i></div></div>
+   <div class="quest"><div><span>Corrige 3 contenus de l’IA</span><em>1 / 3</em></div><div class="bar"><i style="width:33%"></i></div></div>
+   <div class="quest"><div><span>Partage un brief à ton équipe</span><em>0 / 1</em></div><div class="bar"><i style="width:0"></i></div></div>
+  </div>
+ </aside>
+</div><div class="horizon"></div></section>
+
+<!-- HR -->
+<section class="screen" id="hr"><div class="hero"><div class="eyebrow" style="justify-content:center">Espace RH</div><h1>Bonjour Sophie</h1>
+ <p class="lede">Le tableau de bord de l’équipe arrive dans la prochaine maquette.</p><p style="margin-top:28px"><button class="alt" onclick="location.reload()">Se déconnecter</button></p></div></section>
+
+ <div class="foot" id="foot"><div class="in">
+  <button class="alt skip" id="skip">Passer</button>
+  <div class="fb"><b id="fbT"></b><p id="fbP"></p></div>
+  <button class="cta" id="check" disabled>Valider</button>
+ </div></div>
+<div class="note">Maquette · Échap pour revenir</div>
+<script>
+const PEOPLE={'F-2048':{name:'Camille Moreau',g:'F'},'H-3117':{name:'Lucas Bernard',g:'H'},'RH-1000':{name:'Sophie Laurent',hr:true}};
+const LV={F:['Débutante','Initiée','Confirmée','Experte','Référence'],H:['Débutant','Initié','Confirmé','Expert','Référence']};
+const ROMAN=['I','II','III','IV','V','VI','VII'];
+const MKT_GOALS=['Faire connaître l’offre « Transformation IA » auprès des ETI','Doubler les leads entrants venus de LinkedIn d’ici juin','Publier une étude de référence chaque trimestre'];
+const MKT_SKILLS=['Brief & stratégie','Contenu avec l’IA','Mesure & data','Jugement de marque'];
+const ROLES=[
+ {F:'La Marketeuse',H:'Le Marketeur',iF:'char-marketing',iH:'char-marketing-h',c:'#D79A1E',t:'#FBF0D6',goals:MKT_GOALS,skills:MKT_SKILLS},
+ {F:'La Développeuse',H:'Le Développeur',iF:'char-dev-f',iH:'char-dev',c:'#8A63A6',t:'#EEE6F5'},
+ {F:'La Consultante',H:'Le Consultant',iF:'char-conseil',iH:'char-conseil-h',c:'#4F9A6E',t:'#E3F1E8'},
+ {F:'La Commerciale',H:'Le Commercial',iF:'char-commercial-f',iH:'char-commercial2',c:'#4A8DB3',t:'#E3EFF6'},
+ {F:'La Cheffe de projet',H:'Le Chef de projet',iF:'char-ops',iH:'char-ops-h',c:'#4A8DB3',t:'#E3EFF6'},
+];
+let me=null, role=null;
+function fixFr(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/ ([?!:;»])/g,' $1').replace(/« /g,'« ')}
+addEventListener('DOMContentLoaded',()=>fixFr(document.body));
+const $=s=>document.querySelector(s);
+/* ---------- screen changes: out, then in; nothing jumps ---------- */
+function go(id){
+ const cur=$('.screen.on'); document.body.dataset.s=id;
+ document.querySelectorAll('#trail span').forEach(s=>{const order=['deal','quiz','path'];const a=order.indexOf(s.dataset.k),b=order.indexOf(id==='result'?'quiz':id);
+  s.className=a<b?'done':a===b?'on':''});
+ if(cur){cur.classList.remove('on');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),300)}
+ setTimeout(()=>{$('#'+id).classList.add('on');scrollTo(0,0)},cur?300:0);
+}
+/* ---------- 1 · login ---------- */
+function norm(v){const m=v.toUpperCase().replace(/\s/g,'').match(/^(RH|F|H)-?(\d{4})$/);return m?`${m[1]}-${m[2]}`:null}
+$('#code').addEventListener('input',e=>{$('#help').className='help';$('#help').textContent='Il est sur ton badge et dans ton mail d’arrivée.'});
+document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{$('#code').value=b.dataset.c;$('#gate').requestSubmit()});
+$('#gate').addEventListener('submit',e=>{e.preventDefault();
+ const c=norm($('#code').value), p=c&&PEOPLE[c];
+ if(!p){const g=$('#gate');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');$('#help').className='help err';
+  $('#help').textContent=c?'Ce code n’existe pas. Vérifie-le auprès de ton équipe RH.':'Un code ressemble à F-2048 ou H-3117.';return}
+ me=p; $('#whoName').textContent=p.name; $('#whoInit').textContent=p.name[0]; $('#who').classList.add('on');
+ if(p.hr){go('hr');return}
+ deal(); go('deal');
+});
+/* ---------- card markup ---------- */
+function front(r,lv=0,lit=0){const n=r[me.g];return `<div class="face"><b class="gem ${lit>0?'lit':''}"></b><b class="gem ${lit>1?'lit':''}"></b><b class="gem ${lit>2?'lit':''}"></b><b class="gem ${lit>3?'lit':''}"></b>
+ <div class="num">${ROMAN[lv]}</div><div class="arch"></div><div class="art" style="background-image:url(../cards/${me.g==='F'?r.iF:r.iH}/output-1.png)"></div><div class="name">${n}</div></div>`}
+function setRole(r){role=r;document.body.style.setProperty('--c',r.c);document.body.style.setProperty('--t',r.t)}
+/* ---------- 2 · deal ---------- */
+const FAN=[[-7,26],[-3.5,8],[0,0],[3.5,8],[7,26]];
+function deal(){
+ const deck=$('#deck');deck.innerHTML='';
+ ROLES.forEach((r,i)=>{
+  const s=document.createElement('div');s.className='slot';s.style.cssText=`--c:${r.c};--t:${r.t};--r:${FAN[i][0]}deg;--y:${FAN[i][1]}px`;
+  const g=r.goals||['Objectif de l’équipe 1','Objectif de l’équipe 2','Objectif de l’équipe 3'],k=r.skills||['Compétence 1','Compétence 2','Compétence 3','Compétence 4'];
+  s.innerHTML=`<div class="card">${front(r)}
+   <div class="face back"><div class="t">${r[me.g]}</div><div class="lvl">Niveau I · ${LV[me.g][0]}</div>
+    <h3>Ce que Halden &amp; Rocher attend de toi</h3><ul>${g.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h3>Tes compétences à débloquer</h3><div class="skills">${k.map(x=>`<div class="skill"><b></b>${x}</div>`).join('')}</div>
+    <button class="cta go">Faire mon bilan <small>· 1 min</small> →</button><button class="alt">Changer de carte</button></div></div>`;
+  deck.appendChild(s); setTimeout(()=>s.classList.add('in'),350+i*120);
+  s.addEventListener('click',()=>pick(s,r));
+ });
+}
+let cur=null;
+function pick(s,r){
+ if(cur) return; setRole(r);
+ const a=s.querySelector('.card').getBoundingClientRect();
+ const f=document.createElement('div');f.className='focus';f.style.cssText=s.style.cssText;
+ f.innerHTML=`<div class="big">${s.querySelector('.card').outerHTML}</div>`;document.body.appendChild(f);
+ const big=f.querySelector('.big'),b=big.getBoundingClientRect(),rot=getComputedStyle(s).getPropertyValue('--r');
+ const t=`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${a.width/b.width}) rotate(${rot})`;
+ big.style.transition='none';big.style.transform=t;s.style.visibility='hidden';document.body.classList.add('chosen');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{big.style.transition='';big.style.transform='none'}));
+ setTimeout(()=>big.classList.add('flip'),620);
+ big.querySelector('.alt').onclick=e=>{e.stopPropagation();unpick()};
+ big.querySelector('.go').onclick=e=>{e.stopPropagation();f.style.opacity=0;setTimeout(()=>{f.remove();document.body.classList.remove('chosen');s.style.visibility='';cur=null},350);startQuiz()};
+ cur={s,f,big,t};
+}
+function unpick(){if(!cur)return;const {s,f,big,t}=cur;big.classList.remove('flip');
+ setTimeout(()=>{big.style.transform=t;document.body.classList.remove('chosen');setTimeout(()=>{s.style.visibility='';f.remove();cur=null},600)},700)}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.dataset.s==='deal')unpick();else if(document.body.dataset.s==='quiz')go('deal')}});
+/* ---------- 3 · bilan ---------- */
+const Q=[
+ {k:'choice',eb:'Ton profil',h:'Depuis combien de temps tu fais du marketing ?',hint:'Ça nous aide à régler le niveau de départ.',o:['Moins d’un an','1 à 3 ans','3 à 7 ans','Plus de 7 ans']},
+ {k:'multi',eb:'Ton profil',h:'Avec quoi tu travailles chaque semaine ?',hint:'Plusieurs choix possibles.',o:['Un assistant IA (ChatGPT, Claude, Mistral…)','LinkedIn et ses publicités','Un CRM (HubSpot, Salesforce…)','Un outil de mesure (Google Analytics…)','Canva ou Figma']},
+ {k:'scale',eb:'Ton ressenti',h:'« Je sais écrire un brief que l’IA comprend du premier coup. »',hint:'Réponds d’instinct, il n’y a pas de mauvaise réponse.'},
+ {k:'post',eb:'Situation réelle',h:'L’IA a préparé ce post pour lancer l’offre. Tu fais quoi ?',hint:'',o:['Je publie tel quel','Je corrige avant de publier','Je jette et je recommence'],ok:1,
+  good:['Bien vu.','Le « 87 % » n’a aucune source, et l’offre vient d’être lancée : ce chiffre est impossible. Une promesse de résultat engage aussi le cabinet.'],
+  bad:['À revoir.','Le « 87 % » est inventé : l’offre vient d’être lancée. Le reste du post est utilisable, il suffisait de corriger la promesse.']},
+ {k:'brief',eb:'Situation réelle',h:'Quel brief donnes-tu à l’IA pour l’étude du trimestre ?',hint:'Choisis celui qui donnera le meilleur premier jet.',ok:1,
+  o:[['Brief A','Écris un article sur l’IA dans les ETI.'],['Brief B','Écris l’introduction (150 mots) de notre étude sur l’IA dans les ETI industrielles du Nord. Lecteurs : des DG. Ton sobre. Appuie-toi sur les 3 chiffres joints, n’en invente aucun.']],
+  good:['Exactement.','Le brief B donne la cible, la longueur, le ton et les sources. L’IA n’a plus à deviner, et toi tu n’as plus à tout réécrire.'],
+  bad:['Presque.','Le brief A laisse l’IA tout deviner : la cible, le ton, les chiffres. Le B donne un premier jet utilisable du premier coup.']},
+];
+let qi=0,sel=null,locked=false;
+function startQuiz(){qi=0;go('quiz');setTimeout(()=>renderQ(),300)}
+function renderQ(){
+ const q=Q[qi],box=$('#q');sel=q.k==='multi'?new Set():null;locked=false;
+ $('#qbar').style.width=(qi/Q.length*100)+'%';$('#qcount').textContent=`${qi+1} / ${Q.length}`;
+ $('#foot').className='foot';$('#check').disabled=true;$('#check').textContent='Valider';
+ let body='';
+ if(q.k==='choice'||q.k==='multi'||q.k==='post'){
+  if(q.k==='post')body+=`<div class="doc"><span class="ai">Écrit par l’IA</span><div class="by"><i>H</i><div>Halden &amp; Rocher Conseil<small>Brouillon · LinkedIn</small></div></div>
+   <p>Halden &amp; Rocher lance « Transformation IA », son offre pour les ETI. 87 % des ETI qui l’ont adoptée ont doublé leur croissance en 6 mois. Parlons de la vôtre : le lien est en commentaire.</p></div>`;
+  body+=`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${o}</span></button>`).join('')}</div>`;
+ } else if(q.k==='scale'){
+  const sz=[46,38,30,24,30,38,46];
+  body+=`<div class="scale"><small>Pas du tout</small><div class="dots">${sz.map((s,i)=>`<button class="dot ${i<3?'neg':i===3?'mid':''}" data-i="${i}" style="width:${s}px;height:${s}px" aria-label="${i+1} sur 7"></button>`).join('')}</div><small>Tout à fait</small></div>`;
+ } else if(q.k==='brief'){
+  body+=`<div class="briefs">${q.o.map((o,i)=>`<button class="brief" data-i="${i}"><b>${o[0]}</b>${o[1]}</button>`).join('')}</div>`;
+ }
+ box.className='q';void box.offsetWidth;box.className='q swap';
+ box.innerHTML=`<div class="eyebrow">${q.eb}</div><h2>${q.h}</h2><p class="hint">${q.hint}</p>${body}`;
+ fixFr(box);box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+}
+function choose(i){
+ if(locked)return;const q=Q[qi];
+ if(q.k==='multi'){sel.has(i)?sel.delete(i):sel.add(i);$('#q').querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',sel.has(j)));$('#check').disabled=!sel.size;return}
+ sel=i;$('#q').querySelectorAll('[data-i]').forEach((b,j)=>b.classList.toggle('sel',j===i));$('#check').disabled=false;
+}
+function next(){qi++; if(qi<Q.length){renderQ()} else {$('#qbar').style.width='100%';setTimeout(()=>showResult(),450)}}
+$('#check').onclick=()=>{
+ const q=Q[qi];
+ if(locked){next();return}
+ if(q.ok===undefined){next();return}
+ locked=true;const ok=sel===q.ok,els=$('#q').querySelectorAll('[data-i]');
+ els[sel].classList.remove('sel');els[sel].classList.add(ok?'right':'wrong');if(!ok)els[q.ok].classList.add('right');
+ const [t,p]=ok?q.good:q.bad;$('#fbT').textContent=t;$('#fbP').textContent=p;
+ fixFr($('#foot'));$('#foot').className='foot '+(ok?'good':'bad');$('#check').textContent='Continuer';
+};
+$('#skip').onclick=()=>next();
+$('#quit').onclick=()=>go('deal');
+addEventListener('keydown',e=>{if(document.body.dataset.s!=='quiz')return;const n=+e.key;
+ if(n>=1&&n<=7){const b=$('#q').querySelectorAll('[data-i]')[n-1];b&&b.click()}
+ if(e.key==='Enter'&&!$('#check').disabled)$('#check').click()});
+/* ---------- 4 · result ---------- */
+const SCORES=[[55,80],[40,85],[30,70],[72,90]];
+function showResult(){
+ go('result');
+ $('#rcard').innerHTML=`<div class="card">${front(role,0,0)}</div>`;
+ $('#rTitle').textContent=role[me.g];$('#rLvl').textContent=`Niveau II · ${LV[me.g][1]}`;
+ const sk=role.skills||MKT_SKILLS;
+ $('#meters').innerHTML=sk.map((s,i)=>`<div class="meter"><span>${s}</span><div class="track"><i></i><u style="left:${SCORES[i][1]}%"></u></div><em>${SCORES[i][0]} %</em></div>`).join('');
+ $('#insight').innerHTML=`Ton point fort, c’est ton <b>jugement de marque</b>. Ce qui te fera progresser le plus vite : écrire des <b>briefs</b> que l’IA comprend du premier coup.`;fixFr($('#insight'));
+ setTimeout(()=>{
+  document.querySelectorAll('#meters .track').forEach((t,i)=>{t.querySelector('i').style.width=SCORES[i][0]+'%';t.querySelector('u').style.opacity=1});
+  const num=$('#rcard .num');num.style.color=role.c;num.textContent='II';
+  $('#rcard .gem:nth-of-type(4)').classList.add('lit');
+ },700);
+}
+$('#toPath').onclick=()=>{buildPath();go('path')};
+/* ---------- 5 · path ---------- */
+const MODS=[
+ {ty:'Tuto',t:'Le brief que l’IA comprend',d:'6 min',s:'done'},
+ {ty:'Cas réel',t:'Le post de lancement « Transformation IA »',d:'12 min',s:'now',p:'L’IA écrit le post. Toi, tu vérifies les chiffres, le ton et la promesse, puis tu décides.'},
+ {ty:'Démo',t:'Mesurer une campagne LinkedIn en 10 minutes',d:'8 min',s:'lock'},
+ {ty:'Cas réel',t:'L’étude trimestrielle avec l’IA',d:'20 min',s:'lock'},
+ {ty:'Tuto',t:'Repérer un chiffre inventé',d:'5 min',s:'lock'},
+ {ty:'Cas réel',t:'Le brief de la campagne ETI',d:'15 min',s:'lock'},
+];
+function buildPath(){
+ $('#pcard').innerHTML=`<div class="card">${front(role,1,1)}</div>`;
+ $('#pName').textContent=role[me.g];$('#pLvl').textContent=`Niveau II · ${LV[me.g][1]}`;
+ const sk=role.skills||MKT_SKILLS,lv=[2,1,1,3];
+ $('#pSkills').innerHTML=sk.map((s,i)=>`<div class="sk"><span>${s}</span><span class="pips">${[0,1,2,3,4].map(j=>`<i class="${j<lv[i]?'on':''}"></i>`).join('')}</span></div>`).join('');
+ const road=$('#road'),W=road.clientWidth||(innerWidth<760?innerWidth-36:560),ph=W<500,cx=ph?42:Math.min(W*.3,190),xs=ph?[0,24,0,-14,0,24]:[0,70,-10,-80,0,70],step=120,top=55,gap=190;
+ let y=top;const pts=MODS.map((m,i)=>{const p=[cx+xs[i],y];y+=step+(m.s==='now'?gap:0);return p});
+ let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],my=(y0+y1)/2;d+=` C${x0},${my} ${x1},${my} ${x1},${y1}`}
+ let h=`<svg><path d="${d}" fill="none" stroke="var(--sand)" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/></svg>`;
+ MODS.forEach((m,i)=>{const [x,y]=pts[i];
+  h+=`<div class="node ${m.s}" style="left:${x}px;top:${y}px"><div class="d"></div><div class="n">${m.s==='done'?'✓':ROMAN[i]}</div></div>`;
+  h+=`<div class="lab ${m.s}" style="left:${x+(m.s==='now'?54:44)}px;top:${y}px;width:${Math.min(250,W-x-(m.s==='now'?54:44))}px"><div class="ty">${m.ty}${m.s==='done'?' · fait':m.s==='now'?' · à toi':''}</div><b>${m.t}</b><small>${m.d}</small></div>`;
+  if(m.s==='now') h+=`<div class="pop" style="left:${Math.max(0,x-60)}px;top:${y+60}px;width:${Math.min(320,W-Math.max(0,x-60))}px"><p>${m.p}</p><button class="cta">Commencer →</button></div>`;
+ });
+ road.innerHTML=h;road.style.height=(pts[pts.length-1][1]+60)+'px';fixFr(road);
+}
+</script></body></html>

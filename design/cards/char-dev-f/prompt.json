@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "3:4",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same scene, style, colours, pose, objects and floating faceted icons as the reference image, same small faceted hill with two tiny faceted trees, same low-poly faceted vector style with soft pastel shading and dot eyes. Only the person changes: the person is now a young woman with dark hair in a low bun, wearing the same purple hoodie and headphones around her neck, holding the laptop the same way. Anatomically correct: exactly two arms, one left hand and one right hand. Isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates. No text, no letters, no numbers, no logos.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/149b4c52-a48e-42b8-952b-e76f3a03ec22.png"
+  ]
+}
