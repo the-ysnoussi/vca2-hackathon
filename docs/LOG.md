@@ -9,3 +9,7 @@ Sat · Siwar (SiwarJerbii) joins: 3 members, Arena 1 registered
 Sat · Lanes: Youssef = design of the platform · Ali = learning engine (courses, use cases, modules from the profile) · Siwar = pitch/market (to confirm) · contract = app/src/lib/types.ts
 Sat · Business model: FDE installs and configures per company; company brings its own AI keys or local models (sovereignty); we charge installation + maintenance + support
 Sat · Git: one branch per lane (design/engine/pitch), main = live demo, merge via PR with green build check
+Sat · Art direction A chosen: hand-coloured woodcut tarot deck "Le Jeu des Métiers" (docs/design/style-guide.md) · Youssef
+Sat · Roles are card classes: Marketing = Le Héraut, Dev = L'Artificier, Conseil = La Stratège, Sales = Le Marchand, Ops = Le Bâtisseur, RH = La Gardienne
+Sat · Progress = level I–V (Roman numeral) + the card gets hand-coloured as skills are mastered; new month = new empty slot
+REQUEST → Ali: in types.ts, give Role a `card` ({ title, numeral/level, imageKey }) and EmployeeProfile a `level` (1–5) + per-skill mastery (0–1), so the card colouring and the HR deck can be driven by the engine

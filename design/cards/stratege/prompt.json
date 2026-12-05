@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "2:3",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Antique tarot card exactly in the style of the reference image: a 15th-century hand-coloured woodcut print, thick black carved lines, flat colours of ochre yellow, brick red, faded blue and green on aged cream parchment with stains and worn edges, same bold black border, same empty top band and same empty bottom title plate, same rolling-hills ground. No text, no letters, no numbers anywhere. The card shows the Strategist: a woman in a long medieval robe, holding a large unrolled map and a golden compass, a small tower and roads winding over the hills behind her, a star above.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/4284580f-c1b2-4964-b132-988c2e4f6de9.png"
+  ]
+}

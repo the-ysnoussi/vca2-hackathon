@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "2:3",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Antique tarot card exactly in the style of the reference image: a 15th-century hand-coloured woodcut print, thick black carved lines, flat colours of ochre yellow, brick red, faded blue and green on aged cream parchment with stains and worn edges, same bold black border, same empty top band and same empty bottom title plate, same rolling-hills ground. No text, no letters, no numbers anywhere. The card shows the Artificer: a young craftsman in a medieval tunic and leather apron, holding an open glowing mechanical book like a laptop with small gears and sparks rising from it, a small brass automaton bird beside him, a workshop bench with tools on the hill.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/cc3a4fe4-1cde-41e3-b8e7-cff00814e3a2.png"
+  ]
+}
