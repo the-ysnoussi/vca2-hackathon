@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "1:1",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same style as the reference image: stylized low-poly faceted vector illustration built from flat geometric facets with soft pastel shading. Centered, isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates, no character, lots of white space. No text, no letters, no numbers anywhere, no logos. Palette: warm brass gold and slate grey with cream highlights. A single faceted object, no ground: an artist palette with a paintbrush resting across it.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/c2878bc1-cb1a-47b0-8dc9-e7eba3f54d94.png"
+  ]
+}

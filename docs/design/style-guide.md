@@ -99,6 +99,11 @@ Reference mockup: `design/mockups/flow.html` (screens `design/mockups/v2-a`, `v2
   numbered answers with 1-2-3 keys, bottom bar Passer / Valider); results = Uxcel/Codecademy "before → after" bar per skill;
   path = Duolingo/Brilliant winding trail with one highlighted « Commencer ».
 - Icons: small faceted objects from the same generator, never stock icon sets, never emoji.
+- **Skill objects and tier landmarks (Ma carte):** one faceted object per skill (brass gold + slate, cream highlights) and
+  one faceted landscape vignette per tier (sage, sand, slate: first stone → small wood → ridge → summit with a flag).
+  Prompts in `design/skills/*/prompt.json`. Shipped as webp with the white un-composited to alpha (no `mix-blend-mode`,
+  which breaks inside animated layers). Never put them in boxes or cards: the object stands on the page.
+  State is told by the object itself: colour = acquise, grey = à faire (colour on hover), faint silhouette = verrouillée.
 - Motion: ease `cubic-bezier(.2,.8,.2,1)`, 250–700 ms. Nothing jumps.
 
 ## 8. Voice (French)

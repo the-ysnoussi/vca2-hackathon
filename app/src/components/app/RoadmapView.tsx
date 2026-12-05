@@ -1,6 +1,7 @@
 'use client';
 // Ma carte: every skill of the employee's field on one map. A spine of tiers (I, II, III…), the skills branch off it,
-// and a click opens the skill's course in a side panel (roadmap.sh's pattern). Every skill is a small card of the deck.
+// and a click opens the skill's course in a side panel (roadmap.sh's pattern). Each skill has its painted object,
+// each tier a faceted landmark: the map climbs from the first stone to the summit.
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import type { LessonKind, Roadmap, RoadmapNode, StepStatus } from '@/lib/types';
 import type { FormState } from '../shared/form-state';
@@ -15,7 +16,10 @@ const STATUS: Record<StepStatus, string> = { done: 'Acquise', in_progress: 'En c
 const KIND: Record<LessonKind, string> = { demo: 'Démo', case: 'Cas réel', tutorial: 'Tuto' };
 const ORDER: StepStatus[] = ['done', 'in_progress', 'available', 'locked'];
 /** Skills with their faceted object painted (public/skills/<stepId>.webp). */
-const ART = new Set(['step-mkt-brief-ia', 'step-mkt-voix', 'step-mkt-geo']);
+const ART = new Set(
+  ['brief-ia', 'voix', 'verifier', 'variantes', 'veille', 'donnees', 'visuels', 'persona', 'calendrier', 'prompts', 'geo', 'pipeline', 'agents', 'mesure', 'gouvernance'].map((k) => `step-mkt-${k}`),
+);
+const landmark = (depth: number) => `/skills/tier-${Math.min(depth, 3)}.webp`;
 
 const minutes = (n: RoadmapNode) => n.lessons.reduce((t, l) => t + l.minutes, 0);
 const lessonCount = (n: number) => `${n} leçon${n > 1 ? 's' : ''}`;
@@ -40,16 +44,13 @@ export function Mark({ status, className }: { status: StepStatus; className?: st
   );
 }
 
-/** The skill's faceted object, or the tier's diamond until it is painted. */
+/** The skill's faceted object; until one is painted, its tier's landmark stands in. */
 function Art({ id, depth }: { id: string; depth: number }) {
+  const own = ART.has(id);
   return (
-    <span className={styles.art}>
-      {ART.has(id) ? (
-        // eslint-disable-next-line @next/next/no-img-element -- small static art, multiply-blended on paper
-        <img src={`/skills/${id}.webp`} alt="" />
-      ) : (
-        <span className={styles.artEmpty}>{ROMAN[depth]}</span>
-      )}
+    <span className={styles.art} data-own={own || undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- small static art, multiply-blended on paper */}
+      <img src={own ? `/skills/${id}.webp` : landmark(depth)} alt="" />
     </span>
   );
 }
@@ -155,35 +156,38 @@ export function RoadmapView({
               data-status={n.status}
               data-new={n.isNew || undefined}
               aria-current={n.id === openId ? 'step' : undefined}
-              aria-label={`${n.title}, ${STATUS[n.status].toLowerCase()}`}
-              className={styles.card}
+              className={styles.skill}
               onClick={() => openStep(n.id)}
             >
-              {n.status === 'locked' ? (
-                <span className={styles.lock}>
-                  <Mark status="locked" />
-                </span>
-              ) : (
-                <>
-                  <Mark status={n.status} className={styles.cardMark} />
-                  <Art id={n.id} depth={depth} />
-                </>
-              )}
-              <b className={styles.name}>{n.title}</b>
-              <small className={styles.meta}>
-                {n.status === 'in_progress' ? 'En cours' : `${lessonCount(n.lessons.length)} · ${minutes(n)} min`}
-              </small>
-              {n.isNew && <em className={styles.tag}>Nouveau</em>}
+              <Art id={n.id} depth={depth} />
+              <span className={styles.text}>
+                <b>{n.title}</b>
+                {n.status === 'in_progress' && (
+                  <span className={styles.prog}>
+                    <i style={{ width: `${Math.max(n.mastery, 0.15) * 100}%` }} />
+                  </span>
+                )}
+                <small>
+                  <Mark status={n.status} />
+                  <span className={styles.st}>{STATUS[n.status]}</span>
+                  <span>
+                    {lessonCount(n.lessons.length)} · {minutes(n)} min
+                  </span>
+                  {n.isNew && <em className={styles.tag}>Nouveau</em>}
+                </small>
+              </span>
             </button>
           );
           return (
             <section key={depth} className={styles.tier} aria-label={`Palier ${ROMAN[depth]}`}>
               <div className={styles.side} data-side="l">{sides.l.map(tile)}</div>
               <div className={styles.hubCol}>
-                <span className={styles.hub} data-hub={depth}>
-                  <span>{ROMAN[depth] ?? depth + 1}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static landmark art */}
+                <img className={styles.landmark} src={landmark(depth)} alt="" />
+                <span className={styles.tierName}>
+                  <small>Palier {ROMAN[depth] ?? depth + 1}</small>
+                  {TIERS[depth] ?? ''}
                 </span>
-                <small>{TIERS[depth] ?? ''}</small>
               </div>
               <div className={styles.side} data-side="r">{sides.r.map(tile)}</div>
             </section>
