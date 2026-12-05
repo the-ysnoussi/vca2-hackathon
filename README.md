@@ -22,7 +22,7 @@ cd app && npm install && npm run dev    # http://localhost:3000
 Every push to `main` deploys to Vercel (link in `docs/LOG.md` once it's live).
 Try things on a branch: you get a preview URL, and we merge it when it's good.
 
-## Two people, one repo
+## Three people, one repo
 - Don't edit the same screen at the same time. Say in the chat what you're taking.
 - Small commits, push often, pull before each new task.
 - Decisions go in `docs/LOG.md` (one line, with the time).
