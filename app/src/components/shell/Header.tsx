@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { logout, resetProgress, useSession } from '@/components/flow/session';
+import { Brand } from '@/components/shared/Brand';
 import styles from './shell.module.css';
 
 const STEPS = [
@@ -36,10 +37,8 @@ export function Header() {
   return (
     <>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Halden & Rocher, accueil">
-          <span className={styles.seal}>H</span>
-          <b>Halden &amp; Rocher</b>
-          <small>Espace compétences</small>
+        <Link href="/" className={styles.brand} aria-label="Pretia, accueil">
+          <Brand />
         </Link>
         <div className={styles.who} data-on={!!person} ref={menuRef}>
           {person && (
