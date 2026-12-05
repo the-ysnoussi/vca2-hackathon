@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "1:1",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same style as the mountains in the reference image: stylized low-poly faceted vector illustration built from flat geometric facets with soft shading. A single isolated mountain peak, centered, used as a logo mark: a clean symmetrical triangle silhouette, a snow cap at the summit, few large crisp facets. Palette: slate grey and deep ink blue-grey with off-white snow. Isolated on a pure plain black background: no ground, no hills, no trees, no sky, no frame, no border. No text, no letters, no numbers anywhere, no logos. Two main faces: a lighter slate face on the left, a darker ink face on the right, split by a sharp ridge from the summit to the base.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/89fbbcee-a462-4544-bd3b-d522ebb636bb.png"
+  ]
+}
