@@ -8,6 +8,7 @@ import styles from './shell.module.css';
 
 const STEPS = [
   { key: '/cartes', label: 'Ton rôle' },
+  { key: '/quiz', label: 'Ton quiz' },
   { key: '/analyse', label: 'L’analyse' },
   { key: '/parcours', label: 'Ton parcours' },
   { key: '/pret', label: 'Ta formation' },
