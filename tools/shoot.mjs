@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 
 const [target = '/', out = 'design/review/latest'] = process.argv.slice(2);
-const url = /^https?:/.test(target) ? target : (process.env.BASE ?? 'http://localhost:3000') + target;
+const url = /^(https?|file):/.test(target) ? target : (process.env.BASE ?? 'http://localhost:3000') + target;
 const views = (process.env.VIEWS ?? '1440x900,393x852').split(',').map((v) => v.split('x').map(Number));
 const wait = Number(process.env.WAIT ?? 1500);
 
