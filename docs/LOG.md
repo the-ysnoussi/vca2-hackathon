@@ -17,3 +17,4 @@ Sat · Art direction FINAL: faceted 16personalities-style characters doing their
 Sat · Card names are the real jobs (La Marketeuse, Le Développeur, La Consultante…), families: Créatifs yellow, Tech violet, Conseil green, Terrain blue
 REQUEST → Ali (updated): Role needs `family` ('creatifs'|'tech'|'conseil'|'terrain'), `card` ({ title, imageKey }); EmployeeProfile needs `level` (1–5) and per-skill mastery (0–1)
 Sat · Card frame drawn in code (no generated plates/boxes); characters generated on white only
+Sat · Card variant 2 chosen: single hairline + pale family-colour arch behind the character
