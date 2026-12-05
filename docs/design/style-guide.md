@@ -90,7 +90,7 @@ Reference mockup: `design/mockups/flow.html` (screens `design/mockups/v2-a`, `v2
 - **Primary button:** pill filled with the family colour **with an inner white hairline** (like the card border), bold
   label, arrow →. **Secondary:** underlined text link.
 - **Cards:** dealt in as a slightly fanned hand; hover = straighten + lift; pick = fly to centre, grow, flip.
-- **Phone:** the hand becomes a swipeable row (scroll-snap); the landscape stays pinned at the bottom.
+- **Web app, desktop first** (1440×900 is the reference). Phone is a responsive fallback only: the hand becomes a swipeable row.
 - **Familiar patterns (Mobbin, Sat 5 Dec):** skill check = Duolingo/Calm quiz (close top-left, progress bar, one question,
   numbered answers with 1-2-3 keys, bottom bar Passer / Valider); results = Uxcel/Codecademy "before → after" bar per skill;
   path = Duolingo/Brilliant winding trail with one highlighted « Commencer ».
