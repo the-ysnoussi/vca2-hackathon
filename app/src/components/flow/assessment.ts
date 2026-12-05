@@ -17,29 +17,53 @@ export const JOB: Record<string, Record<Gender, string>> = {
 };
 
 /* ---------- the role page: the job today ---------- */
-export type TimeRow = { label: string; art: string; before: number; now: number };
-export type Shift = { title: string; text: string; art: string };
+/** One activity of the week. Hours per day, Monday → Friday, in 2023 and in 2026 (8 h a day, 40 h a week). */
+export type Activity = {
+  id: string; label: string; short: string; art: string;
+  /** calendar block colours: the side bar and the fill */
+  bar: string; fill: string;
+  before: number[]; now: number[];
+};
+export type Shift = { when: string; title: string; text: string; art: string };
+
+export const DAYS = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.'];
+export const HOURS = [9, 10, 11, 12, 14, 15, 16, 17];
 
 export const MARKET = {
   lede: 'Ce métier a plus changé en deux ans qu’en dix. Voici ce qu’il est devenu.',
-  timeSource: 'Estimation Halden & Rocher, veille métier 2026, sur une semaine type.',
-  time: [
-    { label: 'Rédiger les contenus', art: '/icons/kind-prompt.webp', before: 35, now: 15 },
-    { label: 'Briefer et piloter l’IA', art: '/skills/step-mkt-brief-ia.webp', before: 5, now: 20 },
-    { label: 'Vérifier ce que l’IA produit', art: '/skills/step-mkt-verifier.webp', before: 5, now: 15 },
-    { label: 'Analyser les résultats', art: '/skills/step-mkt-mesure.webp', before: 15, now: 20 },
-    { label: 'Stratégie et clients', art: '/skills/step-mkt-persona.webp', before: 20, now: 25 },
-    { label: 'Tâches répétitives', art: '/skills/step-mkt-pipeline.webp', before: 20, now: 5 },
-  ] as TimeRow[],
+  timeSource: 'Estimation Halden & Rocher, veille métier 2026, sur une semaine type de 40 heures.',
+  caption: {
+    before: 'En 2023, plus d’un tiers de ta semaine passait à écrire.',
+    now: 'En 2026, l’IA écrit. Toi, tu briefes, tu vérifies, tu décides.',
+  },
+  // stacking order in each day, top → bottom
+  week: [
+    { id: 'rep', label: 'Tâches répétitives', short: 'Répétitif', art: '/skills/step-mkt-pipeline.webp',
+      bar: '#b4afa4', fill: '#efece6', before: [3, 1, 2, 1, 1], now: [1, 0, 1, 0, 0] },
+    { id: 'red', label: 'Rédiger les contenus', short: 'Rédaction', art: '/icons/kind-prompt.webp',
+      bar: '#8f959e', fill: '#e6e8eb', before: [3, 4, 3, 2, 2], now: [1, 2, 1, 1, 1] },
+    { id: 'bri', label: 'Briefer et piloter l’IA', short: 'Brief IA', art: '/skills/step-mkt-brief-ia.webp',
+      bar: '#9a6b17', fill: '#f2e2bd', before: [0, 1, 0, 1, 0], now: [2, 2, 2, 1, 1] },
+    { id: 'ver', label: 'Vérifier ce que l’IA produit', short: 'Vérification', art: '/skills/step-mkt-verifier.webp',
+      bar: '#c4964a', fill: '#f8eedb', before: [0, 0, 1, 1, 0], now: [1, 1, 2, 1, 1] },
+    { id: 'ana', label: 'Analyser les résultats', short: 'Analyse', art: '/skills/step-mkt-mesure.webp',
+      bar: '#2d3442', fill: '#dfe3ea', before: [1, 1, 1, 2, 1], now: [1, 1, 1, 3, 2] },
+    { id: 'str', label: 'Stratégie et clients', short: 'Stratégie', art: '/skills/step-mkt-persona.webp',
+      bar: '#4f6b58', fill: '#e2ebe3', before: [1, 1, 1, 1, 4], now: [2, 2, 1, 2, 3] },
+  ] as Activity[],
   shifts: [
-    { title: 'L’IA écrit le premier jet', art: '/skills/step-mkt-verifier.webp',
-      text: 'La valeur est passée dans le brief et dans la relecture : les chiffres, le ton, la promesse.' },
-    { title: 'Tes clients demandent d’abord à un assistant', art: '/skills/step-mkt-geo.webp',
-      text: 'Une partie des recherches passe par des moteurs de réponse. Être cité compte autant qu’être bien classé.' },
-    { title: 'La donnée client se protège', art: '/skills/step-mkt-donnees.webp',
-      text: 'Depuis l’AI Act, ce que tu colles dans un assistant engage le cabinet. Anonymiser devient un réflexe.' },
+    { when: '2024', title: 'L’IA écrit le premier jet', art: '/skills/step-mkt-verifier.webp',
+      text: 'La valeur passe dans le brief et la relecture : les chiffres, le ton, la promesse.' },
+    { when: '2025', title: 'Tes clients demandent d’abord à un assistant', art: '/skills/step-mkt-geo.webp',
+      text: 'Être cité par un moteur de réponse compte autant qu’être bien classé.' },
+    { when: '2026', title: 'La donnée client se protège', art: '/skills/step-mkt-donnees.webp',
+      text: 'Avec l’AI Act, ce que tu colles dans un assistant engage le cabinet. Anonymiser devient un réflexe.' },
   ] as Shift[],
 };
+
+/** Level required on the job description, from the 2026 target (0..100). */
+export const LEVELS = ['Notions', 'Opérationnel', 'Confirmé', 'Expert'];
+export const levelOf = (target: number) => (target >= 88 ? 4 : target >= 75 ? 3 : target >= 60 ? 2 : 1);
 
 /* ---------- the evaluation ---------- */
 /** skill: index in role.skills that the question measures; null = calibration (no score). */
