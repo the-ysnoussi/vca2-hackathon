@@ -16,3 +16,4 @@ REQUEST → Ali: in types.ts, give Role a `card` ({ title, numeral/level, imageK
 Sat · Art direction FINAL: faceted 16personalities-style characters doing their real job × clean antique tarot frame, one colour per role family (style guide rewritten) · replaces the woodcut direction
 Sat · Card names are the real jobs (La Marketeuse, Le Développeur, La Consultante…), families: Créatifs yellow, Tech violet, Conseil green, Terrain blue
 REQUEST → Ali (updated): Role needs `family` ('creatifs'|'tech'|'conseil'|'terrain'), `card` ({ title, imageKey }); EmployeeProfile needs `level` (1–5) and per-skill mastery (0–1)
+Sat · Card frame drawn in code (no generated plates/boxes); characters generated on white only

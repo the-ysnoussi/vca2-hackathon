@@ -12,9 +12,13 @@ Modern people, an antique card, a game feel.
 ## 2. References (every generation uses them)
 | Use | File |
 |---|---|
-| **Master reference** (style, frame, composition) | `design/cards/v2-marketing/output-1.png` |
+| **Master reference** (style, composition) | `design/cards/char-marketing/output-1.png` (character on white, no frame) |
 | Same deck, other families | `design/cards/v2-dev/output-1.png`, `design/cards/v2-conseil/output-1.png` |
-| Deck mock (UI + cards) | `design/cards/deck-v2.html` |
+| Deck mock (UI + cards, frame drawn in code) | `design/cards/deck-v3.html` |
+
+**The card frame is drawn in code, never generated** (owner, Sat 5 Dec: generated plates and boxes look like AI slop).
+Images are the character scene only, on pure white, composited onto the card with `mix-blend-mode: multiply`.
+Numeral and name are typography with fine hairlines, no boxes.
 
 **Prompt core (always, with `--ref design/cards/v2-marketing/output-1.png`):**
 > Exactly the same style, card frame and composition as the reference image: stylized low-poly faceted vector character
@@ -22,6 +26,8 @@ Modern people, an antique card, a game feel.
 > hill with two tiny faceted trees, inside an off-white antique tarot card with a thin double ink border, small corner notches,
 > an empty band at the top and an empty title plate at the bottom, lots of white space. No text, no letters, no numbers anywhere, no logos.
 
+Use `--ref design/cards/char-marketing/output-1.png` and replace the frame sentences of the prompt core with
+"isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates".
 Then: "The character is a modern <role>: <who, outfit>, <doing the job with the obvious object>, a few floating faceted
 icons: <3 role objects>. Palette: <family colour> with slate grey."
 **Text (numeral, name) is never in the image:** we set it in HTML (crisp, French). Quality low for tests; medium for finals

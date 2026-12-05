@@ -1,0 +1,10 @@
+{
+  "endpoint": "marketing-studio/image",
+  "aspect_ratio": "3:4",
+  "resolution": "1k",
+  "quality": "low",
+  "prompt": "Exactly the same character as in the reference image: same person, same outfit, same pose, same objects and floating faceted icons, same small faceted hill with two tiny faceted trees, same low-poly faceted style and colours. But isolated on a pure plain white background: no card, no frame, no border, no lines, no boxes, no plates, no banners. Nothing around the scene but white. No text, no letters, no numbers.",
+  "image_urls": [
+    "https://d3snorpfx4xhv8.cloudfront.net/f371953a-8449-4346-8924-cd81d4f51ee8/102a0c6d-d9c7-46bb-b18e-39b22afd4f9f.png"
+  ]
+}
