@@ -44,7 +44,7 @@ export function Deck() {
       big.style.transform = 'none';
     }));
     // once the card has landed, open the role page
-    const t = setTimeout(() => { saveProgress({ roleId: pick.role.id, bilanDone: false }); router.push('/metier'); }, 700);
+    const t = setTimeout(() => { saveProgress({ roleId: pick.role.id, bilanDone: false }); router.push('/analyse'); }, 700);
     return () => { cancelAnimationFrame(raf); clearTimeout(t); };
   }, [pick, router]);
 

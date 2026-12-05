@@ -1,0 +1,428 @@
+/* The short onboarding: analysis → skill map → first training. One idea per screen. */
+
+/* ---------- 1. the analysis ---------- */
+.analyse {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 40px 60px;
+  text-align: center;
+}
+.analyse h1 {
+  margin-top: 8px;
+  font-size: 40px;
+}
+.scale {
+  display: grid;
+  grid-template-columns: 1fr 220px 1fr;
+  align-items: center;
+  gap: 32px;
+  margin-top: 46px;
+  text-align: left;
+}
+.side h2 {
+  margin: 0 0 14px;
+  font: 600 16px var(--font-ui);
+}
+.side h2 small {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 11.5px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.side li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  opacity: 0.4;
+  transition: opacity 0.5s;
+}
+.side li[data-done] {
+  opacity: 1;
+}
+.side li :global(.check) {
+  flex: none;
+  margin-top: 2px;
+  color: var(--track);
+  transition: color 0.4s, transform 0.4s var(--ease);
+}
+.side li[data-done] :global(.check) {
+  color: var(--c);
+  transform: scale(1.15);
+}
+.side b {
+  display: block;
+  font: 600 15px var(--font-ui);
+}
+.side small {
+  font-size: 13px;
+  color: var(--soft);
+}
+.beam {
+  display: grid;
+  place-items: center;
+}
+.beam img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  animation: weigh 1.3s ease-in-out infinite alternate;
+  transform-origin: 50% 85%;
+}
+.beam[data-settled] img {
+  animation: none;
+  transform: none;
+  transition: transform 0.6s var(--ease);
+}
+@keyframes weigh {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.progress {
+  max-width: 460px;
+  margin: 48px auto 0;
+}
+.progress p {
+  margin: 0 0 12px;
+  font: 400 21px var(--font-fell);
+  font-style: italic;
+  animation: fadeUp 0.45s var(--ease) both;
+}
+.progress :global(.bar) i {
+  transition: width 1.2s var(--ease);
+}
+
+/* ---------- 2. the skill map (roadmap.sh layout) ---------- */
+.parcours {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 26px 40px 130px;
+}
+.pHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  width: 1140px;
+  margin: 0 auto;
+}
+.pHead h1 {
+  margin-top: 6px;
+}
+.legend {
+  display: flex;
+  gap: 20px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend i {
+  width: 22px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #c8c3b8;
+  background: #eeebe4;
+}
+.legend i[data-k="first"] {
+  border-color: var(--c);
+  background: var(--t);
+}
+.map {
+  position: relative;
+  margin: 30px auto 0;
+}
+.map svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.spine {
+  stroke: #b9b4aa;
+  stroke-width: 2;
+  animation: grow 1.6s var(--ease) both;
+  transform-origin: top;
+  transform-box: fill-box;
+}
+.link {
+  fill: none;
+  stroke: #a7a29a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 6;
+  opacity: 0;
+  animation: fade 0.6s var(--ease) var(--d) forwards;
+}
+.link[data-first] {
+  animation:
+    fade 0.6s var(--ease) var(--d) forwards,
+    toBrass 0.6s var(--light) forwards;
+}
+.stage {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  background: var(--paper);
+  border: 1.5px solid #8f959e;
+  border-radius: 4px;
+  font: 600 14.5px var(--font-ui);
+  color: var(--soft);
+  line-height: 1.1;
+  text-align: center;
+  opacity: 0;
+  animation: pop 0.5s var(--ease) var(--d) forwards;
+}
+.stage small {
+  display: block;
+  font: 600 9.5px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.skill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 6px;
+  background: #eeebe4;
+  border: 1px solid #c8c3b8;
+  border-radius: 4px;
+  font: 600 13.5px var(--font-ui);
+  color: #7d838c;
+  opacity: 0;
+  animation: pop 0.5s var(--ease) var(--d) forwards;
+}
+.skill[data-side="l"] em {
+  right: auto;
+  left: 10px;
+}
+.skill[data-side="l"] {
+  flex-direction: row-reverse;
+  padding: 0 6px 0 12px;
+  text-align: right;
+}
+.skill img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+.skill span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.skill em {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  padding: 2px 7px;
+  font: 600 10px var(--font-ui);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: #fbf8f1;
+  border-radius: 2px;
+  opacity: 0;
+  animation: fade 0.4s var(--light) forwards;
+}
+.skill[data-first] {
+  animation:
+    pop 0.5s var(--ease) var(--d) forwards,
+    light 0.6s var(--ease) var(--light) forwards,
+    ring 2s ease-out calc(var(--light) + 0.6s) infinite;
+}
+.skill[data-first] img {
+  animation: color 0.6s var(--light) forwards;
+}
+.bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 18px 40px;
+  background: rgb(253 251 244 / 0.96);
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: rise 0.6s var(--ease) var(--light) forwards;
+}
+.bottom p {
+  max-width: 640px;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.bottom b {
+  color: var(--ink);
+}
+
+/* ---------- 3. the first training is ready ---------- */
+.pret {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 40px 80px;
+  text-align: center;
+}
+.pretArt {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  animation: arrive 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+.pret h1 {
+  margin: 8px 0 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  width: 100%;
+  margin: 30px 0 34px;
+  padding: 22px 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts li {
+  animation: fadeUp 0.5s var(--ease) both;
+}
+.facts li:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.facts li:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.facts b {
+  display: block;
+  font: 400 22px var(--font-fell-sc);
+}
+.facts span {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+/* ---------- motion ---------- */
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes toBrass {
+  to {
+    stroke: var(--c);
+  }
+}
+@keyframes light {
+  to {
+    background: var(--t);
+    border-color: var(--c);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--c);
+  }
+}
+@keyframes ring {
+  0% {
+    box-shadow: 0 0 0 1px var(--c), 0 0 0 0 rgb(154 107 23 / 0.35);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 1px var(--c), 0 0 0 12px rgb(154 107 23 / 0);
+  }
+}
+@keyframes color {
+  to {
+    filter: none;
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.85);
+  }
+}
+
+@media (max-width: 1180px) {
+  .map {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+@media (max-width: 900px) {
+  .scale {
+    grid-template-columns: 1fr;
+  }
+  .beam img {
+    width: 120px;
+    height: 120px;
+  }
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}

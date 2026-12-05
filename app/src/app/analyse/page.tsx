@@ -1,12 +1,12 @@
-import { Bilan } from '@/components/screens/Bilan';
+import { Analyse } from '@/components/screens/Analyse';
 import { FlowShell } from '@/components/shell/FlowShell';
 
-export const metadata = { title: 'Ton bilan · Halden & Rocher' };
+export const metadata = { title: 'L’analyse · Halden & Rocher' };
 
 export default function Page() {
   return (
     <FlowShell>
-      <Bilan />
+      <Analyse />
     </FlowShell>
   );
 }

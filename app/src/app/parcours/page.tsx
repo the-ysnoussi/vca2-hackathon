@@ -1,12 +1,13 @@
-import { Path } from '@/components/screens/Path';
+import { MAP_STEPS } from '@/components/flow/map-steps';
+import { Parcours } from '@/components/screens/Parcours';
 import { FlowShell } from '@/components/shell/FlowShell';
 
-export const metadata = { title: 'Mon parcours · Halden & Rocher' };
+export const metadata = { title: 'Ton parcours · Halden & Rocher' };
 
 export default function Page() {
   return (
     <FlowShell>
-      <Path />
+      <Parcours steps={MAP_STEPS} />
     </FlowShell>
   );
 }
