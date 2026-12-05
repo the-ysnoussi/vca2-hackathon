@@ -1,0 +1,155 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Directions minimales · entreprise</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d9d6cf;font-family:Inter,system-ui;color:#22272f}
+.lbl{max-width:1440px;margin:0 auto;padding:44px 0 14px;font:600 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:#4a4f58}
+.lbl b{font:500 28px Newsreader;letter-spacing:0;text-transform:none;color:#22272f;margin-right:12px}
+.frame{width:1440px;height:900px;margin:0 auto;overflow:hidden;display:grid;grid-template-columns:248px 1fr 320px;position:relative}
+.side{padding:26px 22px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:11px;margin-bottom:34px}
+.mono{width:30px;height:30px;display:grid;place-items:center;position:relative;font:15px 'IM Fell English SC'}
+.mono::before{content:"";position:absolute;inset:4px;border:1px solid currentColor;transform:rotate(45deg)}
+.logo b{font-weight:600;font-size:14.5px}.logo small{display:block;font-size:12px;opacity:.6;font-weight:500}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14.5px;font-weight:500;margin-bottom:2px;color:inherit;text-decoration:none}
+.nav a i{width:16px;height:16px;flex:none}
+.nav a em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:99px}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500}
+.me i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600}
+.me small{display:block;font-size:12px;opacity:.6;font-weight:400}
+.main{padding:40px 56px;overflow:hidden}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.feed{margin-top:26px}
+.day{font-size:12.5px;font-weight:600;margin:24px 0 4px}
+.item{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:18px 0}
+.kind{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+.item h3{margin:0 0 6px}
+.item p{margin:0;font-size:14.5px;line-height:1.55}
+.item .src{font-size:12.5px;margin-top:8px}
+.rail{padding:40px 30px}
+.rcard{width:180px;height:270px;margin:0 auto 18px;position:relative;border-radius:10px}
+.rcard::before{content:"";position:absolute;inset:7px;border:1px solid currentColor;border-radius:6px;opacity:.55}
+.rcard .num{position:absolute;top:13px;left:0;right:0;text-align:center;font:15px 'IM Fell English SC';display:flex;justify-content:center;align-items:center;gap:8px}
+.rcard .num::before,.rcard .num::after{content:"";width:20px;height:1px;background:currentColor;opacity:.5}
+.rcard .nm{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:13.5px 'IM Fell English SC';letter-spacing:.05em}
+.rcard img{position:absolute;left:12%;right:12%;top:13%;width:76%;height:68%;object-fit:contain;object-position:center bottom;mix-blend-mode:multiply}
+.stat{display:flex;justify-content:space-between;font-size:13px;margin:16px 0 8px}
+.stat b{font-weight:600}
+.track{height:6px;border-radius:9px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.next{margin-top:28px;padding-top:20px}
+.next .kicker{margin-bottom:10px}
+.next h4{margin:0 0 6px;font-size:16px}
+.next p{margin:0 0 14px;font-size:13.5px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 18px;border-radius:8px;border:0;cursor:pointer}
+
+/* ================= A · REGISTRE: paper, ink, editorial serif; no illustration ================= */
+.A{background:#FAF8F3;color:#1F242C}
+.A .side{border-right:1px solid #E6E1D7}
+.A .nav a.on{background:#EFEBE2}.A .nav a em{background:#1F242C;color:#FAF8F3}
+.A .me i{border:1px solid #1F242C}
+.A h1{font:400 44px/1.05 Newsreader;margin:8px 0 6px;letter-spacing:-.01em}
+.A .sub{font:400 17px Newsreader;font-style:italic;color:#5a606a}
+.A .kicker{color:#8a6a1f}
+.A .day{color:#8b9098;border-bottom:1px solid #1F242C;padding-bottom:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.A .item{border-bottom:1px solid #E6E1D7}
+.A .kind{color:#8a6a1f}
+.A .item h3{font:500 22px/1.25 Newsreader}
+.A .item p{color:#454b55}.A .src{color:#8b9098}
+.A .rail{border-left:1px solid #E6E1D7}
+.A .rcard{background:#FFFDF8;box-shadow:0 1px 0 rgba(31,36,44,.06),0 16px 30px -20px rgba(31,36,44,.35)}
+.A .rcard .seal{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-52px 0 0 -42px;display:grid;place-items:center;font:44px 'IM Fell English SC'}
+.A .rcard .seal::before{content:"";position:absolute;inset:8px;border:1px solid #1F242C;transform:rotate(45deg)}
+.A .rcard .seal::after{content:"";position:absolute;inset:0;border:1px solid #c9a24a;transform:rotate(45deg);opacity:.7}
+.A .track{background:#E9E4DA}.A .track i{background:#1F242C}
+.A .next{border-top:1px solid #1F242C}.A .next h4{font:500 19px Newsreader}.A .next p{color:#5a606a}
+.A .btn{background:#1F242C;color:#FAF8F3}
+
+/* ================= B · ATELIER: white, Swiss grotesk, monochrome engraved art ================= */
+.B{background:#fff;color:#16191F;font-family:Inter}
+.B .side{background:#FAFAF8;border-right:1px solid #ECEBE7}
+.B .nav a.on{background:#fff;box-shadow:inset 0 0 0 1px #E6E4DF}
+.B .nav a.on i{color:#C08A1A}.B .nav a em{background:#F3E6C8;color:#8A6110}
+.B .me i{background:#16191F;color:#fff}
+.B h1{font:700 34px/1.1 'Inter Tight';letter-spacing:-.02em;margin:8px 0 6px}
+.B .sub{font-size:15px;color:#6B7079}
+.B .kicker{color:#6B7079}
+.B .tabs{display:flex;gap:6px;margin-top:22px}.B .tabs span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:99px;border:1px solid #E6E4DF;color:#4b5059}
+.B .tabs span.on{background:#16191F;border-color:#16191F;color:#fff}
+.B .day{color:#9a9ea6;font-size:12px}
+.B .item{border-top:1px solid #EFEEEA;grid-template-columns:110px 1fr}
+.B .kind{color:#16191F;display:flex;align-items:flex-start;gap:7px}.B .kind::before{content:"";width:6px;height:6px;margin-top:4px;background:#C08A1A;transform:rotate(45deg);flex:none}
+.B .item h3{font:600 17px/1.35 'Inter Tight';letter-spacing:-.005em}
+.B .item p{color:#5B606A;font-size:14px}.B .src{color:#9a9ea6}
+.B .rail{background:#FAFAF8;border-left:1px solid #ECEBE7}
+.B .rcard{background:#fff;color:#16191F;box-shadow:0 0 0 1px #E6E4DF}
+.B .rcard img{filter:grayscale(1) contrast(1.25) brightness(1.04)}
+.B .track{background:#ECEBE7}.B .track i{background:#C08A1A}
+.B .next{border-top:1px solid #E6E4DF}.B .next p{color:#5B606A}
+.B .btn{background:#16191F;color:#fff}
+
+/* ================= C · ENCRE: dark ink rail, light content; colour lives only on the card ================= */
+.C{background:#F7F6F2;color:#1D222B;grid-template-columns:268px 1fr 320px}
+.C .side{background:#1D222B;color:#E9E6DF}
+.C .nav a{color:#B7BBC3}.C .nav a.on{background:#2A303B;color:#fff}.C .nav a em{background:#D79A1E;color:#1D222B}
+.C .side .rcard{width:150px;height:225px;margin:26px auto 0;background:#FBF8F1;color:#2D3442}
+.C .side .rcard .nm{font-size:12px}.C .side .rcard .num{font-size:13px}
+.C .side .lv{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D79A1E;font-weight:600;margin-top:12px}
+.C .side .track{background:#343B47;margin:12px 6px 0}.C .side .track i{background:#D79A1E}
+.C .me{color:#E9E6DF}.C .me i{border:1px solid #6b7280}
+.C h1{font:400 40px/1.05 'IM Fell English SC';margin:8px 0 6px}
+.C .sub{font-size:15px;color:#6B7079}
+.C .kicker{color:#B07D16}
+.C .day{color:#9a9ea6;font-size:12px}
+.C .item{background:#fff;border-radius:10px;padding:18px 20px;margin-bottom:10px;box-shadow:0 0 0 1px #ECEAE4}
+.C .kind{color:#B07D16}
+.C .item h3{font:600 16.5px/1.35 Inter}
+.C .item p{color:#5B606A;font-size:14px}.C .src{color:#9a9ea6}
+.C .rail{padding-top:40px}
+.C .box{background:#fff;border-radius:12px;padding:20px;box-shadow:0 0 0 1px #ECEAE4;margin-bottom:14px}
+.C .box .kicker{margin-bottom:10px}
+.C .box h4{margin:0 0 6px;font-size:15.5px}.C .box p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#5B606A}
+.C .btn{background:#D79A1E;color:#fff}
+.C .mini{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px solid #F0EEE9}
+.C .mini:first-of-type{border:0}
+.C .pips{display:flex;gap:4px}.C .pips i{width:8px;height:8px;transform:rotate(45deg);border:1px solid #D79A1E}.C .pips i.on{background:#D79A1E}
+</style></head><body>
+<div id="out"></div>
+<script>
+const FEED=[
+ {d:'Samedi 5 décembre',k:'Prompt',t:'Un brief de campagne en six questions',s:'Un prompt à coller dans ton assistant pour sortir d’un échange avec l’associé avec un vrai brief d’une page. Il pose les six questions que l’on oublie toujours, dans le bon ordre.',src:'Équipe Halden & Rocher'},
+ {d:'Vendredi 4 décembre',k:'Outil',t:'Les CRM intègrent des assistants IA : à tester sur une séquence, pas sur toute la base',s:'HubSpot et ses concurrents proposent des fonctions d’IA générative dans les mails et les séquences. Teste-les sur une petite séquence et garde la validation d’un humain avant envoi.',src:'HubSpot'},
+ {k:'Compétence',t:'Relire un texte IA comme un rédacteur en chef',s:'Cinq vérifications dans cet ordre : chiffres, noms propres, dates, citations, causalité. Un texte fluide n’est pas un texte exact.',src:'Fiche pratique'},
+ {d:'Jeudi 3 décembre',k:'Actualité',t:'AI Act : former ses équipes n’est plus optionnel',s:'Le règlement européen demande aux entreprises qui utilisent l’IA de s’assurer que leurs équipes la maîtrisent. Pour un cabinet, c’est un argument commercial autant qu’une obligation.',src:'AI Act, texte et analyses'},
+];
+const ICON={fil:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3.5h10M3 8h10M3 12.5h6"/></svg>',
+ carte:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2.5 13.5 8 8 13.5 2.5 8Z"/><path d="M8 5.5 10.5 8 8 10.5 5.5 8Z"/></svg>',
+ tut:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5V11h0A1.5 1.5 0 0 1 3 9.5Z"/></svg>'};
+const fr=s=>s.replace(/ ([?!:;»%])/g,' $1').replace(/« /g,'« ');
+function feed(){let h='',last;FEED.forEach(f=>{if(f.d&&f.d!==last){h+=`<div class="day">${f.d}</div>`;last=f.d}
+ h+=`<div class="item"><div class="kind">${f.k}</div><div><h3>${fr(f.t)}</h3><p>${fr(f.s)}</p><div class="src">${f.src}</div></div></div>`});return h}
+const nav=(badge)=>`<nav class="nav"><a class="on"><i>${ICON.fil}</i>Le fil<em>${badge}</em></a><a><i>${ICON.carte}</i>Ma carte</a><a><i>${ICON.tut}</i>Le tuteur</a></nav>`;
+const logo=`<div class="logo"><span class="mono">H</span><div><b>Halden &amp; Rocher</b><small>Espace compétences</small></div></div>`;
+const me=`<div class="me"><i>I</i><div>Inès Martin<small>Chargée de marketing</small></div></div>`;
+const card=(inner)=>`<div class="rcard"><div class="num">II</div>${inner}<div class="nm">La Marketeuse</div></div>`;
+const art=`<img src="../../cards/char-marketing/output-1.png" alt="">`;
+const prog=`<div class="stat"><span>Niveau II · Initiée</span><b>6 / 15 étapes</b></div><div class="track"><i style="width:40%"></i></div>`;
+const next=`<div class="next"><div class="kicker">Ta prochaine étape</div><h4>Vérifier ce que l’IA produit</h4><p>Chiffres, noms, dates, citations : la relecture qui protège la marque.</p><button class="btn">Continuer →</button></div>`;
+const head=(cls)=>`<div class="kicker">Marketing · samedi 5 décembre</div><h1>Le fil</h1><div class="sub">Ce qui a changé dans ton métier cette semaine.</div>`;
+
+const A=`<div class="frame A"><aside class="side">${logo}${nav(3)}${me}</aside>
+ <main class="main">${head()}<div class="feed">${feed()}</div></main>
+ <aside class="rail">${card('<div class="seal">M</div>')}${prog}${next}</aside></div>`;
+const B=`<div class="frame B"><aside class="side">${logo}${nav(3)}${me}</aside>
+ <main class="main">${head()}<div class="tabs"><span class="on">Tout</span><span>Prompts</span><span>Outils</span><span>Compétences</span><span>Actualité</span></div><div class="feed">${feed()}</div></main>
+ <aside class="rail">${card(art)}${prog}${next}</aside></div>`;
+const C=`<div class="frame C"><aside class="side">${logo}${nav(3)}${card(art)}<div class="lv">Niveau II · Initiée</div><div class="track"><i style="width:40%"></i></div><div style="flex:1"></div>${me}</aside>
+ <main class="main">${head()}<div class="feed">${feed()}</div></main>
+ <aside class="rail"><div class="box"><div class="kicker">Ta prochaine étape</div><h4>Vérifier ce que l’IA produit</h4><p>Chiffres, noms, dates, citations : la relecture qui protège la marque.</p><button class="btn">Continuer →</button></div>
+ <div class="box"><div class="kicker">Tes compétences</div>${['Brief & stratégie',2,'Contenu avec l’IA',1,'Mesure & data',1,'Jugement de marque',3].reduce((h,v,i,a)=>i%2?h:h+`<div class="mini"><span>${fr(v)}</span><span class="pips">${[0,1,2,3,4].map(j=>`<i class="${j<a[i+1]?'on':''}"></i>`).join('')}</span></div>`,'')}</div></aside></div>`;
+
+document.getElementById('out').innerHTML=
+ `<div class="lbl"><b>A · Registre</b>papier et encre, titres éditoriaux, aucune illustration : la carte devient typographique</div>${A}`+
+ `<div class="lbl"><b>B · Atelier</b>blanc, grotesque suisse, les personnages en gravure monochrome</div>${B}`+
+ `<div class="lbl"><b>C · Encre</b>rail sombre, contenu clair, la couleur ne vit que sur la carte</div>${C}`;
+</script></body></html>

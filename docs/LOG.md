@@ -31,3 +31,4 @@ Sat · Ownership: Lane B (Ali) now owns page structure (routes, data loading, gu
 Sat · Youssef's type requests (Role.family, Role.card, level 1–5, per-skill mastery) go into types.ts v1
 Sat · Contract v1 on engine: lib/types.ts (4 access levels, Field, CompanyRole.family/card, EmployeeOverview.level/skills), db schema, DataStore, engine/auth/AI signatures
 Sat · Wave 1 merged on engine: full demo path works in mock mode (publish as supplier → item in Inès's feed + new step on her map → tutor answers with company context → HR table)
+- 18:33 Sat · Engine v1 merged into design (Ali's routes own / and /rh; first flow kept under /connexion). Owner: too close to 16personalities, go more minimal for enterprise → board of 3 minimal directions on the employee home (Le fil): design/direction/minimal/board.html (A Registre · B Atelier · C Encre). Waiting for the pick.
