@@ -1,8 +1,9 @@
 # VCA II: hackathon workspace
 
-Vibe Coding Arena II, EuraTechnologies Lille, **5–6 Dec 2026**. Two people (Youssef =
-`the-ysnoussi`, Ali = `alichelly37`) test and iterate. **Claude writes all the code.**
-Rules summary: `docs/HACKATHON.md`.
+Vibe Coding Arena II, EuraTechnologies Lille, **5–6 Dec 2026**. Three people (Youssef =
+`the-ysnoussi`, captain · Ali = `alichelly37` · Siwar = `SiwarJerbii`) test and iterate. **Claude writes all the code.**
+Rules summary: `docs/HACKATHON.md`. **The product, lanes and folder ownership: `docs/PLAN.md`. Read it first,
+and stay inside your lane's folders.** Next.js 16 rules for agents: `app/AGENTS.md`.
 
 ## Hard deadlines
 | When | What |
@@ -72,7 +73,7 @@ Each step ends with a **gate**: Claude shows the result, the owner says go.
   route handlers first; move to Railway only for something long-running or a real database.
 - **AI at runtime** (if the feature needs it): Claude API, latest model. Keys only in Vercel /
   Railway env vars, never in the repo.
-- The app lives in `app/` (scaffolded at 09:30 with `bash tools/scaffold.sh`).
+- The app lives in `app/` (`cd app && npm install && npm run dev`).
 
 ## Tools
 | Tool | Use |
@@ -89,7 +90,7 @@ Python is `C:/Users/ysnou/AppData/Local/Programs/Python/Python311/python.exe` (h
 for a final the owner approved. Say the count and the rough cost before any batch of more than 10. Save the prompt
 with every render (the tool does it).
 
-## Working together (two people, one repo)
+## Working together (three people, one repo)
 - `main` is always deployable; Vercel deploys it to production.
 - Small commits, pushed often. Pull before starting anything (`git pull --rebase`).
 - If both people drive a Claude session at once, split by area (e.g. one on the feature

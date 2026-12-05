@@ -1,10 +1,10 @@
 # VCA II: team workspace
 
 Vibe Coding Arena II, Lille, 5–6 Dec 2026. Claude writes the code; we test, decide and
-iterate. **Read `CLAUDE.md` first**: it covers the workflow, design rules and deadlines. The event rules
+iterate. **Read `docs/PLAN.md` (product, lanes, who owns which folder) and `CLAUDE.md`**: it covers the workflow, design rules and deadlines. The event rules
 are summarized in `docs/HACKATHON.md`.
 
-## Get set up (Ali, once)
+## Get set up (Ali and Siwar, once)
 1. Accept the GitHub invite to this repo, then:
    ```
    git clone https://github.com/the-ysnoussi/vca2-hackathon.git
@@ -30,7 +30,8 @@ Try things on a branch: you get a preview URL, and we merge it when it's good.
 ## Layout
 | Path | What |
 |---|---|
-| `app/` | The Next.js app (created at 09:30 Saturday) |
+| `app/` | The Next.js app |
+| `docs/PLAN.md` | **The plan: product, demo, lanes, folder ownership, timeline** |
 | `docs/BRIEF.md` | Theme, user, pain, the one feature, the wow moment |
 | `docs/research/` | Competitor teardowns |
 | `docs/design/` | Style guide |
