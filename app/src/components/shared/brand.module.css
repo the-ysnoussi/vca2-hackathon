@@ -6,8 +6,9 @@
 }
 .brand img {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
+  margin: -4px 0;
 }
 .brand b {
   font: 600 24px/1 var(--font-ui);
