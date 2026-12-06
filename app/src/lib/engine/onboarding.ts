@@ -83,13 +83,22 @@ export async function saveQuiz(answers: QuizAnswers, actor: Session): Promise<vo
 // ---------- Analysis ----------
 
 const Line = z.object({ label: z.string(), detail: z.string().min(2).max(160) });
-const ProfileAnalysisSchema = z.object({
-  you: z.array(Line).length(3),
-  firm: z.array(Line).length(3),
-  acquired: z.array(z.string()).max(10),
-  first: z.string(),
-  why: z.string().min(10).max(600),
-});
+/** Some models wrap the object in one key ({"analyse": {...}}): unwrap it before checking. */
+const unwrap = (v: unknown): unknown => {
+  if (!v || typeof v !== "object" || Array.isArray(v) || "you" in v) return v;
+  const values = Object.values(v);
+  return values.length === 1 && values[0] && typeof values[0] === "object" ? unwrap(values[0]) : v;
+};
+const ProfileAnalysisSchema = z.preprocess(
+  unwrap,
+  z.object({
+    you: z.array(Line).length(3),
+    firm: z.array(Line).length(3),
+    acquired: z.array(z.string()).max(10),
+    first: z.string(),
+    why: z.string().min(10).max(600),
+  }),
+);
 
 export interface ProfileAnalysis {
   you: { label: string; detail: string }[];
@@ -151,7 +160,7 @@ async function runAnalysis(actor: Session): Promise<ProfileAnalysis> {
   const nodes = roadmap.nodes;
   const byId = new Map(nodes.map((n) => [n.id, n]));
 
-  let output: z.infer<typeof ProfileAnalysisSchema>;
+  let output: z.output<typeof ProfileAnalysisSchema>;
   try {
     output = await runJsonAgent(
       "profile-analyst",

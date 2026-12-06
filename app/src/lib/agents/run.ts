@@ -52,7 +52,7 @@ export async function runJsonWithSpec<T>(
     const reply = await collect(provider, messages, spec, system, opts.signal);
     const parsed = parseWithSchema(reply, schema);
     if (parsed.ok) return parsed.value;
-    lastError = parsed.error;
+    lastError = `${parsed.error} (reply starts: ${reply.slice(0, 240).replace(/\s+/g, " ")})`;
     messages.push(
       { role: "assistant", content: reply },
       { role: "user", content: `Ta réponse n'est pas valide : ${parsed.error}\nRéponds à nouveau avec uniquement le JSON valide, sans texte autour.` },
