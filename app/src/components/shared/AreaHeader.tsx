@@ -3,7 +3,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOut } from "@/lib/auth/actions";
-import { Brand } from '@/components/shared/Brand';
+import { Brand } from "@/components/shared/Brand";
+import { ModeSwitch } from "@/components/shared/ModeSwitch";
 import styles from "./area.module.css";
 
 export function AreaHeader({
@@ -24,28 +25,39 @@ export function AreaHeader({
 }) {
   return (
     <header className={styles.header}>
-      <Link href={homeHref} className={styles.brand} aria-label="Pretia, accueil">
-        <Brand client={title === 'Espace compétences' ? undefined : `Halden & Rocher · ${title}`} />
+      <Link
+        href={homeHref}
+        className={styles.brand}
+        aria-label="Pretia, accueil"
+      >
+        <Brand
+          client={
+            title === "Espace compétences"
+              ? undefined
+              : `Halden & Rocher · ${title}`
+          }
+        />
       </Link>
       {nav ? <div className={styles.nav}>{nav}</div> : <span />}
-      {userName ? (
-        <details className={styles.who}>
-          <summary>
-            <span className={styles.name}>
-              {userName}
-              {meta ? <small>{meta}</small> : null}
-            </span>
-            <span className={styles.avatar} aria-hidden>
-              {userName[0]}
-            </span>
-          </summary>
-          <form action={signOut} className={styles.menu}>
-            <button type="submit">Se déconnecter</button>
-          </form>
-        </details>
-      ) : (
-        <span />
-      )}
+      <div className={styles.right}>
+        <ModeSwitch />
+        {userName ? (
+          <details className={styles.who}>
+            <summary>
+              <span className={styles.name}>
+                {userName}
+                {meta ? <small>{meta}</small> : null}
+              </span>
+              <span className={styles.avatar} aria-hidden>
+                {userName[0]}
+              </span>
+            </summary>
+            <form action={signOut} className={styles.menu}>
+              <button type="submit">Se déconnecter</button>
+            </form>
+          </details>
+        ) : null}
+      </div>
     </header>
   );
 }

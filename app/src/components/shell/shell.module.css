@@ -68,6 +68,11 @@
   color: var(--ink);
   border-color: var(--c);
 }
+.right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
 .who {
   display: flex;
   align-items: center;
