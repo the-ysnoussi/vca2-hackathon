@@ -53,7 +53,7 @@ export const ROLES: Role[] = [
     name: { F: 'La Marketeuse', H: 'Le Marketeur' },
     image: { F: '/cards/marketing-f.webp', H: '/cards/marketing-h.webp' },
     goals: [
-      'Faire connaître l’offre « Transformation IA » auprès des ETI',
+      'Faire connaître l’offre « Transformation IA » auprès des PME',
       'Doubler les leads entrants venus de LinkedIn d’ici juin',
       'Publier une étude de référence chaque trimestre',
     ],
@@ -86,7 +86,7 @@ export const ROLES: Role[] = [
     name: { F: 'La Commerciale', H: 'Le Commercial' },
     image: { F: '/cards/commercial-f.webp', H: '/cards/commercial-h.webp' },
     goals: [
-      'Signer 20 nouvelles ETI dans les Hauts-de-France',
+      'Signer 20 nouvelles PME dans les Hauts-de-France',
       'Répondre à chaque appel d’offres en 48 heures',
       'Faire passer le taux de conversion de 18 à 25 %',
     ],
@@ -132,15 +132,15 @@ export function questionsFor(role: Role): Question[] {
       hint: 'Réponds d’instinct, il n’y a pas de mauvaise réponse.' },
     { kind: 'situation', eyebrow: 'Situation réelle', title: 'L’IA a préparé ce post pour lancer l’offre. Tu fais quoi ?', hint: '',
       doc: { from: 'Halden & Rocher Conseil', channel: 'Brouillon · LinkedIn',
-        text: 'Halden & Rocher lance « Transformation IA », son offre pour les ETI. 87 % des ETI qui l’ont adoptée ont doublé leur croissance en 6 mois. Parlons de la vôtre : le lien est en commentaire.' },
+        text: 'Halden & Rocher lance « Transformation IA », son offre pour les PME. 87 % des PME qui l’ont adoptée ont doublé leur croissance en 6 mois. Parlons de la vôtre : le lien est en commentaire.' },
       options: ['Je publie tel quel', 'Je corrige avant de publier', 'Je jette et je recommence'], correct: 1,
       good: ['Bien vu.', 'Le « 87 % » n’a aucune source, et l’offre vient d’être lancée : ce chiffre est impossible. Une promesse de résultat engage aussi le cabinet.'],
       bad: ['À revoir.', 'Le « 87 % » est inventé : l’offre vient d’être lancée. Le reste du post est utilisable, il suffisait de corriger la promesse.'] },
     { kind: 'brief', eyebrow: 'Situation réelle', title: 'Quel brief donnes-tu à l’IA pour l’étude du trimestre ?',
       hint: 'Choisis celui qui donnera le meilleur premier jet.',
       options: [
-        ['Brief A', 'Écris un article sur l’IA dans les ETI.'],
-        ['Brief B', 'Écris l’introduction (150 mots) de notre étude sur l’IA dans les ETI industrielles du Nord. Lecteurs : des DG. Ton sobre. Appuie-toi sur les 3 chiffres joints, n’en invente aucun.'],
+        ['Brief A', 'Écris un article sur l’IA dans les PME.'],
+        ['Brief B', 'Écris l’introduction (150 mots) de notre étude sur l’IA dans les PME industrielles du Nord. Lecteurs : des dirigeants. Ton sobre. Appuie-toi sur les 3 chiffres joints, n’en invente aucun.'],
       ], correct: 1,
       good: ['Exactement.', 'Le brief B donne la cible, la longueur, le ton et les sources. L’IA n’a plus à deviner, et toi tu n’as plus à tout réécrire.'],
       bad: ['Presque.', 'Le brief A laisse l’IA tout deviner : la cible, le ton, les chiffres. Le B donne un premier jet utilisable du premier coup.'] },
@@ -169,7 +169,7 @@ export const MODULES: PathModule[] = [
   { type: 'Démo', title: 'Mesurer une campagne LinkedIn en 10 minutes', minutes: 8, state: 'lock' },
   { type: 'Cas réel', title: 'L’étude trimestrielle avec l’IA', minutes: 20, state: 'lock' },
   { type: 'Tuto', title: 'Repérer un chiffre inventé', minutes: 5, state: 'lock' },
-  { type: 'Cas réel', title: 'Le brief de la campagne ETI', minutes: 15, state: 'lock' },
+  { type: 'Cas réel', title: 'Le brief de la campagne PME', minutes: 15, state: 'lock' },
 ];
 
 export const QUESTS = [

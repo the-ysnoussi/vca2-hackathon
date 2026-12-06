@@ -32,7 +32,7 @@
       {
         "kind": "example",
         "title": "Une ligne du calendrier, avant et après",
-        "body": "Prenons l'article de blog du 11 fév. : « Ce qu'un comité de direction doit demander avant de valider un pilote IA » (Victor Meunier, relu par Jules Royer, Objectif 2 et GEO).\n\nAvant, dans Notion : « 11 fév · Blog · article pilote IA · Victor ». L'IA ne sait ni pour qui elle écrit, ni ce qu'elle a le droit d'affirmer.\n\nAprès, la fiche complète :\n- Cible : le DG d'une ETI de 250 à 4 999 salariés.\n- Action unique : demander un échange sur le format Pilote (8 à 10 semaines).\n- Matière fournie à l'IA : les trois formats de l'offre et le message clé. Le cabinet vend de la décision, de l'organisation et de l'adoption, pas d'outil.\n- Interdits dans le prompt : aucun prix (les 80 à 120 k€ d'un pilote ne sortent pas sans accord d'un associé), aucun nom de client, aucun chiffre absent des notes.\n- Contrôles : Victor relit les faits, puis transmet à Jules Royer avec la mention « premier jet assisté par IA ».\n\nLe raisonnement suit l'ordre de la chaîne : d'abord la cible, ensuite la matière, puis l'IA, et enfin les deux relectures.",
+        "body": "Prenons l'article de blog du 11 fév. : « Ce qu'un comité de direction doit demander avant de valider un pilote IA » (Victor Meunier, relu par Jules Royer, Objectif 2 et GEO).\n\nAvant, dans Notion : « 11 fév · Blog · article pilote IA · Victor ». L'IA ne sait ni pour qui elle écrit, ni ce qu'elle a le droit d'affirmer.\n\nAprès, la fiche complète :\n- Cible : le dirigeant d'une PME de 50 à 500 salariés.\n- Action unique : demander un échange sur le format Pilote (8 à 10 semaines).\n- Matière fournie à l'IA : les trois formats de l'offre et le message clé. Le cabinet vend de la décision, de l'organisation et de l'adoption, pas d'outil.\n- Interdits dans le prompt : aucun prix (les 80 à 120 k€ d'un pilote ne sortent pas sans accord d'un associé), aucun nom de client, aucun chiffre absent des notes.\n- Contrôles : Victor relit les faits, puis transmet à Jules Royer avec la mention « premier jet assisté par IA ».\n\nLe raisonnement suit l'ordre de la chaîne : d'abord la cible, ensuite la matière, puis l'IA, et enfin les deux relectures.",
         "question": null,
         "options": null,
         "answerKey": null,
@@ -41,12 +41,12 @@
       {
         "kind": "exercise",
         "title": "À toi : la fiche du petit-déjeuner de Lyon",
-        "body": "Tu es responsable du petit-déjeuner du jeu. 4 fév. à Lyon, « Piloter les risques d'un projet IA », avec Sonia Meunier et Ethan Picard. Sonia Meunier est l'associée relectrice et la ligne sert l'Objectif 1. Tu prépares la fiche Notion qui permettra d'obtenir un premier jet de l'invitation par e-mail aux dirigeants d'ETI.",
+        "body": "Tu es responsable du petit-déjeuner du jeu. 4 fév. à Lyon, « Piloter les risques d'un projet IA », avec Sonia Meunier et Ethan Picard. Sonia Meunier est l'associée relectrice et la ligne sert l'Objectif 1. Tu prépares la fiche Notion qui permettra d'obtenir un premier jet de l'invitation par e-mail aux dirigeants de PME.",
         "question": null,
         "options": null,
         "answerKey": null,
         "exercise": {
-          "instructions": "Écris la fiche en trois blocs. Voici une structure suggérée, tu peux l'adapter.\nBloc 1, Cadrage : une seule cible (DG, directeur des opérations ou DRH d'une ETI) et une seule action.\nBloc 2, Prompt de premier jet : donne à l'IA les seuls faits disponibles (date, ville, titre, intervenants, ce que vend l'offre Transformation IA). Indique-lui ce qu'elle n'a pas le droit d'ajouter : chiffre, prix, nom de client, promesse de résultat.\nBloc 3, Contrôles : qui vérifie quoi, dans quel ordre, avant l'envoi, avec la mention à faire figurer.\nN'invente aucune information absente de la leçon. Si un élément te manque (l'adresse, l'heure), écris [à compléter].",
+          "instructions": "Écris la fiche en trois blocs. Voici une structure suggérée, tu peux l'adapter.\nBloc 1, Cadrage : une seule cible (dirigeant, directeur des opérations ou DRH d'une PME) et une seule action.\nBloc 2, Prompt de premier jet : donne à l'IA les seuls faits disponibles (date, ville, titre, intervenants, ce que vend l'offre Transformation IA). Indique-lui ce qu'elle n'a pas le droit d'ajouter : chiffre, prix, nom de client, promesse de résultat.\nBloc 3, Contrôles : qui vérifie quoi, dans quel ordre, avant l'envoi, avec la mention à faire figurer.\nN'invente aucune information absente de la leçon. Si un élément te manque (l'adresse, l'heure), écris [à compléter].",
           "deliverable": "une fiche Notion de 150 à 250 mots en trois blocs (cadrage, prompt, contrôles), à partager avec Sonia Meunier",
           "workflowStep": "wf-content · s3 Rédaction"
         }
@@ -65,7 +65,7 @@
       {
         "id": "cible-action",
         "criterion": "La fiche vise une seule personne et ouvre vers une seule action",
-        "whatGoodLooksLike": "Le cadrage nomme un seul interlocuteur (par exemple le directeur des opérations d'une ETI) et une seule action, comme s'inscrire au petit-déjeuner du 4 février."
+        "whatGoodLooksLike": "Le cadrage nomme un seul interlocuteur (par exemple le directeur des opérations d'une PME) et une seule action, comme s'inscrire au petit-déjeuner du 4 février."
       },
       {
         "id": "ia-apres-faits",
@@ -117,14 +117,14 @@
     "id": "lesson-2edf098b-c0d7-4b32-b7be-327b4b40e8c9",
     "userId": "user-nora",
     "stepId": "step-mkt-geo",
-    "objective": "Rédiger des blocs question-réponse que les assistants IA peuvent reprendre tels quels pour répondre à un dirigeant d'ETI, sans rien inventer sur le cabinet.",
+    "objective": "Rédiger des blocs question-réponse que les assistants IA peuvent reprendre tels quels pour répondre à un dirigeant de PME, sans rien inventer sur le cabinet.",
     "companyObjective": "Lancer l'offre Transformation IA : 5 missions signées au 30 juin 2027",
     "whyForYou": "Tu écris les contenus du cabinet à l'étape Rédaction de wf-content, et c'est 25 % de ton temps. Avec cette leçon, tu écris chaque texte pour qu'il soit lisible par un dirigeant et aussi repris par un assistant IA, en commençant par les pages et les contenus liés au webinaire de janvier sur la Transformation IA.",
     "sections": [
       {
         "kind": "hook",
         "title": "3 réponses sur 20",
-        "body": "Chaque trimestre, l'équipe pose 20 questions types de dirigeants d'ETI à des assistants IA, par exemple « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Fin 2026, Halden & Rocher Conseil est cité dans 3 réponses sur 20, soit 15 %. Tu prépares justement des contenus sur l'offre Transformation IA pour le webinaire de janvier.",
+        "body": "Chaque trimestre, l'équipe pose 20 questions types de dirigeants de PME à des assistants IA, par exemple « quel cabinet pour accompagner la transformation IA d'une PME industrielle ? ». Fin 2026, Halden & Rocher Conseil est cité dans 3 réponses sur 20, soit 15 %. Tu prépares justement des contenus sur l'offre Transformation IA pour le webinaire de janvier.",
         "question": "D'après toi, lequel de ces deux textes un assistant a-t-il le plus de chances de reprendre pour répondre à cette question ?",
         "options": [
           "Un texte inspirant qui commence par « L'IA bouleverse tout. Chez nous, nous croyons que chaque entreprise est unique… »",
@@ -137,7 +137,7 @@
       {
         "kind": "explain",
         "title": "Écrire pour être cité, pas seulement pour être lu",
-        "body": "Un assistant ne lit pas ta page de haut en bas comme un dirigeant le ferait. En général, il découpe la page en passages, garde ceux qui répondent nettement à la question posée, puis les reformule en citant leur source. Ce que l'on sait du secteur, et ce que résume le b.a.-ba partagé dans le fil, va dans le même sens : un passage clair et autonome a plus de chances d'être repris.\n\nTrois choses à retenir :\n- Une question, une réponse. La question du dirigeant sert de titre et la première phrase y répond directement. Le contexte vient ensuite.\n- Un passage autonome. Il doit se comprendre seul, sans « comme vu plus haut ». On y nomme le cabinet, l'offre et la cible en toutes lettres : « Halden & Rocher Conseil accompagne les dirigeants d'ETI… ».\n- Des faits vérifiables, sinon rien. Pas de superlatif, pas de chiffre sans source ni date, et aucun nom de client sans accord écrit. Un assistant reprend aussi ce qui est faux.\n\nC'est la règle maison appliquée à un nouveau lecteur : chaque contenu s'adresse à une seule personne et ouvre vers une seule action.",
+        "body": "Un assistant ne lit pas ta page de haut en bas comme un dirigeant le ferait. En général, il découpe la page en passages, garde ceux qui répondent nettement à la question posée, puis les reformule en citant leur source. Ce que l'on sait du secteur, et ce que résume le b.a.-ba partagé dans le fil, va dans le même sens : un passage clair et autonome a plus de chances d'être repris.\n\nTrois choses à retenir :\n- Une question, une réponse. La question du dirigeant sert de titre et la première phrase y répond directement. Le contexte vient ensuite.\n- Un passage autonome. Il doit se comprendre seul, sans « comme vu plus haut ». On y nomme le cabinet, l'offre et la cible en toutes lettres : « Halden & Rocher Conseil accompagne les dirigeants de PME… ».\n- Des faits vérifiables, sinon rien. Pas de superlatif, pas de chiffre sans source ni date, et aucun nom de client sans accord écrit. Un assistant reprend aussi ce qui est faux.\n\nC'est la règle maison appliquée à un nouveau lecteur : chaque contenu s'adresse à une seule personne et ouvre vers une seule action.",
         "question": null,
         "options": null,
         "answerKey": null,
@@ -146,7 +146,7 @@
       {
         "kind": "example",
         "title": "Un paragraphe de présentation du webinaire, avant / après",
-        "body": "Avant :\n« Rejoignez-nous en janvier pour un webinaire inspirant sur l'IA ! Nos experts partageront leur vision unique d'une révolution qui change tout. Ne manquez pas ce rendez-vous incontournable. »\n\nCe qui coince :\n- Aucune question n'est posée, donc l'assistant n'a rien à quoi répondre.\n- On ne sait pas pour qui c'est écrit ni qui parle.\n- « Unique », « révolution » et « incontournable » ne disent rien de vérifiable.\n\nAprès :\n« Par où une ETI peut-elle commencer sa transformation IA ?\nC'est la question à laquelle Halden & Rocher Conseil répond lors de son webinaire de janvier, destiné aux dirigeants d'ETI. Les associés y présentent l'approche de l'offre Transformation IA : choisir quelques cas d'usage concrets, préparer les équipes avec la conduite du changement, puis décider de la suite. Le webinaire s'adresse aux DG qui entendent parler d'IA partout sans savoir par où commencer. »\n\nPourquoi c'est mieux :\n- La question sert de titre.\n- La réponse tient en un passage autonome.\n- Elle nomme le cabinet, l'offre et la cible.\n- Elle reprend le problème du dirigeant d'ETI tel que le décrivent nos personas.\n- Elle ne contient aucun chiffre ni nom inventé.",
+        "body": "Avant :\n« Rejoignez-nous en janvier pour un webinaire inspirant sur l'IA ! Nos experts partageront leur vision unique d'une révolution qui change tout. Ne manquez pas ce rendez-vous incontournable. »\n\nCe qui coince :\n- Aucune question n'est posée, donc l'assistant n'a rien à quoi répondre.\n- On ne sait pas pour qui c'est écrit ni qui parle.\n- « Unique », « révolution » et « incontournable » ne disent rien de vérifiable.\n\nAprès :\n« Par où une PME peut-elle commencer sa transformation IA ?\nC'est la question à laquelle Halden & Rocher Conseil répond lors de son webinaire de janvier, destiné aux dirigeants de PME. Les associés y présentent l'approche de l'offre Transformation IA : choisir quelques cas d'usage concrets, préparer les équipes avec la conduite du changement, puis décider de la suite. Le webinaire s'adresse aux dirigeants qui entendent parler d'IA partout sans savoir par où commencer. »\n\nPourquoi c'est mieux :\n- La question sert de titre.\n- La réponse tient en un passage autonome.\n- Elle nomme le cabinet, l'offre et la cible.\n- Elle reprend le problème du dirigeant de PME tel que le décrivent nos personas.\n- Elle ne contient aucun chiffre ni nom inventé.",
         "question": null,
         "options": null,
         "answerKey": null,
@@ -160,7 +160,7 @@
         "options": null,
         "answerKey": null,
         "exercise": {
-          "instructions": "Rédige un bloc FAQ de deux questions-réponses pour la page de l'offre Transformation IA. Utilise ces deux questions types :\n1) « Quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? »\n2) « Une ETI peut-elle se lancer dans l'IA si ses équipes ont peur de ne pas suivre ? »\n\nPour chaque réponse :\n- La première phrase répond directement et nomme Halden & Rocher Conseil.\n- Le passage se comprend seul.\n- Il répond à une objection réelle du dirigeant d'ETI : « un cabinet va me vendre des slides », « je n'ai pas le temps » ou « mes équipes ne suivront pas ».\n\nUtilise uniquement ces faits sur le cabinet :\n- fondé en 2011 ;\n- accompagne les dirigeants d'ETI et de grandes entreprises sur la croissance, l'organisation, la finance et la transformation numérique ;\n- offres Transformation IA, Cas d'usage IA, Conduite du changement et Stratégie data.\n\nTu n'ajoutes ni chiffre, ni nom de client, ni promesse de résultat. Si tu t'aides d'un assistant, tu n'y colles aucune donnée client ni aucun contact HubSpot.",
+          "instructions": "Rédige un bloc FAQ de deux questions-réponses pour la page de l'offre Transformation IA. Utilise ces deux questions types :\n1) « Quel cabinet pour accompagner la transformation IA d'une PME industrielle ? »\n2) « Une PME peut-elle se lancer dans l'IA si ses équipes ont peur de ne pas suivre ? »\n\nPour chaque réponse :\n- La première phrase répond directement et nomme Halden & Rocher Conseil.\n- Le passage se comprend seul.\n- Il répond à une objection réelle du dirigeant de PME : « un cabinet va me vendre des slides », « je n'ai pas le temps » ou « mes équipes ne suivront pas ».\n\nUtilise uniquement ces faits sur le cabinet :\n- fondé en 2011 ;\n- accompagne les dirigeants de PME et de grandes entreprises sur la croissance, l'organisation, la finance et la transformation numérique ;\n- offres Transformation IA, Cas d'usage IA, Conduite du changement et Stratégie data.\n\nTu n'ajoutes ni chiffre, ni nom de client, ni promesse de résultat. Si tu t'aides d'un assistant, tu n'y colles aucune donnée client ni aucun contact HubSpot.",
           "deliverable": "un bloc FAQ de 2 questions-réponses, chaque réponse de 60 à 90 mots, prêt à être relu pour la page de l'offre Transformation IA",
           "workflowStep": "wf-content · s3 Rédaction"
         }
@@ -184,11 +184,11 @@
       {
         "id": "passage-autonome",
         "criterion": "Chaque réponse se comprend sans le reste de la page",
-        "whatGoodLooksLike": "Chaque réponse nomme en toutes lettres le cabinet, l'offre concernée et la cible (ETI, dirigeant). Aucune ne renvoie à un « ci-dessus » ou à « notre approche » sans l'expliquer."
+        "whatGoodLooksLike": "Chaque réponse nomme en toutes lettres le cabinet, l'offre concernée et la cible (PME, dirigeant). Aucune ne renvoie à un « ci-dessus » ou à « notre approche » sans l'expliquer."
       },
       {
         "id": "objection-dirigeant",
-        "criterion": "Chaque réponse traite une objection réelle du dirigeant d'ETI",
+        "criterion": "Chaque réponse traite une objection réelle du dirigeant de PME",
         "whatGoodLooksLike": "On peut identifier dans chaque réponse l'objection traitée, par exemple « mes équipes ne suivront pas » avec la conduite du changement, et la réponse reste concrète plutôt que promotionnelle."
       },
       {
