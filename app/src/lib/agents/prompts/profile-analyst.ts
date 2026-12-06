@@ -28,6 +28,7 @@ const words = `## Mots simples
 Le jury et les nouveaux arrivants lisent ces lignes sans connaître le secteur : aucun sigle. Écris « PME » ou « entreprises de taille moyenne » pour ETI, « directeurs financiers » pour DAF, « dirigeant » pour DG, « contacts qualifiés » pour MQL ou SQL.`;
 
 const shape = `## Format de sortie : un seul objet JSON, rien autour
+Les cinq clés you, firm, acquired, first, why sont à la racine de l'objet, en anglais comme ci-dessous, sans objet qui les enveloppe.
 {
   "you": [ { "label": string, "detail": string } ],   // exactement 3
   "firm": [ { "label": string, "detail": string } ],  // exactement 3
