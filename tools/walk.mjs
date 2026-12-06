@@ -1,7 +1,7 @@
 // Walk a clickable mockup step by step and screenshot each state.
 //   node tools/walk.mjs <url-or-path> <out-dir> "<steps>"
 // Steps, separated by ";": goto:<path> | url | click:<css> | type:<css>=<text> | key:<Key> | wait:<ms> | shot:<name>
-// Env: VIEWS ("1440x900,393x852"), FULL=1 for full-page shots.
+// Env: VIEWS ("1440x900,393x852"), FULL=1 for full-page shots, STATE=<file.json> keeps cookies between runs.
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -21,7 +21,9 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath });
 const errors = [];
 for (const [width, height] of views) {
-  const page = await (await browser.newContext({ viewport: { width, height }, locale: 'fr-FR' })).newPage();
+  const state = process.env.STATE;
+  const context = await browser.newContext({ viewport: { width, height }, locale: 'fr-FR', storageState: state && existsSync(state) ? state : undefined });
+  const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`[${width}] ${e}`));
   page.on('console', (m) => m.type() === 'error' && errors.push(`[${width}] ${m.text()}`));
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
@@ -38,6 +40,7 @@ for (const [width, height] of views) {
       const file = join(out, `${arg}-${width}.png`);
       await page.screenshot({ path: file, fullPage: process.env.FULL === '1' }); console.log('wrote', file);
     }
+    if (process.env.STATE) await context.storageState({ path: process.env.STATE });
   }
 }
 await browser.close();

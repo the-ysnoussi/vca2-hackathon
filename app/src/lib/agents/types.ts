@@ -13,6 +13,7 @@ export type AgentId =
   | "lesson-planner" // (v2) step + learner context → the lesson map: stations with opening questions, final exercise, rubric
   | "station-teacher" // (v2) station + the learner's opening answer + context → short lesson, work object, check, repair
   | "grader" // learner's exercise answer + rubric → feedback and mastery
+  | "profile-analyst" // (MVP onboarding) quiz answers + firm context + skill tree → the 3+3 analysis, acquired skills, first training
   | "tutor"; // the chat (streams)
 
 export interface AgentSpec {

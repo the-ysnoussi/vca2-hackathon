@@ -69,6 +69,17 @@ function surveyLines(answers: SurveyAnswers): string[] {
         : clean(label(raw), 400);
     if (value) lines.push(`- ${clean(q.label, 160)} → ${value}`);
   }
+  // MVP onboarding quiz (lib/engine/onboarding.ts): work situations, the answer given and whether it was the expected one
+  if (typeof answers.quiz === "string") {
+    try {
+      for (const l of JSON.parse(answers.quiz) as { question: string; answer: string | null; correct: boolean | null }[]) {
+        const verdict = l.correct === null ? "" : l.correct ? " (bonne réponse)" : " (réponse à revoir)";
+        lines.push(`- Quiz · ${clean(l.question, 200)} → ${clean(l.answer ?? "sans réponse", 300)}${verdict}`);
+      }
+    } catch {
+      // not ours: ignore
+    }
+  }
   return lines;
 }
 

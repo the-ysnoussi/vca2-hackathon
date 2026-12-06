@@ -5,10 +5,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { logout, resetProgress, useSession } from '@/components/flow/session';
 import { Brand } from '@/components/shared/Brand';
+import { IS_MVP } from '@/lib/base';
 import styles from './shell.module.css';
 
+// the MVP has no role to pick: it comes with the account
 const STEPS = [
-  { key: '/cartes', label: 'Ton rôle' },
+  ...(IS_MVP ? [] : [{ key: '/cartes', label: 'Ton rôle' }]),
   { key: '/quiz', label: 'Ton quiz' },
   { key: '/analyse', label: 'L’analyse' },
   { key: '/parcours', label: 'Ton parcours' },

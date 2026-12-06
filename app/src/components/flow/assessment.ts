@@ -102,7 +102,7 @@ export type QuizItem =
   | { kind: 'choice' | 'multi'; skill: string; title: string; hint: string; options: string[] }
   | { kind: 'compare'; skill: string; title: string; hint: string; options: { label: string; text: string; result?: string }[] };
 
-const QUIZ_MARKETING: QuizItem[] = [
+export const QUIZ_MARKETING: QuizItem[] = [
   { kind: 'multi', skill: 'Tes outils', title: 'Avec quels outils travailles-tu chaque semaine ?', hint: 'Plusieurs réponses possibles.',
     options: ['Microsoft 365 (Teams, Outlook, SharePoint)', 'Copilot, ChatGPT ou Le Chat de Mistral', 'HubSpot ou Salesforce',
       'Brevo pour les newsletters', 'Agorapulse pour LinkedIn', 'Canva', 'WordPress pour le site'] },

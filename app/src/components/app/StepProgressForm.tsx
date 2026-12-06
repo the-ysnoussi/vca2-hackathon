@@ -1,6 +1,7 @@
 "use client";
 // The one action of a skill's panel: start the course, then mark it done.
 import { useActionState } from "react";
+import { IS_MVP } from "@/lib/base";
 import type { StepStatus } from "@/lib/types";
 import { IDLE, type FormState } from "../shared/form-state";
 import styles from "./carte.module.css";
@@ -32,6 +33,8 @@ export function StepProgressForm({
         <p className={styles.note}>Compétence acquise. Le cours reste ouvert si tu veux le revoir.</p>
       </>
     );
+  // MVP: a skill is validated only by the lesson's graded exercise, never by a button
+  if (IS_MVP) return <p className={styles.note}>Ta compétence se valide avec l’exercice final de la leçon.</p>;
   return (
     <form action={formAction} className={styles.form}>
       {message}

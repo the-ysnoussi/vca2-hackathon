@@ -178,3 +178,20 @@
   font-size: 12px;
   color: var(--soft);
 }
+/* MVP: a first name instead of a code */
+.name {
+  composes: code;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font: 600 26px var(--font-ui);
+}
+.resume {
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--soft);
+}
+.resume a {
+  color: var(--ink);
+  font-weight: 600;
+}

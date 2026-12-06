@@ -3,7 +3,7 @@
 // on dotted lines. Green = already mastered (the analysis recognised it), grey = to learn, a red « NEW » = added to the
 // job recently. The first training the analysis picked lights up last.
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { type Gender } from '@/components/flow/content';
 import { FIELD_OF, FIRST, JOB, NEXT, stepArt } from '@/components/flow/assessment';
 import { useEmployee } from './useEmployee';
@@ -51,14 +51,14 @@ function layout(steps: MapStep[]) {
   return { stages, height: y - GAP };
 }
 
-/** `after`: the map once a course is finished: that skill turns green, then the next course is prepared. */
+/** The demo: the map of the role picked on the deck. `after`: once a course is finished, that skill turns green,
+ * then the next course is « prepared » (a timer: the demo has no engine behind it). */
 export function Parcours({ steps, acquired, after = false }: { steps: MapStep[]; acquired: Record<string, string[]>; after?: boolean }) {
   const router = useRouter();
   const session = useEmployee({ needRole: true });
   const [ready, setReady] = useState(false);
   const roleKey = session?.role?.id;
   const freshKey = session?.finished.at(-1);
-  // after a course, the next one is « prepared » for a moment once it lights up
   useEffect(() => {
     if (!after || !roleKey) return;
     const stageCount = new Set(steps.filter((st) => st.fieldId === (FIELD_OF[roleKey] ?? 'marketing')).map((st) => st.depth)).size;
@@ -72,15 +72,60 @@ export function Parcours({ steps, acquired, after = false }: { steps: MapStep[];
 
   const roleId = session.role.id;
   const mine = steps.filter((s) => s.fieldId === (FIELD_OF[roleId] ?? 'marketing'));
-  const { stages, height } = layout(mine);
-  const fresh = after ? session.finished.at(-1) : undefined; // the skill just learned
-  const known = new Set(acquired[session.person.userId] ?? []);
-  const nextGuess = () => mine.find((s) => !known.has(s.id) && s.id !== fresh)?.id;
+  const fresh = after ? session.finished.at(-1) : undefined;
+  const known = acquired[session.person.userId] ?? [];
+  const nextGuess = () => mine.find((s) => !known.includes(s.id) && s.id !== fresh)?.id;
   const firstId = after ? (NEXT[roleId]?.stepId ?? nextGuess()) : (FIRST[roleId]?.stepId ?? nextGuess());
-  const why = after ? NEXT[roleId]?.why : FIRST[roleId]?.why;
+  const why = (after ? NEXT[roleId]?.why : FIRST[roleId]?.why) ?? 'C’est la base de toutes les autres.';
   const first = mine.find((s) => s.id === firstId);
+  const freshStep = mine.find((s) => s.id === fresh);
   const gender = (session.person.gender ?? 'F') as Gender;
-  const job = JOB[roleId]?.[gender] ?? session.role.name[gender];
+
+  return (
+    <ParcoursView
+      job={JOB[roleId]?.[gender] ?? session.role.name[gender]}
+      steps={mine}
+      known={known}
+      firstId={firstId}
+      why={why}
+      fresh={fresh}
+      onFirst={() => router.push('/pret')}
+      next={
+        <div className={styles.prep} data-ready={ready || undefined} aria-live="polite">
+          {ready ? (
+            <p>
+              <b>Ton 2e cours est prêt : « {first?.title} ».</b> {why}
+            </p>
+          ) : (
+            <p>
+              <b>On prépare ton 2e cours…</b> Il part de ce que tu viens de faire dans « {freshStep?.title} ».
+              <span className={styles.prepBar} aria-hidden />
+            </p>
+          )}
+        </div>
+      }
+    />
+  );
+}
+
+/**
+ * The map itself. `steps`: the role's skills; `known`: acquired before; `firstId`: the training that lights up.
+ * `fresh` (after a course): the skill just validated, it turns green; the footer is then `next` (the next course).
+ */
+export function ParcoursView({ job, steps: mine, known: knownIds, firstId, why, fresh, onFirst, next }: {
+  job: string;
+  steps: MapStep[];
+  known: string[];
+  firstId: string | undefined;
+  why: string;
+  fresh?: string;
+  onFirst?: () => void;
+  next?: ReactNode;
+}) {
+  const after = !!fresh;
+  const { stages, height } = layout(mine);
+  const known = new Set(knownIds);
+  const first = mine.find((s) => s.id === firstId);
   const doneCount = mine.filter((s) => known.has(s.id) || s.id === fresh).length;
   const freshStep = mine.find((s) => s.id === fresh);
   const todo = mine.length - doneCount;
@@ -162,24 +207,13 @@ export function Parcours({ steps, acquired, after = false }: { steps: MapStep[];
 
       <footer className={styles.bottom} style={{ '--light': `${lightAt}ms` } as CSSProperties}>
         {after ? (
-          <div className={styles.prep} data-ready={ready || undefined} aria-live="polite">
-            {ready ? (
-              <p>
-                <b>Ton 2e cours est prêt : « {first?.title} ».</b> {why}
-              </p>
-            ) : (
-              <p>
-                <b>On prépare ton 2e cours…</b> Il part de ce que tu viens de faire dans « {freshStep?.title} ».
-                <span className={styles.prepBar} aria-hidden />
-              </p>
-            )}
-          </div>
+          next
         ) : (
           <>
             <p>
-              <b>L’analyse commence par « {first?.title} ».</b> {why ?? 'C’est la base de toutes les autres.'}
+              <b>L’analyse commence par « {first?.title} ».</b> {why}
             </p>
-            <button className="cta" onClick={() => router.push('/pret')}>
+            <button className="cta" onClick={onFirst}>
               Voir ma première formation →
             </button>
           </>

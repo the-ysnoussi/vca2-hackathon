@@ -249,6 +249,10 @@ export function createDbStore(db: Db): DataStore {
       const [row] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
       return row ? toUser(row) : null;
     },
+    async createUser(input) {
+      const [row] = await db.insert(users).values(input).returning();
+      return toUser(row);
+    },
 
     // Survey
     async getSurvey(userId) {

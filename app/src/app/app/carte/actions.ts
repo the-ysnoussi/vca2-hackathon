@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAccess } from "@/lib/auth";
+import { IS_MVP } from "@/lib/base";
 import { fieldErrorsFrom, guarded, text } from "@/lib/auth/action-utils";
 import { setStepProgress } from "@/lib/engine";
 import type { FormState } from "@/components/shared/form-state";
@@ -16,6 +17,8 @@ export async function setStepProgressAction(_prev: FormState, formData: FormData
   const session = await requireAccess(["employee"]);
   const parsed = ProgressSchema.safeParse({ stepId: text(formData, "stepId"), status: text(formData, "status") });
   if (!parsed.success) return fieldErrorsFrom(parsed.error);
+  // MVP: only the graded exercise marks a skill done (lib/engine/lessons.ts recordMastery)
+  if (IS_MVP && parsed.data.status === "done") return { status: "error", message: "Ta compétence se valide avec l’exercice final de la leçon." };
 
   return guarded(async () => {
     await setStepProgress(parsed.data.stepId, parsed.data.status, session);
