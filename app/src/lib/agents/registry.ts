@@ -13,8 +13,8 @@ export const AGENTS: Record<AgentId, AgentSpec> = {
   "feed-editor": { id: "feed-editor", tier: "fast", maxTokens: 1600, fragments: [shared, ...feedEditor] },
   "curriculum-scout": { id: "curriculum-scout", tier: "smart", maxTokens: 2500, fragments: [shared, ...curriculumScout] },
   "lesson-architect": { id: "lesson-architect", tier: "smart", maxTokens: 4000, fragments: [shared, ...lessonArchitect] },
-  "lesson-planner": { id: "lesson-planner", tier: "smart", maxTokens: 5000, fragments: [shared, ...lessonPlanner] },
-  "station-teacher": { id: "station-teacher", tier: "smart", maxTokens: 2500, fragments: [shared, ...stationTeacher] },
+  "lesson-planner": { id: "lesson-planner", tier: "fast", maxTokens: 4000, fragments: [shared, ...lessonPlanner] },
+  "station-teacher": { id: "station-teacher", tier: "fast", maxTokens: 2000, fragments: [shared, ...stationTeacher] },
   grader: { id: "grader", tier: "smart", maxTokens: 2000, fragments: [shared, ...grader] },
   tutor: { id: "tutor", tier: "smart", maxTokens: 1200, fragments: [shared, ...tutor] },
 };

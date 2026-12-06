@@ -11,6 +11,7 @@ import { getStore } from "../data";
 import sessionsJson from "../../data/lessons/sessions.json";
 import type {
   ChoiceOption,
+  FeedItem,
   LessonMap,
   LessonSource,
   LessonStation,
@@ -21,7 +22,7 @@ import type {
   WorkObjectKind,
 } from "../types";
 import { buildLearnerContext, type LearnerContext } from "./context";
-import { EngineError, getRoadmapForUser } from "./index";
+import { EngineError, getFeedForUser, getRoadmapForUser } from "./index";
 import { StepIdSchema } from "./lesson-schemas";
 
 interface SessionsFile {
@@ -31,7 +32,7 @@ interface SessionsFile {
 const SESSIONS = sessionsJson as unknown as SessionsFile;
 
 const MIN_STATIONS = 4;
-const MAX_STATIONS = 7;
+const MAX_STATIONS = 6;
 const OPTION_IDS = ["a", "b", "c"] as const;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -57,6 +58,7 @@ export const PlannerSchema = z.object({
         requires: z.array(text(80)).max(8).nullish().transform((v) => v ?? []),
         idea: text(400),
         workObject: z.enum(["flag", "compare", "order", "ai-answer"]),
+        feedItemIds: z.array(text(120)).max(3).nullish().transform((v) => v ?? []),
         opening: z.object({ prompt: text(400), options: OptionsSchema }),
       }),
     )
@@ -225,6 +227,7 @@ export function normalizeStations(raw: PlannerOutput["stations"]): LessonStation
       requires,
       idea: s.idea,
       workObject: s.workObject,
+      feedItemIds: s.feedItemIds,
       opening: { prompt: s.opening.prompt, options: normalizeOptions(s.opening.options, `station ${id}`) },
     };
   });
@@ -237,7 +240,47 @@ export function normalizeStations(raw: PlannerOutput["stations"]): LessonStation
   return stations;
 }
 
-async function verifiedSources(raw: PlannerOutput["sources"], context: LearnerContext): Promise<LessonSource[]> {
+// ---------- The week's real feed for a skill ----------
+
+const STOP = new Set(["avec", "dans", "pour", "sans", "plus", "leur", "leurs", "cette", "faire", "tout", "tous", "comme", "entre", "vers", "être", "votre", "notre", "from", "with", "that", "this", "your", "what"]);
+const fold = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+/**
+ * The real feed items most useful to teach this skill: keyword overlap with the skill, real sources first, techniques and
+ * tools before news, recent first. These are the "new things in AI for the job" the lesson must be built on.
+ */
+async function skillFeed(userId: string, node: RoadmapNode, limit = 10): Promise<FeedItem[]> {
+  const items = await getFeedForUser(userId, { limit: 150 });
+  const words = [...new Set(fold(`${node.title} ${node.description}`).split(/[^a-z0-9]+/))].filter((w) => w.length > 3 && !STOP.has(w));
+  const now = Date.now();
+  const score = (f: FeedItem): number => {
+    const text = fold(`${f.title} ${f.summary} ${f.tags.join(" ")}`);
+    let s = words.reduce((acc, w) => acc + (text.includes(w) ? 2 : 0), 0);
+    if (f.sourceId) s += 3; // real, ingested news over our seeded demo items
+    if (f.kind === "skill" || f.kind === "tool" || f.kind === "prompt" || f.kind === "repo") s += 1.5;
+    s += Math.max(0, 3 - (now - Date.parse(f.publishedAt)) / (5 * 86_400_000));
+    return s;
+  };
+  return [...items].sort((a, b) => score(b) - score(a)).slice(0, limit);
+}
+
+const feedForPrompt = (f: FeedItem) => ({
+  id: f.id,
+  kind: f.kind,
+  title: f.title,
+  summary: f.summary,
+  whyItMatters: f.body?.startsWith("Pourquoi ça compte : ") ? f.body.slice(21) : null,
+  source: f.sourceName,
+  url: f.sourceUrl,
+  date: f.publishedAt.slice(0, 10),
+});
+
+async function verifiedSources(
+  raw: PlannerOutput["sources"],
+  context: LearnerContext,
+  feed: FeedItem[] = [],
+  stations: LessonStation[] = [],
+): Promise<LessonSource[]> {
   const store = getStore();
   const seen = new Set<string>();
   const out: LessonSource[] = [];
@@ -247,12 +290,20 @@ async function verifiedSources(raw: PlannerOutput["sources"], context: LearnerCo
     if (source.kind === "kb" && context.kbDocIds.includes(source.refId)) {
       out.push({ kind: "kb", refId: source.refId, label: source.label, url: null });
       seen.add(key);
-    } else if (source.kind === "feed" && context.feedItemIds.includes(source.refId)) {
+    } else if (source.kind === "feed" && (context.feedItemIds.includes(source.refId) || feed.some((f) => f.id === source.refId))) {
       const item = await store.getFeedItem(source.refId);
       if (item) {
         out.push({ kind: "feed", refId: item.id, label: source.label, url: item.sourceUrl });
         seen.add(key);
       }
+    }
+  }
+  // Every feed item a station is anchored on is a source of the lesson, even if the planner forgot to list it.
+  for (const id of new Set(stations.flatMap((st) => st.feedItemIds ?? []))) {
+    const item = feed.find((f) => f.id === id);
+    if (item && !seen.has(`feed:${id}`)) {
+      out.push({ kind: "feed", refId: id, label: item.title, url: item.sourceUrl });
+      seen.add(`feed:${id}`);
     }
   }
   return out;
@@ -291,11 +342,12 @@ async function buildMap(userId: string, node: RoadmapNode, regenerate: boolean):
   const context = await buildLearnerContext(userId, { stepId: node.id });
   if (!context) throw new EngineError("forbidden", "No learner context for this user");
 
+  const feed = await skillFeed(userId, node);
   let output: PlannerOutput;
   try {
     output = await runJsonAgent(
       "lesson-planner",
-      { step: { id: node.id, title: node.title, description: node.description } },
+      { step: { id: node.id, title: node.title, description: node.description }, feed: feed.map(feedForPrompt) },
       PlannerSchema,
       { contextAppendix: context.text },
     );
@@ -305,7 +357,8 @@ async function buildMap(userId: string, node: RoadmapNode, regenerate: boolean):
 
   let stations: LessonStation[];
   try {
-    stations = normalizeStations(output.stations);
+    const feedIds = new Set(feed.map((f) => f.id));
+    stations = normalizeStations(output.stations).map((st) => ({ ...st, feedItemIds: (st.feedItemIds ?? []).filter((id) => feedIds.has(id)) }));
   } catch (error) {
     console.error("[lesson-v2] unusable map", error);
     throw new AiUnavailableError("The planner returned an invalid lesson map", { cause: error });
@@ -324,14 +377,17 @@ async function buildMap(userId: string, node: RoadmapNode, regenerate: boolean):
     stations,
     finalExercise: output.finalExercise,
     rubric: output.rubric,
-    sources: await verifiedSources(output.sources, context),
+    sources: await verifiedSources(output.sources, context, feed, stations),
     minutes: Math.round(output.minutes),
-    model: modelForTier("smart"),
+    model: modelForTier("fast"),
     generatedAt: new Date().toISOString(),
   };
   const store = getStore();
   if (regenerate) await store.resetLesson(userId, node.id);
-  return store.saveLessonMap(map);
+  const saved = await store.saveLessonMap(map);
+  // The first station is prepared for every answer while the learner reads the map.
+  if (saved.stations[0]) prefetchStation(userId, node, saved, saved.stations[0]);
+  return saved;
 }
 
 // ---------- answerOpening ----------
@@ -368,15 +424,31 @@ export async function answerOpeningImpl(stepId: string, stationId: string, optio
   const store = getStore();
   await store.addLessonEvent({ userId, stepId: node.id, stationId, type: "opening_answered", data: { optionId } });
 
-  const cached = (await store.getStationTeaching(userId, node.id, stationId, optionId)) ?? pregeneratedTeaching(userId, node.id, stationId, optionId);
-  if (cached) return cached;
+  // While the learner works on this station, the next one is prepared for every possible answer.
+  const index = map.stations.findIndex((s) => s.id === stationId);
+  const next = map.stations[index + 1];
+  if (next) prefetchStation(userId, node, map, next);
+  return teachingJob(userId, node, map, station, optionId);
+}
 
-  const key = `${userId}:${node.id}:${stationId}:${optionId}`;
+/** One shared job per (learner, step, station, answer): cache → pre-generated → station-teacher. */
+function teachingJob(userId: string, node: RoadmapNode, map: LessonMap, station: LessonStation, optionId: string): Promise<StationTeaching> {
+  const key = `${userId}:${node.id}:${station.id}:${optionId}`;
   const running = teachInFlight.get(key);
   if (running) return running;
-  const job = buildTeaching(userId, node, map, station, optionId).finally(() => teachInFlight.delete(key));
+  const job = (async () =>
+    (await getStore().getStationTeaching(userId, node.id, station.id, optionId)) ??
+    pregeneratedTeaching(userId, node.id, station.id, optionId) ??
+    buildTeaching(userId, node, map, station, optionId))().finally(() => teachInFlight.delete(key));
   teachInFlight.set(key, job);
   return job;
+}
+
+/** Fire-and-forget: prepares a station for all its opening answers (a failure only means it is generated on demand). */
+function prefetchStation(userId: string, node: RoadmapNode, map: LessonMap, station: LessonStation): void {
+  for (const option of station.opening.options) {
+    teachingJob(userId, node, map, station, option.id).catch((error) => console.error("[lesson-v2] prefetch failed", station.id, option.id, error));
+  }
 }
 
 /** The cited variant must contain a sentence copied verbatim from its text, so the UI can highlight it. */
@@ -417,6 +489,9 @@ async function buildTeaching(
     },
     choice: { optionId: chosen.id, label: chosen.label },
     otherOptions: station.opening.options.filter((o) => o.id !== optionId),
+    feed: (await Promise.all((station.feedItemIds ?? []).map((id) => getStore().getFeedItem(id))))
+      .filter((f): f is FeedItem => f !== null)
+      .map(feedForPrompt),
   };
 
   let output: z.infer<ReturnType<typeof teachingSchemaFor>>;
@@ -435,7 +510,7 @@ async function buildTeaching(
     workObject: ensureQuotedPassage(output.workObject),
     check: { ...output.check, options: normalizeCheckOptions(output.check.options, output.check.correctOptionId) },
     repair: output.repair,
-    model: modelForTier("smart"),
+    model: modelForTier("fast"),
     generatedAt: new Date().toISOString(),
   };
   return getStore().saveStationTeaching(teaching);

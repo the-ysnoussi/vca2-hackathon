@@ -426,6 +426,8 @@ export interface LessonStation {
   /** the one idea this station lands, one sentence */
   idea: string;
   workObject: WorkObjectKind;
+  /** real feed items (this week's AI tools, techniques, news) this station is anchored on */
+  feedItemIds?: string[];
   opening: OpeningQuestion;
 }
 
