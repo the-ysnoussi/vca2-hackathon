@@ -75,6 +75,59 @@ Checked and rejected:
 | Journal du Net, Management | https://www.journaldunet.com/management/rss/ | management/HR, off-topic |
 | Lobsters | https://lobste.rs/rss | developer topics, off-topic |
 
+## Field "developpement": AI in software development (checked 2026-12-06)
+Same method: `curl` with User-Agent `VCA-feed-bot/0.1`, then our own parser (`fetchSource`): every feed below returned a valid feed
+with items from the last 30 days. Field profile, prefilter terms and editor input live in `app/src/lib/feed/profiles.ts`.
+
+| Id | Source | Feed URL | Lang | Trust | Hint | Items last 30 d |
+|---|---|---|---|---|---|---|
+| github-blog | GitHub Blog | https://github.blog/feed/ | en | 3 | news | 10 |
+| github-changelog | GitHub Changelog | https://github.blog/changelog/feed/ | en | 3 | tool | 10 |
+| anthropic-news | Anthropic News | https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml | en | 3 | news | 6 |
+| claude-blog | Claude Blog | https://claude.com/resources/articles/rss.xml | en | 3 | skill | 25 |
+| openai-news | OpenAI News | https://openai.com/news/rss.xml | en | 3 | news | 80 |
+| langchain-blog | LangChain Blog | https://www.langchain.com/blog/rss.xml | en | 2 | tool | 36 |
+| jetbrains-ai | JetBrains Blog (AI) | https://blog.jetbrains.com/ai/feed/ | en | 2 | tool | 4 |
+| simon-willison | Simon Willison's Weblog | https://simonwillison.net/atom/everything/ | en | 3 | skill | 30 |
+| martin-fowler | Martin Fowler | https://martinfowler.com/feed.atom | en | 3 | skill | 8 |
+| pragmatic-engineer | The Pragmatic Engineer | https://newsletter.pragmaticengineer.com/feed | en | 3 | project | 12 |
+| latent-space | Latent Space | https://www.latent.space/feed | en | 2 | news | 20 |
+| stackoverflow-blog | Stack Overflow Blog | https://stackoverflow.blog/feed/ | en | 2 | skill | 21 |
+| infoq-ai | InfoQ (AI, ML & Data Engineering) | https://feed.infoq.com/ai-ml-data-eng/ | en | 2 | news | 15 |
+| developpez | Developpez.com | https://www.developpez.com/index/rss | fr | 2 | news | 20 |
+
+Notes: Anthropic publishes no RSS of its own (`anthropic.com/news/rss.xml` and `/rss.xml` are 404). The feed above is a public,
+third-party generated feed (repo Olshansk/rss-feeds) built from the official news page; items link to anthropic.com. The Claude
+Blog feed is official. The GitHub Blog category feeds (`/ai-and-ml/feed/`, `/tag/github-copilot/feed/`) return the same items as
+the main feed, so the main feed is used and the prefilter does the AI selection. Several feeds ship no excerpt (Claude Blog, Hugging
+Face): the intake reads the article page's meta description and first paragraphs.
+
+API sources for this field (same windows as marketing): **Hacker News** (`hacker-news-dev`, hint discussion): "AI coding",
+"LLM agents", "Claude Code", "MCP server" (14 days, points >= 20; 3 to 10 stories with a link each). **GitHub search**
+(`github-dev`, hint repo): "coding agent", "mcp server", "llm evaluation", "ai code review" (pushed in 30 days, stars > 20).
+Marketing and development keep separate source ids, so following a source never crosses fields.
+
+Checked and rejected (development):
+| Source | URL | Why |
+|---|---|---|
+| Anthropic (official) | anthropic.com/news/rss.xml, /rss.xml | HTTP 404 |
+| Anthropic Engineering | Olshansk feed_anthropic_engineering.xml | 2 items in 30 days, one without excerpt: too thin |
+| Hugging Face blog | https://huggingface.co/blog/feed.xml | valid, but research-heavy and no excerpts; left out for relevance |
+| Google Developers blog | https://developers.googleblog.com/feeds/posts/default/?alt=rss | valid XML, our parser reads 0 entries (no dated items) |
+| Google AI blog | https://blog.google/technology/ai/rss/ | consumer and research news, off-target |
+| Journal du Net, Développeur | https://www.journaldunet.com/developpeur/rss/ | 2 items in 30 days |
+| Developpez IA | intelligence-artificielle.developpez.com/rss.xml | HTTP 404 (the main Developpez feed is used) |
+| DEV Community #ai, The New Stack, Cloudflare blog (AI), Vercel | dev.to/feed/tag/ai, thenewstack.io/feed/, blog.cloudflare.com/tag/ai/rss/, vercel.com/atom | valid, left out: broad or off-target; can be added with the same helper |
+| LangChain (old URLs) | blog.langchain.dev/rss/, blog.langchain.com/feed/ | HTML or 404; the working feed is www.langchain.com/blog/rss.xml |
+| Hacker News "code review AI" | Algolia query | 0 stories with a link in 14 days at points >= 20 |
+
+## Fields: how a run is scoped
+`allSources()` lists every target with its `fieldIds`; `sourcesForField(id)` filters. A run is per field: fetch only that field's
+sources, prefilter with that field's terms (`profiles.ts`), dedupe, quotas and the 3-per-source cap inside the field, then the
+editor gets `profil_du_champ` = that field's profile and each `FeedItem.fieldId` is the field it was selected for.
+`scripts/ingest-feed.ts --field <id>` runs one field; without it, every field that has sources runs in turn (`--limit` per field),
+and a URL kept for one field is not offered to the next. The cron route stays marketing-only.
+
 ## How a run picks and writes (`app/src/lib/feed/`)
 1. **Fetch** all sources (`fetch.ts`, 8 at a time, timeout per request).
 2. **Select** (`select.ts`): last 21 days, at least one marketing term (prefilter), never an URL already in the feed,

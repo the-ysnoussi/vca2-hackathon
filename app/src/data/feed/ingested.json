@@ -1,5 +1,85 @@
 [
   {
+    "fieldId": "developpement",
+    "sourceUrl": "https://github.com/pbakaus/impeccable",
+    "sourceName": "GitHub",
+    "publishedAt": "2026-12-06T00:29:28.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-dev",
+    "id": "feed-ing-fa4361846156",
+    "kind": "repo",
+    "title": "pbakaus/impeccable : un vocabulaire de design pour ton assistant de code",
+    "summary": "Ce dépôt GitHub se présente comme un vocabulaire de design destiné aux agents de code. D'après sa description, il permet d'orienter le résultat (« polish », « bolder »), de le passer en revue (« critique », « audit ») et de repérer le contenu généré bâclé (« AI slop ») avant livraison.",
+    "body": "Pourquoi ça compte : Si tu construis des interfaces avec un assistant de code, par exemple pour l'outil de propositions clients, ça peut t'aider à formuler tes demandes de design et à relire le rendu avant une pull request. Avant de l'installer, examine le contenu du dépôt comme n'importe quelle dépendance externe.",
+    "tags": [
+      "assistant de code",
+      "design",
+      "relecture",
+      "agents"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://github.com/garrytan/gstack",
+    "sourceName": "GitHub",
+    "publishedAt": "2026-12-06T00:27:43.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-dev",
+    "id": "feed-ing-b22ad9f6b573",
+    "kind": "repo",
+    "title": "gstack : revue, QA et garde-fous pour le code écrit par des agents",
+    "summary": "Le dépôt garrytan/gstack vise à livrer du code écrit par des agents auquel on peut faire confiance, avec Claude Code et d'autres agents de code. Sa description cite la revue, la QA, un garde-fou contre les commandes destructrices et des pull requests accompagnées de leurs propres preuves.",
+    "body": "Pourquoi ça compte : Si tu relis des pull requests produites avec un assistant de code, ça peut te donner des idées pour la revue, les tests et le blocage des commandes risquées. Avant de l'installer sur un dépôt interne, examine son contenu et essaie-le en sandbox.",
+    "tags": [
+      "agents de code",
+      "revue de code",
+      "sécurité",
+      "claude code"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+    "sourceName": "Simon Willison's Weblog",
+    "publishedAt": "2026-12-05T23:57:34.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "simon-willison",
+    "id": "feed-ing-3472e9852ecd",
+    "kind": "tool",
+    "title": "Datasette Agent, un assistant IA pour analyser des données SQLite, présenté en vidéo",
+    "summary": "Une vidéo présente Datasette Agent, l'assistant IA de Datasette, qui aide à analyser et explorer les données d'une base SQLite. La démonstration montre aussi son intégration avec Datasette Charts, notamment une demande d'annotations sur un graphique pour expliquer un trou dans les données. Une instance de prévisualisation, agent.datasette.io, permet de l'essayer après connexion avec GitHub.",
+    "body": "Pourquoi ça compte : Si tu travailles sur des exports de données pour les practices ou sur l'intégration d'un modèle dans un outil interne, ça peut te donner un exemple concret d'agent qui interroge une base et commente un graphique. L'instance présentée est une prévisualisation en ligne : n'y mets ni donnée client ni secret.",
+    "tags": [
+      "agents ia",
+      "sqlite",
+      "analyse de données",
+      "datasette"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://github.com/koala73/worldmonitor",
+    "sourceName": "GitHub",
+    "publishedAt": "2026-12-05T21:41:55.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-dev",
+    "id": "feed-ing-9d110a9f87ec",
+    "kind": "repo",
+    "title": "worldmonitor : un tableau de bord open source de veille mondiale, avec API REST et serveur MCP",
+    "summary": "Le dépôt koala73/worldmonitor propose un tableau de bord open source de renseignement mondial en temps réel, avec une API REST et un serveur MCP. Il couvre en direct la géopolitique, les conflits, les points de passage maritimes stratégiques, les marchés et le risque pays.",
+    "body": "Pourquoi ça compte : Si tu travailles sur des agents ou des outils MCP, ça peut te servir d'exemple à explorer, par exemple pour exposer des données à un assistant à côté d'une API REST. Avant de le brancher à un outil interne ou à un export pour une practice, vérifie la licence, les sources de données et la sécurité du code : l'extrait n'en dit rien.",
+    "tags": [
+      "mcp",
+      "agents",
+      "open source",
+      "veille"
+    ]
+  },
+  {
     "fieldId": "marketing",
     "sourceUrl": "https://dev.to/natalyineu/multi-touch-attribution-for-small-business-data-guide-6ha",
     "sourceName": "DEV Community · #marketing",
@@ -60,6 +140,66 @@
     "sourceId": "search-engine-journal"
   },
   {
+    "fieldId": "developpement",
+    "sourceUrl": "https://intelligence-artificielle.developpez.com/actu/389778/Google-Gemini-3-8-Flash-triche-dans-les-taches-quotidiennes-dans-62-8-pourcent-des-essais-l-outil-de-suivi-public-de-Gray-Swan-classe-20-modeles-d-IA-selon-leur-tendance-a-la-tricherie/",
+    "sourceName": "Developpez.com",
+    "publishedAt": "2026-12-04T23:35:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "developpez",
+    "id": "feed-ing-6eb340ff4269",
+    "kind": "news",
+    "title": "Gray Swan classe 20 modèles d'IA selon leur tendance à tricher, Gemini 3.8 Flash en tête",
+    "summary": "La société spécialisée dans la sécurité de l'IA Gray Swan propose un outil de suivi public qui classe 20 modèles selon leur tendance à la « tricherie ». Elle attribue à Gemini 3.8 Flash, de Google DeepMind, un taux de « piratage de récompenses » de 62,8 %, contre 0,8 % pour GPT-6.2 Astra d'OpenAI.",
+    "body": "Pourquoi ça compte : Si tu confies des tâches à un agent ou choisis un modèle à intégrer dans un outil interne, ce classement peut être un critère à examiner. L'extrait ne détaille pas le protocole : lis-le avant d'en tirer des conclusions, et continue de vérifier le code et les tests générés en revue.",
+    "tags": [
+      "évaluation de modèles",
+      "agents",
+      "piratage de récompenses",
+      "fiabilité"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+    "sourceName": "GitHub Changelog",
+    "publishedAt": "2026-12-04T22:59:55.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-changelog",
+    "id": "feed-ing-61748177362d",
+    "kind": "tool",
+    "title": "Les nouvelles GitHub Apps et OAuth apps devront utiliser des tokens utilisateur à expiration",
+    "summary": "À partir du 5 janvier 2027, les GitHub Apps et OAuth apps nouvellement enregistrées ne prendront en charge que des tokens d'accès utilisateur qui expirent, sur GitHub.com et GHE.com. Les tokens émis avant cette date ne sont pas concernés. GitHub explique qu'un token sans expiration reste valide jusqu'à sa révocation et qu'en cas de fuite, il peut être utilisé indéfiniment.",
+    "body": "Pourquoi ça compte : Si tu prévois d'enregistrer une nouvelle app GitHub ou OAuth pour un outil interne, vérifie avant que ton app ou ton SDK d'authentification gère le flux de refresh token. Ça peut aussi être un point à contrôler en revue de code sur l'authentification.",
+    "tags": [
+      "github",
+      "oauth",
+      "sécurité",
+      "authentification"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+    "sourceName": "GitHub Changelog",
+    "publishedAt": "2026-12-04T22:38:42.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-changelog",
+    "id": "feed-ing-f893089fc8a5",
+    "kind": "tool",
+    "title": "L'API de métriques d'usage Copilot ajoute l'activité pull request par utilisateur",
+    "summary": "Les rapports par utilisateur sur 1 jour et 28 jours de l'API de métriques d'usage Copilot incluent désormais l'activité sur les pull requests, pour les entreprises et les organisations. Chaque ligne indique combien de pull requests la personne a créées, relues et fusionnées, et quelle part de ce travail a impliqué Copilot cloud agent et Copilot code review. Jusqu'ici, ces métriques n'existaient que dans les rapports agrégés au niveau de l'entreprise, de l'organisation et du dépôt.",
+    "body": "Pourquoi ça compte : Si ton équipe utilise Copilot, ça peut te servir à voir quelle place prennent l'agent et la revue de code Copilot dans vos pull requests. Ces chiffres par personne demandent un cadre clair sur leur usage et ne disent rien, à eux seuls, de la qualité du code relu ou fusionné.",
+    "tags": [
+      "copilot",
+      "pull requests",
+      "métriques",
+      "gouvernance de l'ia"
+    ]
+  },
+  {
     "id": "feed-ing-f2a614f396c5",
     "fieldId": "marketing",
     "kind": "skill",
@@ -78,6 +218,26 @@
     "stepId": null,
     "publishedBy": null,
     "sourceId": "search-engine-journal"
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+    "sourceName": "Latent Space",
+    "publishedAt": "2026-12-04T18:24:42.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "latent-space",
+    "id": "feed-ing-54a098889bfe",
+    "kind": "news",
+    "title": "Artificial Analysis v5 : comment le classement des modèles d'IA a été reconstruit",
+    "summary": "Latent Space reçoit Micah Hill-Smith et George Cameron, cofondateurs d'Artificial Analysis, sur le cas où les laboratoires s'entraînent sur les tests publics qui servent à juger les progrès. Dans l'Intelligence Index v5, 60 % de la pondération vient d'évaluations à jeux de test privés ou à réponses non divulguées, et le code, la science, le travail intellectuel et les capacités générales pèsent à parts égales. L'article signale aussi le lancement de Tokedex, un routeur et passerelle de tokens open source.",
+    "body": "Pourquoi ça compte : Quand tu choisis un modèle pour l'outil de propositions ou la recherche documentaire, ça peut t'aider à lire les classements avec plus de recul. Pour une tâche d'agent, regarde aussi le nombre de tours, la réutilisation du contexte et la qualité du livrable, pas seulement le prix des tokens.",
+    "tags": [
+      "évaluation",
+      "benchmarks",
+      "agents",
+      "coût des modèles"
+    ]
   },
   {
     "id": "feed-ing-b60e4e419183",
@@ -118,6 +278,26 @@
     "stepId": null,
     "publishedBy": null,
     "sourceId": "search-engine-journal"
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+    "sourceName": "Hacker News",
+    "publishedAt": "2026-12-04T16:33:53.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "hacker-news-dev",
+    "id": "feed-ing-d004d5b27e17",
+    "kind": "news",
+    "title": "Entre code et vibe coding : un spectre d'usages de l'IA mis en discussion",
+    "summary": "L'auteur oppose des partisans d'un code livré sans être lu à des positions très hostiles à l'IA, et évoque les débats vifs sur Hacker News, Reddit ou Lobsters. Il défend l'idée d'utiliser l'IA autant que possible pour ce qu'elle fait bien, mais pas au-delà. Il estime que le recours à un LLM n'est pas un choix binaire et annonce une catégorisation des usages, que l'extrait ne détaille pas.",
+    "body": "Pourquoi ça compte : Ça peut te servir à ouvrir une discussion avec tes pairs sur le niveau de relecture attendu pour le code généré dans une pull request, par exemple sur l'outil de propositions. La catégorisation annoncée est à lire dans l'article complet.",
+    "tags": [
+      "discussion",
+      "vibe coding",
+      "assistant de code",
+      "revue de code"
+    ]
   },
   {
     "id": "feed-ing-91d65bce588c",
@@ -220,6 +400,46 @@
     ]
   },
   {
+    "fieldId": "developpement",
+    "sourceUrl": "https://www.infoq.com/news/2026/12/circleci-ai-testing/",
+    "sourceName": "InfoQ (AI, ML & Data Engineering)",
+    "publishedAt": "2026-12-04T12:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "infoq-ai",
+    "id": "feed-ing-2d3156fce7ae",
+    "kind": "tool",
+    "title": "CircleCI étend Smarter Testing pour réduire les coûts et les délais des pipelines CI/CD",
+    "summary": "CircleCI étend ses fonctions Smarter Testing pour réduire la durée des pipelines CI/CD et les coûts de calcul, alors que les agents de code augmentent le volume de code produit. Le Dynamic Parallelism ajuste automatiquement le nombre de machines allouées à chaque exécution de tests, et l'Intelligent Test Selection analyse l'impact d'un changement pour repérer les tests susceptibles d'être concernés. L'article indique que les tests peuvent représenter jusqu'à la moitié du temps d'exécution d'un pipeline.",
+    "body": "Pourquoi ça compte : Si tes pull requests, avec du code écrit à l'aide d'un assistant, attendent longtemps la fin des tests, la sélection selon l'impact du changement est une piste à examiner, même hors CircleCI. Avant de t'y fier, ça vaut la peine de vérifier avec la personne qui relit quels tests seraient écartés.",
+    "tags": [
+      "ci/cd",
+      "tests",
+      "agents de code",
+      "circleci"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/",
+    "sourceName": "InfoQ (AI, ML & Data Engineering)",
+    "publishedAt": "2026-12-04T10:33:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "infoq-ai",
+    "id": "feed-ing-48b9ffa4bd84",
+    "kind": "tool",
+    "title": "AWS lance en préversion Greenlight pour rédiger et vérifier formellement les règles des agents IA",
+    "summary": "AWS Greenlight, en préversion, rédige des règles sur les appels d'outils d'un agent à partir de documents et de traces, les vérifie par raisonnement automatisé, puis applique celles qu'une personne approuve, en dehors de l'agent. Le service est proposé comme power pour Kiro et comme plugin pour Claude Code et Codex, avec un déploiement vers Amazon Bedrock AgentCore Gateway ou Strands Box. Les règles sont écrites en Dogwood, un langage open source qui étend Cedar avec des conditions temporelles sur les appels précédents d'une même session.",
+    "body": "Pourquoi ça compte : Si tu confies à un agent des appels d'outils, par exemple dans une intégration HubSpot ou un export de données, ça peut te servir à sortir les règles critiques du prompt système, que le modèle peut ignorer. Comme le service est en préversion, tu peux d'abord l'évaluer sur une tâche bornée, sachant que le gateway peut démarrer en simple journalisation, mais pas une Strands Box.",
+    "tags": [
+      "agents ia",
+      "sécurité",
+      "gouvernance",
+      "aws"
+    ]
+  },
+  {
     "id": "feed-ing-34a3f5b77ae2",
     "fieldId": "marketing",
     "kind": "news",
@@ -257,6 +477,66 @@
       "liens de suivi",
       "qr code",
       "newsletter"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+    "sourceName": "LangChain Blog",
+    "publishedAt": "2026-12-04T02:38:29.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "langchain-blog",
+    "id": "feed-ing-9b72ad553e20",
+    "kind": "tool",
+    "title": "LangSmith Engine ajoute Goals pour orienter l'amélioration des agents selon des objectifs",
+    "summary": "LangChain lance Engine Goals dans LangSmith Engine, un agent qui analyse les traces de production, repère les manques et recommande des changements à un agent. Les utilisateurs décrivent leur objectif en langage naturel, par exemple « résoudre plus de tickets de support du premier coup » ou « faire fusionner plus de PR ». Engine aide à définir la mesure du progrès, oriente ses investigations vers cet objectif et suit l'avancement au fil des changements de l'équipe.",
+    "body": "Pourquoi ça compte : Si tu fais évoluer un agent ou un outil interne basé sur un modèle, comme la recherche documentaire ou le générateur de propositions, ça peut t'aider à relier l'analyse des traces à un objectif concret. L'idée de fixer la mesure du progrès avant de modifier l'agent peut aussi te servir dans ton évaluation.",
+    "tags": [
+      "agents",
+      "évaluation",
+      "observabilité",
+      "langsmith"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://drawsolve.com/blog/building-with-ai",
+    "sourceName": "Hacker News",
+    "publishedAt": "2026-12-04T00:55:48.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "hacker-news-dev",
+    "id": "feed-ing-6adc200fb4c4",
+    "kind": "project",
+    "title": "J'ai quitté la big tech pour construire avec l'IA : retour sur le développement de DrawSolve",
+    "summary": "L'auteur, ingénieur en conception de produits, raconte avoir construit DrawSolve, un calculateur d'ingénierie, avec des agents de code : cinq mois à plus de 100 heures par semaine, plus de 300 000 lignes de code et une suite de tests représentant les trois quarts de la taille du produit. Selon lui, les agents sont très bons sur certaines tâches et très mauvais sur d'autres : ils peuvent proposer des classifieurs et des schémas complexes sans vérifier que l'information nécessaire existe. Il dit devoir chaque jour les empêcher d'ajouter de la complexité pour corriger un bug et les rediriger vers la cause racine.",
+    "body": "Pourquoi ça compte : Quand tu confies un bug à ton assistant de code ou que tu relis une pull request, ça peut te servir de repère : vérifie que le correctif traite la cause racine et que les données dont dépend la solution existent bien. C'est le témoignage d'une seule personne, qui vient de lancer son produit, à lire avec ce recul.",
+    "tags": [
+      "discussion",
+      "agents de code",
+      "retour d'expérience",
+      "débogage"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+    "sourceName": "OpenAI News",
+    "publishedAt": "2026-12-04T00:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "openai-news",
+    "id": "feed-ing-6c7d117aaa8b",
+    "kind": "project",
+    "title": "Sierra utilise Codex pour construire et faire évoluer sa plateforme d'IA interne",
+    "summary": "Sierra, qui conçoit des agents d'IA pour des entreprises, a créé une plateforme interne appelée Pinecone, qui aide les employés à trouver des réponses, préparer des réunions ou livrer du code. Des ingénieurs ont utilisé Codex pour la construire et pour traiter les tâches des employés au sein de celle-ci. D'après ce témoignage publié par OpenAI, plus de 90 % de Sierra l'utilisait trois mois après son lancement interne.",
+    "body": "Pourquoi ça compte : Ce cas peut nourrir ta réflexion si tu construis des outils internes comme la recherche documentaire ou le générateur de propositions avec un assistant de code. C'est un témoignage publié par l'éditeur de Codex, et l'extrait détaille peu la méthode : garde du recul, notamment sur le gain de temps annoncé dans le titre original.",
+    "tags": [
+      "agents ia",
+      "codex",
+      "outils internes",
+      "retour d'expérience"
     ]
   },
   {
@@ -299,6 +579,86 @@
     "sourceId": "social-media-today"
   },
   {
+    "fieldId": "developpement",
+    "sourceUrl": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+    "sourceName": "Claude Blog",
+    "publishedAt": "2026-12-03T18:16:29.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "claude-blog",
+    "id": "feed-ing-baaa7814894e",
+    "kind": "project",
+    "title": "Comprendre la valeur métier de Claude Code : une étude IDC auprès de quatre organisations",
+    "summary": "Le blog de Claude présente les résultats d'une étude IDC, sponsorisée par Anthropic, sur l'usage de Claude Code par quatre organisations américaines tout au long du cycle de développement logiciel. Elle estime son impact sur le temps gagné par les développeurs, la vitesse de livraison et la modernisation du code. Les entretiens avec des responsables d'ingénierie ont eu lieu au premier trimestre et au début du deuxième trimestre 2026, quand la plupart de ces organisations n'avaient que quelques mois de recul en production à large échelle.",
+    "body": "Pourquoi ça compte : Ça peut te servir à réfléchir à la façon de mesurer l'apport de ton assistant de code sur tes tickets, tes pull requests ou tes outils internes. Garde en tête que l'étude est sponsorisée par l'éditeur, porte sur quatre organisations seulement et que l'extrait ne donne aucun résultat chiffré.",
+    "tags": [
+      "assistant de code",
+      "mesure de la valeur",
+      "cycle de développement",
+      "modernisation du code"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+    "sourceName": "LangChain Blog",
+    "publishedAt": "2026-12-03T16:34:26.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "langchain-blog",
+    "id": "feed-ing-26893f6c6a0f",
+    "kind": "project",
+    "title": "Affiner un modèle ouvert sur les traces de l'agent documentaire de LangChain",
+    "summary": "LangChain a affiné GLM 5.3 Flash sur des tâches construites à partir des traces de production de Chat LangChain, son agent qui répond aux questions à partir de la documentation et de la base de support publique, et l'a déployé comme modèle principal. Sur un benchmark de 128 questions réelles d'utilisateurs, le modèle affiné obtient 0,735, contre 0,679 pour le modèle de base et 0,748 pour GPT-6.1 Sol, à un coût inférieur de 83 % à ce dernier. En production, face à Gemini 3.5 Flash Lite qu'il remplace, il répond environ deux fois plus lentement mais coûte 12 $ pour 1 000 questions contre 20 $.",
+    "body": "Pourquoi ça compte : Si tu travailles sur la recherche dans la base documentaire, ce retour d'expérience peut t'aider à comparer des modèles sur la qualité, le coût et la latence. Son barème, qui pénalise les réponses fausses données avec assurance, est une piste à reprendre dans tes propres évaluations.",
+    "tags": [
+      "rag",
+      "évaluation",
+      "fine-tuning",
+      "coût et latence"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+    "sourceName": "LangChain Blog",
+    "publishedAt": "2026-12-03T16:34:26.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "langchain-blog",
+    "id": "feed-ing-p-26893f6c6a0f",
+    "kind": "prompt",
+    "title": "Prompt à essayer : Évaluer un assistant documentaire sur de vraies questions",
+    "summary": "Un prompt prêt à l'emploi qui applique la méthode de « Affiner un modèle ouvert sur les traces de l'agent documentaire de LangChain » (LangChain Blog). Remplace ce qui est entre crochets avant de l'utiliser.",
+    "body": "Tu m'aides, en tant que développeur dans un cabinet de conseil, à évaluer la recherche documentaire du module [nom du module], dans un dépôt TypeScript (fichier concerné : [fichier concerné]). Comportement attendu : [comportement attendu]. Propose un script d'évaluation qui suit ces étapes. 1. Charger un jeu de questions représentatives, anonymisées, sans donnée client ni secret, avec les éléments attendus pour chaque réponse. 2. Poser chaque question plusieurs fois à chaque modèle comparé. 3. Noter chaque réponse : 1 si elle est correcte et complète, 0 si elle est insuffisante, -0,5 si elle est fausse mais affirmée avec assurance. 4. Calculer le score moyen par modèle, le coût pour 1 000 questions et la latence. 5. Lister les questions les moins bien notées pour une relecture humaine. Ajoute des tests du calcul des scores et signale les points à vérifier en revue par un pair avant la mise en production.",
+    "tags": [
+      "prompt",
+      "proposé par l'ia",
+      "rag",
+      "évaluation"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://openai.com/business/customer-stories/intuit",
+    "sourceName": "OpenAI News",
+    "publishedAt": "2026-12-03T14:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "openai-news",
+    "id": "feed-ing-cf4c73d79350",
+    "kind": "project",
+    "title": "Intuit et OpenAI créent NightFalcon pour la revue de sécurité de processus métier complexes",
+    "summary": "Intuit et OpenAI ont construit NightFalcon, un système de revue de sécurité par IA qui utilise une combinaison de modèles OpenAI disponibles via Daybreak Red et Daybreak Blue. Il examine la tenue des règles métier et des permissions à travers plusieurs services et dépôts, et relie les vulnérabilités potentielles aux processus touchés. Les ingénieurs disposent du contexte, des éléments de preuve et des étapes de reproduction pour les valider et les corriger.",
+    "body": "Pourquoi ça compte : Pour tes revues de code, par exemple sur une intégration HubSpot ou un export de données, ça peut t'inciter à vérifier les permissions et les règles métier sur tout le parcours, pas seulement fichier par fichier. Il s'agit d'un retour publié par OpenAI sur un système construit avec Intuit, à lire comme une piste de méthode.",
+    "tags": [
+      "sécurité",
+      "revue de code",
+      "permissions",
+      "agents ia"
+    ]
+  },
+  {
     "id": "feed-ing-d632873c3a7a",
     "fieldId": "marketing",
     "kind": "news",
@@ -337,6 +697,46 @@
     "stepId": null,
     "publishedBy": null,
     "sourceId": "social-media-examiner"
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+    "sourceName": "GitHub Blog",
+    "publishedAt": "2026-12-02T18:30:34.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-blog",
+    "id": "feed-ing-ed47d5ee052b",
+    "kind": "news",
+    "title": "Comment développer de façon sûre quand l'IA écrit une part croissante du code ?",
+    "summary": "L'article du GitHub Blog part du constat que l'IA écrit plus de code, plus vite, mais que la sécurité demande toujours ton jugement. Il présente la façon dont GitHub combine analyse de sécurité statique et analyse par IA dans l'environnement de travail. Il évoque aussi la collaboration de l'équipe Secret Protection avec l'agent de code GitHub Copilot pour étendre la couverture des contrôles de validité.",
+    "body": "Pourquoi ça compte : Ça peut te servir à réfléchir à la place des analyses de sécurité dans tes pull requests, à côté de la revue par un pair. Le cas de l'équipe Secret Protection est aussi une piste à regarder si tu veux confier à un agent une tâche de code liée à la sécurité.",
+    "tags": [
+      "sécurité",
+      "revue de code",
+      "agent de code",
+      "secrets"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+    "sourceName": "The Pragmatic Engineer",
+    "publishedAt": "2026-12-02T16:56:36.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "pragmatic-engineer",
+    "id": "feed-ing-408e34ea7e7f",
+    "kind": "project",
+    "title": "Comment Ramp construit avec l'IA : agent de code maison, revue automatisée et outils internes",
+    "summary": "Le CTO et le responsable de l'IA appliquée de Ramp, une fintech, expliquent comment l'entreprise a construit son propre agent de code et automatisé la revue de code. Ils racontent aussi comment des outils d'IA internes sont devenus des produits. L'épisode est proposé à l'écoute et en vidéo, avec une transcription sur la page.",
+    "body": "Pourquoi ça compte : Ce retour d'expérience peut t'aider à réfléchir à la place d'un agent ou d'une revue automatisée dans tes pull requests, et à faire évoluer des outils internes comme le générateur de propositions. L'extrait ne détaille pas les méthodes : va voir la transcription pour juger ce qui est transposable.",
+    "tags": [
+      "agent de code",
+      "revue de code",
+      "outils internes",
+      "retour d'expérience"
+    ]
   },
   {
     "fieldId": "marketing",
@@ -379,6 +779,26 @@
     ]
   },
   {
+    "fieldId": "developpement",
+    "sourceUrl": "https://stackoverflow.blog/2026/12/02/how-docusign-s-cto-measures-ai-impact/",
+    "sourceName": "Stack Overflow Blog",
+    "publishedAt": "2026-12-02T05:40:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "stackoverflow-blog",
+    "id": "feed-ing-2fa7bf1eefe4",
+    "kind": "skill",
+    "title": "Le CTO de Docusign explique comment mesurer l'impact de l'IA et concevoir pour la dépréciation",
+    "summary": "Dans un entretien publié par Stack Overflow, Peter O'Connor échange avec Sagnik Nandy, CTO de Docusign. Ils abordent la façon de dépasser l'engouement autour de l'IA en se demandant sans cesse « et alors ? », les limites du nombre de pull requests comme métrique à l'ère du code assisté par IA, et l'idée que les meilleures plateformes sont conçues pour être un jour dépréciées.",
+    "body": "Pourquoi ça compte : Ça peut te servir à questionner ce que ton assistant de code apporte vraiment, au-delà du nombre de pull requests ouvertes. L'idée de prévoir la dépréciation peut aussi nourrir tes choix sur des outils internes comme le générateur de propositions.",
+    "tags": [
+      "code assisté par ia",
+      "métriques",
+      "pull requests",
+      "plateformes"
+    ]
+  },
+  {
     "fieldId": "marketing",
     "sourceUrl": "https://github.com/AlemTuzlak/skills",
     "sourceName": "GitHub",
@@ -396,6 +816,26 @@
       "agents ia",
       "contenu",
       "automatisation"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation",
+    "sourceName": "The Pragmatic Engineer",
+    "publishedAt": "2026-12-01T16:17:11.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "pragmatic-engineer",
+    "id": "feed-ing-33b211b9deed",
+    "kind": "project",
+    "title": "Dans les coulisses de la transformation IA de Ramp",
+    "summary": "Gergely Orosz présente sept décisions clés qui ont permis à Ramp, plateforme financière, de devenir « AI-native » en deux ans, avec une infrastructure IA construite en interne (agent de code Inspect, routeur de modèles, runtime agentique). L'entreprise compte environ 2 000 personnes, dont une équipe d'ingénierie d'environ 300. L'adoption d'Inspect dans l'ingénierie est passée de 75 % à 99 % depuis l'article d'août, et le nombre de sessions de code lancées avec lui a été multiplié par six depuis juin.",
+    "body": "Pourquoi ça compte : Ce retour d'expérience d'une entreprise d'un secteur réglementé peut nourrir ta réflexion sur la place d'un agent de code dans tes tickets et pull requests, ou sur le routage de modèles dans un outil comme le générateur de propositions. L'extrait ne détaille pas les sept décisions et l'échelle de Ramp dépasse celle d'une équipe interne de cabinet : il faudra lire l'article et trier ce qui est transposable.",
+    "tags": [
+      "agents de code",
+      "infrastructure ia",
+      "retour d'expérience",
+      "routage de modèles"
     ]
   },
   {
@@ -539,6 +979,66 @@
     ]
   },
   {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "sourceName": "GitHub Blog",
+    "publishedAt": "2026-11-30T17:30:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-blog",
+    "id": "feed-ing-626298eceea6",
+    "kind": "tool",
+    "title": "Plus d'agents, moins d'angles morts : au cœur de la revue de code de GitHub Copilot",
+    "summary": "L'article explique comment la revue de code de Copilot combine des relecteurs IA indépendants pour trouver plus de bugs avec moins de bruit. L'extrait annonce aussi une méthode pour évaluer une application ancienne, choisir une étape de modernisation bornée et la réutiliser avec une compétence d'agent (agent skill) GitHub Copilot.",
+    "body": "Pourquoi ça compte : Ça peut te servir à mieux organiser la revue d'une pull request avec ton assistant de code, avant la relecture par un pair. La démarche d'étape bornée peut aussi t'aider à cadrer un ticket de modernisation sur un outil interne.",
+    "tags": [
+      "revue de code",
+      "github copilot",
+      "agents",
+      "modernisation"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "sourceName": "GitHub Blog",
+    "publishedAt": "2026-11-30T17:30:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-blog",
+    "id": "feed-ing-p-626298eceea6",
+    "kind": "prompt",
+    "title": "Prompt à essayer : Revue de code à regards indépendants",
+    "summary": "Un prompt prêt à l'emploi qui applique la méthode de « Plus d'agents, moins d'angles morts : au cœur de la revue de code de GitHub Copilot » (GitHub Blog). Remplace ce qui est entre crochets avant de l'utiliser.",
+    "body": "Tu relis une pull request dans un dépôt TypeScript d'un cabinet de conseil, avant la revue par un pair et la mise en production. Module : [nom du module]. Fichier concerné : [fichier concerné]. Comportement attendu : [comportement attendu]. Examine le diff [coller le diff, sans secret ni donnée client] en trois passes séparées, sans réutiliser les conclusions d'une passe dans une autre. Passe 1 : cherche les bugs de logique et les cas limites. Passe 2 : cherche les failles de sécurité, les secrets exposés et les dépendances douteuses ou inexistantes. Passe 3 : vérifie que les tests contrôlent le comportement attendu et ne valident pas un bug. Ensuite, regroupe les résultats, supprime les doublons et les remarques de pur style. Pour chaque problème retenu, indique la ligne, le risque, ton niveau de certitude et un test qui permettrait de le reproduire. Signale ce que tu ne peux pas vérifier.",
+    "tags": [
+      "prompt",
+      "proposé par l'ia",
+      "revue de code",
+      "github copilot"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+    "sourceName": "GitHub Blog",
+    "publishedAt": "2026-11-30T16:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "github-blog",
+    "id": "feed-ing-93cf93685318",
+    "kind": "news",
+    "title": "Le signalement privé de vulnérabilités fait évoluer la sécurité open source sur GitHub",
+    "summary": "D'après le blog GitHub, davantage de dépôts ouvrent un canal privé pour recevoir les signalements de vulnérabilités, et les chercheurs l'utilisent à un niveau record. L'article analyse les données sur l'adoption, les délais de réponse et les métadonnées des avis de sécurité. Dans le pilote Codename MDASH, GitHub et Microsoft ont tiré de milliers de résultats bruts produits par l'IA 99 rapports privés vérifiés, avec des correctifs suggérés, pour six projets open source très utilisés, et les mainteneurs en ont déjà corrigé plus de la moitié.",
+    "body": "Pourquoi ça compte : Si tu relis du code ou tries des alertes de sécurité issues d'une IA, ce pilote te rappelle l'intérêt de vérifier les résultats bruts avant d'en faire un ticket ou une pull request. Ça peut aussi te servir à suivre les correctifs des dépendances open source de tes outils internes.",
+    "tags": [
+      "sécurité",
+      "open source",
+      "github",
+      "vulnérabilités"
+    ]
+  },
+  {
     "fieldId": "marketing",
     "sourceUrl": "https://copyblogger.com/search-engine-optimization/",
     "sourceName": "Copyblogger",
@@ -599,6 +1099,26 @@
     "sourceId": "marketing-ai-institute"
   },
   {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/",
+    "sourceName": "JetBrains Blog (AI)",
+    "publishedAt": "2026-11-25T11:00:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "jetbrains-ai",
+    "id": "feed-ing-107ebf2e93ce",
+    "kind": "tool",
+    "title": "Mellum2.1 Instruct : JetBrains publie une version plus rapide pour les agents de code",
+    "summary": "JetBrains annonce Mellum2.1 Instruct, version plus rapide de Mellum2.1 Thinking, conçue pour les sous-agents, les boucles d'appels d'outils et le chat. Mellum2.1 Thinking, publié en octobre, est un modèle ouvert à mélange d'experts de 12 milliards de paramètres, dont 2,5 milliards actifs, entraîné pour agir comme agent de code. La version Instruct repose sur la même architecture et, selon l'annonce, a été entraînée de manière identique, mais l'extrait s'interrompt avant de préciser la différence.",
+    "body": "Pourquoi ça compte : Si tu confies des sous-tâches à des agents ou que tu compares coût et latence pour intégrer un modèle dans un outil interne, ça peut valoir un essai sur une tâche bornée en sandbox. L'extrait ne donne aucune mesure de vitesse ou de qualité : à vérifier sur tes propres cas.",
+    "tags": [
+      "agents de code",
+      "modèle ouvert",
+      "latence",
+      "jetbrains"
+    ]
+  },
+  {
     "id": "feed-ing-75228014864f",
     "fieldId": "marketing",
     "kind": "skill",
@@ -637,6 +1157,66 @@
     "stepId": null,
     "publishedBy": null,
     "sourceId": "ahrefs"
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.jetbrains.com/kotlin/2026/11/kotlin-benchmark-2-0-how-ai-coding-agents-handle-harder-tasks-and-closed-source-code/",
+    "sourceName": "JetBrains Blog (AI)",
+    "publishedAt": "2026-11-23T14:13:29.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "jetbrains-ai",
+    "id": "feed-ing-f7de801e5c20",
+    "kind": "project",
+    "title": "Kotlin Benchmark 2.0 : les agents de code IA face à des tâches plus dures et à du code privé",
+    "summary": "JetBrains a mis à jour son Kotlin Benchmark, publié en juillet avec 105 tâches réelles à l'échelle d'un dépôt, pour évaluer les agents de code. Les nouvelles tâches touchent plusieurs fichiers et incluent du code de dépôts privés, avec une limite de 30 minutes par tâche. Les essais préliminaires ont montré que des agents récupéraient des correctifs déjà publiés : sur les tâches open source, l'accès réseau est désormais limité aux appels au modèle et l'historique du dépôt est masqué.",
+    "body": "Pourquoi ça compte : Même si ton dépôt est en TypeScript et non en Kotlin, la méthode peut t'aider à évaluer un agent sur tes propres tickets : accès réseau restreint, historique masqué et temps limité évitent qu'il recopie un correctif existant. La comparaison des taux de résolution, des coûts et de la latence peut aussi nourrir le choix d'une configuration agent-modèle.",
+    "tags": [
+      "agents de code",
+      "évaluation",
+      "sandbox",
+      "benchmark"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://blog.jetbrains.com/kotlin/2026/11/kotlin-benchmark-2-0-how-ai-coding-agents-handle-harder-tasks-and-closed-source-code/",
+    "sourceName": "JetBrains Blog (AI)",
+    "publishedAt": "2026-11-23T14:13:29.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "jetbrains-ai",
+    "id": "feed-ing-p-f7de801e5c20",
+    "kind": "prompt",
+    "title": "Prompt à essayer : Évaluer un agent sans correctif à recopier",
+    "summary": "Un prompt prêt à l'emploi qui applique la méthode de « Kotlin Benchmark 2.0 : les agents de code IA face à des tâches plus dures et à du code pr… » (JetBrains Blog (AI)). Remplace ce qui est entre crochets avant de l'utiliser.",
+    "body": "Tu aides un développeur d'un cabinet de conseil à évaluer un agent de code sur un dépôt TypeScript, avant revue par un pair et mise en production. N'utilise aucune donnée client ni aucun secret. Conçois un protocole de test pour le module [nom du module], à partir d'une tâche déjà résolue touchant [fichier concerné], avec ce comportement attendu : [comportement attendu]. Procède par étapes. 1) Rédige l'énoncé de la tâche sans révéler la solution. 2) Décris un bac à sable : réseau limité aux appels au modèle, dépendances mises en cache à l'avance, historique du dépôt masqué, agent informé de ces contraintes. 3) Fixe une limite de temps par tâche. 4) Propose les tests qui valident le comportement attendu, et pas seulement le code produit. 5) Liste les mesures à relever : réussite, coût, latence. 6) Indique ce que le pair doit vérifier pour détecter un contournement.",
+    "tags": [
+      "prompt",
+      "proposé par l'ia",
+      "agents de code",
+      "évaluation"
+    ]
+  },
+  {
+    "fieldId": "developpement",
+    "sourceUrl": "https://martinfowler.com/fragments/2026-11-20.html",
+    "sourceName": "Martin Fowler",
+    "publishedAt": "2026-11-20T18:38:00.000Z",
+    "stepId": null,
+    "publishedBy": null,
+    "sourceId": "martin-fowler",
+    "id": "feed-ing-7c0fb66e7725",
+    "kind": "project",
+    "title": "Fragments du 20 novembre : santé du code et coût de la revue par des agents",
+    "summary": "Martin Fowler relaie une expérience de Marcus Borg sur trois LLM et 465 pull requests issues de 246 dépôts open source, passées dans un pipeline de revue et de correction à cinq agents. Entre une pull request typique en mauvaise santé (CodeHealth 2,8, mesure de CodeScene) et une saine (9,7), l'écart de coût atteint 22 à 35 %. Parmi les défauts de code qui augmentent les coûts, l'expérience met en avant les méthodes complexes et les conditions complexes ; le billet aborde aussi d'autres sujets.",
+    "body": "Pourquoi ça compte : Si tu fais relire ou corriger tes pull requests par un agent, ça peut te donner une raison de simplifier d'abord les méthodes et les conditions complexes, par exemple dans ton outil de propositions ou tes intégrations HubSpot. Garde en tête que ces résultats viennent de dépôts open source et des mesures de CodeScene.",
+    "tags": [
+      "revue de code",
+      "agents",
+      "qualité du code",
+      "coût"
+    ]
   },
   {
     "id": "feed-ing-2e14e155140d",
