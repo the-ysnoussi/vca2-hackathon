@@ -31,6 +31,7 @@ import type {
   User,
 } from "../types";
 import { createDbExtraMethods } from "./db-extra";
+import { createDbLessonV2Methods } from "./lesson-v2-db";
 import type { DataStore, NewFeedItemRow, NewRoadmapStepRow } from "./store";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
@@ -186,6 +187,7 @@ export function createDbStore(db: Db): DataStore {
 
   return {
     kind: "db",
+    ...createDbLessonV2Methods(db),
     ...createDbExtraMethods(db),
 
     // Companies

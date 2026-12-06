@@ -8,7 +8,8 @@ import type { FeedItem } from "../types";
 import { editAll, itemsFromOutcomes, toLightItem } from "./edit";
 import { fetchAll, fetchArticleExcerpt, fetchMetaDescription, urlKey } from "./fetch";
 import { hintMix, selectEntries, type SelectedEntry } from "./select";
-import { allSources } from "./sources";
+import { DEFAULT_FIELD_ID } from "./profiles";
+import { sourcesForField } from "./sources";
 import type { KindHint } from "./types";
 
 export type IntakeMode = "ai" | "light";
@@ -33,6 +34,8 @@ export interface Candidates {
 }
 
 export interface CollectOptions {
+  /** field to collect for (default marketing): only its sources are fetched, quotas and dedupe stay inside it */
+  fieldId?: string;
   limit: number;
   /** source URLs already in the feed (any form: compared with urlKey) */
   existingUrls?: Iterable<string | null>;
@@ -90,13 +93,14 @@ async function enrich(selected: SelectedEntry[], timeoutMs: number): Promise<voi
 
 export async function collectCandidates(opts: CollectOptions): Promise<Candidates> {
   const now = opts.now ?? new Date();
-  const sources = allSources(now);
+  const fieldId = opts.fieldId ?? DEFAULT_FIELD_ID;
+  const sources = sourcesForField(fieldId, now);
   const sourceMap = new Map(sources.map((s) => [s.id, s]));
   const results = await fetchAll(sources, 8, opts.fetchTimeoutMs);
   const entries = results.flatMap((r) => r.entries);
   const existingUrlKeys = new Set([...(opts.existingUrls ?? [])].filter((u): u is string => Boolean(u)).map(urlKey));
 
-  const picked = selectEntries(entries, sourceMap, { now, total: opts.limit, existingUrlKeys });
+  const picked = selectEntries(entries, sourceMap, { now, total: opts.limit, existingUrlKeys, fieldId });
   await enrich(picked, opts.enrichTimeoutMs ?? 10_000);
   // Without any text the editor can only drop an entry: don't spend a call on it.
   const selected = picked.filter((s) => s.entry.excerpt.length > 0);

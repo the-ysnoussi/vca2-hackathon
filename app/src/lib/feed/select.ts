@@ -1,8 +1,9 @@
 /**
- * Picks what is worth the editor's time: fresh, on-topic for a marketing team, deduplicated, ranked, balanced by kind, capped.
+ * Picks what is worth the editor's time: fresh, on-topic for the field (marketing by default), deduplicated, ranked, balanced by kind, capped.
  * Pure functions (no I/O) so they are easy to reason about.
  */
 import { urlKey } from "./fetch";
+import { DEFAULT_FIELD_ID, fieldProfile } from "./profiles";
 import type { FeedSource, KindHint, RawFeedEntry } from "./types";
 
 export interface SelectOptions {
@@ -10,6 +11,8 @@ export interface SelectOptions {
   maxAgeDays?: number; // default 21
   perSourceCap?: number; // default 3
   total?: number; // default 30
+  /** field whose sources are selected (default marketing): quotas, caps and dedupe all run inside one field */
+  fieldId?: string;
   /** urlKey() of articles already in the feed: never selected again */
   existingUrlKeys?: Set<string>;
 }
@@ -25,28 +28,10 @@ export const KIND_MINIMUMS: ReadonlyArray<{ label: string; hints: KindHint[]; mi
   { label: "discussion", hints: ["discussion"], min: 1 },
 ];
 
-/** Terms a marketing team of a consulting firm cares about (matched as lowercase substrings or word starts). */
-const FIELD_TERMS = [
-  // strategy and content
-  "marketing", "content", "contenu", "copywriting", "rédaction", "newsletter", "e-mail", "email", "blog", "storytelling",
-  "thought leadership", "b2b", "lead", "prospect", "funnel", "entonnoir", "brand", "marque", "campagne", "campaign",
-  // channels
-  "linkedin", "social media", "réseaux sociaux", "reseaux sociaux", "community", "instagram", "youtube", "tiktok", "facebook",
-  "x (twitter)", "threads", "bluesky", "podcast", "webinar", "webinaire", "event", "événement", "evenement", "salon",
-  // search and answer engines
-  "seo", "sem", "référencement", "referencement", "search", "google", "serp", "geo ", "generative engine", "ai overview",
-  "ai mode", "chatgpt", "perplexity", "gemini", "llm", "claude", "copilot",
-  // ai and martech
-  "ai ", " ia ", "ia ", "intelligence artificielle", "artificial intelligence", "generative", "générative", "agent", "automation",
-  "automatisation", "martech", "crm", "hubspot", "analytics", "attribution", "measurement", "mesure", "roi", "kpi", "dashboard",
-  "personalization", "personnalisation", "cdp", "consent", "cookie", "rgpd", "gdpr", "privacy", "ads", "publicité", "advertising",
-  "influence", "creator", "créateur", "ugc", "pr ", "relations presse", "communication", "engagement", "audience", "conversion",
-];
-
-/** The field terms an entry mentions (title + start of the excerpt). Empty = off-topic. */
-export function fieldHits(entry: RawFeedEntry): string[] {
+/** The field terms an entry mentions (title + start of the excerpt). Empty = off-topic for that field. */
+export function fieldHits(entry: RawFeedEntry, fieldId: string = DEFAULT_FIELD_ID): string[] {
   const haystack = ` ${entry.title} ${entry.excerpt.slice(0, 600)} `.toLowerCase();
-  return FIELD_TERMS.filter((term) => haystack.includes(term)).map((t) => t.trim());
+  return fieldProfile(fieldId).terms.filter((term) => haystack.includes(term)).map((t) => t.trim());
 }
 
 export function normalizeTitle(title: string): string {
@@ -84,6 +69,8 @@ export interface SelectedEntry {
   entry: RawFeedEntry;
   source: FeedSource;
   rank: number;
+  /** the field this entry was selected for */
+  fieldId: string;
 }
 
 /**
@@ -158,15 +145,16 @@ export function selectEntries(
   const maxAge = (opts.maxAgeDays ?? 21) * 86_400_000;
   const perSource = opts.perSourceCap ?? 3;
   const total = opts.total ?? 30;
+  const fieldId = opts.fieldId ?? DEFAULT_FIELD_ID;
 
   const ranked = entries
     .filter((e) => {
       const age = now.getTime() - new Date(e.publishedAt).getTime();
-      return age <= maxAge && age >= -86_400_000 && sources.has(e.sourceId) && fieldHits(e).length > 0;
+      return age <= maxAge && age >= -86_400_000 && sources.get(e.sourceId)?.fieldIds.includes(fieldId) === true && fieldHits(e, fieldId).length > 0;
     })
     .map((entry) => {
       const source = sources.get(entry.sourceId) as FeedSource;
-      return { entry, source, rank: scoreEntry(entry, source, now) };
+      return { entry, source, rank: scoreEntry(entry, source, now), fieldId };
     });
 
   return balance(dedupe(ranked, opts.existingUrlKeys), total, perSource);

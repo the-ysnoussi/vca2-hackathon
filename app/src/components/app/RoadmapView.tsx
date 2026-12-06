@@ -276,6 +276,11 @@ export function RoadmapView({
                   Ouvrir ma leçon →
                 </Link>
               )}
+              {node.status !== 'locked' && (
+                <Link href={`/app/carte/${encodeURIComponent(node.id)}/lecon?carte=1`} className="alt" style={{ justifySelf: 'center', textAlign: 'center' }}>
+                  Voir la carte de la leçon
+                </Link>
+              )}
               <StepProgressForm key={node.id} stepId={node.id} status={node.status} action={action} />
             </footer>
           </aside>

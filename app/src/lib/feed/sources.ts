@@ -6,6 +6,7 @@
 import type { FeedSource, KindHint } from "./types";
 
 const MARKETING = ["marketing"];
+const DEVELOPMENT = ["developpement"];
 
 /** Identifies us politely; no personal information. */
 export const FEED_USER_AGENT = "VCA-feed-bot/0.1 (educational demo; reads public feeds)";
@@ -18,24 +19,26 @@ type Lang = "fr" | "en";
 type Trust = 1 | 2 | 3;
 
 const feed =
-  (kind: "rss" | "atom") =>
+  (kind: "rss" | "atom", fieldIds: string[] = MARKETING) =>
   (id: string, name: string, url: string, lang: Lang, trust: Trust, kindHint: KindHint): FeedSource => ({
     id,
     name,
     kind,
     url,
     lang,
-    fieldIds: MARKETING,
+    fieldIds,
     trust,
     kindHint,
   });
 const rss = feed("rss");
 const atom = feed("atom");
+const devRss = feed("rss", DEVELOPMENT);
+const devAtom = feed("atom", DEVELOPMENT);
 
 const youtube = (id: string, name: string, channelId: string, lang: Lang, trust: Trust): FeedSource =>
   atom(id, name, `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, lang, trust, "video");
 
-export const RSS_SOURCES: FeedSource[] = [
+const MARKETING_RSS_SOURCES: FeedSource[] = [
   // News sites (English)
   rss("martech", "MarTech", "https://martech.org/feed/", "en", 3, "news"),
   rss("marketing-dive", "Marketing Dive", "https://www.marketingdive.com/feeds/news/", "en", 3, "news"),
@@ -82,6 +85,29 @@ export const RSS_SOURCES: FeedSource[] = [
   rss("devto-marketing", "DEV Community · #marketing", "https://dev.to/feed/tag/marketing", "en", 1, "discussion"),
 ];
 
+/** AI in software development. Every feed was fetched with curl and parsed by our own parser (docs/engine/feed-sources.md). */
+const DEVELOPMENT_RSS_SOURCES: FeedSource[] = [
+  // Vendors and platforms
+  devRss("github-blog", "GitHub Blog", "https://github.blog/feed/", "en", 3, "news"),
+  devRss("github-changelog", "GitHub Changelog", "https://github.blog/changelog/feed/", "en", 3, "tool"),
+  devRss("anthropic-news", "Anthropic News", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", "en", 3, "news"),
+  devRss("claude-blog", "Claude Blog", "https://claude.com/resources/articles/rss.xml", "en", 3, "skill"),
+  devRss("openai-news", "OpenAI News", "https://openai.com/news/rss.xml", "en", 3, "news"),
+  devRss("langchain-blog", "LangChain Blog", "https://www.langchain.com/blog/rss.xml", "en", 2, "tool"),
+  devRss("jetbrains-ai", "JetBrains Blog (AI)", "https://blog.jetbrains.com/ai/feed/", "en", 2, "tool"),
+  // Practitioners
+  devAtom("simon-willison", "Simon Willison's Weblog", "https://simonwillison.net/atom/everything/", "en", 3, "skill"),
+  devAtom("martin-fowler", "Martin Fowler", "https://martinfowler.com/feed.atom", "en", 3, "skill"),
+  devRss("pragmatic-engineer", "The Pragmatic Engineer", "https://newsletter.pragmaticengineer.com/feed", "en", 3, "project"),
+  devRss("latent-space", "Latent Space", "https://www.latent.space/feed", "en", 2, "news"),
+  devRss("stackoverflow-blog", "Stack Overflow Blog", "https://stackoverflow.blog/feed/", "en", 2, "skill"),
+  // Industry press
+  devRss("infoq-ai", "InfoQ (AI, ML & Data Engineering)", "https://feed.infoq.com/ai-ml-data-eng/", "en", 2, "news"),
+  devRss("developpez", "Developpez.com", "https://www.developpez.com/index/rss", "fr", 2, "news"),
+];
+
+export const RSS_SOURCES: FeedSource[] = [...MARKETING_RSS_SOURCES, ...DEVELOPMENT_RSS_SOURCES];
+
 const HN_QUERIES = ["marketing", "LinkedIn", "SEO", "content marketing", "AI marketing", "generative engine optimization"];
 
 function hnUrl(query: string, sinceSeconds: number): string {
@@ -100,6 +126,9 @@ const GITHUB_QUERIES = [
   "seo content generation llm",
   "linkedin post generator ai",
 ];
+
+const DEV_HN_QUERIES = ["AI coding", "LLM agents", "Claude Code", "MCP server"];
+const DEV_GITHUB_QUERIES = ["coding agent", "mcp server", "llm evaluation", "ai code review"];
 
 function githubUrl(query: string, pushedSince: string): string {
   const params = new URLSearchParams({
@@ -136,7 +165,27 @@ export function buildApiSources(now: Date = new Date()): FeedSource[] {
     trust: 1,
     kindHint: "repo",
   }));
-  return [...hn, ...gh];
+  const devHn: FeedSource[] = DEV_HN_QUERIES.map((q) => ({
+    id: "hacker-news-dev",
+    name: "Hacker News",
+    kind: "hn-algolia",
+    url: hnUrl(q, hnSince),
+    lang: "en",
+    fieldIds: DEVELOPMENT,
+    trust: 1,
+    kindHint: "discussion",
+  }));
+  const devGh: FeedSource[] = DEV_GITHUB_QUERIES.map((q) => ({
+    id: "github-dev",
+    name: "GitHub",
+    kind: "github-search",
+    url: githubUrl(q, ghSince),
+    lang: "en",
+    fieldIds: DEVELOPMENT,
+    trust: 1,
+    kindHint: "repo",
+  }));
+  return [...hn, ...gh, ...devHn, ...devGh];
 }
 
 /** Every fetch target (Hacker News and GitHub appear once per query, with the same id). */
@@ -147,4 +196,15 @@ export function allSources(now: Date = new Date()): FeedSource[] {
 /** One entry per source id (for lookups by id). */
 export function sourcesById(now: Date = new Date()): Map<string, FeedSource> {
   return new Map(allSources(now).map((s) => [s.id, s]));
+}
+
+/** Fetch targets of one field. */
+export function sourcesForField(fieldId: string, now: Date = new Date()): FeedSource[] {
+  return allSources(now).filter((s) => s.fieldIds.includes(fieldId));
+}
+
+/** Every field that has at least one source, in a stable order (marketing first). */
+export function fieldsWithSources(): string[] {
+  const ids = new Set(allSources().flatMap((s) => s.fieldIds));
+  return [...ids].sort((a, b) => (a === "marketing" ? -1 : b === "marketing" ? 1 : a.localeCompare(b)));
 }

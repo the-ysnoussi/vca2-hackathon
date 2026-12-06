@@ -14,6 +14,7 @@ export const SESSION_COOKIE = "vca_session";
 /** Seeded user ids offered on the profile picker, in display order. Names come from the store. */
 export const DEMO_PROFILE_IDS = [
   "user-nora", // employee, survey done (demo hero: Nora Nguyen)
+  "user-laure", // employee, survey done (second demo persona: Laure Brunet, La Développeuse)
   "user-clement", // employee, no survey yet (shows onboarding)
   "user-clara", // hr, Halden & Rocher (Clara Perret)
   "user-malik", // supplier (FDE)

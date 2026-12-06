@@ -34,6 +34,15 @@ function parseFrontmatter(raw: string, file: string): { meta: Record<string, str
   return { meta, body: match[2].trim() };
 }
 
+/** Every .md under SRC_DIR, relative paths (subfolders such as corpus/ included), index.md excluded. */
+function listMarkdown(dir = ""): string[] {
+  return readdirSync(join(SRC_DIR, dir), { withFileTypes: true }).flatMap((e) => {
+    const rel = dir ? `${dir}/${e.name}` : e.name;
+    if (e.isDirectory()) return listMarkdown(rel);
+    return e.name.endsWith(".md") && rel !== "index.md" ? [rel] : [];
+  });
+}
+
 function toDoc(file: string): KbDoc {
   const { meta, body } = parseFrontmatter(readFileSync(join(SRC_DIR, file), "utf8"), file);
   for (const key of ["id", "title", "department", "tags", "roles", "basis", "updated"]) {
@@ -53,9 +62,7 @@ function toDoc(file: string): KbDoc {
   };
 }
 
-const files = readdirSync(SRC_DIR)
-  .filter((f) => f.endsWith(".md") && f !== "index.md")
-  .sort();
+const files = listMarkdown().sort();
 const docs = files.map(toDoc);
 const ids = new Set<string>();
 for (const d of docs) {

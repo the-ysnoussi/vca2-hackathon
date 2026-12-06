@@ -1,6 +1,8 @@
 /**
  * Real feed intake. Usage (from app/):
- *   npx tsx --conditions=react-server scripts/ingest-feed.ts [--no-ai | --light] [--limit N] [--db]
+ *   npx tsx --conditions=react-server scripts/ingest-feed.ts [--no-ai | --light] [--limit N] [--field <id>] [--db]
+ * --field : one field id (e.g. marketing, developpement). Default: every field that has sources, one after the other,
+ *           each with its own selection quotas and dedupe (--limit applies per field).
  * --no-ai : stop after selection, write src/data/feed/raw-latest.json for inspection (nothing ingested).
  * --light : no AI: original titles, excerpts as summaries, kinds from the sources' hints (what the cron does without a key).
  * default : run the feed-editor agent (AI_PROVIDER, e.g. claude-cli), merge into ingested.json (newest first, deduped).
@@ -11,6 +13,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectCandidates, editCandidates, kindMix, type Candidates } from "../src/lib/feed/pipeline";
+import { fieldsWithSources } from "../src/lib/feed/sources";
 import type { FeedItem } from "../src/lib/types";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -23,13 +26,19 @@ interface Args {
   light: boolean;
   limit: number;
   db: boolean;
+  field: string | null;
 }
 
 function parseArgs(argv: string[]): Args {
   const limitIndex = argv.indexOf("--limit");
   const limit = limitIndex >= 0 ? Number(argv[limitIndex + 1]) : 40;
   if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error("--limit must be an integer between 1 and 100");
-  return { noAi: argv.includes("--no-ai"), light: argv.includes("--light"), limit, db: argv.includes("--db") };
+  const fieldIndex = argv.indexOf("--field");
+  const field = fieldIndex >= 0 ? (argv[fieldIndex + 1] ?? "") : null;
+  if (field !== null && !fieldsWithSources().includes(field)) {
+    throw new Error(`--field must be one of: ${fieldsWithSources().join(", ")}`);
+  }
+  return { noAi: argv.includes("--no-ai"), light: argv.includes("--light"), limit, db: argv.includes("--db"), field };
 }
 
 function readIngested(): FeedItem[] {
@@ -96,42 +105,68 @@ function printSources(c: Candidates): void {
   console.log("Selection by source hint:", JSON.stringify(c.hintMix));
 }
 
+async function ingestField(fieldId: string, args: Args, existingUrls: Array<string | null>): Promise<{ items: FeedItem[]; raw: unknown[] }> {
+  console.log(`
+=== Field: ${fieldId} ===
+Fetching sources...`);
+  const candidates = await collectCandidates({ fieldId, limit: args.limit, existingUrls });
+  printSources(candidates);
+
+  if (args.noAi) {
+    const raw = candidates.selected.map(({ entry, source, rank }) => ({
+      field: fieldId,
+      source: source.name,
+      hint: source.kindHint,
+      rank: Number(rank.toFixed(3)),
+      ...entry,
+    }));
+    return { items: [], raw };
+  }
+
+  const mode = args.light ? "light" : "ai";
+  console.log(`
+Editing ${candidates.selected.length} entries (${mode} mode)...`);
+  const report = await editCandidates(candidates.selected, { mode, concurrency: 2 });
+  for (const d of report.dropped) console.log(`  dropped ${d.url}: ${d.reason}`);
+  for (const f of report.failed) console.log(`  FAILED  ${f.url}: ${f.error}`);
+  console.log(`
+[${fieldId}] kept ${report.items.length} items (${report.prompts} AI prompts) from ${candidates.selected.length} entries.`);
+  console.log(`[${fieldId}] kept by kind:`, JSON.stringify(kindMix(report.items)));
+  return { items: report.items, raw: [] };
+}
+
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const previous = readIngested();
   const existingUrls: Array<string | null> = previous.map((i) => i.sourceUrl);
   if (args.db) existingUrls.push(...(await dbUrls()));
 
-  console.log("Fetching sources...");
-  const candidates = await collectCandidates({ limit: args.limit, existingUrls });
-  printSources(candidates);
+  const fields = args.field ? [args.field] : fieldsWithSources();
+  const allItems: FeedItem[] = [];
+  const allRaw: unknown[] = [];
+  for (const fieldId of fields) {
+    const { items, raw } = await ingestField(fieldId, args, existingUrls);
+    // a URL kept for one field is never offered to the next
+    existingUrls.push(...items.map((i) => i.sourceUrl), ...raw.map((r) => (r as { url: string }).url));
+    allItems.push(...items);
+    allRaw.push(...raw);
+  }
 
   if (args.noAi) {
-    const payload = candidates.selected.map(({ entry, source, rank }) => ({
-      source: source.name,
-      hint: source.kindHint,
-      rank: Number(rank.toFixed(3)),
-      ...entry,
-    }));
-    writeFileSync(rawPath, `${JSON.stringify(payload, null, 2)}\n`);
+    writeFileSync(rawPath, `${JSON.stringify(allRaw, null, 2)}
+`);
     console.log(`Wrote ${rawPath}`);
     return;
   }
 
-  const mode = args.light ? "light" : "ai";
-  console.log(`\nEditing ${candidates.selected.length} entries (${mode} mode)...`);
-  const report = await editCandidates(candidates.selected, { mode, concurrency: 2 });
-  for (const d of report.dropped) console.log(`  dropped ${d.url}: ${d.reason}`);
-  for (const f of report.failed) console.log(`  FAILED  ${f.url}: ${f.error}`);
-
-  const merged = mergeItems(previous, report.items);
-  writeFileSync(ingestedPath, `${JSON.stringify(merged, null, 2)}\n`);
-  console.log(`\nKept ${report.items.length} items (${report.prompts} AI prompts) from ${candidates.selected.length} entries.`);
-  console.log("Kept by kind:", JSON.stringify(kindMix(report.items)));
-  console.log(`ingested.json now has ${merged.length} items.`);
+  const merged = mergeItems(previous, allItems);
+  writeFileSync(ingestedPath, `${JSON.stringify(merged, null, 2)}
+`);
+  console.log(`
+Kept ${allItems.length} items in total. ingested.json now has ${merged.length} items.`);
   if (args.db) {
-    await insertDb(report.items);
-    console.log(`Inserted ${report.items.length} items into Postgres.`);
+    await insertDb(allItems);
+    console.log(`Inserted ${allItems.length} items into Postgres.`);
   }
 }
 

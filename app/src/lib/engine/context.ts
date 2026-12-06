@@ -8,7 +8,7 @@ import "server-only";
 import { getStore } from "../data";
 import rolesJson from "../../data/company/roles.json";
 import workflowsJson from "../../data/company/workflows.json";
-import { loadKb, searchKb, type KbHit } from "../kb";
+import { loadKb, searchKb, type KbDoc, type KbHit } from "../kb";
 import { SURVEY_QUESTIONS } from "./survey";
 import { getEmployeeOverview, getFeedForUser, getRoadmapForUser } from "./index";
 import type { FeedItem, RoadmapNode, SurveyAnswers } from "../types";
@@ -92,6 +92,34 @@ function renderKb(hits: KbHit[]): string {
   const head = `## Passages de la base de connaissances (id: ${ids.join(", ") || "aucun"})`;
   if (hits.length === 0) return `${head}\nAucun passage pertinent pour ce sujet.`;
   const blocks = hits.map((h) => `### [${h.docId}] ${h.docTitle} › ${h.section}\n${h.text.slice(0, 1800)}`);
+  return `${head}\n${blocks.join("\n\n")}`;
+}
+
+const WORK_DOCS_MAX = 2;
+const WORK_DOC_CHARS = 4_000;
+const TRAINING_NOTES = /\n## Notes pour la formation[\s\S]*$/;
+
+function isCorpus(doc: KbDoc): boolean {
+  return doc.tags.includes("corpus");
+}
+
+/**
+ * The 1-2 corpus documents (real working documents of the learner's department) most relevant to the topic.
+ * Their "Notes pour la formation" section lists the planted flaws: the learner and the tutor never see it here.
+ */
+function pickWorkDocs(query: string, departments: string[]): KbDoc[] {
+  const corpus = new Map(loadKb().filter((d) => isCorpus(d) && departments.includes(d.department)).map((d) => [d.id, d]));
+  if (corpus.size === 0) return [];
+  const ranked = [...new Set(searchKb(query, { departments, k: 300 }).map((h) => h.docId))];
+  return ranked.flatMap((id) => corpus.get(id) ?? []).slice(0, WORK_DOCS_MAX);
+}
+
+function renderWorkDocs(docs: KbDoc[]): string {
+  const head = `## Documents de travail (id: ${docs.map((d) => d.id).join(", ")})`;
+  const blocks = docs.map((d) => {
+    const body = d.body.replace(TRAINING_NOTES, "").replace(/^# .*\n+/, "").trim();
+    return `### [${d.id}] ${d.title}\n${body.slice(0, WORK_DOC_CHARS)}`;
+  });
   return `${head}\n${blocks.join("\n\n")}`;
 }
 
@@ -208,18 +236,42 @@ export async function buildLearnerContext(userId: string, topic: LearnerTopic): 
   const subjectSection = ["## Le sujet", ...subjectLines].join("\n");
 
   // ---- KB hits and feed, trimmed to the budget ----
-  let hits = searchKb(query, { roles: [dsRoleId], departments: [dsRole?.dept ?? role.fieldId, role.fieldId], k: 6 });
+  const departments = [dsRole?.dept ?? role.fieldId, role.fieldId];
+  // corpus docs are served whole by pickWorkDocs, never as passages (their training notes must not leak)
+  const corpusIds = new Set(loadKb().filter(isCorpus).map((d) => d.id));
+  let hits = searchKb(query, { roles: [dsRoleId], departments, k: 14 })
+    .filter((h) => !corpusIds.has(h.docId))
+    .slice(0, 6);
+  let workDocs = pickWorkDocs(query, departments);
   let latest = feed.slice(0, 5);
   const assemble = (): string =>
-    [companySection, renderKb(hits), learnerSection, tasksSection, workflowSection, progressSection, subjectSection, renderFeed(latest)].join("\n\n");
+    [
+      companySection,
+      renderKb(hits),
+      ...(workDocs.length ? [renderWorkDocs(workDocs)] : []),
+      learnerSection,
+      tasksSection,
+      workflowSection,
+      progressSection,
+      subjectSection,
+      renderFeed(latest),
+    ].join("\n\n");
 
   let text = assemble();
+  while (text.length > BUDGET_CHARS && workDocs.length > 1) {
+    workDocs = workDocs.slice(0, -1); // working documents are trimmed first
+    text = assemble();
+  }
   while (text.length > BUDGET_CHARS && hits.length > KB_MIN_HITS) {
     hits = hits.slice(0, -1); // hits are sorted best first: drop the lowest score
     text = assemble();
   }
   while (text.length > BUDGET_CHARS && latest.length > FEED_MIN) {
     latest = latest.slice(0, -1); // oldest first
+    text = assemble();
+  }
+  if (text.length > BUDGET_CHARS) {
+    workDocs = [];
     text = assemble();
   }
   if (text.length > BUDGET_CHARS) {
@@ -231,7 +283,7 @@ export async function buildLearnerContext(userId: string, topic: LearnerTopic): 
   return {
     userId,
     text,
-    kbDocIds: [...new Set(hits.map((h) => h.docId))],
+    kbDocIds: [...new Set([...hits.map((h) => h.docId), ...workDocs.map((d) => d.id)])],
     feedItemIds,
     approxTokens: Math.ceil(text.length / 4),
   };

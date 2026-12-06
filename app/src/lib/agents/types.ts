@@ -9,7 +9,9 @@ import type { ModelTier } from "../ai";
 export type AgentId =
   | "feed-editor" // raw article → French feed item for one field (batch, at ingestion)
   | "curriculum-scout" // recent feed + current roadmap → proposed new roadmap steps (supplier approves)
-  | "lesson-architect" // step or feed item + learner context → a personal lesson
+  | "lesson-architect" // (v1, kept for old cached lessons) step + learner context → a one-shot lesson
+  | "lesson-planner" // (v2) step + learner context → the lesson map: stations with opening questions, final exercise, rubric
+  | "station-teacher" // (v2) station + the learner's opening answer + context → short lesson, work object, check, repair
   | "grader" // learner's exercise answer + rubric → feedback and mastery
   | "tutor"; // the chat (streams)
 

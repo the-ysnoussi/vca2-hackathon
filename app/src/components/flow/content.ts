@@ -24,13 +24,14 @@ export function fr(s: string): string {
 
 export const PEOPLE: Record<string, Person> = {
   'F-2048': { code: 'F-2048', name: 'Nora Nguyen', gender: 'F', hr: false, userId: 'user-nora' },
+  'F-4096': { code: 'F-4096', name: 'Laure Brunet', gender: 'F', hr: false, userId: 'user-laure' },
   'H-3117': { code: 'H-3117', name: 'Clément Brunet', gender: 'H', hr: false, userId: 'user-clement' },
   'RH-1000': { code: 'RH-1000', name: 'Clara Perret', gender: null, hr: true, userId: 'user-clara' },
   'FO-1000': { code: 'FO-1000', name: 'Malik Benali', gender: null, hr: false, userId: 'user-malik' },
   'AD-1000': { code: 'AD-1000', name: 'Équipe plateforme', gender: null, hr: false, userId: 'user-admin' },
 };
 
-export const DEMO_CODES = ['F-2048', 'H-3117', 'RH-1000'];
+export const DEMO_CODES = ['F-2048', 'F-4096', 'H-3117', 'RH-1000'];
 /** Backstage codes for the jury tour: supplier console and admin. */
 export const BACKSTAGE_CODES = ['FO-1000', 'AD-1000'];
 
