@@ -16,7 +16,7 @@ import {
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
-import type { GradeResult, LessonRubricJson, LessonSectionsJson, LessonSourcesJson, SurveyAnswers, Workflow } from "../types";
+import type { GradeResult, LessonMap, StationTeaching, LessonRubricJson, LessonSectionsJson, LessonSourcesJson, SurveyAnswers, Workflow } from "../types";
 
 export const accessLevel = pgEnum("access_level", ["admin", "supplier", "hr", "employee"]);
 export const family = pgEnum("family", ["creatifs", "tech", "conseil", "terrain"]);
@@ -274,4 +274,52 @@ export const curriculumProposals = pgTable(
     createdStepId: text("created_step_id").references(() => roadmapSteps.id, { onDelete: "set null" }),
   },
   (t) => [index("curriculum_proposals_field_idx").on(t.fieldId, t.status)],
+);
+
+/** Lesson v2: the lesson map per (user, step), stored whole. */
+export const lessonMaps = pgTable(
+  "lesson_maps",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    stepId: text("step_id")
+      .notNull()
+      .references(() => roadmapSteps.id, { onDelete: "cascade" }),
+    map: jsonb("map").$type<LessonMap>().notNull(),
+    updatedAt: ts("updated_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.stepId] })],
+);
+
+/** Lesson v2: the teaching of one station for one opening answer (cache). */
+export const stationTeachings = pgTable(
+  "station_teachings",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    stepId: text("step_id").notNull(),
+    stationId: text("station_id").notNull(),
+    openingOptionId: text("opening_option_id").notNull(),
+    teaching: jsonb("teaching").$type<StationTeaching>().notNull(),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.stepId, t.stationId, t.openingOptionId] })],
+);
+
+export const lessonEvents = pgTable(
+  "lesson_events",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    stepId: text("step_id").notNull(),
+    stationId: text("station_id"),
+    type: text("type").notNull(),
+    data: jsonb("data").$type<Record<string, string | number | boolean>>().notNull().default({}),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("lesson_events_user_step_idx").on(t.userId, t.stepId)],
 );

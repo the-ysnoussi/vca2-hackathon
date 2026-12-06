@@ -9,7 +9,10 @@ import type {
   CurriculumProposal,
   FeedInteraction,
   LessonAttempt,
+  LessonEvent,
+  LessonMap,
   LessonPlan,
+  StationTeaching,
   CompanyRole,
   CompanySetupInput,
   FeedItem,
@@ -95,6 +98,18 @@ export interface DataStore {
   /** Newest first. */
   listAttempts(userId: string, stepId?: string): Promise<LessonAttempt[]>;
   addAttempt(attempt: Omit<LessonAttempt, "id" | "createdAt">): Promise<LessonAttempt>;
+
+  // Lesson v2
+  getLessonMap(userId: string, stepId: string): Promise<LessonMap | null>;
+  /** Insert or replace the (user, step) map. */
+  saveLessonMap(map: LessonMap): Promise<LessonMap>;
+  getStationTeaching(userId: string, stepId: string, stationId: string, openingOptionId: string): Promise<StationTeaching | null>;
+  saveStationTeaching(teaching: StationTeaching): Promise<StationTeaching>;
+  /** Oldest first. */
+  listLessonEvents(userId: string, stepId: string): Promise<LessonEvent[]>;
+  addLessonEvent(event: Omit<LessonEvent, "id" | "createdAt">): Promise<LessonEvent>;
+  /** Removes the map, teachings and events of (user, step): "recommencer la leçon" and demo replay. */
+  resetLesson(userId: string, stepId: string): Promise<void>;
 
   // Curriculum proposals, newest first
   listProposals(opts?: { fieldId?: string; status?: CurriculumProposal["status"] }): Promise<CurriculumProposal[]>;

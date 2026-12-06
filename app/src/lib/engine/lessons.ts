@@ -9,7 +9,7 @@ import { modelForTier, runJsonAgent } from "../agents/run";
 import { AiUnavailableError } from "../ai";
 import { getStore } from "../data";
 import pregenerated from "../../data/lessons/pregenerated.json";
-import type { GradeResult, LessonAttempt, LessonPlan, LessonSource, RoadmapNode, Session } from "../types";
+import type { GradeResult, LessonAttempt, LessonPlan, LessonSource, RoadmapNode, RubricCriterion, Session } from "../types";
 import { buildLearnerContext, type LearnerContext } from "./context";
 import { EngineError, getRoadmapForUser, setStepProgress } from "./index";
 import {
@@ -34,14 +34,14 @@ export interface LessonTarget {
 // ---------- Access ----------
 
 /** The learner the lesson belongs to: the employee themselves, or (admin) the chosen employee. */
-function learnerIdFor(actor: Session, forUserId?: string): string {
+export function learnerIdFor(actor: Session, forUserId?: string): string {
   if (actor.access === "employee") return actor.userId;
   if (actor.access === "admin" && forUserId) return forUserId;
   throw new EngineError("forbidden", "Only employees (or an admin for an employee) have lessons");
 }
 
 /** The step as the learner sees it; it must be in their field and available, in progress or done. */
-async function accessibleStep(stepId: string, userId: string): Promise<RoadmapNode> {
+export async function accessibleStep(stepId: string, userId: string): Promise<RoadmapNode> {
   const roadmap = await getRoadmapForUser(userId);
   if (!roadmap) throw new EngineError("forbidden", "No role assigned");
   const node = roadmap.nodes.find((n) => n.id === stepId);
@@ -160,7 +160,7 @@ async function verifiedSources(raw: LessonAgentOutput["sources"], context: Learn
 }
 
 /** Provider failures stay typed; an unusable reply is also "the AI couldn't answer" for the page. */
-function asAiUnavailable(error: unknown): Error {
+export function asAiUnavailable(error: unknown): Error {
   if (error instanceof AiUnavailableError || error instanceof EngineError) return error;
   console.error("[lessons] agent failed", error);
   return new AiUnavailableError("The agent did not return a usable result", { cause: error });
@@ -201,7 +201,7 @@ export async function submitExercise(stepId: string, answer: string, actor: Sess
 }
 
 /** Brand voice + AI policy passages: what the grader holds the answer to. */
-function gradingContext(): string {
+export function gradingContext(): string {
   const hits = [...searchKb("charte éditoriale ton voix chiffres clients", { departments: ["marketing"], k: 3 }), ...searchKb("politique usage IA", { departments: ["marketing"], k: 3 })];
   const seen = new Set<string>();
   const parts: string[] = [];
@@ -215,7 +215,7 @@ function gradingContext(): string {
 }
 
 /** One score per rubric criterion, in rubric order; mastery capped unless every criterion reaches the floor. */
-function normalizeGrade(output: GradeAgentOutput, lesson: LessonPlan): GradeResult {
+export function normalizeGrade(output: GradeAgentOutput, lesson: { rubric: RubricCriterion[] }): GradeResult {
   const byId = new Map(output.scores.map((s) => [s.criterionId, s]));
   const scores = lesson.rubric.map((criterion) => {
     const found = byId.get(criterion.id);
@@ -228,7 +228,7 @@ function normalizeGrade(output: GradeAgentOutput, lesson: LessonPlan): GradeResu
 }
 
 /** mastery ≥ 0.8 completes the step; otherwise it is in progress. A done step is never downgraded. */
-async function recordMastery(node: RoadmapNode, mastery: number, actor: Session): Promise<void> {
+export async function recordMastery(node: RoadmapNode, mastery: number, actor: Session): Promise<void> {
   const wantedDone = mastery >= MASTERY_THRESHOLD;
   if (node.status !== "done" || wantedDone) {
     await setStepProgress(node.id, wantedDone ? "done" : "in_progress", actor);

@@ -1,0 +1,52 @@
+.spacer {
+  height: 96px;
+}
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgb(253 251 244 / 0.96);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--line);
+  animation: barIn 0.5s var(--ease) 0.6s both;
+}
+.in {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 16px 40px;
+}
+.in p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--soft);
+}
+.in :global(.cta) {
+  min-width: 200px;
+}
+:global(html[data-leaving]) main {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+@keyframes barIn {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+@media (max-width: 800px) {
+  .in p {
+    display: none;
+  }
+  .in {
+    padding: 12px 20px;
+  }
+  .in :global(.cta) {
+    flex: 1;
+  }
+}

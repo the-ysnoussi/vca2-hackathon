@@ -3,7 +3,7 @@
  * The tutor's behaviour lives in lib/agents/prompts/tutor.ts; this file only renders DATA for the <contexte> block:
  * the active lesson, and a compact learner context used when the full context builder is unavailable.
  */
-import type { LessonPlan, LessonSection, RoadmapNode, SurveyAnswers, TutorContext } from "../../types";
+import type { LessonMap, LessonPlan, LessonSection, RoadmapNode, StationTeaching, SurveyAnswers, TutorContext } from "../../types";
 import { SURVEY_QUESTIONS } from "../survey";
 
 const MAX_FEED_ITEMS = 5;
@@ -108,4 +108,31 @@ export function activeLessonSection(plan: LessonPlan, stepTitle: string): string
     "Grille d'évaluation :",
     ...plan.rubric.map((r) => `- ${sanitize(r.criterion, 120)} : ${sanitize(r.whatGoodLooksLike, 240)}`),
   ].join("\n");
+}
+
+/**
+ * The « Leçon en cours » block for a lesson v2 session: the map, the active station's idea and lesson text, the work
+ * instruction and the check prompt. The correct option and the work object's answer keys are never included.
+ */
+export function activeStationSection(map: LessonMap, stationId: string | null, teaching: StationTeaching | null): string {
+  const station = map.stations.find((s) => s.id === stationId);
+  const lines = [
+    "## Leçon en cours",
+    `Objectif : ${sanitize(map.objective, 300)}`,
+    `Carte de la leçon : ${map.stations.map((s) => sanitize(s.title, 80)).join(" → ")}`,
+  ];
+  if (station) {
+    lines.push(`Station active : « ${sanitize(station.title, 120)} »`, `Idée de la station : ${sanitize(station.idea, 300)}`);
+    if (teaching) {
+      lines.push(
+        `Texte de la leçon : ${sanitize(teaching.lesson, MAX_SECTION_CHARS)}`,
+        `Consigne de l'exercice : ${sanitize(teaching.workObject.instruction, 300)}`,
+        `Question de vérification : ${sanitize(teaching.check.prompt, 300)}`,
+      );
+    } else {
+      lines.push("L'apprenant n'a pas encore répondu à la question d'ouverture de cette station.");
+    }
+  }
+  lines.push("Aide à comprendre sans donner la bonne réponse de la vérification.");
+  return lines.join("\n");
 }

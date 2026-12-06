@@ -1,20 +1,32 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { LessonView } from "@/components/lesson/LessonView";
+import { FinishLesson } from "@/components/lesson/FinishLesson";
 import { PrepareLessonForm } from "@/components/lesson/PrepareLessonForm";
-import { requireAccess } from "@/lib/auth";
-import { EngineError } from "@/lib/engine";
-import { getLesson, listMyAttempts } from "@/lib/engine/lessons";
-import type { LessonAttempt, LessonPlan } from "@/lib/types";
 import { stepArt } from "@/components/lesson/art";
 import styles from "@/components/lesson/lesson.module.css";
-import { prepareLessonAction, submitExerciseAction } from "./actions";
+import { LessonSession } from "@/components/session/LessonSession";
+import type { SessionActions } from "@/components/session/types";
+import { requireAccess } from "@/lib/auth";
+import { getStore } from "@/lib/data";
+import { EngineError, getRoadmapForUser } from "@/lib/engine";
+import { getLessonSession } from "@/lib/engine/lesson-v2";
+import {
+  answerCheckAction,
+  answerOpeningAction,
+  prepareLessonAction,
+  recordWorkAction,
+  resetAction,
+  submitFinalAction,
+} from "./actions";
 
 export const metadata = { title: "Ma leçon" };
-// Generating a lesson takes 30 to 90 s; this lifts the platform limit for the server actions used on this page.
+// Drawing the map or writing a station can take a while; this lifts the platform limit for the server actions here.
 export const maxDuration = 180;
 
-type PageParams = { params: Promise<{ stepId: string }>; searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
+type PageParams = {
+  params: Promise<{ stepId: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
 
 const BACK = (
   <p>
@@ -31,18 +43,13 @@ const ERROR_TEXT: Record<EngineError["code"], string> = {
   locked: "Termine d'abord les étapes précédentes pour débloquer cette leçon.",
 };
 
-async function Lesson({ params, searchParams }: PageParams) {
+async function Lesson({ params }: PageParams) {
   const session = await requireAccess(["employee"]);
   const { stepId } = await params;
-  const query = await searchParams;
-  // An admin looks at a given employee's lesson with ?pour=<userId>.
-  const pour = session.access === "admin" && typeof query.pour === "string" ? query.pour : undefined;
 
-  let lesson: LessonPlan | null = null;
-  let attempts: LessonAttempt[] = [];
+  let view;
   try {
-    lesson = await getLesson(stepId, session, { forUserId: pour });
-    if (lesson && session.access === "employee") attempts = await listMyAttempts(stepId, session);
+    view = await getLessonSession(stepId, session);
   } catch (error) {
     if (error instanceof EngineError) {
       return (
@@ -57,7 +64,7 @@ async function Lesson({ params, searchParams }: PageParams) {
     throw error;
   }
 
-  if (!lesson) {
+  if (!view) {
     return (
       <div className={`enter ${styles.prepare}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- painted skill object */}
@@ -65,24 +72,47 @@ async function Lesson({ params, searchParams }: PageParams) {
         <div className="eyebrow">Ma leçon</div>
         <h1 className="h-fell">Une leçon écrite pour toi</h1>
         <p>
-          À partir de ton poste, de tes tâches et des règles du cabinet. Compte une dizaine de minutes, avec un exercice
-          corrigé à la fin.
+          On dessine la carte de ta leçon à partir de ton poste, de tes tâches
+          et des règles du cabinet : quelques stations, une à la fois, puis un
+          exercice corrigé à la fin.
         </p>
-        <PrepareLessonForm stepId={stepId} forUserId={pour ?? null} action={prepareLessonAction} />
+        <PrepareLessonForm
+          stepId={stepId}
+          forUserId={null}
+          action={prepareLessonAction}
+          pendingText="La carte de ta leçon se dessine… (20 à 40 s)"
+        />
       </div>
     );
   }
 
+  const [roadmap, user] = await Promise.all([
+    getRoadmapForUser(session.userId),
+    getStore().getUser(session.userId),
+  ]);
+  const stepTitle =
+    roadmap?.nodes.find((n) => n.id === stepId)?.title ?? view.map.objective;
+  const actions: SessionActions = {
+    answerOpening: answerOpeningAction.bind(null, stepId),
+    recordWork: recordWorkAction.bind(null, stepId),
+    answerCheck: answerCheckAction.bind(null, stepId),
+    submitFinal: submitFinalAction.bind(null, stepId),
+    reset: resetAction.bind(null, stepId),
+  };
+
   return (
-    <LessonView
-      lesson={lesson}
-      attempts={attempts}
-      canSubmit={session.access === "employee"}
-      canRegenerate={session.access === "admin"}
-      forUserId={pour ?? null}
-      prepareAction={prepareLessonAction}
-      submitAction={submitExerciseAction}
-    />
+    <>
+      <LessonSession
+        view={view}
+        learnerFirstName={user?.name.split(" ")[0] ?? ""}
+        stepTitle={stepTitle}
+        artSrc={stepArt(stepId)}
+        actions={actions}
+        tutorEndpoint="/api/tutor"
+        stepId={stepId}
+      />
+      <FinishLesson stepId={stepId} />
+    </>
   );
 }
 
