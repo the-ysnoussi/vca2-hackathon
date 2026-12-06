@@ -149,6 +149,26 @@
   font: 400 16px/1.6 var(--font-ui);
   color: var(--ink);
 }
+.version {
+  justify-content: flex-start;
+}
+.vResult {
+  margin-top: auto;
+  padding: 12px 14px;
+  background: var(--mist, #F4F2EE);
+  border-left: 2px solid var(--line);
+  font: italic 400 14.5px/1.55 var(--font-ui);
+  color: var(--soft);
+}
+.vResult small {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 10.5px var(--font-ui);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
 .foot {
   position: fixed;
   left: 0;
