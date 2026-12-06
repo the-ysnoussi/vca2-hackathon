@@ -4,6 +4,9 @@ import { FlowShell } from '@/components/shell/FlowShell';
 import { IS_MVP } from '@/lib/base';
 import { Mvp, MvpProgresPage } from '@/components/mvp/pages';
 
+// MVP: the next lesson is written from this page (a server action), which can take a few minutes with a slow model
+export const maxDuration = 300;
+
 export const metadata = { title: 'Ton parcours · Pretia' };
 
 /** The skill map once a course is finished: the new skill turns green, the next course is prepared. */
