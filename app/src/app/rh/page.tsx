@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { TeamOverview } from "@/components/rh/TeamOverview";
+import { HR_ROLES } from "@/components/flow/hr-data";
+import { HrBoard } from "@/components/rh/HrBoard";
 import { requireAccess } from "@/lib/auth";
 import { getStore } from "@/lib/data";
-import { getHrTeamView } from "@/lib/engine";
-import { companyQuery, resolveCompanyId } from "./company";
+import { resolveCompanyId } from "./company";
 
 export const metadata = { title: "Espace RH" };
 
@@ -32,9 +32,9 @@ async function Team({ searchParams }: { searchParams: PageProps<"/rh">["searchPa
     );
   }
 
-  const view = await getHrTeamView(companyId);
-  if (!view) return <p>Cette entreprise est introuvable.</p>;
-  return <TeamOverview view={view} companyQuery={companyQuery(session, companyId)} />;
+  const firm = (await getStore().listCompanies()).find((c) => c.id === companyId);
+  if (!firm) return <p>Cette entreprise est introuvable.</p>;
+  return <HrBoard firm={firm.name} teams={HR_ROLES} />;
 }
 
 export default function RhPage(props: PageProps<"/rh">) {

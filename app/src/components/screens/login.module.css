@@ -168,3 +168,13 @@
   font-size: 12px;
   color: var(--soft);
 }
+
+.demoCode {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.demoCode small {
+  font-size: 12px;
+  color: var(--soft);
+}

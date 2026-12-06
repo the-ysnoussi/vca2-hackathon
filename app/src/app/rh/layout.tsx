@@ -9,7 +9,7 @@ async function RhGuard({ children }: { children: React.ReactNode }) {
   return (
     <div>
       <AreaHeader title="Espace RH" userName={user?.name} />
-      <div className="p-4">{children}</div>
+      {children}
     </div>
   );
 }

@@ -1,0 +1,221 @@
+/* HR home: the roles as cards, then one role's people in training. */
+.home,
+.team {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 40px 80px;
+}
+.hero {
+  text-align: center;
+  animation: up 0.5s var(--ease) both;
+}
+.hero :global(.eyebrow) {
+  justify-content: center;
+}
+.deck {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  padding: 40px 0 0;
+}
+.slot {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: 196px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  animation: up 0.6s var(--ease) calc(0.1s + var(--i) * 0.08s) both;
+}
+.lift {
+  position: relative;
+  display: block;
+  width: 196px;
+  height: 294px;
+  transition: transform 0.3s var(--ease);
+}
+.slot:hover .lift,
+.slot:focus-visible .lift {
+  transform: translateY(-10px);
+}
+.slot:focus-visible {
+  outline: none;
+}
+.caption {
+  display: grid;
+  gap: 6px;
+  width: 170px;
+  text-align: center;
+}
+.caption b {
+  font: 600 15px var(--font-ui);
+}
+.caption small,
+.muted {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.bar {
+  display: block;
+  height: 4px;
+  background: #e9e5dc;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  background: #4f7a5a;
+  transform-origin: left;
+  animation: fill 0.9s var(--ease) 0.4s both;
+}
+
+/* ---------- one role ---------- */
+.team {
+  animation: up 0.45s var(--ease) both;
+}
+.back {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 14px var(--font-ui);
+  color: var(--soft);
+  cursor: pointer;
+}
+.back:hover {
+  color: var(--ink);
+}
+.teamHead {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 18px 0 30px;
+}
+.miniCard {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 144px;
+}
+.teamHead h1 {
+  margin: 6px 0 0;
+}
+.lede {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--soft);
+}
+.lede b {
+  color: var(--ink);
+}
+.empty {
+  color: var(--soft);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  padding: 0 14px 10px;
+  font: 600 11px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-align: left;
+  border-bottom: 1px solid rgb(45 52 66 / 0.55);
+}
+.table td {
+  padding: 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.table tbody tr {
+  animation: up 0.4s var(--ease) calc(0.15s + var(--i) * 0.06s) both;
+}
+.table td > small {
+  display: block;
+  margin-top: 4px;
+}
+.table td:last-child {
+  width: 200px;
+}
+.num {
+  text-align: center !important;
+  width: 110px;
+}
+.num b {
+  font: 600 22px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.num b.done {
+  color: #4f7a5a;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.who i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font: 400 15px var(--font-fell);
+  font-style: normal;
+}
+.who b {
+  display: block;
+  font: 600 15px var(--font-ui);
+}
+.who small {
+  font-size: 13px;
+  color: var(--soft);
+}
+.current {
+  font: 500 14.5px var(--font-ui);
+  color: var(--ink);
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 800px) {
+  .home,
+  .team {
+    padding: 24px 16px 60px;
+  }
+  .table thead {
+    display: none;
+  }
+  .table td {
+    display: block;
+    padding: 6px 4px;
+    border: 0;
+  }
+  .table tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .num {
+    display: inline-block !important;
+    width: auto;
+  }
+}
