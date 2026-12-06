@@ -9,10 +9,15 @@ const nextConfig: NextConfig = {
   basePath,
   async rewrites() {
     if (!mvpOrigin) return [];
-    return [
-      { source: "/mvp", destination: `${mvpOrigin}/mvp` },
-      { source: "/mvp/:path*", destination: `${mvpOrigin}/mvp/:path*` },
-    ];
+    // before the demo's own routes, so every request under /mvp (pages, RSC, assets) goes to the MVP
+    return {
+      beforeFiles: [
+        { source: "/mvp", destination: `${mvpOrigin}/mvp` },
+        { source: "/mvp/:path*", destination: `${mvpOrigin}/mvp/:path*` },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   cacheComponents: true,
   partialPrefetching: true,
