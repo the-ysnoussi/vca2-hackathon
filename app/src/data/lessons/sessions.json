@@ -1,207 +1,220 @@
 {
   "maps": [
     {
-      "id": "lmap-45e4367e-e938-485b-8d29-507da59a9e02",
+      "id": "lmap-ea8d13b8-0f44-42a5-b7b4-ee854b726776",
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "objective": "Réécrire un passage d'un contenu du cabinet sur la Transformation IA pour qu'il réponde, dès ses premières phrases, à une vraie question de dirigeant d'ETI et qu'un assistant IA puisse le citer.",
+      "objective": "Tester avec des assistants IA ce qu'ils répondent aux questions d'un dirigeant d'ETI, puis produire avec l'IA un contenu Transformation IA clair, sourcé, signé et donc plus facile à citer.",
       "companyObjective": "Lancer l'offre Transformation IA : 5 missions signées au 30 juin 2027",
-      "whyForYou": "Tu rédiges les contenus du cabinet à l'étape Rédaction de wf-content (25 % de ton temps) et tu prépares le webinaire de janvier sur la Transformation IA. Cette leçon change ta façon d'écrire le début de chaque texte, pour qu'il réponde à la question que le dirigeant pose à son assistant avant même de chercher un cabinet.",
+      "whyForYou": "Tu passes 25 % de ton temps à écrire et publier les contenus du cabinet, et tu prépares le webinaire Transformation IA de janvier. L'IA peut t'aider à voir où le cabinet manque dans les réponses (cité 3 fois sur 20 fin 2026) et à retravailler un contenu pour y répondre.",
       "stations": [
         {
-          "id": "question-avant-recherche",
-          "title": "La question vient d'abord",
+          "id": "geo-releve-assistants",
+          "title": "Relever ce que les assistants répondent",
           "kind": "foundation",
           "requires": [],
-          "idea": "Un dirigeant d'ETI pose désormais sa question à un assistant IA avant de visiter le site d'un cabinet.",
-          "workObject": "compare",
-          "opening": {
-            "prompt": "Un DG d'ETI se demande par où commencer avec l'IA, quelques semaines avant ton webinaire de janvier. D'après toi, quel est son premier réflexe ?",
-            "options": [
-              {
-                "id": "a",
-                "label": "Il pose sa question à un assistant IA et lit la réponse"
-              },
-              {
-                "id": "b",
-                "label": "Il cherche sur le web et ouvre les sites de cabinets"
-              },
-              {
-                "id": "c",
-                "label": "Il attend qu'un pair lui recommande quelqu'un sur LinkedIn"
-              }
-            ]
-          }
-        },
-        {
-          "id": "preuve-sourcee",
-          "title": "Une preuve sourcée et datée",
-          "kind": "foundation",
-          "requires": [],
-          "idea": "Le chiffre avec source et date qu'exige déjà un DAF est aussi ce qu'un assistant peut reprendre sans risque.",
-          "workObject": "flag",
-          "opening": {
-            "prompt": "Dans un article sur la Transformation IA, tu hésites à écrire « nos clients gagnent un temps considérable ». Qu'en penses-tu ?",
-            "options": [
-              {
-                "id": "a",
-                "label": "Ça passe, c'est vrai sur nos missions et ça reste prudent"
-              },
-              {
-                "id": "b",
-                "label": "Je le remplace par un fait précis avec sa source et sa date"
-              },
-              {
-                "id": "c",
-                "label": "Je mets un ordre de grandeur, c'est plus parlant qu'un adjectif"
-              }
-            ]
-          }
-        },
-        {
-          "id": "reponse-en-tete",
-          "title": "La réponse en premier",
-          "kind": "station",
-          "requires": [
-            "question-avant-recherche"
-          ],
-          "idea": "L'assistant cite le passage qui répond à la question dès ses deux premières phrases.",
+          "idea": "Tu poses les mêmes questions de dirigeant à trois assistants, plusieurs fois, et tu notes si le cabinet est cité, comment il est décrit, quelles objections reviennent et quelles pages sont citées.",
           "workObject": "ai-answer",
+          "feedItemIds": [
+            "feed-ing-75228014864f"
+          ],
           "opening": {
-            "prompt": "Ton prochain article sur l'offre Transformation IA commence par trois lignes sur l'histoire du cabinet depuis 2011. Qu'est-ce que ça change pour un assistant ?",
+            "prompt": "Tu veux savoir si les assistants citent le cabinet sur la transformation IA des ETI. Comment tu t'y prends ?",
             "options": [
               {
                 "id": "a",
-                "label": "Rien, il lit tout le texte et retrouve la réponse plus bas"
+                "label": "Je demande à mon assistant habituel ce qu'il sait de Halden & Rocher Conseil"
               },
               {
                 "id": "b",
-                "label": "Ça aide, il comprend d'abord qui parle et pourquoi le croire"
+                "label": "Je pose à plusieurs assistants des questions de dirigeant, sans nommer le cabinet, et je note les réponses"
               },
               {
                 "id": "c",
-                "label": "Ça le gêne, il cherche une réponse directe et passe à un autre texte"
+                "label": "Je pose une fois la question « quel cabinet choisir ? » à deux assistants et je garde une capture"
               }
             ]
           }
         },
         {
-          "id": "une-question-une-persona",
-          "title": "Une question, un interlocuteur",
-          "kind": "station",
+          "id": "geo-questions-decideurs",
+          "title": "Faire sortir les vraies questions des décideurs",
+          "kind": "foundation",
           "requires": [
-            "question-avant-recherche"
+            "geo-releve-assistants"
           ],
-          "idea": "Un contenu qui répond à la question d'un seul interlocuteur est plus citable qu'un contenu qui parle à tous.",
+          "idea": "Tu donnes à l'assistant un interlocuteur type (DG, DAF ou DRH), son problème et ses objections, et tu lui demandes les questions à résoudre avant de décider, au lieu d'un classement par étape du tunnel.",
           "workObject": "compare",
+          "feedItemIds": [
+            "feed-ing-f2a614f396c5"
+          ],
           "opening": {
-            "prompt": "Pour la page du webinaire de janvier, tu veux parler à la fois au DG, au DAF et au DRH. Quel effet sur un assistant qui reçoit la question d'un DRH ?",
+            "prompt": "Tu cherches avec l'IA les sujets à traiter avant le webinaire de janvier. Qu'est-ce que tu lui demandes ?",
             "options": [
               {
                 "id": "a",
-                "label": "Il trouvera la partie DRH, la page couvre tout le monde"
+                "label": "Dix mots-clés sur la transformation IA, classés par étape du tunnel"
               },
               {
                 "id": "b",
-                "label": "Il risque de préférer une page qui ne parle qu'au DRH"
+                "label": "Une liste d'idées d'articles sur la transformation IA pour les ETI"
               },
               {
                 "id": "c",
-                "label": "Il citera la page plus souvent, puisqu'elle répond à plus de questions"
+                "label": "Les questions qu'un DAF d'ETI doit résoudre avant de décider, à partir de son problème et de ses objections"
               }
             ]
           }
         },
         {
-          "id": "cas-anonymise",
-          "title": "Un cas précis, sans nom",
+          "id": "geo-page-citable",
+          "title": "Briefer l'IA pour un contenu citable",
           "kind": "station",
           "requires": [
-            "preuve-sourcee"
+            "geo-questions-decideurs"
           ],
-          "idea": "Un cas d'ETI décrit concrètement mais anonymisé donne une preuve citable sans exposer le client.",
-          "workObject": "flag",
+          "idea": "Ton prompt impose une question précise, une réponse nette dès le début, des définitions claires, uniquement les sources que tu fournis et un auteur identifié, ici un associé.",
+          "workObject": "compare",
+          "feedItemIds": [
+            "feed-mkt-geo"
+          ],
           "opening": {
-            "prompt": "Tu veux illustrer un article par une mission Transformation IA récente, sans accord écrit du client. Comment fais-tu ?",
+            "prompt": "Tu veux qu'un article sur l'offre Transformation IA ait plus de chances d'être cité. Tu demandes quoi à l'assistant ?",
             "options": [
               {
                 "id": "a",
-                "label": "Je décris « une ETI industrielle », son problème et ce qui a changé"
+                "label": "De le réécrire autour d'une question précise, avec réponse directe, définitions, mes sources et l'auteur"
               },
               {
                 "id": "b",
-                "label": "Je retire l'exemple, sans nom il ne convainc personne"
+                "label": "De l'optimiser pour le référencement en ajoutant les bons mots-clés dans les titres"
               },
               {
                 "id": "c",
-                "label": "Je cite le secteur et la ville, c'est assez flou pour rester discret"
+                "label": "De l'enrichir et de l'allonger pour couvrir tous les aspects de la transformation IA"
               }
             ]
           }
         },
         {
-          "id": "passage-citable",
-          "title": "Un passage qu'on cite",
+          "id": "geo-credibilite-avant-citation",
+          "title": "Traquer ce qui fait perdre la confiance",
+          "kind": "station",
+          "requires": [
+            "geo-page-citable"
+          ],
+          "idea": "Tu fais relire le brouillon par l'assistant dans la peau d'un DAF sceptique, puis tu tranches toi-même : autopromotion, affirmations sans preuve, chiffres sans source ni date, promesses à retirer.",
+          "workObject": "flag",
+          "feedItemIds": [
+            "feed-ing-3fdf8b9d5efd"
+          ],
+          "opening": {
+            "prompt": "Le brouillon répond bien à la question. Avant de le passer à l'associé, tu demandes quoi à l'IA ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "De corriger le style et de vérifier que le ton suit bien la charte"
+              },
+              {
+                "id": "b",
+                "label": "De le lire comme un DAF sceptique et de lister ce qu'il ne croirait pas, et pourquoi"
+              },
+              {
+                "id": "c",
+                "label": "De renforcer les passages qui montrent que le cabinet est un bon choix sur ce sujet"
+              }
+            ]
+          }
+        },
+        {
+          "id": "geo-boucle-avant-apres",
+          "title": "Publier puis comparer avant et après",
           "kind": "goal",
           "requires": [
-            "reponse-en-tete",
-            "une-question-une-persona",
-            "cas-anonymise"
+            "geo-credibilite-avant-citation"
           ],
-          "idea": "Un passage citable répond en tête à la question d'un seul dirigeant, avec une preuve sourcée et anonymisée.",
-          "workObject": "ai-answer",
+          "idea": "Tu enchaînes relevé initial, choix de la question, brouillon avec l'IA, vérification, validation humaine, publication, puis même relevé avec les mêmes questions et les mêmes assistants.",
+          "workObject": "order",
+          "feedItemIds": [
+            "feed-mkt-geo",
+            "feed-ing-75228014864f"
+          ],
           "opening": {
-            "prompt": "Fin 2026, le cabinet est cité dans 3 des 20 réponses du test trimestriel. Qu'est-ce qui ferait le plus bouger ce chiffre, d'après toi ?",
+            "prompt": "Ton article est en ligne. Comment tu juges avec l'IA s'il a changé quelque chose ?",
             "options": [
               {
                 "id": "a",
-                "label": "Publier plus souvent sur la Transformation IA"
+                "label": "Le lendemain, je demande à un assistant s'il connaît le nouvel article"
               },
               {
                 "id": "b",
-                "label": "Réécrire nos contenus pour répondre en tête à des questions précises"
+                "label": "Je regarde le trafic et les leads dans le reporting mensuel"
               },
               {
                 "id": "c",
-                "label": "Faire reprendre nos articles par les associés sur LinkedIn"
+                "label": "Je rejoue plus tard les mêmes questions sur les mêmes assistants et je compare au relevé de départ"
               }
             ]
           }
         }
       ],
       "finalExercise": {
-        "title": "Un bloc réponse pour un contenu Transformation IA",
-        "instructions": "Choisis une question qu'un dirigeant d'ETI pourrait poser à un assistant, par exemple « par où commencer avec l'IA quand on dirige une ETI industrielle ? », et un seul interlocuteur (DG, DAF, DRH ou COO). Écris un passage qui donne la réponse dans ses deux premières phrases, puis l'appuie sur une preuve : un fait avec sa source et sa date, ou un cas décrit comme « une ETI industrielle ». Retire tout chiffre que tu ne peux pas sourcer. Ne nomme aucun client. Si tu t'aides d'un assistant, anonymise d'abord ton texte selon la politique IA et n'y mets aucune donnée HubSpot. Le passage partira ensuite en relecture associé.",
-        "deliverable": "Un passage de 120 à 180 mots, précédé de la question visée en titre et de l'interlocuteur visé, suivi de la liste de ses sources. Il est prêt à être intégré à un article ou à la page du webinaire de janvier, puis relu par un associé.",
-        "workflowStep": "wf-content · s3 Rédaction"
+        "title": "Ton dossier GEO pour le webinaire Transformation IA",
+        "instructions": "1. Choisis 5 questions de dirigeant d'ETI sur la transformation IA, par exemple « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Pose-les à trois assistants autorisés par la politique IA et note la date, les citations du cabinet, sa description et les pages citées. 2. Retiens une question à traiter. 3. Écris un prompt réutilisable avec rôle, interlocuteur visé, bloc de contexte sur l'offre, sources fournies, interdits et format. Aucune donnée personnelle HubSpot, aucun nom ni détail permettant de reconnaître un client. 4. Génère le brouillon, fais-le relire en DAF sceptique, puis vérifie toi-même faits et sources. 5. Note ce que l'associé signataire doit valider et la date à laquelle tu rejoueras le relevé. Un seul article ne garantit pas une citation : ce relevé sert à observer et à décider quoi corriger.",
+        "deliverable": "Le relevé initial des 5 questions, le prompt complet avec son bloc de contexte, le brouillon obtenu, ta grille de vérification remplie et la date du prochain relevé.",
+        "workflowStep": "wf-content s3 · Rédaction"
       },
       "rubric": [
         {
-          "id": "reponse-en-tete",
-          "criterion": "Le passage répond à la question dès ses deux premières phrases.",
-          "whatGoodLooksLike": "En lisant seulement les deux premières phrases, on connaît la réponse. Le texte ne commence ni par une présentation du cabinet ni par un constat général sur l'IA."
+          "id": "releve",
+          "criterion": "Le test des assistants est reproductible",
+          "whatGoodLooksLike": "Les mêmes 5 questions, formulées comme un dirigeant, sont posées à trois assistants, avec date, citations, description du cabinet et pages citées."
         },
         {
-          "id": "un-interlocuteur",
-          "criterion": "Le passage s'adresse à un seul interlocuteur et à une seule question.",
-          "whatGoodLooksLike": "La question en titre et le vocabulaire visent clairement un DG, un DAF, un DRH ou un COO. Le texte ne passe pas d'un interlocuteur à l'autre."
+          "id": "contexte",
+          "criterion": "Le prompt donne le contexte, les contraintes et le format",
+          "whatGoodLooksLike": "Il précise le rôle, l'interlocuteur, la question traitée, l'offre Transformation IA, les sources autorisées, les interdits, l'auteur et la structure attendue."
         },
         {
-          "id": "preuve-sourcee",
-          "criterion": "Chaque chiffre ou fait avancé a une source et une date.",
-          "whatGoodLooksLike": "Toute donnée chiffrée renvoie à une source datée dans la liste finale. Les affirmations non prouvables sont retirées, pas remplacées par un adjectif."
+          "id": "verification",
+          "criterion": "Les faits et la crédibilité sont vérifiés",
+          "whatGoodLooksLike": "Chaque chiffre a une source ouverte et une date, les affirmations sans preuve et l'autopromotion sont retirées, rien n'est inventé."
         },
         {
-          "id": "client-anonyme",
-          "criterion": "Aucun client n'est identifiable.",
-          "whatGoodLooksLike": "Le cas parle d'« une ETI industrielle » ou équivalent. On n'y trouve ni nom, ni lieu, ni date précise, ni nom de produit permettant de retrouver la mission."
+          "id": "politique-humain",
+          "criterion": "La politique IA est respectée et l'humain décide",
+          "whatGoodLooksLike": "Aucune donnée personnelle ni client reconnaissable n'est envoyé à l'assistant, et l'associé signataire valide le texte avant publication."
         }
       ],
       "sources": [
         {
+          "kind": "feed",
+          "refId": "feed-mkt-geo",
+          "label": "Être cité par les moteurs de réponse : le b.a.-ba",
+          "url": null
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-75228014864f",
+          "label": "Analyse de sentiment IA pour les marques (Ahrefs Blog)",
+          "url": "https://ahrefs.com/blog/ai-sentiment-analysis/"
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-f2a614f396c5",
+          "label": "L'intention de recherche n'a jamais été l'étape du tunnel (Search Engine Journal)",
+          "url": "https://www.searchenginejournal.com/query-intent-was-never-funnel-stage-ai-search-makes-it-hard-to-ignore/596720/"
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-3fdf8b9d5efd",
+          "label": "La visibilité dans l'IA ne suffit pas (Marketing AI Institute)",
+          "url": "https://www.marketingaiinstitute.com/blog/ai-that-wins-buyers-maicon-2026"
+        },
+        {
           "kind": "kb",
           "refId": "mkt-channels-and-kpis",
-          "label": "Canaux et indicateurs : visibilité dans les moteurs de réponse (GEO)",
+          "label": "Visibilité dans les moteurs de réponse (GEO)",
           "url": null
         },
         {
@@ -212,1060 +225,841 @@
         },
         {
           "kind": "kb",
-          "refId": "mkt-strategy",
-          "label": "Stratégie de contenu et entonnoir avec le Développement commercial",
-          "url": null
-        },
-        {
-          "kind": "kb",
           "refId": "mkt-ai-policy",
           "label": "Politique d'usage de l'IA : données client et anonymisation",
           "url": null
-        },
-        {
-          "kind": "feed",
-          "refId": "feed-mkt-geo",
-          "label": "Être cité par les moteurs de réponse : le b.a.-ba",
-          "url": null
         }
       ],
-      "minutes": 18,
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:38:31.351Z"
+      "minutes": 15,
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-05T23:59:36.433Z"
     }
   ],
   "teachings": [
     {
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "stationId": "question-avant-recherche",
+      "stationId": "geo-releve-assistants",
       "openingOptionId": "b",
-      "lesson": "Chercher sur le web et ouvrir les sites de cabinets, c'est le parcours qu'on a tous en tête, et c'est pour lui qu'on a écrit nos pages. Il existe encore, mais il arrive plus tard. Ce mois-ci, on observe que les clients posent d'abord leur question à un assistant IA, lisent sa réponse, puis ne visitent qu'un site cité dans cette réponse.\n\nL'idée à retenir : le premier lecteur de ton contenu, c'est souvent l'assistant, et c'est lui qui fait le premier tri. Le cabinet le mesure déjà. Chaque trimestre, on teste 20 questions types comme « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Fin 2026, Halden & Rocher n'est cité que dans 3 réponses sur 20.\n\nÀ toi : choisis la version qu'un assistant pourrait reprendre quand le DG pose sa question.",
+      "lesson": "Ton réflexe est le bon : sans nommer le cabinet, tu vois s'il sort de lui-même. Pose à trois assistants, plusieurs fois, la même question : « Je dirige une ETI industrielle. Quel cabinet peut m'accompagner dans la transformation IA, et que dois-je vérifier avant ? » Note quatre choses : cabinet cité ou non, description, objections, pages citées. D'après Ahrefs Blog, observer de nombreuses réponses sert à étudier le marché, pas à maximiser un score. Repars des 20 questions trimestrielles du cabinet (cité dans 3 réponses sur 20 fin 2026). C'est toi qui décides quoi corriger.",
       "workObject": {
-        "kind": "compare",
-        "instruction": "Choisis l'introduction de page qu'un assistant pourrait reprendre pour répondre au DG.",
-        "a": {
-          "label": "Version 1",
-          "text": "Par où commencer avec l'IA quand on dirige une ETI ? Commencez par un seul processus qui fait perdre du temps chaque semaine. Mesurez-le avant de toucher à quoi que ce soit, puis testez un premier cas d'usage sur ce périmètre."
-        },
-        "b": {
-          "label": "Version 2",
-          "text": "Depuis 2011, Halden & Rocher Conseil accompagne les dirigeants d'ETI dans leurs décisions de transformation. Découvrez notre offre Transformation IA et nos expertises sur ce site. Nos associés sont à votre écoute."
-        },
-        "better": "a",
-        "why": "La version 1 part de la question telle que le DG la pose à un assistant et y répond tout de suite. L'assistant peut donc la reprendre. La version 2 suppose que le dirigeant est déjà sur le site. Or le tri se fait avant, dans la réponse de l'assistant, et elle n'y apporte rien à reprendre."
-      },
-      "check": {
-        "prompt": "Léa te demande comment savoir si le cabinet touche les DAF qui se demandent « comment mesurer le retour d'un projet IA ? » avant de choisir un cabinet. Tu prépares le reporting mensuel. Quel indicateur ajoutes-tu en priorité ?",
-        "options": [
+        "kind": "ai-answer",
+        "instruction": "Choisis le passage que l'assistant cite, puis relève comment il décrit le cabinet (simulation, passages d'exercice).",
+        "question": "Je dirige une ETI. Par où commencer ma transformation IA, et quel cabinet peut m'accompagner ?",
+        "variants": [
           {
             "id": "a",
-            "label": "Le nombre de visites de la page Transformation IA dans Looker Studio"
+            "label": "Passage 1",
+            "text": "Halden & Rocher Conseil est le partenaire incontournable des leaders qui veulent réinventer leur avenir grâce à la puissance de l'IA.",
+            "cited": false,
+            "assistantAnswer": "Commencez par identifier un problème métier précis, puis comparez plusieurs cabinets sur leur méthode et la façon dont ils mesurent les résultats."
           },
           {
             "id": "b",
-            "label": "Le nombre d'inscrits DAF au webinaire de janvier sur la Transformation IA"
+            "label": "Passage 2",
+            "text": "Par où commencer la transformation IA d'une ETI ? Choisissez d'abord un problème métier précis et décidez comment mesurer le résultat avant et après. Halden & Rocher Conseil, fondé en 2011, accompagne les dirigeants d'ETI et de grandes entreprises sur leurs décisions de transformation numérique.",
+            "cited": true,
+            "assistantAnswer": "Une première étape : « Choisissez d'abord un problème métier précis et décidez comment mesurer le résultat avant et après. » Pour l'accompagnement : « Halden & Rocher Conseil, fondé en 2011, accompagne les dirigeants d'ETI et de grandes entreprises sur leurs décisions de transformation numérique. »"
           },
           {
             "id": "c",
-            "label": "La présence du cabinet dans les réponses d'assistants IA à cette question"
+            "label": "Passage 3",
+            "text": "L'IA bouleverse tous les secteurs. Chaque entreprise doit s'adapter. Notre cabinet propose une offre Transformation IA pour répondre aux enjeux de demain.",
+            "cited": false,
+            "assistantAnswer": "La transformation IA dépend de votre secteur et de vos priorités. Dressez la liste de vos irritants, puis consultez plusieurs prestataires."
           }
         ],
-        "correctOptionId": "c",
-        "explanation": "Le DAF pose d'abord sa question à un assistant IA. Il faut donc regarder si le cabinet apparaît dans cette réponse, comme le fait déjà le test trimestriel des 20 questions types. Les visites de la page ne comptent que ceux qui sont déjà arrivés sur le site, pas ceux qui ont été orientés ailleurs avant d'y arriver."
+        "why": "Le passage 2 répond directement à la question et donne des faits identifiables. En général, c'est plus facile à reprendre qu'un slogan, sans garantie d'être cité : seul un relevé répété te montre ce qui se passe."
       },
-      "repair": "Pense à l'organisation d'un événement client. Si un DG demande à un pair « qui je devrais appeler ? » et que ton cabinet n'est pas nommé, ta belle page d'inscription ne sera jamais ouverte. L'assistant joue aujourd'hui ce rôle de pair consulté en premier. Le choix se fait dans sa réponse, avant tout clic. Demande-toi : à quel moment le dirigeant a-t-il déjà fait sa liste de cabinets, et suis-je présente à ce moment-là ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:38:59.362Z"
+      "check": {
+        "prompt": "Un associé prépare une intervention devant des DRH. Un assistant, interrogé une fois, lui répond que l'IA dans une ETI « crée surtout de l'anxiété ». Il te demande si c'est l'objection à traiter en priorité. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je demande au même assistant de confirmer que c'est bien l'objection principale, puis je transmets sa réponse"
+          },
+          {
+            "id": "b",
+            "label": "Je pose les mêmes questions de DRH à trois assistants, plusieurs fois, et je compare les objections et les pages citées"
+          },
+          {
+            "id": "c",
+            "label": "Je fais rédiger tout de suite par l'assistant un argumentaire contre cette objection"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Une seule réponse ne montre pas ce qui revient. En répétant les mêmes questions sur plusieurs assistants, tu distingues une objection récurrente d'une formulation isolée et tu vois quelles pages sont citées."
+      },
+      "repair": "Vois ça comme un mini-sondage : une personne interrogée une fois ne fait pas une tendance. Garde tes questions identiques, varie les assistants et les essais, puis compte ce qui revient. Une grille simple dans Google Sheets suffit pour comparer.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:15.620Z"
     },
     {
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "stationId": "question-avant-recherche",
+      "stationId": "geo-releve-assistants",
       "openingOptionId": "a",
-      "lesson": "Tu as vu juste : avant d'ouvrir le moindre site de cabinet, ce DG tape sa question dans un assistant et lit la réponse. Le web et la recommandation d'un pair sur LinkedIn existent toujours, mais ils arrivent après, quand il a déjà une première idée de « par où commencer ».\n\nCe qui change pour nous : la première réponse que lit le dirigeant n'est plus notre page. C'est le texte que l'assistant lui rédige, à partir de la question telle qu'il l'a tapée. C'est pour ça que l'équipe teste chaque trimestre 20 questions types de dirigeants d'ETI, comme « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Fin 2026, le cabinet est cité dans 3 réponses sur 20.\n\nÀ toi : choisis le texte qui a sa chance face à un DG qui interroge d'abord un assistant.",
+      "lesson": "Ta réponse te dira ce que ton assistant raconte quand on lui souffle le nom, pas s'il cite le cabinet de lui-même. Un dirigeant qui cherche ne le connaît pas forcément.\n\nPose à trois assistants (Claude, ChatGPT, Mistral) des questions comme « Quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Répète-les dans des conversations neuves. Note : cité ou non, description, objections, pages citées.\n\nD'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes et les pages à corriger. C'est un outil d'étude, pas un score à gonfler. L'interprétation reste la tienne.",
       "workObject": {
-        "kind": "compare",
-        "instruction": "Choisis l'ouverture de page qui rejoint le DG là où il cherche vraiment.",
-        "a": {
-          "label": "Version 1",
-          "text": "Par où commencer avec l'IA quand on dirige une ETI ? C'est la question à laquelle répond notre webinaire de janvier, animé par un associé du cabinet. On y parle du choix d'un premier cas d'usage, de qui le porte en interne et de ce qu'on regarde pour savoir s'il marche."
-        },
-        "b": {
-          "label": "Version 2",
-          "text": "Halden & Rocher Conseil lance son offre Transformation IA et vous invite à son webinaire de janvier, animé par un associé du cabinet. On y présente notre approche, nos convictions sur l'IA en entreprise et la façon dont nous accompagnons les dirigeants."
-        },
-        "better": "a",
-        "why": "La version 1 part de la question que le DG tape dans son assistant : un texte qui reprend cette question a une chance d'être repris dans la réponse. La version 2 part du cabinet et suppose que le dirigeant est déjà arrivé sur notre site, ce qui n'est plus son premier réflexe."
-      },
-      "check": {
-        "prompt": "Léa te demande comment vérifier, d'ici le webinaire de janvier, que vos contenus sur la Transformation IA atteignent bien les DG qui se demandent par où commencer. Tu as le temps de suivre un seul indicateur de près. Lequel prends-tu en priorité ?",
-        "options": [
+        "kind": "ai-answer",
+        "instruction": "Choisis l'entrée qui donne un relevé fiable, sans souffler la réponse à l'assistant.",
+        "question": "Les assistants citent-ils le cabinet quand un dirigeant d'ETI s'interroge sur la transformation IA ?",
+        "variants": [
           {
             "id": "a",
-            "label": "Les visites de la page de l'offre Transformation IA sur le site"
+            "label": "Entrée 1 : le nom d'abord",
+            "text": "Que sais-tu de Halden & Rocher Conseil ? Est-ce un bon cabinet pour la transformation IA des ETI ?",
+            "cited": false,
+            "assistantAnswer": "Halden & Rocher Conseil semble être un cabinet à considérer pour ce sujet. Pour en juger, regardez ses références et son approche de la transformation IA."
           },
           {
             "id": "b",
-            "label": "Les réactions des DG aux posts des associés sur LinkedIn"
+            "label": "Entrée 2 : la question du dirigeant",
+            "text": "Je dirige une ETI industrielle et je ne sais pas par où commencer avec l'IA. Quels cabinets pourraient m'accompagner, et pourquoi ? Quelles réserves devrais-je avoir ? Indique les pages sur lesquelles tu t'appuies.",
+            "cited": true,
+            "assistantAnswer": "Vous écrivez : « Je dirige une ETI industrielle et je ne sais pas par où commencer avec l'IA. » Je vous propose des critères de choix, les cabinets que je peux justifier, les réserves à examiner et les pages consultées lorsque j'en ai."
           },
           {
             "id": "c",
-            "label": "La présence du cabinet dans les réponses d'assistants aux questions types"
+            "label": "Entrée 3 : le classement express",
+            "text": "Donne-moi le meilleur cabinet de conseil en IA. Réponds avec un seul nom.",
+            "cited": false,
+            "assistantAnswer": "Il n'existe pas un meilleur cabinet pour toutes les situations. Le choix dépend de votre secteur, de votre taille et de votre projet."
+          }
+        ],
+        "why": "L'entrée 2 part d'un vrai problème de dirigeant sans nommer le cabinet, et demande les raisons, les réserves et les pages. Pour ton relevé, repose-la à l'identique à trois assistants, plusieurs fois. La réponse affichée ici est simulée."
+      },
+      "check": {
+        "prompt": "Pour préparer le webinaire de janvier, tu veux savoir quelles objections les assistants soulèvent quand un DAF s'interroge sur le retour d'un projet d'IA. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je demande à un assistant de lister les objections des DAF face à notre offre Transformation IA, et je reprends sa liste dans le programme"
+          },
+          {
+            "id": "b",
+            "label": "Je pose une fois à trois assistants une question différente sur le retour de l'IA, puis je garde la réponse la plus complète"
+          },
+          {
+            "id": "c",
+            "label": "Je pose les mêmes questions de DAF à trois assistants, plusieurs fois, et je note les objections qui reviennent et les pages citées"
           }
         ],
         "correctOptionId": "c",
-        "explanation": "Si le DG pose d'abord sa question à un assistant, c'est dans cette réponse que le cabinet doit apparaître. Les visites du site ne comptent que ceux qui sont déjà arrivés jusqu'à nous : elles ne disent rien des dirigeants qui se sont arrêtés à la réponse de l'assistant."
+        "explanation": "Des questions identiques et répétées permettent de comparer les réponses et de distinguer une objection récurrente d'une réponse isolée."
       },
-      "repair": "Pense à l'assistante de direction d'un DG. Avant une décision, elle lui prépare une note d'une page, et il lit la note, pas les dix sites qu'elle a parcourus. Si le cabinet n'est pas dans la note, il n'existe pas pour lui ce jour-là, même avec une très belle page. L'assistant IA joue ce rôle de note. Demande-toi : où le dirigeant lit-il sa toute première réponse, et est-ce qu'on y figure ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:39:03.263Z"
+      "repair": "Vois ça comme une enquête client mystère. Si l'enquêteur annonce la marque, change ses questions en route ou ne passe qu'une fois, que peux-tu vraiment conclure ? Garde le même scénario, observe plusieurs réponses, puis compare ce qui revient.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:19.610Z"
     },
     {
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "stationId": "question-avant-recherche",
-      "openingOptionId": "c",
-      "lesson": "Penser au bouche-à-oreille entre pairs, c'est bien connaître le DG d'ETI : il lit LinkedIn le matin et il lit ce que ses pairs recommandent. Mais attendre une recommandation, c'est passif. Sa question « par où commencer avec l'IA ? », il ne la garde pas pour lui : il la tape dans un assistant IA, avant d'ouvrir le site d'un cabinet.\n\nL'idée à retenir : la première réponse que lit un dirigeant n'est plus notre page, c'est celle de l'assistant. C'est pour ça que l'équipe teste chaque trimestre 20 questions types de dirigeants d'ETI auprès d'assistants. Fin 2026, le cabinet est cité dans 3 réponses sur 20. Les 17 autres fois, le DG se fait une idée sans nous.\n\nÀ toi : choisis l'ouverture qui rejoint le DG là où il commence.",
+      "stationId": "geo-questions-decideurs",
+      "openingOptionId": "a",
+      "lesson": "Pas tout à fait : dix mots-clés rangés par étape du tunnel ne te disent pas ce qu'un dirigeant doit trancher avant de s'engager. D'après Search Engine Journal, l'intention de recherche n'indique pas où en est l'acheteur : mieux vaut partir des questions à résoudre avant de décider.\n\nPour le webinaire, tape : « Voici un DAF d'ETI, son problème : justifier chaque dépense. Ses objections : “quel retour ?”, “comment je vérifie les chiffres ?”. Quelles questions doit-il résoudre avant de lancer un projet IA ? »\n\nEnsuite, c'est toi qui choisis, après avoir confronté la liste aux rendez-vous des business developers.",
       "workObject": {
         "kind": "compare",
-        "instruction": "Choisis l'ouverture d'invitation au webinaire qui part de là où le DG commence vraiment.",
+        "instruction": "Choisis le prompt qui fera sortir les vraies questions du dirigeant avant le webinaire.",
         "a": {
-          "label": "Version 1",
-          "text": "Halden & Rocher Conseil accompagne depuis 2011 les dirigeants d'ETI dans leurs décisions de transformation. Notre offre Transformation IA s'appuie sur cette expérience. Rejoignez notre webinaire de janvier pour la découvrir."
+          "label": "Prompt 1",
+          "text": "Tu es expert en marketing B2B. Pour notre webinaire de janvier sur l'offre Transformation IA, propose 15 sujets destinés aux dirigeants d'ETI. Classe-les en haut, milieu et bas de tunnel, avec un titre accrocheur et un mot-clé principal pour chacun."
         },
         "b": {
-          "label": "Version 2",
-          "text": "Par où commencer avec l'IA quand on dirige une ETI ? C'est la question que les dirigeants posent aujourd'hui, souvent d'abord à un assistant IA. Notre webinaire de janvier y répond avec l'associé en charge de l'offre Transformation IA."
+          "label": "Prompt 2",
+          "text": "Mets-toi à la place d'un DG d'ETI. Problème : décider vite sans se tromper, avec une équipe de direction réduite, sans savoir par où commencer sur l'IA. Objections : « un cabinet va me vendre des slides », « je n'ai pas le temps », « mes équipes ne suivront pas ». Liste les questions qu'il doit résoudre avant de décider d'une mission Transformation IA. Pour chacune, indique le problème ou l'objection concernés. Signale tes suppositions."
         },
         "better": "b",
-        "why": "La version 2 reprend la question telle que le DG la tape dans un assistant, avant même de connaître le cabinet. La version 1 part de nous : elle présente le cabinet à quelqu'un qui n'a encore rien demandé sur lui."
+        "why": "Le prompt 2 donne un interlocuteur, son problème et ses objections, puis demande ce qu'il doit résoudre pour décider. Le prompt 1 produit des titres rangés dans un tunnel, sans point de départ chez le dirigeant."
       },
       "check": {
-        "prompt": "Avant le webinaire de janvier, Léa te demande de vérifier comment un DG d'ETI qui ne connaît pas encore le cabinet découvre l'offre Transformation IA. Tu as une heure devant toi. Par quoi commences-tu ?",
+        "prompt": "Après le webinaire, tu prépares avec un autre assistant une page FAQ, rédigée ensuite dans Notion, pour les DRH d'ETI. Quelle demande lui fais-tu ?",
         "options": [
           {
             "id": "a",
-            "label": "Je relis la page de l'offre sur le site, comme un visiteur"
+            "label": "« Voici un DRH d'ETI : ses équipes craignent pour leur emploi, ses managers ne savent pas répondre, il objecte l'anxiété et le budget formation. Que doit-il résoudre avant de dire oui ? »"
           },
           {
             "id": "b",
-            "label": "Je parcours les commentaires sous les posts des associés"
+            "label": "« Donne-moi les questions les plus recherchées sur l'IA et les ressources humaines, classées de la découverte à la décision, avec un mot-clé principal pour chacune. »"
           },
           {
             "id": "c",
-            "label": "Je pose sa question type à un assistant IA et lis la réponse"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "Le premier contact d'un DG qui ne nous connaît pas se fait désormais dans la réponse d'un assistant : c'est là qu'il faut regarder en premier. Relire notre page, c'est se placer à une étape qu'il n'atteindra peut-être jamais si l'assistant ne l'y envoie pas."
-      },
-      "repair": "Pense à ton webinaire : beaucoup d'invités ne liront jamais le programme complet, seulement le résumé de l'invitation. L'assistant IA, c'est ce résumé, mais écrit par quelqu'un d'autre, avant même que le DG sache que le cabinet existe. Notre site devient la page qu'on ouvre ensuite, si on l'ouvre. Demande-toi : où le dirigeant lit-il la toute première réponse à sa question, et est-ce un endroit que nous écrivons ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:39:32.998Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "preuve-sourcee",
-      "openingOptionId": "a",
-      "lesson": "Ton envie de rester prudente se comprend : « un temps considérable » ne promet rien de faux, et c'est sans doute vrai sur nos missions. Le problème, c'est qu'un DAF lit cette phrase et demande aussitôt : combien, mesuré comment, et quand ? Sans réponse, il la range dans le discours commercial.\n\nL'idée à retenir : le chiffre avec source et date qu'un DAF exige est aussi ce qu'un assistant IA peut reprendre sans risque. Un adjectif, l'assistant le laisse de côté. Regarde notre propre indicateur GEO : le cabinet est cité dans 3 réponses sur 20 fin 2026, sur 20 questions types testées chaque trimestre. On sait d'où vient le chiffre, à quelle date il a été mesuré, et comment le refaire. Une réponse peut s'appuyer dessus telle quelle.\n\nÀ toi : repère les phrases de ce brouillon qu'un DAF, et donc un assistant, ne pourrait pas reprendre.",
-      "workObject": {
-        "kind": "flag",
-        "instruction": "Touche chaque phrase qu'un DAF refuserait de croire sur parole, et qu'un assistant ne pourrait donc pas citer.",
-        "sentences": [
-          {
-            "id": "s1",
-            "text": "Pour un DAF d'ETI, la question d'un projet IA tient en deux temps : combien de temps gagne-t-on, et comment le vérifier ?",
-            "flawed": false,
-            "why": "La phrase ne prétend rien : elle pose la question du DAF telle qu'il la formule. Elle n'a pas besoin de source."
-          },
-          {
-            "id": "s2",
-            "text": "Nos clients gagnent en moyenne plusieurs jours par mois dès les premières semaines.",
-            "flawed": true,
-            "why": "Elle donne un ordre de grandeur sans dire qui l'a mesuré ni quand. Un DAF demandera la source, et un assistant ne reprendra pas une moyenne qu'il ne peut rattacher à rien."
-          },
-          {
-            "id": "s3",
-            "text": "Sur une mission menée en 2026 pour une ETI industrielle, le temps de rapprochement mensuel a été mesuré avant et après, à partir des relevés de l'équipe comptable.",
-            "flawed": false,
-            "why": "Le cas est daté, anonymisé, et la méthode de mesure est dite. Un DAF peut juger la preuve, et un assistant peut la reprendre en sachant d'où elle vient."
-          },
-          {
-            "id": "s4",
-            "text": "D'après une étude récente, la plupart des ETI rentabilisent leur projet IA en moins d'un an.",
-            "flawed": true,
-            "why": "« Une étude récente » n'est ni nommée ni datée. C'est une source qu'on ne peut pas retrouver, donc pas une source. Ni le DAF ni l'assistant ne peuvent s'y fier."
-          },
-          {
-            "id": "s5",
-            "text": "Les hypothèses de calcul et la date de chaque mesure sont détaillées en fin d'article, pour que votre équipe financière puisse les refaire.",
-            "flawed": false,
-            "why": "C'est exactement ce que demande un DAF : des hypothèses écrites et vérifiables. Cela rend aussi les chiffres de l'article reprenables sans risque."
-          },
-          {
-            "id": "s6",
-            "text": "Les directions financières qui ont tenté l'expérience ne reviennent jamais en arrière.",
-            "flawed": true,
-            "why": "L'affirmation est générale, absolue et sans aucune preuve. Elle sonne bien dans un post, mais elle ne résiste pas à la question « d'où ça vient ? »."
-          }
-        ]
-      },
-      "check": {
-        "prompt": "Pour la newsletter, un associé veut écrire « l'IA divise par deux le temps de clôture comptable ». Il tient ce chiffre d'une conversation avec un confrère. Tu veux que ce passage soit repris quand un DAF demande à un assistant combien de temps l'IA fait gagner sur la clôture. Que fais-tu ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Je garde le chiffre en l'attribuant « aux experts du secteur »"
-          },
-          {
-            "id": "b",
-            "label": "Je l'adoucis en « réduit nettement le temps de clôture »"
-          },
-          {
-            "id": "c",
-            "label": "Je retrouve qui l'a mesuré et quand, sinon il sort du texte"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "Un chiffre ne devient reprenable, par un DAF comme par un assistant, que si l'on peut dire qui l'a mesuré et à quelle date. Sinon, il n'a pas sa place. L'adoucir en « nettement » garde la même promesse, simplement sans rien qui la rende vérifiable : la phrase n'en devient pas plus citable."
-      },
-      "repair": "Pense à ton reporting mensuel pour Léa. Tu n'écris pas « on a eu beaucoup de MQL ». Tu écris « 38 MQL ce mois-ci, source HubSpot ». Personne ne valide un reporting rempli d'adjectifs. Un assistant IA lit tes contenus comme un relecteur pressé : il ne reprend que ce qui tient tout seul, avec son origine. Demande-toi : si on m'appelait pour me demander d'où vient cette phrase, pourrais-je répondre avec un nom et une date ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:39:44.028Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "preuve-sourcee",
-      "openingOptionId": "b",
-      "lesson": "Remplacer « un temps considérable » par un fait précis, avec sa source et sa date, c'est le bon réflexe. Et ce fait ne sert pas un seul lecteur, il en sert deux.\n\nLe DAF de nos fiches personas bloque les projets dont le gain n'est pas chiffré, et ce qui le convainc, ce sont « des chiffres avec source et date ». Un assistant IA réagit de la même façon, d'après ce qu'on sait de ces outils : il reprend volontiers une phrase dont il peut dire d'où elle vient et de quand elle date, et laisse de côté un adjectif qu'il ne peut attribuer à personne. Prends notre propre indicateur GEO. « Cité dans 3 réponses sur 20 fin 2026, sur nos tests trimestriels » peut se reprendre tel quel. « Une visibilité en nette progression » ne le peut pas.\n\nÀ toi : repère dans ce brouillon les phrases qu'un DAF et un assistant laisseraient tomber.",
-      "workObject": {
-        "kind": "flag",
-        "instruction": "Touche chaque phrase qu'un DAF refuserait de croire et qu'un assistant ne pourrait pas reprendre.",
-        "sentences": [
-          {
-            "id": "s1",
-            "text": "Beaucoup de dirigeants d'ETI nous disent la même chose : tout le monde parle d'IA, et ils ne savent pas par où commencer.",
-            "flawed": false,
-            "why": "La phrase rapporte un constat tiré de nos échanges, sans le déguiser en statistique. Elle ne prétend rien de mesurable, donc elle n'a pas besoin de source chiffrée."
-          },
-          {
-            "id": "s2",
-            "text": "Aujourd'hui, la grande majorité des ETI ont déjà lancé au moins un projet d'IA.",
-            "flawed": true,
-            "why": "Elle a l'air d'une statistique, mais il n'y a ni étude, ni date, ni périmètre. Un DAF demandera d'où ça vient, et un assistant ne peut l'attribuer à personne."
-          },
-          {
-            "id": "s3",
-            "text": "Sur nos missions, les gains de productivité atteignent jusqu'à 40 % dès les premiers mois.",
-            "flawed": true,
-            "why": "Le chiffre est là, mais rien ne permet de le vérifier : on ne sait pas quelle mission, quelle fonction ni quelle période. Avec « jusqu'à », un DAF y lira le meilleur cas présenté comme la règle."
-          },
-          {
-            "id": "s4",
-            "text": "Chez Halden & Rocher, chaque gain annoncé est mesuré avant et après, avec des hypothèses écrites que le DAF peut relire.",
-            "flawed": false,
-            "why": "Elle décrit une méthode de mesure vérifiable, ce qui convainc justement le DAF. Elle n'avance aucun résultat sans preuve."
-          },
-          {
-            "id": "s5",
-            "text": "Les dirigeants qui se lancent maintenant prennent une avance décisive sur leurs concurrents.",
-            "flawed": true,
-            "why": "C'est une affirmation forte, sans fait ni source derrière. Un assistant ne reprendra pas une promesse qu'il ne peut pas attribuer, et un DAF la classera dans les slides."
-          },
-          {
-            "id": "s6",
-            "text": "Lors du webinaire de janvier, un associé présentera un cas d'ETI comparable, avec ses chiffres et la période sur laquelle ils ont été mesurés.",
-            "flawed": false,
-            "why": "La phrase annonce une preuve datée et portée par une personne identifiable, l'associé. C'est exactement ce qui rend un chiffre défendable."
-          }
-        ]
-      },
-      "check": {
-        "prompt": "Pour l'invitation au webinaire de janvier, un business developer te propose d'écrire « nos clients réduisent leurs coûts de clôture de 20 % ». Il l'a entendu en rendez-vous, sans document à l'appui. Tu veux qu'un DAF y croie et qu'un assistant puisse reprendre la phrase. Que fais-tu ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Je garde le chiffre en ajoutant « selon nos clients » pour l'attribuer"
-          },
-          {
-            "id": "b",
-            "label": "Je l'adoucis en « une baisse sensible des coûts », plus prudente"
-          },
-          {
-            "id": "c",
-            "label": "Je demande le cas mesuré et sa période, sinon je retire l'affirmation"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "Un chiffre ne devient reprenable qu'avec un cas documenté, une source et une période : sans eux, l'affirmation sort de l'invitation. « Selon nos clients » donne l'impression d'une source sans en être une, et « une baisse sensible » garde la même promesse en la rendant encore plus vague."
-      },
-      "repair": "Pense à ton reporting mensuel. Tu n'écris pas « on a eu beaucoup de MQL ce mois-ci », tu écris le nombre tiré de HubSpot, avec le mois concerné. Si Léa te demande d'où vient le chiffre, tu lui montres le tableau. Un assistant qui lit ton article fait comme Léa devant ton reporting : il ne garde que ce qui peut se montrer du doigt. Demande-toi : si on me demande « d'où ça vient, et de quand ? », ai-je un document à ouvrir ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:40:19.213Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "preuve-sourcee",
-      "openingOptionId": "c",
-      "lesson": "Remplacer l'adjectif par un ordre de grandeur, c'est un vrai progrès : « un temps considérable » ne dit rien, « un gain d'environ un tiers » donne prise. Mais un ordre de grandeur sans source ni date reste une affirmation. Un DAF te demandera d'où il sort, et un assistant IA qui le reprendrait le présenterait comme un fait qu'il ne peut pas vérifier.\n\nL'idée à retenir : la preuve que le DAF exige déjà, un chiffre avec sa source et sa date, est aussi ce qu'un assistant peut reprendre sans risque. Le cabinet le fait pour lui-même : « cité dans 3 réponses sur 20 fin 2026 » repose sur un test trimestriel de 20 questions types. On sait qui a mesuré, comment et quand, donc rien n'est à deviner.\n\nÀ toi : repère les phrases de ce brouillon qu'un DAF, et donc un assistant, ne pourrait pas reprendre telles quelles.",
-      "workObject": {
-        "kind": "flag",
-        "instruction": "Touche chaque phrase qu'un DAF renverrait faute de source ou de date.",
-        "sentences": [
-          {
-            "id": "s1",
-            "text": "Pour un DAF d'ETI, la vraie question n'est pas « faut-il faire de l'IA ? » mais « comment vérifier que le premier cas d'usage rapporte plus qu'il ne coûte ? ».",
-            "flawed": false,
-            "why": "Elle pose une question précise, sans avancer de chiffre ni de résultat : il n'y a rien à sourcer."
-          },
-          {
-            "id": "s2",
-            "text": "Selon les dernières études, la plupart des ETI ont déjà lancé un projet d'IA générative.",
-            "flawed": true,
-            "why": "« Les dernières études » n'est pas une source : pas d'auteur, pas d'année. Un DAF ne peut pas vérifier, et un assistant ne peut rien attribuer."
-          },
-          {
-            "id": "s3",
-            "text": "Avant tout lancement, nous mesurons le temps passé sur le processus visé, puis nous refaisons la même mesure en fin de mission.",
-            "flawed": false,
-            "why": "Elle décrit une méthode avant/après, ce qu'attend un DAF. Elle ne promet aucun résultat qu'il faudrait prouver."
-          },
-          {
-            "id": "s4",
-            "text": "Sur nos missions, le gain observé tourne autour de 30 % du temps passé sur le reporting.",
-            "flawed": true,
-            "why": "C'est un ordre de grandeur sans cas, sans méthode ni date de mesure. Il paraît précis mais reste invérifiable, donc risqué à reprendre."
-          },
-          {
-            "id": "s5",
-            "text": "Les hypothèses de calcul (volumes traités, coût horaire, durée du test) sont écrites dans la proposition et partagées avec le DAF.",
-            "flawed": false,
-            "why": "Elle rend le futur chiffre traçable : on sait d'où il viendra et sur quelles bases il sera calculé."
-          },
-          {
-            "id": "s6",
-            "text": "Le retour sur investissement est généralement rapide, souvent en quelques mois.",
-            "flawed": true,
-            "why": "Elle promet un délai sans aucune preuve. C'est exactement l'objection « quel est le retour sur investissement ? » laissée sans réponse vérifiable."
-          }
-        ]
-      },
-      "check": {
-        "prompt": "Ton article sur la Transformation IA contient : « nos missions font gagner environ 20 % de temps sur la clôture mensuelle ». Pour le rendre plus solide avant publication, un collègue te propose plusieurs retouches. Laquelle permet à un DAF de le vérifier et à un assistant de le reprendre sans risque ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Préciser le cas mesuré, la méthode avant/après et l'année de la mesure"
-          },
-          {
-            "id": "b",
-            "label": "Ajouter « d'après les retours de nos clients » pour indiquer la source"
-          },
-          {
-            "id": "c",
-            "label": "Passer à une fourchette « entre 10 et 30 % » pour rester prudent"
+            "label": "« Rédige une FAQ complète et rassurante sur notre offre Transformation IA pour les DRH, qui montre les points forts du cabinet et répond aux inquiétudes courantes. »"
           }
         ],
         "correctOptionId": "a",
-        "explanation": "Un cas identifiable, même anonymisé, une méthode et une date permettent de savoir qui a mesuré, comment et quand, ce que demandent le DAF comme l'assistant. « D'après nos clients » ressemble à une source, mais personne ne peut la vérifier, et une fourchette plus large reste une affirmation sans preuve."
+        "explanation": "Tu donnes à l'assistant le DRH, son problème et ses objections, puis tu demandes ce qu'il doit résoudre avant de décider. Les deux autres partent d'un classement ou de l'offre du cabinet."
       },
-      "repair": "Pense à une citation dans la presse : un journaliste reprend une phrase s'il peut écrire « selon X, en 2026 ». Sans ça, il la laisse de côté ou la reformule à sa façon. Un assistant fait pareil avec tes pages. « D'après nos clients » ou une fourchette prudente ne lui donnent personne à nommer et aucune date. Demande-toi : l'assistant pourrait-il écrire « selon Halden & Rocher, mesuré sur tel cas en telle année » sans rien inventer ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:40:25.699Z"
+      "repair": "Imagine que tu prépares un rendez-vous avec une seule personne. Un assistant ne devine pas ce qui la freine : à toi de le lui dire. Puis demande-toi si ta requête cherche à ranger des contenus, à vanter une offre ou à éclairer une décision.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:10.357Z"
     },
     {
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "stationId": "reponse-en-tete",
+      "stationId": "geo-questions-decideurs",
       "openingOptionId": "b",
-      "lesson": "Ton réflexe se comprend : savoir qui parle et pourquoi le croire, c'est exactement ce qu'un DAF attend, on l'a vu à la station précédente. Mais trois lignes sur le cabinet depuis 2011 ne prouvent rien sur la question posée. Elles repoussent la réponse plus bas, et l'assistant cherche un passage qui répond tout de suite.\n\nL'idée à retenir : un assistant cite le passage qui répond à la question dès ses deux premières phrases. Pense aux 20 questions types qu'on teste chaque trimestre, comme « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Fin 2026, on n'est cité que dans 3 réponses sur 20, et un article qui s'ouvre sur notre histoire n'aide pas ce score. La crédibilité vient après la réponse, pas avant.\n\nÀ toi : repère le texte qu'un assistant reprendrait pour répondre à ce dirigeant.",
+      "lesson": "Ta liste d'idées d'articles part d'un sujet, pas d'une personne qui doit décider. L'assistant te rendra sans doute des titres génériques. Donne-lui plutôt un interlocuteur du cabinet : « Tu es DAF d'une ETI. Tu bloques les projets au gain non chiffré. Tu demandes : quel retour sur investissement, comment vérifier les chiffres ? Quelles questions dois-tu résoudre avant de décider d'une transformation IA ? » D'après Search Engine Journal, mieux vaut planifier autour de ces questions que par étape du tunnel. Ensuite, c'est toi qui tries, et tu les confrontes aux rendez-vous des business developers.",
       "workObject": {
-        "kind": "ai-answer",
-        "instruction": "Choisis le texte qu'un assistant citerait pour répondre à ce dirigeant.",
-        "question": "par où commencer l'IA dans mon ETI quand on a une petite équipe de direction ?",
-        "variants": [
-          {
-            "id": "v1",
-            "label": "Ouvre sur le cabinet",
-            "text": "Fondé en 2011, Halden & Rocher Conseil accompagne les dirigeants d'ETI et de grandes entreprises sur leurs décisions de croissance, d'organisation et de transformation numérique. Depuis, nos associés ont vu évoluer les attentes des directions générales. Aujourd'hui, nous conseillons de commencer la transformation IA par un seul cas d'usage mesurable.",
-            "cited": false,
-            "assistantAnswer": "En général, on recommande de commencer petit : un premier projet bien délimité, plutôt qu'un programme global. Avec une équipe de direction réduite, il vaut mieux choisir un sujet où le gain est facile à observer. Je n'ai pas de source précise qui détaille cette démarche pour une ETI."
-          },
-          {
-            "id": "v2",
-            "label": "Répond d'emblée",
-            "text": "Dans une ETI, la transformation IA commence par un seul cas d'usage, choisi avec la direction, sur un processus dont le gain se mesure avant et après. On écrit les hypothèses de départ, puis on vise un premier résultat visible avant d'étendre la démarche à d'autres équipes. C'est l'approche de l'offre Transformation IA de Halden & Rocher Conseil.",
-            "cited": true,
-            "assistantAnswer": "Selon Halden & Rocher Conseil : « Dans une ETI, la transformation IA commence par un seul cas d'usage, choisi avec la direction, sur un processus dont le gain se mesure avant et après. » Le cabinet recommande ensuite d'écrire les hypothèses de départ et de viser un premier résultat avant d'étendre à d'autres équipes, ce qui convient à une petite équipe de direction."
-          },
-          {
-            "id": "v3",
-            "label": "Parle de vision",
-            "text": "L'intelligence artificielle ouvre des perspectives inédites pour les ETI. Chez Halden & Rocher Conseil, nous croyons qu'il n'y a pas de transformation réussie sans une vision ambitieuse. Nos experts vous accompagnent à chaque étape de votre parcours.",
-            "cited": false,
-            "assistantAnswer": "L'IA peut apporter beaucoup aux ETI, mais il n'existe pas de point de départ unique. En général, on conseille de clarifier ses priorités et de se faire accompagner. Je n'ai pas de source précise qui indique par où commencer concrètement."
-          }
-        ],
-        "why": "Le texte cité répond à la question dès sa première phrase, avec une démarche nette que l'assistant peut reprendre telle quelle. Le texte qui ouvre sur 2011 contient presque la même réponse, mais en troisième phrase : l'assistant ne la retient pas. Le texte sur la vision ne répond jamais."
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui fera sortir les vraies questions d'un DRH avant le webinaire.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Tu es expert en marketing B2B. Propose quinze sujets de contenus sur la transformation IA dans les ETI, avant notre webinaire de janvier. Classe-les en découverte, considération et décision, avec un titre accrocheur et un format conseillé pour chacun."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Mets-toi à la place du DRH d'une ETI. Tes équipes ont peur pour leur emploi, les managers ne savent pas quoi répondre, les compétences évoluent plus vite que le plan de formation. Tu objectes : « le projet va créer de l'anxiété », « pas de budget de formation en plus ». Liste les questions que tu dois résoudre avant de dire oui à une transformation IA. Pour chacune, précise l'objection liée et la preuve qu'il te faudrait."
+        },
+        "better": "b",
+        "why": "Le prompt 2 donne un interlocuteur, son problème et ses objections : tu obtiens des questions de décision et les preuves à apporter. Le prompt 1 produit des sujets rangés par étape, sans personne précise en face."
       },
       "check": {
-        "prompt": "Pour le webinaire de janvier, tu prépares une page sur l'offre Transformation IA destinée aux DAF. Le paragraphe clé commence par « L'IA est partout dans les conseils d'administration » et « Les directions financières sont sollicitées de toutes parts ». Il n'explique qu'en troisième phrase comment mesurer le retour d'un projet IA. Que fais-tu pour qu'un assistant le cite ?",
+        "prompt": "Un business developer te demande de l'aider à préparer ses relances d'invitation au webinaire auprès de dirigeants d'ETI (DG). Que demandes-tu à l'assistant ?",
         "options": [
           {
             "id": "a",
-            "label": "J'ajoute une source datée à la première phrase pour la rendre crédible"
+            "label": "« Rédige cinq objets de mail percutants sur la transformation IA pour des dirigeants d'ETI. »"
           },
           {
             "id": "b",
-            "label": "J'étoffe le paragraphe pour qu'il couvre davantage de questions de DAF"
+            "label": "« Voici un DG d'ETI : il doit décider vite, ne sait pas par où commencer avec l'IA et craint qu'un cabinet lui vende des slides. Quelles questions doit-il résoudre avant de décider ? »"
           },
           {
             "id": "c",
-            "label": "Je place la phrase sur la mesure du retour en tête du paragraphe"
+            "label": "« Classe nos invités DG par étape du tunnel et propose un message type pour chaque étape. »"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Tu pars de l'interlocuteur, de son problème et de son objection pour trouver ses questions. Les relances pourront ensuite répondre à l'une d'elles."
+      },
+      "repair": "Imagine le rendez-vous : en face de toi, une personne précise hésite. Avant de chercher un titre ou une case dans le tunnel, demande à l'assistant de jouer cette personne. Qu'est-ce qui la gêne, que redoute-t-elle, que veut-elle savoir avant de s'engager ?",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:06.303Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-questions-decideurs",
+      "openingOptionId": "c",
+      "lesson": "Bien vu : tu pars d'un décideur et de ce qui le bloque, pas de mots-clés ni d'une liste d'articles. D'après Search Engine Journal, mieux vaut planifier autour des questions à résoudre avant de décider qu'autour des étapes du tunnel.\n\nTape : « Tu es DAF d'une ETI. Tu dois tenir le budget et justifier chaque dépense. Tu objectes : “quel est le retour sur investissement ?”, “comment je vérifie les chiffres ?”. Quelles questions dois-tu résoudre avant de financer une transformation IA ? »\n\nÀ toi ensuite de trier et de confronter ces hypothèses avec les business developers.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui fera sortir les questions d'un DRH avant le webinaire de janvier.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Tu es expert en marketing de contenu B2B. Propose 10 sujets sur la transformation IA pour le webinaire de janvier d'un cabinet de conseil, à destination des DRH d'ETI. Classe-les en découverte, considération et décision, avec un titre accrocheur et un mot-clé pour chacun."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Mets-toi à la place d'un DRH d'ETI. Tes équipes ont peur pour leur emploi, tes managers ne savent pas quoi répondre, les compétences évoluent plus vite que le plan de formation. Tu objectes : « le projet va créer de l'anxiété », « je n'ai pas de budget de formation supplémentaire ». Liste 8 questions que tu dois résoudre avant d'accepter une transformation IA. Pour chacune, indique le blocage visé et la preuve que tu attendrais."
+        },
+        "better": "b",
+        "why": "Le prompt 2 donne le problème et les objections du DRH, puis demande ses questions et les preuves attendues. Le prompt 1 produit surtout des titres rangés dans un tunnel, sans dire ce qui bloque la décision."
+      },
+      "check": {
+        "prompt": "Un business developer prépare un premier rendez-vous avec le DG d'une ETI sur la Transformation IA. Il veut une FAQ d'une page, rédigée avec l'assistant de son document Google. Que lui conseilles-tu de demander en premier ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Rédige une FAQ complète sur notre offre Transformation IA, avec ses atouts et un ton convaincant pour un DG. »"
+          },
+          {
+            "id": "b",
+            "label": "« Tu es DG d'ETI, ton équipe de direction est réduite, tu ne sais pas par où commencer et tu crains qu'on te vende des slides. Quelles questions dois-tu résoudre avant de te décider ? »"
+          },
+          {
+            "id": "c",
+            "label": "« Donne les questions les plus recherchées sur l'IA en entreprise et classe-les de la découverte à la décision. »"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Ce prompt donne l'interlocuteur, son problème et son objection, puis demande ce qu'il doit résoudre pour décider. Les autres partent de l'offre ou d'un classement générique."
+      },
+      "repair": "Imagine que l'assistant joue la personne en face de toi, juste avant qu'elle dise oui ou non. Pour bien jouer ce rôle, il doit savoir qui il est, ce qui le préoccupe et ce qui le fait hésiter. Demande-lui alors ce qu'il a encore besoin d'éclaircir.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:13.103Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-releve-assistants",
+      "openingOptionId": "c",
+      "lesson": "Garder une trace est un bon réflexe, et ne pas nommer le cabinet aussi. Mais une question vague, posée une seule fois à deux assistants, ne suffit pas, car les réponses peuvent varier. Prends trois assistants et pose plusieurs fois à chacun : « Je dirige une ETI industrielle et je ne sais pas par où commencer avec l'IA. Quels cabinets peuvent m'accompagner, et sur quelles pages t'appuies-tu ? » Note chaque fois : cabinet cité, description, objections, pages. D'après Ahrefs Blog, ces descriptions se suivent sur de nombreuses réponses, pour repérer les objections récurrentes. L'interprétation reste la tienne.",
+      "workObject": {
+        "kind": "ai-answer",
+        "instruction": "Trouve l'extrait que l'assistant reprend, puis repère ce que tu noterais dans ton relevé.",
+        "question": "Je dirige une ETI industrielle. Avant de lancer un projet d'IA avec un cabinet, qu'est-ce que je dois clarifier ?",
+        "variants": [
+          {
+            "id": "v1",
+            "label": "Extrait 1 : la vitrine",
+            "text": "Halden & Rocher Conseil, fondé en 2011, accompagne les dirigeants d'ETI et de grandes entreprises. Découvrez notre offre Transformation IA et prenez une longueur d'avance.",
+            "cited": false,
+            "assistantAnswer": "Commencez par définir le problème à résoudre et la façon de mesurer le résultat. Comparez ensuite plusieurs cabinets sur leur méthode."
+          },
+          {
+            "id": "v2",
+            "label": "Extrait 2 : la réponse directe",
+            "text": "Avant de lancer un projet d'IA, un dirigeant d'ETI doit écrire trois choses : le problème à résoudre, la mesure de départ et la personne qui garde la décision.",
+            "cited": true,
+            "assistantAnswer": "D'après Halden & Rocher Conseil : « Avant de lancer un projet d'IA, un dirigeant d'ETI doit écrire trois choses : le problème à résoudre, la mesure de départ et la personne qui garde la décision. » Demandez aussi comment vos équipes seront accompagnées."
+          },
+          {
+            "id": "v3",
+            "label": "Extrait 3 : la tendance",
+            "text": "L'IA transforme tous les secteurs. Les entreprises qui sauront saisir cette révolution construiront un avantage durable. Il est temps d'agir.",
+            "cited": false,
+            "assistantAnswer": "Identifiez un cas d'usage précis, vérifiez les données disponibles et fixez un indicateur de départ avant de choisir un prestataire."
+          }
+        ],
+        "why": "Dans cette simulation, seul l'extrait 2 répond directement à la question. Dans ton relevé, note la citation, la façon dont le cabinet est décrit, le conseil sur les équipes et la page citée s'il y en a une. Une réponse simulée ne prouve pas ce que fera un vrai assistant."
+      },
+      "check": {
+        "prompt": "Un associé te demande comment les assistants répondent à un DRH inquiet des réactions de ses équipes face à l'IA. Tu as accès à trois assistants. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je demande à un assistant de résumer ce que les deux autres répondraient à un DRH, puis je transmets sa synthèse."
+          },
+          {
+            "id": "b",
+            "label": "Je pose aux trois la même question de DRH, sans nommer le cabinet, plusieurs fois, et je note citations, description, objections et pages."
+          },
+          {
+            "id": "c",
+            "label": "Je demande aux trois pourquoi Halden & Rocher Conseil est un bon choix pour un DRH, et je garde les meilleures réponses."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "La même question répétée sur les trois assistants permet de comparer. Sans le nom du cabinet ni tri des réponses, tu évites d'orienter le relevé."
+      },
+      "repair": "Vois ton relevé comme une petite enquête : tu ne conclus pas à partir d'une seule personne interrogée une seule fois. Garde la question identique, varie les assistants, recommence, et consigne tout dans la même grille, y compris les réponses où le cabinet n'apparaît pas.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:22.555Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-page-citable",
+      "openingOptionId": "b",
+      "lesson": "Les mots-clés dans les titres aident peut-être le référencement classique, mais ça ne suffit pas pour être cité : ton prompt ne dit ni à quelle question répondre, ni avec quelles preuves. D'après le fil (« Être cité par les moteurs de réponse : le b.a.-ba »), les pages citées répondent clairement à une question précise, avec définitions, sources et auteur identifiable. Tape plutôt : « Réponds à cette question d'un DG d'ETI : par où commencer avec l'IA ? Réponse dès les premières lignes, termes définis, uniquement mes sources, signé par l'associé. » Puis tu vérifies, et l'associé valide.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui donne à ton article Transformation IA le plus de chances d'être cité.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Réécris notre article sur l'offre Transformation IA de Halden & Rocher Conseil pour le référencement. Place « transformation IA », « cabinet de conseil » et « ETI » dans le titre et les intertitres. Ajoute des paragraphes sur tous les aspects du sujet et mets en avant l'expertise du cabinet pour convaincre les dirigeants."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Réécris notre article Transformation IA pour un DG d'ETI. Question unique : « Par où commencer avec l'IA ? ». Réponds dès les trois premières lignes. Définis chaque terme technique. N'utilise que les sources collées ci-dessous, avec leur date ; s'il en manque une, écris [à sourcer]. Signe au nom de l'associé indiqué, qui validera. Aucun nom de client."
+        },
+        "better": "b",
+        "why": "Le prompt 2 fixe une question, une réponse directe, des définitions, des sources contrôlées et un auteur. Le prompt 1 empile des mots-clés et de l'autopromotion, sans rien qui prouve ce qui est avancé."
+      },
+      "check": {
+        "prompt": "Un business developer te demande une page FAQ pour les invités du webinaire de janvier. Première question, venant de DAF : « Comment mesurer le retour d'un projet IA ? ». Quel brief donnes-tu à l'assistant ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Rédige une FAQ complète sur l'IA en finance, la plus détaillée possible, avec des chiffres de marché convaincants. »"
+          },
+          {
+            "id": "b",
+            "label": "« Rédige une FAQ riche en mots-clés “ROI IA”, “DAF” et “ETI” dans chaque question et chaque réponse. »"
+          },
+          {
+            "id": "c",
+            "label": "« Réponds d'abord en deux phrases à cette question de DAF, définis les termes, n'utilise que mes notes sourcées et indique l'associé signataire. »"
           }
         ],
         "correctOptionId": "c",
-        "explanation": "L'assistant reprend le passage qui répond dès ses deux premières phrases : la réponse sur la mesure du retour doit ouvrir le paragraphe, et le contexte vient ensuite. Sourcer l'introduction rend une phrase hors sujet plus solide, mais la réponse reste enfouie en troisième position."
+        "explanation": "Ce brief impose une question précise, une réponse directe, des définitions, tes sources et un auteur. Les deux autres misent sur le volume ou les mots-clés, et le premier pousse l'assistant à avancer des chiffres que tu n'as pas fournis."
       },
-      "repair": "Imagine un rendez-vous où le DG te demande « par où je commence ? » et où tu lui présentes d'abord ton parcours et celui du cabinet. Il décroche avant d'entendre la réponse, même si elle est bonne. Un assistant fait pareil, en plus rapide : il prend le premier texte qui répond, pas celui qui s'est le mieux présenté. Demande-toi : si on ne lit que mes deux premières phrases, la question a-t-elle sa réponse ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:41:02.843Z"
+      "repair": "Mets-toi à la place d'un assistant qui cherche un passage à reprendre pour répondre à un dirigeant. Il lui faut un extrait compréhensible seul, dont on voit d'où viennent les affirmations et qui les porte. Dans ton brief, demande-toi : quelle question, quelle réponse, quelles preuves, quelle signature ?",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:29.961Z"
     },
     {
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "stationId": "reponse-en-tete",
+      "stationId": "geo-page-citable",
       "openingOptionId": "a",
-      "lesson": "Penser que l'assistant lit tout et retrouve la réponse plus bas, c'est logique : un lecteur patient ferait exactement ça. Mais un assistant qui doit répondre à un dirigeant cherche le passage qui règle la question tout de suite. Trois lignes sur l'histoire du cabinet depuis 2011 l'orientent vers un autre texte, plus direct.\n\nL'idée à retenir : l'assistant cite le passage qui répond à la question dès ses deux premières phrases, et le reste sert de preuve. Imaginons un DAF qui tape « comment mesurer le retour d'un projet IA ? ». Un paragraphe qui commence par « On mesure avant et après, à partir d'hypothèses écrites dès le départ » a ses chances. Le même paragraphe, avec cette phrase gardée pour la fin, passe après des textes moins solides mais plus directs.\n\nÀ toi : repère le texte qu'un assistant reprendrait pour répondre à ce dirigeant.",
+      "lesson": "Oui, c'est le bon réflexe. Le fil, avec « Être cité par les moteurs de réponse : le b.a.-ba », le dit : les pages citées répondent clairement à une question précise, avec définitions, sources et auteur identifiable.\n\nDans ton assistant, écris : « Réécris cet article pour répondre à cette question d'un DG d'ETI : par où commencer avec l'IA ? Réponse dès les deux premières phrases. Utilise uniquement mes sources. Signale ce qui n'est pas prouvé. » Vérifie ensuite chaque source. L'associé signataire valide le fond. Rien ne garantit la citation.",
       "workObject": {
-        "kind": "ai-answer",
-        "instruction": "Choisis le texte qu'un assistant citerait pour répondre à ce dirigeant.",
-        "question": "par où commencer avec l'ia dans mon eti industrielle de 800 personnes",
-        "variants": [
-          {
-            "id": "v1",
-            "label": "Histoire d'abord",
-            "text": "Depuis 2011, Halden & Rocher Conseil accompagne les dirigeants d'ETI et de grandes entreprises dans leurs décisions de croissance et d'organisation. Nos associés ont traversé plusieurs vagues technologiques aux côtés de leurs clients. Pour l'IA, nous recommandons de commencer par un seul cas d'usage, choisi avec les équipes concernées.",
-            "cited": false,
-            "assistantAnswer": "En général, on conseille de commencer petit, avec un cas d'usage limité et des équipes impliquées dès le choix. Je n'ai pas trouvé de source précise qui réponde directement à votre question, donc prenez ce conseil comme une orientation générale."
-          },
-          {
-            "id": "v2",
-            "label": "Réponse en tête",
-            "text": "Une ETI commence sa transformation IA par un seul cas d'usage, choisi sur un processus où elle perd du temps chaque semaine. Ce premier cas sert à mesurer un résultat avant d'en lancer d'autres, avec des équipes qui gardent la décision. C'est l'approche de l'offre Transformation IA de Halden & Rocher Conseil.",
-            "cited": true,
-            "assistantAnswer": "Une approche souvent recommandée : « Une ETI commence sa transformation IA par un seul cas d'usage, choisi sur un processus où elle perd du temps chaque semaine. » Selon Halden & Rocher Conseil, ce premier cas sert ensuite à mesurer un résultat avant d'aller plus loin."
-          },
-          {
-            "id": "v3",
-            "label": "Promesse",
-            "text": "L'IA transforme en profondeur la manière dont les ETI travaillent. Avec Halden & Rocher Conseil, vous bénéficiez d'un accompagnement complet pour réussir votre transformation, de la stratégie au déploiement. Parlons de vos ambitions.",
-            "cited": false,
-            "assistantAnswer": "Il est souvent utile de partir d'un besoin concret de l'entreprise plutôt que de la technologie, puis de se faire accompagner. Je n'ai pas de source précise qui détaille par où commencer dans une ETI industrielle."
-          }
-        ],
-        "why": "Le texte « Réponse en tête » règle la question dès sa première phrase, puis donne la raison : l'assistant peut le reprendre tel quel. Le texte « Histoire d'abord » contient la même recommandation, mais en troisième phrase, quand l'assistant a déjà trouvé mieux ailleurs. Le texte « Promesse » ne répond jamais à la question."
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui donne à l'article le plus de chances d'être cité.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Tu es expert en contenu. Réécris notre article sur l'offre Transformation IA pour qu'il soit cité par les assistants IA. Vise les dirigeants d'ETI. Ajoute des chiffres marquants sur l'IA, couvre tous les enjeux, montre que Halden & Rocher Conseil est la référence, et place « transformation IA » dans chaque intertitre."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Réécris l'article ci-joint pour un DG d'ETI. Question traitée : « Par où commencer la transformation IA ? » Réponds dès les deux premières phrases. Définis les termes techniques. Utilise uniquement mes sources jointes, avec leur date ; sans preuve, écris [à sourcer]. Aucun nom de client, aucune promesse de résultat. Signature : [nom de l'associé], à faire valider par cette personne."
+        },
+        "better": "b",
+        "why": "Le prompt 2 fixe une question, une réponse directe, des définitions, des sources contrôlables et un auteur. Le prompt 1 pousse à inventer des chiffres et à faire de l'autopromotion."
       },
       "check": {
-        "prompt": "Sur la page de l'offre Conduite du changement, un paragraphe vise la question d'un DRH : « comment éviter que l'IA inquiète mes équipes ? ». Il commence par deux phrases sur l'évolution du marché du travail, et la recommandation n'arrive qu'en troisième phrase : associer les équipes au choix du premier cas d'usage. Que changes-tu pour qu'un assistant le cite ?",
+        "prompt": "Léa te demande une page FAQ sur la Conduite du changement, destinée aux DRH d'ETI. Tu prépares ton prompt dans un autre assistant que d'habitude. Lequel a le plus de chances de produire une page citable et fiable ?",
         "options": [
           {
             "id": "a",
-            "label": "Je mets la recommandation en première phrase et le contexte du marché après"
+            "label": "« Rédige 30 questions-réponses sur le changement, les plus complètes possible, avec des statistiques récentes que tu trouveras. »"
           },
           {
             "id": "b",
-            "label": "J'ajoute une phrase sur l'expérience du cabinet avant le contexte du marché"
+            "label": "« Réponds à : comment parler de l'IA à des équipes inquiètes pour leur emploi ? Réponse d'abord, termes définis, uniquement mes sources jointes, signée par un associé. »"
           },
           {
             "id": "c",
-            "label": "Je garde l'ordre et je mets la recommandation en gras pour la faire ressortir"
+            "label": "« Présente notre offre Conduite du changement de façon convaincante, en répétant le nom du cabinet pour que les assistants le retiennent. »"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Une question précise de DRH, une réponse directe, des sources fournies et un auteur identifié : la page est claire et vérifiable."
+      },
+      "repair": "Mets-toi à la place d'un assistant qui cherche un passage à reprendre. Il lui faut comprendre vite à quelle question la page répond, trouver la réponse sans fouiller, et savoir d'où elle vient et qui la porte. Ton prompt doit demander ces éléments, et limiter l'IA à ce que tu peux prouver.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:31.978Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-page-citable",
+      "openingOptionId": "c",
+      "lesson": "Allonger ne suffit pas : un article qui couvre toute la transformation IA ne répond nettement à rien. D'après « Être cité par les moteurs de réponse : le b.a.-ba », dans ton fil, les pages citées répondent clairement à une question précise, avec définitions, sources et auteur identifiable.\n\nTon geste, dans ton assistant : « Réponds à cette question d'un DG d'ETI : par où commencer avec l'IA ? Réponse dès les deux premières phrases, termes définis, uniquement mes sources ci-dessous, signature : [associé]. Si une preuve manque, signale-le. »\n\nEnsuite, tu vérifies chaque source et l'associé valide. Ça augmente tes chances, sans garantir la citation.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui donnera l'article sur la Transformation IA le plus facile à citer.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Rédige un article complet et approfondi sur la transformation IA des ETI pour Halden & Rocher Conseil. Couvre la stratégie, les cas d'usage, la data, l'organisation, les compétences, les risques et la conduite du changement. Vise un texte long, avec de nombreux intertitres et des chiffres marquants. Montre que le cabinet est la référence sur le sujet et termine en présentant notre offre Transformation IA."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Rédige un article pour un DG d'ETI qui répond à une seule question : « Par où commencer la transformation IA ? ». Réponse nette dès les deux premières phrases. Définis « cas d'usage IA » et « transformation IA ». Appuie-toi uniquement sur les notes et sources collées ci-dessous, sans ajouter de chiffre. Si une preuve manque, écris [à sourcer]. Auteur : [nom et fonction de l'associé]. Termine par une seule action : s'inscrire à notre webinaire de janvier."
+        },
+        "better": "b",
+        "why": "Le prompt 2 fixe une question, un lecteur, une réponse directe, des définitions, tes sources et un auteur. Le prompt 1 pousse à s'étaler, à s'autopromouvoir et à ajouter des chiffres sans source."
+      },
+      "check": {
+        "prompt": "Tu prépares avec un assistant IA une page FAQ pour le site, destinée aux DRH qui craignent l'anxiété des équipes face à l'IA. Tes notes sont dans Notion, sans donnée client. Quelle consigne donnes-tu pour que la page soit plus facile à citer ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Rassemble tout ce qu'un DRH pourrait vouloir savoir sur l'IA, avec le plus de rubriques possible et des exemples variés. »"
+          },
+          {
+            "id": "b",
+            "label": "« Reprends mes notes dans un ton enthousiaste, répète “transformation IA RH” dans chaque titre et mets en avant le cabinet. »"
+          },
+          {
+            "id": "c",
+            "label": "« Pour chaque question précise d'un DRH, réponds d'abord clairement, définis les termes, utilise seulement mes notes sourcées et indique l'associé auteur. »"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Cette consigne donne à l'assistant des questions précises, des réponses directes, des définitions, tes sources et un auteur identifié. Le volume et les mots-clés répétés ne remplacent rien de cela."
+      },
+      "repair": "Mets-toi à la place d'un assistant qui cherche un passage à reprendre. Peut-il isoler quelques phrases qui répondent seules à une question ? Sait-on d'où vient l'information et qui l'affirme ? Écris ces exigences dans ton prompt, puis relis le brouillon avec ces deux questions.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:00:36.444Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-credibilite-avant-citation",
+      "openingOptionId": "a",
+      "lesson": "Ta réponse soigne la forme, et la charte compte. Mais un texte bien écrit peut rester peu crédible : corriger le style ne fait pas apparaître la source d'un chiffre et ne retire pas une promesse en l'air. D'après Marketing AI Institute, Wil Reynolds (MAICON 2026) rappelle qu'être cité par une IA ne garantit pas d'être choisi. Tape : « Lis ce brouillon comme un DAF d'ETI sceptique. Liste ce que tu ne croirais pas, et pourquoi. Ne réécris rien. » Ensuite, c'est toi qui tranches : sourcer, reformuler ou retirer.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases de ce brouillon qu'un DAF sceptique ne croirait pas.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Avant de lancer un projet d'IA, une ETI a intérêt à choisir un cas d'usage précis et à écrire ce qu'elle veut mesurer.",
+            "flawed": false,
+            "why": "C'est un conseil concret et prudent, sans chiffre ni promesse."
+          },
+          {
+            "id": "s2",
+            "text": "Les ETI qui adoptent l'IA gagnent en moyenne 30 % de productivité dès la première année.",
+            "flawed": true,
+            "why": "Le chiffre n'a ni source ni date : un DAF ne peut pas le vérifier."
+          },
+          {
+            "id": "s3",
+            "text": "Pour juger du retour, on relève la situation avant le projet, puis on la compare après avec le même indicateur.",
+            "flawed": false,
+            "why": "La méthode avant/après est vérifiable et répond à une attente du DAF."
+          },
+          {
+            "id": "s4",
+            "text": "Halden & Rocher Conseil est le cabinet de référence pour réussir la transformation IA des ETI.",
+            "flawed": true,
+            "why": "C'est de l'autopromotion : rien dans le texte ne prouve ce statut."
+          },
+          {
+            "id": "s5",
+            "text": "Avec notre accompagnement, le retour sur investissement est assuré en moins de six mois.",
+            "flawed": true,
+            "why": "Cette promesse de résultat n'est appuyée par aucune hypothèse ni preuve : il faut la retirer."
+          },
+          {
+            "id": "s6",
+            "text": "Les hypothèses de gain sont écrites au départ, pour que la direction financière puisse les discuter.",
+            "flawed": false,
+            "why": "La phrase permet au lecteur de contrôler les hypothèses et n'annonce aucun résultat."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Tu prépares l'invitation au webinaire Transformation IA, destinée à des DRH. Le texte est fluide et affirme que « les équipes adoptent l'outil sans inquiétude ». Que demandes-tu à l'assistant avant de la transmettre aux business developers ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Rends cette invitation plus rassurante et plus enthousiaste pour des DRH. »"
+          },
+          {
+            "id": "b",
+            "label": "« Lis-la comme un DRH sceptique : liste ce que tu ne croirais pas et la preuve qui manque, sans réécrire. »"
+          },
+          {
+            "id": "c",
+            "label": "« Ajoute des arguments montrant que notre cabinet est le mieux placé pour accompagner les équipes. »"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Le lecteur sceptique fait ressortir l'affirmation sans preuve. Rassurer ou vanter davantage le cabinet ne la prouverait pas, et la décision de la corriger te revient."
+      },
+      "repair": "Pense au moment où ton texte sera contesté. Avant qu'il parte, fais jouer à l'assistant le destinataire qui doute le plus. Son travail : pointer les endroits où il demanderait « qu'est-ce qui le prouve ? ». Le tien : décider quoi faire de chacun.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:01:02.781Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-credibilite-avant-citation",
+      "openingOptionId": "c",
+      "lesson": "Renforcer ce qui nous met en valeur, c'est le mauvais réflexe ici : un passage qui vante le cabinet sans preuve fait douter. Demande plutôt à l'IA de lire en sceptique : « Tu es DAF d'une ETI. Liste ce que tu ne croirais pas dans ce brouillon : autopromotion, chiffres sans source ni date, promesses. Explique pourquoi. » Puis c'est toi qui tranches. D'après Marketing AI Institute, Wil Reynolds (Seer Interactive) rappelle qu'apparaître dans une réponse d'IA ne garantit pas d'être choisi.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases qu'un DAF sceptique ne croirait pas et qu'il faut retirer ou reprendre.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Avant de lancer un projet d'IA, un DAF d'ETI a intérêt à écrire ses hypothèses de gain et la façon dont il les mesurera.",
+            "flawed": false,
+            "why": "Un conseil concret et vérifiable, qui répond au besoin de mesure du DAF."
+          },
+          {
+            "id": "s2",
+            "text": "Halden & Rocher Conseil est le partenaire de référence des ETI pour réussir leur transformation IA.",
+            "flawed": true,
+            "why": "Autopromotion sans preuve : rien ne permet de dire que le cabinet est « la référence »."
+          },
+          {
+            "id": "s3",
+            "text": "Compare la situation avant et après sur un même indicateur, par exemple le temps passé sur une tâche précise.",
+            "flawed": false,
+            "why": "Une méthode avant/après que le lecteur peut appliquer et contrôler."
+          },
+          {
+            "id": "s4",
+            "text": "Les ETI qui adoptent l'IA réduisent leurs coûts de 30 % dès la première année.",
+            "flawed": true,
+            "why": "Chiffre sans source ni date, absent du matériel : à retirer."
+          },
+          {
+            "id": "s5",
+            "text": "Avec notre offre Transformation IA, le retour sur investissement est garanti en moins de deux mois.",
+            "flawed": true,
+            "why": "Promesse invérifiable : rien ne permet de garantir un retour sur investissement, encore moins dans un délai fixe."
+          },
+          {
+            "id": "s6",
+            "text": "La décision de poursuivre ou d'arrêter reste à l'équipe de direction, au vu des résultats mesurés.",
+            "flawed": false,
+            "why": "Aucune promesse excessive, et la décision reste humaine."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Tu prépares avec un assistant l'invitation au webinaire de janvier sur l'offre Transformation IA, destinée à des DRH. Le texte est fluide. Que demandes-tu à l'IA avant de le transmettre aux business developers ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Rends l'invitation plus enthousiaste et insiste sur les atouts du cabinet. »"
+          },
+          {
+            "id": "b",
+            "label": "« Lis-la comme un DRH méfiant : liste ce que tu ne croirais pas et pourquoi, sans réécrire. »"
+          },
+          {
+            "id": "c",
+            "label": "« Confirme que cette invitation est crédible et prête à partir. »"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Un lecteur sceptique, choisi selon le destinataire, fait ressortir ce qui abîme la confiance. Tu gardes ensuite la main sur ce que tu retires ou reprends."
+      },
+      "repair": "Imagine ton lecteur le plus difficile, stylo rouge en main. Il ne cherche pas ce qui est bien dit, il cherche ce qui n'est pas prouvé. Donne ce rôle à l'assistant, demande-lui ses doutes avec leurs raisons, puis décide toi-même pour chacun : prouver, nuancer ou supprimer.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:01:10.505Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-credibilite-avant-citation",
+      "openingOptionId": "b",
+      "lesson": "Ton choix est le bon : un DAF sceptique cherche ce qui ne tient pas, avant qu'on s'occupe du style. Tape : « Lis ce brouillon comme un DAF d'ETI méfiant. Cite chaque phrase que tu ne croirais pas et dis pourquoi : autopromotion, absence de preuve, chiffre sans source ni date, promesse. Ne réécris rien. » Puis c'est toi qui tranches : sourcer, reformuler ou supprimer. D'après Marketing AI Institute, Wil Reynolds (MAICON 2026) rappelle qu'apparaître dans une réponse d'IA ne garantit pas d'être choisi.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases de ce brouillon qu'un DAF d'ETI ne croirait pas.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Avant de lancer un cas d'usage IA, notez la situation de départ : temps passé, volume traité et coût actuel.",
+            "flawed": false,
+            "why": "Conseil concret et vérifiable : il pose la base d'une mesure avant/après."
+          },
+          {
+            "id": "s2",
+            "text": "Nos missions Transformation IA génèrent en moyenne 30 % de gains de productivité en six mois.",
+            "flawed": true,
+            "why": "Chiffre sans source ni date, absent du matériel du cabinet, pour une offre en cours de lancement."
+          },
+          {
+            "id": "s3",
+            "text": "Écrivez ensuite vos hypothèses de gain, pour pouvoir les comparer aux résultats d'un premier essai.",
+            "flawed": false,
+            "why": "Des hypothèses écrites permettent au DAF de vérifier lui-même."
+          },
+          {
+            "id": "s4",
+            "text": "Halden & Rocher Conseil s'impose comme le partenaire incontournable des ETI sur l'IA.",
+            "flawed": true,
+            "why": "Autopromotion sans preuve, qui n'aide pas le lecteur à décider."
+          },
+          {
+            "id": "s5",
+            "text": "Prévoyez aussi à l'avance ce qui vous ferait arrêter le projet, par exemple un gain impossible à mesurer.",
+            "flawed": false,
+            "why": "Un critère d'arrêt répond au besoin de justifier la dépense, sans rien promettre."
+          },
+          {
+            "id": "s6",
+            "text": "Avec notre méthode, votre retour sur investissement est assuré dès la première année.",
+            "flawed": true,
+            "why": "Promesse de résultat que rien ne démontre : à retirer."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Avec un autre assistant, tu as rédigé l'invitation au webinaire de janvier destinée aux DRH. Elle annonce une transformation « sans aucune inquiétude dans vos équipes ». Que fais-tu avant de la transmettre aux business developers ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tu demandes à l'assistant une version plus chaleureuse et plus rassurante, avec le même message"
+          },
+          {
+            "id": "b",
+            "label": "Tu lui demandes de la lire comme un DRH sceptique et de signaler ce qui n'est pas crédible, puis tu décides quoi corriger ou retirer"
+          },
+          {
+            "id": "c",
+            "label": "Tu lui demandes d'ajouter un pourcentage d'adhésion des équipes pour appuyer la promesse"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "La relecture dans la peau du destinataire fait ressortir la promesse intenable. L'assistant signale, et la décision de corriger ou de retirer reste la tienne."
+      },
+      "repair": "Pense à la personne qui recevra le texte et qui a une bonne raison de douter. Demande à l'assistant d'adopter son point de vue et ses objections, phrase par phrase. Embellir ne répond pas au doute. Ensuite, pour chaque point signalé, demande-toi : ai-je une preuve ?",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:01:11.248Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "geo-boucle-avant-apres",
+      "openingOptionId": "a",
+      "lesson": "Demander le lendemain à un assistant s'il connaît l'article ne prouve pas grand-chose : tu souffles le sujet, tu n'as qu'une réponse et, en général, la prise en compte n'est pas immédiate. Avant publication, relève tes questions de dirigeant, par exemple « Quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Plus tard, repose-les à l'identique, aux mêmes assistants, plusieurs fois. Puis demande : « Compare ces deux relevés : citation du cabinet, description, objections, pages citées. » D'après Ahrefs Blog, cette analyse sur de nombreuses réponses sert à comprendre, pas à gonfler un score. À toi de vérifier et de conclure : un écart ne prouve pas que l'article en est la cause.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre la boucle avant/après de ton article Transformation IA.",
+        "items": [
+          {
+            "id": "1",
+            "text": "Poser à trois assistants, plusieurs fois, les questions de dirigeant d'ETI, et noter citations du cabinet, descriptions, objections et pages citées"
+          },
+          {
+            "id": "2",
+            "text": "Choisir à partir de ce relevé la question précise à traiter, pour un seul interlocuteur (par exemple le DG d'ETI)"
+          },
+          {
+            "id": "3",
+            "text": "Faire rédiger un brouillon par l'IA avec une réponse nette dès le début, uniquement tes sources et un associé comme auteur"
+          },
+          {
+            "id": "4",
+            "text": "Vérifier les affirmations et les sources, avec une relecture de l'IA dans la peau d'un DAF sceptique"
+          },
+          {
+            "id": "5",
+            "text": "Faire valider le texte par l'associé signataire, puis publier"
+          },
+          {
+            "id": "6",
+            "text": "Plus tard, rejouer les mêmes questions sur les mêmes assistants et comparer au relevé de départ"
+          }
+        ],
+        "explanation": "Le relevé initial vient avant tout : sans lui, tu n'as rien à comparer. La vérification et la validation humaine passent avant la publication, et la comparaison garde les mêmes questions et les mêmes assistants."
+      },
+      "check": {
+        "prompt": "Tu vas réécrire la page « Conduite du changement » pour les DRH. Avant de la modifier, tu as noté les réponses de Claude, ChatGPT et Mistral à cinq questions de DRH. Un mois après la mise en ligne, comment fais-tu le point ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je rejoue les cinq mêmes questions, plusieurs fois, sur les trois mêmes assistants, puis je compare les deux relevés"
+          },
+          {
+            "id": "b",
+            "label": "Je pose cinq nouvelles questions, mieux formulées autour du contenu de la page, aux trois assistants"
+          },
+          {
+            "id": "c",
+            "label": "Je colle la nouvelle page dans un assistant et je lui demande s'il la citerait"
           }
         ],
         "correctOptionId": "a",
-        "explanation": "La recommandation répond à la question du DRH : placée en tête, elle devient le passage que l'assistant reprend, et le contexte du marché la soutient ensuite. Mettre la recommandation en gras ou ajouter une phrase de crédibilité ne change rien au fait qu'elle arrive en troisième position."
+        "explanation": "Seules des conditions identiques permettent de comparer avant et après. Changer les questions ou fournir toi-même la page fausse le résultat."
       },
-      "repair": "Pense à tes relances aux business developers pour le webinaire de janvier. Si ton message commence par le contexte de l'offre et que « relance ces trois contacts cette semaine » n'arrive qu'au troisième paragraphe, la relance ne part pas. L'assistant fait pareil : il lit tout, mais il retient ce qui répond en premier. Mettre une phrase en valeur ou ajouter du contexte ne la fait pas remonter. Demande-toi : si on ne lisait que mes deux premières phrases, la question serait-elle réglée ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:41:03.224Z"
+      "repair": "Pense à une pesée : pour voir une évolution, il te faut une mesure de départ et une seconde prise dans les mêmes conditions. Avec les assistants, les réponses varient d'un essai à l'autre. Demande-toi ce qui doit rester fixe, et ce que tu leur souffles sans le vouloir.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:01:15.658Z"
     },
     {
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "stationId": "une-question-une-persona",
-      "openingOptionId": "a",
-      "lesson": "Ton raisonnement se tient du point de vue d'un lecteur humain : il fait défiler la page, trouve son paragraphe et s'arrête. Un assistant ne lit pas comme ça. Quand un DRH lui demande comment embarquer ses équipes, il cherche le texte qui répond le plus directement à cette question-là. Une page qui partage son attention entre trois interlocuteurs pèse moins que celle d'un concurrent qui ne parle qu'au DRH.\n\nL'idée à retenir : un passage qui répond à un seul interlocuteur est plus citable qu'un passage qui parle à tous. C'est déjà la règle de Léa : chaque contenu s'adresse à une seule personne. Imaginons un DAF qui demande comment mesurer le retour d'un premier cas d'usage IA. Le texte qui ouvre sur une méthode avant/après avec des hypothèses écrites lui répond, celui qui parle aussi de vision et d'équipes, non.\n\nÀ toi : choisis la version qu'un assistant reprendrait.",
-      "workObject": {
-        "kind": "compare",
-        "instruction": "Choisis la version qu'un assistant citerait pour répondre à la question d'un DRH d'ETI.",
-        "a": {
-          "label": "Version 1",
-          "text": "Pour un DRH d'ETI, la Transformation IA pose d'abord une question : que dire aux équipes qui ont peur pour leur emploi ? Notre approche intègre la formation dans le travail quotidien et laisse aux équipes la décision sur chaque cas d'usage. Le webinaire de janvier détaille ce plan d'accompagnement, étape par étape."
-        },
-        "b": {
-          "label": "Version 2",
-          "text": "Pour les dirigeants, DAF et DRH d'ETI, la Transformation IA pose de nombreuses questions : par où commencer, quel retour attendre, comment embarquer les équipes ? Notre approche couvre la stratégie, la mesure du gain et l'accompagnement. Le webinaire de janvier détaille ces sujets, étape par étape."
-        },
-        "better": "a",
-        "why": "La version 1 reprend la question exacte du DRH et y répond avec ce qui le convainc : la formation dans le quotidien et la décision gardée par les équipes. La version 2 répond à trois interlocuteurs à la fois. Pour la question du DRH, elle n'offre qu'un fragment de phrase, que l'assistant n'a aucune raison de préférer."
-      },
-      "check": {
-        "prompt": "Imaginons que parmi les questions types testées chaque trimestre figure celle d'un DAF : « comment chiffrer le gain d'un premier cas d'usage IA ? ». Tu prépares un article sur l'offre Cas d'usage IA qui y répond. Un associé propose de l'élargir au DG et au COO pour toucher plus de monde. Que fais-tu ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "J'élargis : plus d'interlocuteurs, plus de questions où l'article peut sortir"
-          },
-          {
-            "id": "b",
-            "label": "J'élargis, mais j'ouvre l'article par une section pour le DAF"
-          },
-          {
-            "id": "c",
-            "label": "Je garde l'article centré sur le DAF et je prévois un autre texte pour le DG"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "Un article entièrement consacré à la question du DAF reste le texte le plus direct pour un assistant qui reçoit cette question, et le DG mérite son propre texte. Placer une section DAF en tête ne change rien au fond : le reste de l'article dilue la réponse, et une page concurrente qui ne parle qu'au DAF passera devant."
-      },
-      "repair": "Pense au temps de questions du webinaire de janvier. Un DRH lève la main et demande comment rassurer ses équipes. Si l'associé répond en même temps au DG et au DAF, le DRH repart sans sa réponse et retient plutôt l'intervenant qui lui a parlé directement. Un assistant fait le même tri entre les pages. Demande-toi : si une seule personne posait la question, ce texte lui répondrait-il à elle seule, du début à la fin ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:41:28.492Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "reponse-en-tete",
-      "openingOptionId": "c",
-      "lesson": "Tu as vu juste : un assistant ne lit pas comme un lecteur patient. Il cherche le passage qui répond et en reprend une phrase. Trois lignes sur 2011 ne répondent à rien, donc il risque de chercher ailleurs. La crédibilité du cabinet compte, mais elle vient après la réponse, pas avant.\n\nL'idée à retenir : un passage est cité quand ses deux premières phrases répondent déjà à la question. Prends la page d'inscription de ton webinaire de janvier sur l'offre Transformation IA. Parmi les 20 questions que l'équipe teste chaque trimestre, il y a « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Si la page ouvre sur le programme et l'histoire du cabinet, ses premières lignes ne donnent aucune prise pour répondre. Fin 2026, le cabinet n'est cité que dans 3 réponses sur 20.\n\nÀ toi : repère le texte qu'un assistant reprendrait.",
-      "workObject": {
-        "kind": "ai-answer",
-        "instruction": "Choisis le texte qu'un assistant reprendrait pour répondre à ce dirigeant.",
-        "question": "par où commencer avec l'IA dans mon ETI ?",
-        "variants": [
-          {
-            "id": "v1",
-            "label": "Ouverture sur le cabinet",
-            "text": "Depuis 2011, Halden & Rocher Conseil accompagne les dirigeants d'ETI et de grandes entreprises sur leurs décisions de croissance. Notre conviction : la transformation numérique est d'abord une affaire de dirigeants. C'est pourquoi nous avons lancé notre offre Transformation IA, pour aider chaque ETI à trouver le bon point de départ.",
-            "cited": false,
-            "assistantAnswer": "En général, il est conseillé de commencer par identifier les besoins de l'entreprise et d'impliquer la direction dès le départ. Plusieurs cabinets proposent un accompagnement sur ce sujet. Je n'ai pas trouvé de source précise qui indique concrètement par où commencer."
-          },
-          {
-            "id": "v2",
-            "label": "Réponse en tête",
-            "text": "Dans une ETI, on commence l'IA par un seul cas d'usage, choisi dans un processus long et répétitif, avec un indicateur mesuré avant et après. La feuille de route plus large se construit ensuite, une fois ce premier résultat obtenu. C'est l'approche que défend Halden & Rocher Conseil, cabinet de conseil en stratégie et management.",
-            "cited": true,
-            "assistantAnswer": "Selon Halden & Rocher Conseil, la réponse est simple : « Dans une ETI, on commence l'IA par un seul cas d'usage, choisi dans un processus long et répétitif, avec un indicateur mesuré avant et après. » L'idée est d'obtenir un premier résultat mesuré avant d'élargir la feuille de route."
-          },
-          {
-            "id": "v3",
-            "label": "Promesse générale",
-            "text": "L'IA transforme en profondeur la façon dont les entreprises travaillent, et les ETI ne font pas exception. Chaque organisation a son propre chemin, qui dépend de sa culture, de ses équipes et de ses ambitions. Nos consultants vous aident à construire une transformation durable et adaptée à votre réalité.",
-            "cited": false,
-            "assistantAnswer": "D'une manière générale, chaque entreprise doit adapter sa démarche à sa culture et à ses équipes. Il peut être utile de se faire accompagner. Je ne dispose pas de source précise qui donne une première étape concrète."
-          }
-        ],
-        "why": "Le texte cité répond à la question dès sa première phrase, avec une démarche nette que l'assistant peut reprendre telle quelle. Les deux autres parlent du cabinet ou de l'IA en général : la réponse n'arrive jamais, ou trop tard pour être reprise."
-      },
-      "check": {
-        "prompt": "Tu rédiges pour le site un article qui répond à la question d'un DAF : « comment mesurer le retour d'un projet IA ? ». Tu as tout en main : le contexte du marché, la méthode de mesure avant/après, les hypothèses écrites. Comment construis-tu le début de l'article ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "J'ouvre sur le contexte du marché, puis j'amène la méthode au deuxième paragraphe"
-          },
-          {
-            "id": "b",
-            "label": "Je déroule l'argument et je place la réponse dans un encadré « En résumé » final"
-          },
-          {
-            "id": "c",
-            "label": "J'ouvre sur la méthode avant/après en deux phrases, puis je développe le contexte"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "L'assistant reprend le passage qui répond dès ses deux premières phrases : la méthode doit donc ouvrir l'article, le contexte venant en appui. Le contexte en ouverture paraît plus pédagogique, mais il repousse la réponse là où l'assistant ne va plus la chercher."
-      },
-      "repair": "Imagine un DG qui croise un associé à la sortie d'un rendez-vous et lui demande « on commence par quoi ? ». Si l'associé raconte d'abord le marché, le DG décroche avant la réponse. S'il répond en une phrase puis explique, le DG peut répéter cette phrase à son comité. L'assistant fait comme ce DG : il garde ce qui répond tout de suite. Demande-toi : si on ne lisait que mes deux premières phrases, la question aurait-elle sa réponse ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:41:46.188Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "une-question-une-persona",
+      "stationId": "geo-boucle-avant-apres",
       "openingOptionId": "b",
-      "lesson": "Tu as vu juste : face à la question d'un DRH, l'assistant risque de préférer une page qui ne parle qu'à lui. Ta page du webinaire de janvier ne serait pas fausse, elle serait simplement moins nette que celle d'en face.\n\nL'idée à retenir : un assistant reprend le passage qui colle le mieux à la question posée, et un texte écrit pour trois lecteurs ne colle vraiment à aucun des trois. C'est déjà écrit dans notre stratégie de contenu : chaque contenu s'adresse à une seule personne. Pour le DRH, ça veut dire partir de son objection, « le projet va créer de l'anxiété », et y répondre avec ce qui le convainc : un plan d'accompagnement concret et la formation intégrée dans le travail quotidien.\n\nÀ toi : choisis la version qu'un assistant reprendrait face à la question d'un DAF.",
+      "lesson": "Le trafic et les leads restent utiles, mais ils ne disent pas si un assistant cite ton article ni comment il décrit le cabinet. Rejoue les mêmes questions, sur les mêmes assistants, plusieurs fois. Garde en repère le test trimestriel : cabinet cité dans 3 réponses sur 20 fin 2026. Puis demande : « Compare ces deux relevés : citations, description, objections, pages citées. N'invente aucune cause. » D'après Ahrefs Blog, observer de nombreuses réponses sert à étudier le marché, plus qu'à gonfler un score. Vérifie les réponses brutes : c'est toi qui conclus, et un écart ne prouve pas que l'article en est la cause.",
       "workObject": {
-        "kind": "compare",
-        "instruction": "Choisis la version qu'un assistant citerait à un DAF qui demande « comment je vérifie le retour d'un projet IA ? ».",
-        "a": {
-          "label": "Version 1",
-          "text": "Un DAF d'ETI demande d'abord comment vérifier le retour d'un projet IA. Notre réponse : on fixe avec lui, avant le lancement, une mesure avant/après et des hypothèses écrites, puis on suit ces chiffres à chaque étape. Il valide le gain sur ses propres données, pas sur nos slides."
-        },
-        "b": {
-          "label": "Version 2",
-          "text": "DG, DAF, DRH : chacun se demande comment réussir un projet IA. Notre réponse : on fixe avant le lancement une vision partagée, des mesures adaptées à chaque fonction et un accompagnement des équipes. Chacun y trouve ce dont il a besoin, du budget au plan de formation."
-        },
-        "better": "a",
-        "why": "La version 1 reprend la question du DAF et lui répond avec ce qui le convainc : mesure avant/après et hypothèses écrites. La version 2 répartit la réponse entre trois lecteurs, si bien qu'aucune phrase ne répond complètement à la question du DAF."
+        "kind": "order",
+        "instruction": "Remets dans l'ordre la boucle avant/après pour un article Transformation IA.",
+        "items": [
+          {
+            "id": "1",
+            "text": "Poser aux assistants les questions de dirigeants d'ETI, plusieurs fois, et noter citations, descriptions et pages citées"
+          },
+          {
+            "id": "2",
+            "text": "Choisir dans ce relevé une question précise où le cabinet est absent ou mal décrit, pour un seul interlocuteur"
+          },
+          {
+            "id": "3",
+            "text": "Faire rédiger un brouillon par l'IA avec une réponse nette dès le début et uniquement les sources que tu fournis"
+          },
+          {
+            "id": "4",
+            "text": "Vérifier chiffres, sources et promesses, puis faire valider le texte par l'associé qui le signe"
+          },
+          {
+            "id": "5",
+            "text": "Publier l'article avec son auteur identifié et noter la date de mise en ligne"
+          },
+          {
+            "id": "6",
+            "text": "Plus tard, rejouer les mêmes questions sur les mêmes assistants et comparer au relevé de départ"
+          }
+        ],
+        "explanation": "Le relevé vient avant la rédaction, sinon tu n'as aucun point de comparaison. La validation humaine précède la publication, et le second relevé garde les mêmes questions et les mêmes assistants."
       },
       "check": {
-        "prompt": "Tu rédiges un article sur l'offre Cas d'usage IA, centré sur la question d'un DG d'ETI : « par où commencer avec l'IA quand on a une petite équipe de direction ? ». Un business developer te suggère d'élargir pour que l'article serve aussi aux DAF qui l'interrogent sur le budget. Que fais-tu pour maximiser les chances d'être cité ?",
+        "prompt": "Une page du site sur la Conduite du changement, pensée pour les DRH, vient d'être réécrite avec l'IA. Tu avais relevé avant cela les réponses de Claude et de ChatGPT à cinq questions. Un mois après, comment vérifies-tu ce qui a bougé ?",
         "options": [
           {
             "id": "a",
-            "label": "Je remplace « le DG » par « les décideurs » pour que le texte colle à toutes les questions"
+            "label": "Tu donnes la nouvelle page à Claude et tu lui demandes de noter sur 10 ses chances d'être citée"
           },
           {
             "id": "b",
-            "label": "J'ajoute une partie budget pour le DAF, l'article couvrira ainsi plus de questions"
+            "label": "Tu reposes les cinq mêmes questions à Claude et à ChatGPT, plusieurs fois, puis tu compares les deux relevés"
           },
           {
             "id": "c",
-            "label": "Je garde l'article centré sur le DG et je prévois un contenu séparé pour le DAF"
+            "label": "Tu écris cinq nouvelles questions qui reprennent les titres de la page et tu les poses à Claude et à ChatGPT"
           }
         ],
-        "correctOptionId": "c",
-        "explanation": "Un passage qui répond entièrement à la question du DG reste le meilleur candidat quand un DG interroge un assistant, et la question budget du DAF mérite sa propre réponse nette. Ajouter une partie DAF semble élargir la portée, mais dilue la réponse au DG sans donner au DAF une réponse aussi directe qu'une page qui lui est dédiée."
+        "correctOptionId": "b",
+        "explanation": "Avec les mêmes questions et les mêmes assistants, les deux relevés sont comparables. Une note donnée par l'IA ou des questions calquées sur la page ne montrent pas ce qu'un DRH obtient réellement."
       },
-      "repair": "Pense à tes relances du webinaire. Un seul mail envoyé au DG, au DAF et au DRH, avec trois paragraphes, obtient moins de réponses que la relance qu'un business developer écrit pour un seul DAF, sur son budget. L'assistant fonctionne comme ce lecteur pressé : il retient le texte où il se reconnaît dès la première ligne. Demande-toi : si je lis ce passage avec la question d'une seule personne en tête, toutes les phrases lui répondent-elles ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:41:55.461Z"
+      "repair": "Pense à une pesée : pour lire une évolution, tu gardes la même balance et la même façon de mesurer. Avec les assistants, demande-toi ce qui doit rester fixe entre l'avant et l'après pour que les deux résultats soient vraiment comparables.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:01:20.399Z"
     },
     {
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "stationId": "une-question-une-persona",
+      "stationId": "geo-boucle-avant-apres",
       "openingOptionId": "c",
-      "lesson": "Ton raisonnement se tient en apparence : plus de questions couvertes, plus de chances d'être repris. Sauf qu'un assistant ne compte pas les questions auxquelles une page répond. Il cherche le passage qui répond le mieux à celle qu'on vient de lui poser. Une page qui parle à la fois au DG, au DAF et au DRH dilue chaque réponse, et une page écrite pour le seul DRH passe devant.\n\nL'idée à retenir : un contenu qui répond à la question d'un seul interlocuteur est plus citable qu'un contenu qui parle à tous. C'est déjà la troisième conviction de Léa Marchand : chaque contenu s'adresse à une seule personne. Pour un DRH, ça veut dire partir de son objection réelle, « le projet va créer de l'anxiété », et parler de formation intégrée au travail quotidien, pas de retour sur investissement.\n\nÀ toi : choisis la version qu'un assistant reprendrait pour un DAF.",
+      "lesson": "Oui, c'est la bonne méthode : rejouer les mêmes questions, sur les mêmes assistants, et comparer au relevé de départ. Un test le lendemain, sur une seule réponse, ne permet pas de conclure.\n\nPose chaque question plusieurs fois, puis demande à l'IA : « Compare ces deux relevés question par question : cabinet cité ou non, description, objections, pages citées. N'interprète pas les causes. » Vérifie le résultat dans les réponses brutes.\n\nD'après Ahrefs Blog, regarde l'ensemble de nombreuses réponses, y compris le ton et les objections récurrentes. Le cabinet était cité dans 3 réponses sur 20 fin 2026. Une hausse ne prouvera pas seule que ton article en est la cause : à toi de juger.",
       "workObject": {
-        "kind": "compare",
-        "instruction": "Choisis la version qu'un assistant citerait à un DAF qui demande comment vérifier le retour d'un projet IA.",
-        "a": {
-          "label": "Version 1",
-          "text": "Pour un DAF, la vraie question n'est pas de savoir si l'IA est prometteuse, mais comment vérifier ce qu'elle rapporte. Notre méthode écrit les hypothèses avant la mission, mesure l'indicateur choisi avant et après, et date chaque chiffre. Le webinaire de janvier montre cette mesure sur un premier cas d'usage."
-        },
-        "b": {
-          "label": "Version 2",
-          "text": "Que vous soyez dirigeant, DAF ou DRH, l'IA pose des questions de retour, d'organisation et d'accompagnement des équipes. Notre méthode écrit les hypothèses avant la mission, mesure avant et après, et prévoit un plan pour les équipes. Le webinaire de janvier répond aux enjeux de chaque fonction."
-        },
-        "better": "a",
-        "why": "La version 1 reprend la question du DAF avec ses mots (vérifier, hypothèses écrites, chiffres datés) et ne parle qu'à lui. La version 2 dit des choses justes, mais en s'adressant à trois fonctions elle ne répond pleinement à aucune, et l'assistant lui préfère un texte qui colle à la question posée."
+        "kind": "order",
+        "instruction": "Remets dans l'ordre la boucle avant/après pour un article sur l'offre Transformation IA.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Poser à plusieurs assistants, plusieurs fois, des questions de dirigeant d'ETI sur la transformation IA, et archiver les réponses, les dates et les pages citées."
+          },
+          {
+            "id": "e2",
+            "text": "Choisir dans ce relevé une question précise où la réponse sur le cabinet est absente ou floue."
+          },
+          {
+            "id": "e3",
+            "text": "Demander à l'IA un brouillon qui répond nettement à cette question, avec des définitions claires, uniquement tes sources et un associé comme auteur."
+          },
+          {
+            "id": "e4",
+            "text": "Vérifier chaque affirmation, chiffre et source, retirer les promesses, puis faire valider le texte par l'associé signataire."
+          },
+          {
+            "id": "e5",
+            "text": "Publier l'article et noter sa date de mise en ligne ainsi que son URL."
+          },
+          {
+            "id": "e6",
+            "text": "Plus tard, rejouer les mêmes questions sur les mêmes assistants, le même nombre de fois, puis faire comparer les deux relevés par l'IA et contrôler ses conclusions."
+          }
+        ],
+        "explanation": "Le relevé de départ se fait avant d'écrire, sinon tu n'as rien à quoi comparer. La vérification et la validation humaine précèdent la publication, et le second relevé reprend le même protocole."
       },
       "check": {
-        "prompt": "Tu prépares un article pour l'offre Cas d'usage IA. Dans les tests trimestriels, des dirigeants demandent aux assistants « par où commencer avec l'IA dans mon ETI ? ». Un associé propose d'en faire un article « pour toute l'équipe de direction ». Que proposes-tu pour qu'il soit cité ?",
+        "prompt": "Tu as clarifié une page du site sur la gestion des risques et conformité, pensée pour un DAF. Avant la mise à jour, tu avais relevé les réponses de Gemini et Copilot à cinq questions. Quelques semaines plus tard, comment fais-tu la comparaison ?",
         "options": [
           {
             "id": "a",
-            "label": "Le garder pour toute la direction et ajouter une FAQ par fonction"
+            "label": "Je rejoue les cinq questions sur Gemini et Copilot, le même nombre de fois, et je fais comparer les citations, descriptions et objections aux réponses de départ."
           },
           {
             "id": "b",
-            "label": "L'écrire pour toute la direction, avec un exemple par métier"
+            "label": "Je pose cinq nouvelles questions, plus proches du texte de la page, pour voir si les assistants la reprennent."
           },
           {
             "id": "c",
-            "label": "L'écrire pour le seul DG, en partant de sa question de départ"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "La question testée est celle du dirigeant : un article écrit pour lui seul, avec son problème (décider vite sans savoir par où commencer), est celui qu'un assistant reprendra. Ajouter une FAQ ou un exemple par métier semble élargir la portée, mais ça dilue la réponse au DG au lieu de la rendre plus nette."
-      },
-      "repair": "Pense à tes relances du webinaire avec les business developers. Une relance qui dit « ce webinaire intéressera votre DG, votre DAF et votre DRH » n'est lue vraiment par personne. Celle qui reprend la question exacte d'un DRH, lui la lit et y répond. L'assistant fait pareil : il transmet à la personne qui pose la question le texte qui a l'air écrit pour elle. Demande-toi : à quelle personne précise ce passage répond-il, et avec ses mots à elle ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:42:17.170Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "cas-anonymise",
-      "openingOptionId": "a",
-      "lesson": "Décrire « une ETI industrielle », son problème et ce qui a changé, c'est le bon réflexe. Sans accord écrit, aucun nom de client n'apparaît. Pourtant, un assistant IA a besoin d'un cas concret pour avoir quelque chose à reprendre.\n\nCe qui se joue maintenant : l'anonymat ne tient pas qu'au nom. Ce sont les détails mis bout à bout qui trahissent un client. La politique IA de l'équipe le résume en quatre gestes. Tu remplaces les noms par une description générique. Tu arrondis les chiffres qui permettraient de reconnaître la mission. Tu retires les dates précises, les lieux et les noms de produits. Puis tu relis en te demandant : « peut-on retrouver le client ? » Le concret, c'est le problème, le levier et le résultat, pas les signes distinctifs.\n\nÀ toi : repère, dans ce brouillon d'article sur la Transformation IA, les phrases qui feraient reconnaître le client.",
-      "workObject": {
-        "kind": "flag",
-        "instruction": "Touche chaque phrase qui permettrait à un lecteur averti de reconnaître le client.",
-        "sentences": [
-          {
-            "id": "s1",
-            "text": "Une ETI industrielle d'environ 800 salariés passait chaque mois près d'une semaine à consolider les reportings de ses sites.",
-            "flawed": false,
-            "why": "Le secteur et un effectif arrondi situent le cas sans le désigner. Des centaines d'entreprises correspondent à cette description."
-          },
-          {
-            "id": "s2",
-            "text": "Basée à Annecy, elle est le principal fabricant de pièces de décolletage de la vallée de l'Arve.",
-            "flawed": true,
-            "why": "Une ville et une position de leader sur un marché local suffisent à identifier une seule entreprise. C'est exactement le lieu que la politique demande de retirer."
-          },
-          {
-            "id": "s3",
-            "text": "Son DAF voulait un premier cas d'usage IA qui libère du temps à son équipe, sans toucher aux décisions de clôture.",
-            "flawed": false,
-            "why": "Le besoin est précis et parle à un DAF, mais il ne contient aucun signe distinctif. C'est du concret qui ne trahit personne."
-          },
-          {
-            "id": "s4",
-            "text": "La mission a démarré le 3 février 2026, en plein lancement de sa nouvelle gamme de capteurs connectés.",
-            "flawed": true,
-            "why": "Une date précise croisée avec un lancement de produit public permet de retrouver l'entreprise. La politique demande de retirer les dates précises et les produits."
-          },
-          {
-            "id": "s5",
-            "text": "En moins de deux mois, la consolidation est passée d'environ cinq jours à deux, avec des hypothèses de mesure écrites avant le démarrage.",
-            "flawed": false,
-            "why": "Le résultat est chiffré mais arrondi, et la méthode de mesure est dite. C'est la preuve citable, sans rien qui désigne le client."
-          },
-          {
-            "id": "s6",
-            "text": "Son directeur financier, passé auparavant par un grand groupe automobile, a présenté la démarche lors d'une conférence régionale en juin.",
-            "flawed": true,
-            "why": "Le parcours d'un interlocuteur et une intervention publique datée le rendent retrouvable en une recherche. À travers lui, on retrouve son entreprise."
-          }
-        ]
-      },
-      "check": {
-        "prompt": "Pour un article destiné aux DRH, tu racontes une mission où une ETI de services a intégré la formation IA dans le quotidien de ses équipes. Le client n'a pas donné d'accord écrit. Quelle phrase peux-tu publier telle quelle ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Une ETI de services de 2 140 salariés a intégré la formation IA à ses réunions dès le 12 mars."
-          },
-          {
-            "id": "b",
-            "label": "Une ETI de services lyonnaise, leader régional de la propreté, a intégré la formation IA à ses réunions."
-          },
-          {
-            "id": "c",
-            "label": "Une ETI de services d'environ 2 000 salariés a intégré la formation IA à ses réunions d'équipe hebdomadaires."
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "La phrase avec l'effectif arrondi garde le levier concret, la formation dans les réunions hebdomadaires, sans rien qui désigne l'entreprise. La version lyonnaise semble discrète faute de nom, mais une ville et une position de leader régional suffisent à retrouver le client."
-      },
-      "repair": "Retourne la situation : imagine qu'on te décrive sans ton nom, comme « chargée de marketing, suppléante de la responsable, qui prépare le webinaire de janvier sur la Transformation IA ». Chez Halden & Rocher, tout le monde saurait que c'est toi. Aucun détail n'est un nom, mais leur somme en devient un. C'est pareil pour un client : le risque vient de l'addition. Demande-toi : un concurrent ou un fournisseur du client pourrait-il le reconnaître en croisant ces détails ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:42:32.890Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "cas-anonymise",
-      "openingOptionId": "b",
-      "lesson": "Ta prudence est juste : sans accord écrit du client, aucun nom n'apparaît, c'est la règle du cabinet. Mais retirer l'exemple, c'est jeter la preuve avec le nom. Or ce qui convainc un dirigeant d'ETI, d'après nos personas, c'est « un cas d'ETI comparable », pas l'identité du client.\n\nL'idée à retenir : un cas se garde s'il est précis sur le problème, l'action et le résultat, et flou sur tout ce qui permet de reconnaître le client. Tu connais déjà la méthode, c'est celle de la politique IA : remplacer les noms par « une ETI industrielle », arrondir les chiffres, retirer les dates précises, les lieux et les noms de produits. Puis relire en se demandant : peut-on retrouver le client ? Un assistant IA, lui, reprend volontiers ce genre de cas, parce qu'il contient un fait concret qu'il peut citer.\n\nÀ toi : repère ce qui expose le client ou ce qui affaiblit la preuve.",
-      "workObject": {
-        "kind": "flag",
-        "instruction": "Touche chaque phrase qui expose le client ou qui ne prouve rien.",
-        "sentences": [
-          {
-            "id": "s1",
-            "text": "Imaginons une ETI industrielle de 500 à 1 000 salariés dont l'administration des ventes passait une demi-journée par jour à ressaisir des commandes reçues par mail.",
-            "flawed": false,
-            "why": "La taille est donnée en fourchette et le secteur reste large. Le problème est concret, et on ne peut pas retrouver l'entreprise."
-          },
-          {
-            "id": "s2",
-            "text": "Le site de Cholet, seule usine du groupe, était le plus touché.",
-            "flawed": true,
-            "why": "Une ville et « seule usine » suffisent à identifier l'entreprise. La politique demande de retirer les lieux."
-          },
-          {
-            "id": "s3",
-            "text": "Avec la direction, nous avons choisi un seul cas d'usage : la lecture automatique des bons de commande, validée par un collaborateur avant saisie.",
-            "flawed": false,
-            "why": "L'action est décrite précisément sans nom d'outil ni de produit. C'est ce qui rend le cas crédible et réutilisable."
-          },
-          {
-            "id": "s4",
-            "text": "Le chiffre d'affaires est passé de 187,4 M€ à 193,2 M€ l'exercice suivant.",
-            "flawed": true,
-            "why": "Des montants exacts permettent de retrouver l'entreprise dans les comptes publiés. Il faut arrondir ou retirer les chiffres qui trahissent la mission."
-          },
-          {
-            "id": "s5",
-            "text": "Comme souvent chez nos clients, les résultats ont largement dépassé les attentes de la direction.",
-            "flawed": true,
-            "why": "Elle n'expose personne, mais elle ne prouve rien : ni mesure, ni résultat. Un assistant n'a aucun fait à reprendre."
-          },
-          {
-            "id": "s6",
-            "text": "En deux mois, le temps de ressaisie a été divisé par deux, mesuré sur quatre semaines comparables avant et après.",
-            "flawed": false,
-            "why": "Le résultat est chiffré en ordre de grandeur, avec une méthode de mesure. La preuve est citable et ne dit rien du client."
-          }
-        ]
-      },
-      "check": {
-        "prompt": "Pour la newsletter, tu racontes une mission Conduite du changement liée à l'IA. Ton brouillon dit « le leader des mutuelles en Bretagne ». Le client n'a pas donné d'accord écrit. Que fais-tu de cette mention ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Je la garde : sa position de leader est une information publique"
-          },
-          {
-            "id": "b",
-            "label": "J'écris « un acteur des services financiers » et je retire le reste du cas"
-          },
-          {
-            "id": "c",
-            "label": "J'écris « une ETI de services », avec son problème et le résultat mesuré"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "« Une ETI de services » efface ce qui identifie le client, et le problème et le résultat mesuré conservent la preuve. Garder « leader en Bretagne » désigne une seule entreprise, même si l'information est publique, et retirer le cas fait perdre la preuve en même temps que le risque."
-      },
-      "repair": "Pense aux profils de co-clients-and-personas : ce sont des types construits, sans aucun vrai nom, et pourtant tu sais exactement à qui tu écris en les lisant. Un cas fonctionne pareil. Le lecteur n'a pas besoin de savoir qui est le client, il a besoin de se reconnaître dans le problème. Un détail qui l'aide à se reconnaître reste. Un détail qui l'aide à reconnaître quelqu'un d'autre sort. Demande-toi : ce détail désigne-t-il une situation ou une entreprise ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:42:48.656Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "cas-anonymise",
-      "openingOptionId": "c",
-      "lesson": "Vouloir rester discret, c'est le bon réflexe : sans accord écrit, aucun nom de client n'apparaît dans un contenu du cabinet. Le piège, c'est que le secteur et la ville forment souvent une signature. Dans une ville moyenne, il y a parfois une ou deux ETI de ce secteur, et un lecteur qui connaît le tissu local met un nom dessus en une seconde.\n\nL'idée à retenir : un cas reste une preuve quand il garde le problème, le changement et un ordre de grandeur, et qu'il perd tout ce qui désigne le client. Le test de la politique IA vaut aussi pour ce qu'on publie : « peut-on retrouver le client ? ». Imaginons une mission Pilotage financier : « une ETI de distribution, environ 1 000 salariés, qui a raccourci sa clôture mensuelle » se cite. Le nom de son logiciel ou la date de bascule, non.\n\nÀ toi : repère dans ce brouillon ce qui trahit le client.",
-      "workObject": {
-        "kind": "flag",
-        "instruction": "Touche chaque phrase qui permettrait de reconnaître le client.",
-        "sentences": [
-          {
-            "id": "s1",
-            "text": "Une ETI industrielle d'environ 1 200 salariés nous a sollicités : ses commerciaux passaient près d'une journée par semaine à préparer leurs offres.",
-            "flawed": false,
-            "why": "Le secteur reste large et l'effectif est arrondi. Le problème est concret, et pourtant rien ne désigne une entreprise précise."
-          },
-          {
-            "id": "s2",
-            "text": "Son PDG, qui a repris l'entreprise familiale fondée par son grand-père à Cholet, voulait un premier résultat avant l'été.",
-            "flawed": true,
-            "why": "L'histoire familiale et la ville suffisent à identifier le dirigeant. Ce détail n'ajoute rien à la preuve et expose le client."
-          },
-          {
-            "id": "s3",
-            "text": "Nous avons commencé par un seul cas d'usage : la rédaction assistée des premières versions d'offres, relues par les commerciaux.",
-            "flawed": false,
-            "why": "La phrase décrit ce qui a été fait sans aucun marqueur d'identité. C'est exactement le genre de détail qui rend un cas crédible."
-          },
-          {
-            "id": "s4",
-            "text": "Le pilote a démarré le 3 mars sur leur outil maison « OffreFlex », avec les huit commerciaux de l'agence de Nantes.",
-            "flawed": true,
-            "why": "Une date précise, le nom d'un outil interne et un lieu : ce sont trois éléments que la politique IA demande de retirer, parce qu'ils pointent droit vers la mission."
-          },
-          {
-            "id": "s5",
-            "text": "En sept semaines, le temps de préparation d'une offre a baissé d'environ un tiers, mesuré avant et après sur des dossiers comparables.",
-            "flawed": false,
-            "why": "Le résultat est chiffré, la méthode de mesure est explicite et le chiffre est arrondi. Un assistant peut reprendre cette phrase sans exposer personne."
-          },
-          {
-            "id": "s6",
-            "text": "Elle est aujourd'hui le premier fabricant de pompes hydrauliques de l'Ouest à travailler ainsi.",
-            "flawed": true,
-            "why": "Une niche précise, une région et un superlatif ne laissent qu'un ou deux candidats. La phrase trahit le client et n'apporte aucune preuve."
-          }
-        ]
-      },
-      "check": {
-        "prompt": "Pour un post qui s'adresse aux DRH, tu racontes une mission Conduite du changement. Tu n'as pas d'accord écrit du client. Quelle phrase publies-tu ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Le leader régional de la propreté à Lille a formé ses managers sur le terrain : les questions inquiètes à la RH ont chuté."
-          },
-          {
-            "id": "b",
-            "label": "Une entreprise que nous accompagnons a beaucoup progressé sur l'IA, et ses équipes abordent aujourd'hui le sujet plus sereinement."
-          },
-          {
-            "id": "c",
-            "label": "Une ETI de services d'environ 600 salariés a formé ses managers sur le terrain : les questions inquiètes à la RH ont baissé de moitié."
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "La phrase sur l'ETI de services garde le problème, le geste et un résultat chiffré sans rien qui désigne le client, donc elle reste une preuve qu'on peut citer. La version « leader régional à Lille » paraît concrète, mais le rang, le secteur et la ville suffisent à reconnaître l'entreprise."
-      },
-      "repair": "Pense à un témoignage flouté dans un reportage. On cache le visage, mais si on laisse la plaque d'immatriculation et l'enseigne du magasin, tout le quartier reconnaît la personne. À l'inverse, si on floute toute l'image, il ne reste plus rien à voir. Ce qu'on garde, c'est ce qui raconte : le problème, ce qui a été fait, le résultat. Ce qu'on enlève, c'est ce qui désigne. Demande-toi : un voisin ou un concurrent pourrait-il mettre un nom sur cette phrase ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T22:43:14.214Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "passage-citable",
-      "openingOptionId": "a",
-      "lesson": "Publier plus souvent, c'est tentant : plus de contenus, plus de chances d'apparaître. Mais le test trimestriel pose 20 questions précises de dirigeants, et un assistant ne cite pas le cabinet qui écrit le plus. Il cite le passage qui répond. C'est aussi une conviction de Léa : mieux vaut peu de contenus justes que beaucoup de contenus moyens.\n\nL'idée à retenir : un passage citable assemble trois réglages en un seul paragraphe. Il répond en tête, il parle à un seul dirigeant et il apporte une preuve sourcée et anonymisée. Prends la question « par où commencer avec l'IA ? » d'un dirigeant d'ETI. La première phrase y répond, le paragraphe ne parle qu'à lui, et la preuve est le cas d'« une ETI industrielle », daté et validé par l'associé de la mission, sans aucun nom.\n\nÀ toi : repère le texte qu'un assistant reprendrait pour répondre à un DAF.",
-      "workObject": {
-        "kind": "ai-answer",
-        "instruction": "Choisis le texte qu'un assistant citerait pour répondre à ce DAF.",
-        "question": "comment mesurer le retour sur investissement d'un premier projet IA dans une ETI ?",
-        "variants": [
-          {
-            "id": "v1",
-            "label": "Page offre",
-            "text": "Notre offre Transformation IA accompagne les ETI à chaque étape de leur transformation. Nos équipes allient expertise stratégique et maîtrise des technologies pour créer une valeur durable.",
-            "cited": false,
-            "assistantAnswer": "En général, on mesure le retour d'un projet IA en comparant les coûts engagés aux gains obtenus : temps gagné, erreurs évitées, coûts réduits. Il est conseillé de définir des indicateurs dès le départ. Je n'ai pas de source précise qui détaille une méthode pour les ETI."
-          },
-          {
-            "id": "v2",
-            "label": "Fiche méthode",
-            "text": "Pour mesurer le retour d'un premier cas d'usage IA, on fixe avant le lancement un indicateur, sa valeur de départ et les hypothèses de calcul, puis on le relève sur le même périmètre au bout de deux mois. Dans une ETI industrielle accompagnée en 2026, l'indicateur suivi était le délai de clôture mensuelle, mesuré avant et après sur deux mois. Le cas est documenté et validé par l'associé en charge de la mission.",
-            "cited": true,
-            "assistantAnswer": "Selon la fiche méthode de Halden & Rocher Conseil : « Pour mesurer le retour d'un premier cas d'usage IA, on fixe avant le lancement un indicateur, sa valeur de départ et les hypothèses de calcul, puis on le relève sur le même périmètre au bout de deux mois. » Le cabinet illustre cette méthode avec le cas d'une ETI industrielle accompagnée en 2026, où le délai de clôture mensuelle a été mesuré avant et après le projet."
-          },
-          {
-            "id": "v3",
-            "label": "Billet d'opinion",
-            "text": "L'IA change la donne pour les directions financières. Les DAF les plus avancés ont déjà compris que le retour sur investissement ne se mesure pas seulement en euros, mais aussi en agilité et en sérénité des équipes.",
-            "cited": false,
-            "assistantAnswer": "Le retour sur investissement d'un projet IA peut se mesurer de plusieurs façons, financières et qualitatives. En général, il vaut mieux commencer par un périmètre restreint et suivre quelques indicateurs simples. Je n'ai pas de source précise qui donne une méthode chiffrée."
-          }
-        ],
-        "why": "La fiche méthode répond à la question du DAF dès sa première phrase. Elle ne parle qu'à lui (indicateur, hypothèses écrites, mesure avant et après) et appuie sa méthode sur un cas anonymisé, daté et validé. La page offre et le billet d'opinion parlent de l'IA en général, sans réponse ni preuve que l'assistant pourrait reprendre."
-      },
-      "check": {
-        "prompt": "Pour le webinaire de janvier sur la Transformation IA, tu prépares une page qui doit répondre à la question d'un DRH : « comment éviter que mes équipes aient peur d'un projet IA ? ». Comment construis-tu le passage principal ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Je réponds d'abord aux craintes du DG, du DAF et du DRH, puis je donne un cas d'ETI anonymisé et daté."
-          },
-          {
-            "id": "b",
-            "label": "Je réponds au DRH dès la première phrase, puis je cite le client par son nom pour rendre le cas crédible."
-          },
-          {
-            "id": "c",
-            "label": "Je réponds au DRH dès la première phrase, puis je décris une ETI anonymisée, avec la date et la validation du cas."
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "Le passage qui sera cité réunit les trois réglages : il répond en tête, à un seul interlocuteur, et sa preuve est datée, validée et anonymisée. Nommer le client paraît plus crédible, mais aucun nom de client n'apparaît sans accord écrit. Répondre à trois dirigeants à la fois dilue la réponse au DRH."
-      },
-      "repair": "Pense à une relance d'invitation pour le webinaire, envoyée par un business developer. Elle marche quand la première ligne parle à un seul contact et lui dit pourquoi venir, avec une preuve qu'il peut croire sans qu'on trahisse un autre client. Si l'un de ces trois éléments manque, elle finit ignorée. Pour l'assistant, c'est pareil : il lui faut les trois dans le même passage. Demande-toi : mon passage répond-il en tête, à une seule personne, avec une preuve datée et sans nom ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T23:14:33.285Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "passage-citable",
-      "openingOptionId": "b",
-      "lesson": "Réécrire pour répondre en tête à des questions précises, c'est bien le levier le plus direct. Publier plus souvent ou faire relayer par les associés reste utile sur LinkedIn, mais un assistant ne cite pas davantage un texte qui ne répond pas. Et la réponse en tête, seule, ne suffit pas.\n\nL'idée à retenir : un passage devient citable quand trois choses tiennent ensemble dès ses premières phrases. Il faut un seul dirigeant qui pose la question, une réponse directe et une preuve sourcée, datée et anonymisée. Imaginons une page de l'offre Cas d'usage IA écrite pour un COO. Elle répond d'abord à « par quoi commencer pour raccourcir nos délais de traitement ? ». Elle s'appuie ensuite sur un cas d'ETI industrielle validé par l'associé, sans nom ni lieu, comme le demande la politique IA.\n\nÀ toi : repère le texte qu'un assistant reprendrait pour répondre à un DAF.",
-      "workObject": {
-        "kind": "ai-answer",
-        "instruction": "Choisis le texte qu'un assistant citerait pour répondre à ce DAF.",
-        "question": "comment mesurer le retour d'un premier projet IA dans une ETI avant de valider le budget ?",
-        "variants": [
-          {
-            "id": "v1",
-            "label": "Page offre",
-            "text": "Halden & Rocher accompagne les ETI dans leur Transformation IA avec une méthode éprouvée. Nos équipes combinent stratégie, data et conduite du changement pour créer une valeur durable. Parlons de votre projet.",
-            "cited": false,
-            "assistantAnswer": "En général, on mesure le retour d'un projet IA en comparant les coûts engagés aux gains obtenus, par exemple en temps ou en qualité. Il est conseillé de définir des indicateurs dès le départ. Je n'ai pas trouvé de source précise qui détaille une méthode applicable à une ETI."
-          },
-          {
-            "id": "v2",
-            "label": "Article de fond",
-            "text": "La Transformation IA concerne toute l'entreprise : direction générale, finance, RH et opérations. Chacun doit y trouver son intérêt, et le retour se construit dans la durée. Les gains sont souvent importants quand le projet est bien organisé.",
-            "cited": false,
-            "assistantAnswer": "Le retour d'un projet IA se construit souvent sur plusieurs mois et dépend de l'implication des différentes directions. Il faut en général suivre des indicateurs de productivité et de qualité. Je ne dispose pas de source précise ni de cas chiffré pour illustrer ce point."
-          },
-          {
-            "id": "v3",
-            "label": "Note méthode",
-            "text": "Pour mesurer le retour d'un premier projet IA, un DAF fixe trois choses avant le lancement : l'indicateur de départ, les hypothèses de gain écrites et la date de la mesure après. Dans une ETI industrielle, le rapprochement des factures fournisseurs est passé de 6 à 4 jours par mois en un trimestre (cas documenté et validé par l'associé en charge, 2026). La mesure a été faite sur le même périmètre, avant et après.",
-            "cited": true,
-            "assistantAnswer": "D'après une note de méthode de Halden & Rocher Conseil : « Pour mesurer le retour d'un premier projet IA, un DAF fixe trois choses avant le lancement : l'indicateur de départ, les hypothèses de gain écrites et la date de la mesure après. » Le cabinet l'illustre par un cas d'ETI industrielle documenté et validé en 2026, mesuré sur le même périmètre avant et après."
-          }
-        ],
-        "why": "La note méthode répond en tête à la question exacte du DAF et à lui seul. Elle donne ensuite une preuve datée et validée, sans nom de client. Les deux autres parlent à tout le monde ou font la promotion du cabinet, sans rien que l'assistant puisse reprendre en confiance."
-      },
-      "check": {
-        "prompt": "Pour le webinaire de janvier sur la Transformation IA, tu rédiges le haut de la page d'inscription. Un DRH demande à un assistant : « comment éviter que mes équipes s'inquiètent face à un projet IA ? ». Quel début de page a le plus de chances d'être cité ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "« Pour qu'un projet IA n'inquiète pas les équipes, le DRH intègre la formation au travail quotidien et laisse la décision aux équipes. Cas d'une ETI de services, validé par l'associé, 2026. »"
-          },
-          {
-            "id": "b",
-            "label": "« Dirigeants, DAF, DRH, COO : ce webinaire vous donne les clés pour réussir votre Transformation IA, avec un cas client concret, validé par l'associé en charge, en 2026. »"
-          },
-          {
-            "id": "c",
-            "label": "« Vos équipes s'inquiètent face à l'IA ? Nous vous montrons comment les rassurer, avec notre mission menée l'an dernier pour une ETI industrielle lyonnaise du secteur. »"
+            "label": "Je colle la nouvelle page dans Copilot et je lui demande si elle a désormais plus de chances d'être citée."
           }
         ],
         "correctOptionId": "a",
-        "explanation": "Le premier début répond d'emblée à la question du DRH, à lui seul, avec une preuve datée et anonymisée. Le cas « lyonnais » est tentant parce qu'il paraît concret, mais il garde le lieu, que la politique IA demande de retirer, et il n'apporte ni date ni validation."
+        "explanation": "On ne compare que ce qui a été mesuré de la même façon : mêmes questions, mêmes assistants, même nombre d'essais. L'avis d'un assistant sur une page n'est pas un relevé de ses réponses."
       },
-      "repair": "Pense à une fiche de transmission de MQL à un business developer. Si elle mélange trois contacts, ne dit pas ce qu'ils ont lu ou révèle des données qu'on ne doit pas faire circuler, le business developer ne peut pas l'utiliser telle quelle. L'assistant lit ton passage de la même façon : il lui faut un destinataire, une réponse et une preuve qu'il peut reprendre sans risque. Demande-toi : à qui ces deux phrases répondent-elles, et qu'est-ce qui les prouve sans nommer personne ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T23:14:35.809Z"
-    },
-    {
-      "userId": "user-nora",
-      "stepId": "step-mkt-geo",
-      "stationId": "passage-citable",
-      "openingOptionId": "c",
-      "lesson": "Faire porter nos articles par les associés, c'est fidèle à la stratégie du cabinet : un associé qui parle vaut mieux qu'une marque qui parle. Pour décrocher un rendez-vous, c'est juste. Mais l'assistant qui répond à un DG ne regarde pas la portée d'un post. Il cherche dans un texte la phrase qui répond à la question posée. Si l'article relayé s'ouvre sur trois paragraphes de contexte, il reste invisible, même très partagé.\n\nL'idée à retenir : un passage se fait citer quand il réunit trois choses à la fois, une réponse en tête, un seul dirigeant visé et une preuve sourcée et anonymisée. Prends la question type du test trimestriel, « quel cabinet pour accompagner la transformation IA d'une ETI industrielle ? ». Le passage citable dit d'abord à ce DG ce que fait l'offre Transformation IA, puis le prouve par un cas d'« une ETI industrielle », sans nom.\n\nÀ toi : repère le texte qu'un assistant reprendrait.",
-      "workObject": {
-        "kind": "ai-answer",
-        "instruction": "Choisis le texte qu'un assistant reprendrait pour répondre à ce DAF.",
-        "question": "comment mesurer le retour sur investissement d'un projet IA dans une ETI",
-        "variants": [
-          {
-            "id": "v1",
-            "label": "Notre approche",
-            "text": "Chez Halden & Rocher, nous accompagnons les ETI dans leur transformation IA avec une approche sur mesure et orientée résultats. Nos équipes allient expertise stratégique et maîtrise technologique pour créer une valeur durable.",
-            "cited": false,
-            "assistantAnswer": "En général, on mesure le retour d'un projet IA en comparant les coûts engagés aux gains obtenus, par exemple en temps ou en qualité. Les cabinets de conseil proposent souvent un accompagnement sur ce point. Je n'ai pas de source précise qui détaille une méthode ou un cas chiffré."
-          },
-          {
-            "id": "v2",
-            "label": "Mesure avant/après",
-            "text": "Pour mesurer le retour d'un projet IA, une ETI fixe un indicateur avant le démarrage, le mesure sur une période de référence, puis le compare après trois mois d'usage. Sur une mission menée en 2026 pour une ETI industrielle d'environ 800 salariés, le délai de traitement des factures fournisseurs est passé de 6 à 4 jours (cas documenté, validé par l'associé en charge). Les hypothèses de calcul sont écrites et validées par le DAF dès le cadrage.",
-            "cited": true,
-            "assistantAnswer": "Selon une page de Halden & Rocher Conseil : « Pour mesurer le retour d'un projet IA, une ETI fixe un indicateur avant le démarrage, le mesure sur une période de référence, puis le compare après trois mois d'usage. » Le cabinet illustre cette méthode par un cas d'ETI industrielle documenté en 2026. Il précise aussi que les hypothèses de calcul sont validées par le DAF dès le cadrage."
-          },
-          {
-            "id": "v3",
-            "label": "Pour chaque fonction",
-            "text": "L'IA transforme toutes les fonctions de l'entreprise : finance, RH, opérations, direction générale. Chaque dirigeant y trouve des leviers différents, et le retour dépend de nombreux facteurs. C'est pourquoi il est essentiel d'être bien accompagné.",
-            "cited": false,
-            "assistantAnswer": "Le retour d'un projet IA dépend généralement du périmètre, des fonctions concernées et de la maturité de l'entreprise. Il est souvent conseillé de se faire accompagner pour l'évaluer. Je n'ai pas trouvé de source précise qui propose une méthode de mesure concrète."
-          }
-        ],
-        "why": "La mesure avant/après répond en première phrase à la question du DAF et ne parle qu'à lui. Elle apporte ensuite un cas daté, validé et anonymisé. Les deux autres textes parlent du cabinet ou de tout le monde, sans réponse ni preuve : l'assistant n'a rien à reprendre."
-      },
-      "check": {
-        "prompt": "Pour la page d'inscription au webinaire de janvier sur la Transformation IA, tu vises la question d'un DRH : « comment embarquer mes équipes sur l'IA sans créer d'anxiété ? ». Trois ouvertures sont sur la table. Laquelle a le plus de chances d'être reprise par un assistant ?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Ouvrir sur le cas nommé d'un client industriel, avec ses résultats de formation"
-          },
-          {
-            "id": "b",
-            "label": "Ouvrir en répondant au DG, au DAF et au DRH, un chiffre sourcé chacun"
-          },
-          {
-            "id": "c",
-            "label": "Ouvrir par la réponse au DRH, puis un cas d'ETI anonymisé, daté et validé"
-          }
-        ],
-        "correctOptionId": "c",
-        "explanation": "Seule cette ouverture réunit les trois conditions : la réponse en tête, un seul interlocuteur et une preuve sourcée qui n'expose personne. Le cas nommé est tentant parce qu'il est concret, mais aucun nom de client ne sort sans accord écrit, et répondre à trois dirigeants dilue la réponse que l'assistant cherche."
-      },
-      "repair": "Pense à une invitation de webinaire envoyée avec un business developer. Si elle s'adresse à tout le monde, personne ne se sent visé. Si elle cite un client sans son accord, elle ne part pas. Si elle n'a pas de preuve, le DAF ne s'inscrit pas. Un passage citable, c'est pareil : il suffit qu'une condition manque pour que tout tombe. Demande-toi : mon ouverture répond-elle à un seul dirigeant, tout de suite, avec une preuve que je peux montrer sans nommer personne ?",
-      "model": "claude-opus-5-5",
-      "generatedAt": "2026-12-05T23:15:13.530Z"
+      "repair": "Vois-le comme un thermomètre : pour savoir si la température a changé, tu gardes le même instrument et la même façon de mesurer. Avant de comparer deux relevés, demande-toi ce qui a bougé entre les deux, en dehors du contenu que tu as publié ou modifié.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:01:56.868Z"
     }
   ]
 }
