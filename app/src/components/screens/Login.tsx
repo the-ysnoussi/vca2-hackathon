@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useTransition, type FormEvent } from 'react';
-import { BACKSTAGE_CODES, DEMO_CODES, PEOPLE, fr, normalizeCode } from '@/components/flow/content';
-import { eraseDemo, login } from '@/components/flow/session';
+import { PEOPLE, fr, normalizeCode } from '@/components/flow/content';
+import { login } from '@/components/flow/session';
 import { useRouter } from 'next/navigation';
 import { signIn } from '@/lib/auth/actions';
 import styles from './login.module.css';
 
+/** The demo shows one person: Nora, the marketer (the other codes still open if typed). */
+const DEMO_CODE = 'F-2048';
 const HELP = 'Il est sur ton badge et dans ton mail d’arrivée.';
 
 export function Login() {
@@ -15,13 +17,6 @@ export function Login() {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [shake, setShake] = useState(0);
-  const [erased, setErased] = useState<string | null>(null);
-
-  function erase(code?: string) {
-    eraseDemo(code);
-    setErased(code ? `${code} repart de zéro.` : 'Toutes les démos repartent de zéro.');
-  }
-
   function enter(raw: string) {
     const c = normalizeCode(raw);
     const person = c ? PEOPLE[c] : undefined;
@@ -69,25 +64,9 @@ export function Login() {
         <button className={`cta ${styles.go}`} type="submit" disabled={pending}>{pending ? 'Ouverture…' : 'Entrer →'}</button>
       </form>
       <p className={styles.demo}>
-        {fr('Codes de démo :')}
-        {DEMO_CODES.map((c) => (
-          <button key={c} type="button" onClick={() => { setCode(c); enter(c); }}>{c}</button>
-        ))}
-        <span className={styles.backstage}>
-          {fr('Coulisses :')}
-          {BACKSTAGE_CODES.map((c) => (
-            <button key={c} type="button" onClick={() => { setCode(c); enter(c); }}>{c}</button>
-          ))}
-        </span>
+        {fr('Code de démo :')}
+        <button type="button" onClick={() => { setCode(DEMO_CODE); enter(DEMO_CODE); }}>{DEMO_CODE}</button>
       </p>
-      <div className={styles.reset}>
-        <span>{fr('Effacer les données :')}</span>
-        {DEMO_CODES.filter((c) => PEOPLE[c].gender).map((c) => (
-          <button key={c} type="button" onClick={() => erase(c)}>{c}</button>
-        ))}
-        <button type="button" onClick={() => erase()}>Tout</button>
-        {erased && <em key={erased} role="status">{erased}</em>}
-      </div>
     </section>
   );
 }

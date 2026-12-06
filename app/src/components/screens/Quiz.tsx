@@ -84,6 +84,12 @@ export function Quiz() {
                   {o.label}
                 </span>
                 <span className={styles.vText}>{o.text}</span>
+                {o.result && (
+                  <span className={styles.vResult}>
+                    <small>L’assistant renvoie</small>
+                    {o.result}
+                  </span>
+                )}
               </button>
             ))}
           </div>
