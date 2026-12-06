@@ -7,7 +7,7 @@ import styles from './shell.module.css';
 type Scene = 'full' | 'low' | 'gone';
 
 const sceneOf = (path: string): Scene =>
-  ['/quiz', '/analyse', '/parcours', '/pret'].some((p) => path.startsWith(p)) ? 'gone' : 'full';
+  ['/quiz', '/analyse', '/parcours', '/pret', '/progres'].some((p) => path.startsWith(p)) ? 'gone' : 'full';
 
 // Each page mounts its own landscape: it starts from where the previous page left it, then moves, so a page change
 // slides the landscape instead of popping it in or out.

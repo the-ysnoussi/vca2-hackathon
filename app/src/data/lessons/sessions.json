@@ -227,9 +227,9 @@
       "id": "lmap-d3d77fe2-9d10-432b-ab53-ebda3febbd5c",
       "userId": "user-nora",
       "stepId": "step-mkt-geo",
-      "objective": "Tester ce que les assistants répondent aux questions d'un dirigeant d'ETI sur le démarrage de l'IA, puis produire avec l'IA un contenu clair, sourcé et signé, conçu pour pouvoir être cité.",
+      "objective": "Tester ce que les assistants répondent aux questions d'un dirigeant de PME sur le démarrage de l'IA, puis produire avec l'IA un contenu clair, sourcé et signé, conçu pour pouvoir être cité.",
       "companyObjective": "Lancer l'offre Transformation IA : 5 missions signées au 30 juin 2027",
-      "whyForYou": "Écrire et publier les contenus du cabinet, c'est 25 % de ton temps, et tu prépares le webinaire du 21 janvier sur l'IA dans les ETI. L'IA peut t'aider à voir ce que les assistants répondent déjà, puis à écrire une réponse nette, que tu vérifies avant de la publier.",
+      "whyForYou": "Écrire et publier les contenus du cabinet, c'est 25 % de ton temps, et tu prépares le webinaire du 21 janvier sur l'IA dans les PME. L'IA peut t'aider à voir ce que les assistants répondent déjà, puis à écrire une réponse nette, que tu vérifies avant de la publier.",
       "stations": [
         {
           "id": "ce-qu-un-assistant-peut-citer",
@@ -242,7 +242,7 @@
             "feed-mkt-geo"
           ],
           "opening": {
-            "prompt": "Tu veux que la présentation du webinaire « IA et ETI : par où commencer ? » soit reprise par un assistant. Tu fais quoi ?",
+            "prompt": "Tu veux que la présentation du webinaire « IA et PME : par où commencer ? » soit reprise par un assistant. Tu fais quoi ?",
             "options": [
               {
                 "id": "a",
@@ -266,7 +266,7 @@
           "requires": [
             "ce-qu-un-assistant-peut-citer"
           ],
-          "idea": "Tu briefes l'assistant avec la cible ETI, l'offre Transformation IA et des questions de webinaire ou d'événement sans nom ni donnée client, pour lister ce qu'un dirigeant doit trancher avant de décider, sans les classer par étape du tunnel.",
+          "idea": "Tu briefes l'assistant avec la cible PME, l'offre Transformation IA et des questions de webinaire ou d'événement sans nom ni donnée client, pour lister ce qu'un dirigeant doit trancher avant de décider, sans les classer par étape du tunnel.",
           "workObject": "compare",
           "feedItemIds": [
             "feed-ing-f2a614f396c5"
@@ -276,7 +276,7 @@
             "options": [
               {
                 "id": "a",
-                "label": "« Donne-moi 20 mots-clés sur l'IA pour les ETI »"
+                "label": "« Donne-moi 20 mots-clés sur l'IA pour les PME »"
               },
               {
                 "id": "b",
@@ -333,7 +333,7 @@
             "feed-ing-3fdf8b9d5efd"
           ],
           "opening": {
-            "prompt": "L'assistant te rend une réponse bien tournée, avec un pourcentage sur les ETI et l'IA. Tu fais quoi ?",
+            "prompt": "L'assistant te rend une réponse bien tournée, avec un pourcentage sur les PME et l'IA. Tu fais quoi ?",
             "options": [
               {
                 "id": "a",
@@ -383,8 +383,8 @@
         }
       ],
       "finalExercise": {
-        "title": "Ta réponse citable à « IA et ETI : par où commencer ? »",
-        "instructions": "Choisis une question précise de dirigeant d'ETI liée au webinaire du 21 janvier 2027. Pose-la à plusieurs assistants autorisés, en plusieurs passes, et note les réponses et les pages citées. Écris ensuite un prompt avec rôle, cible, offre Transformation IA, charte, sources fournies, format et interdits : aucun nom ni donnée de client, aucun chiffre ou citation inventé, [SOURCE ?] quand une preuve manque, [AUTEUR À CONFIRMER] tant que l'auteur n'est pas validé. Tu peux partir des trois questions de la lettre de novembre : quel processus coûte le plus de temps, qui reste décisionnaire, que mesurer dans six semaines. Vérifie la sortie, corrige-la à la main, signale dans le brief que le premier jet est assisté par IA et prévois la date du nouveau test. Une citation par un assistant n'est jamais garantie.",
+        "title": "Ta réponse citable à « IA et PME : par où commencer ? »",
+        "instructions": "Choisis une question précise de dirigeant de PME liée au webinaire du 21 janvier 2027. Pose-la à plusieurs assistants autorisés, en plusieurs passes, et note les réponses et les pages citées. Écris ensuite un prompt avec rôle, cible, offre Transformation IA, charte, sources fournies, format et interdits : aucun nom ni donnée de client, aucun chiffre ou citation inventé, [SOURCE ?] quand une preuve manque, [AUTEUR À CONFIRMER] tant que l'auteur n'est pas validé. Tu peux partir des trois questions de la lettre de novembre : quel processus coûte le plus de temps, qui reste décisionnaire, que mesurer dans six semaines. Vérifie la sortie, corrige-la à la main, signale dans le brief que le premier jet est assisté par IA et prévois la date du nouveau test. Une citation par un assistant n'est jamais garantie.",
         "deliverable": "Un relevé des réponses avant publication, le prompt réutilisable (nom, propriétaire, date de révision), la sortie brute, la version corrigée avec question, réponse courte, définitions, sources et auteur à confirmer, la grille de vérification remplie et le protocole de nouveau test.",
         "workflowStep": "wf-content s3 · Rédaction"
       },
@@ -392,7 +392,7 @@
         {
           "id": "contexte",
           "criterion": "Contexte et consignes donnés à l'IA",
-          "whatGoodLooksLike": "Le prompt précise le rôle, le dirigeant d'ETI visé, la question unique, l'offre, la charte, les sources, le format et les interdits, sans aucune donnée de client."
+          "whatGoodLooksLike": "Le prompt précise le rôle, le dirigeant de PME visé, la question unique, l'offre, la charte, les sources, le format et les interdits, sans aucune donnée de client."
         },
         {
           "id": "test",
@@ -1362,30 +1362,30 @@
       "stepId": "step-mkt-geo",
       "stationId": "ce-qu-un-assistant-peut-citer",
       "openingOptionId": "b",
-      "lesson": "Un texte plus vendeur n'aide pas ici : un slogan ne répond à aucune question. D'après la fiche du fil « Être cité par les moteurs de réponse : le b.a.-ba », les pages citées répondent clairement à une question précise, avec définitions, sources et auteur.\n\nColle dans l'assistant ta présentation et une version réécrite, puis tape : « Pour la question “Une ETI doit commencer l'IA par où ?”, quel extrait citerais-tu, et pourquoi ? »\n\nContrôle ensuite toi-même les quatre critères. Ouvre la source, confirme l'auteur. L'avis de l'assistant reste un test, sans garantie de citation.",
+      "lesson": "Un texte plus vendeur n'aide pas ici : un slogan ne répond à aucune question. D'après la fiche du fil « Être cité par les moteurs de réponse : le b.a.-ba », les pages citées répondent clairement à une question précise, avec définitions, sources et auteur.\n\nColle dans l'assistant ta présentation et une version réécrite, puis tape : « Pour la question “Une PME doit commencer l'IA par où ?”, quel extrait citerais-tu, et pourquoi ? »\n\nContrôle ensuite toi-même les quatre critères. Ouvre la source, confirme l'auteur. L'avis de l'assistant reste un test, sans garantie de citation.",
       "workObject": {
         "kind": "ai-answer",
         "instruction": "Compare les trois textes et repère celui que l'assistant peut citer.",
-        "question": "Je dirige une ETI : par où commencer avec l'IA ?",
+        "question": "Je dirige une PME : par où commencer avec l'IA ?",
         "variants": [
           {
             "id": "v1",
             "label": "Version vendeuse",
-            "text": "IA et ETI : ne ratez pas le virage ! Avec son offre Transformation IA, Halden & Rocher Conseil vous propulse vers l'avenir. Inscrivez-vous à notre webinaire du jeudi 21 janvier 2027 et prenez une longueur d'avance.",
+            "text": "IA et PME : ne ratez pas le virage ! Avec son offre Transformation IA, Halden & Rocher Conseil vous propulse vers l'avenir. Inscrivez-vous à notre webinaire du jeudi 21 janvier 2027 et prenez une longueur d'avance.",
             "cited": false,
-            "assistantAnswer": "Pour commencer, une ETI peut identifier un processus prioritaire, désigner un responsable et définir ce qu'elle mesurera. Je n'ai pas trouvé dans ce texte d'élément de réponse à reprendre."
+            "assistantAnswer": "Pour commencer, une PME peut identifier un processus prioritaire, désigner un responsable et définir ce qu'elle mesurera. Je n'ai pas trouvé dans ce texte d'élément de réponse à reprendre."
           },
           {
             "id": "v2",
             "label": "Version mots-clés",
-            "text": "IA ETI, transformation IA, cas d'usage IA, stratégie IA ETI : découvrez notre webinaire IA pour ETI. Transformation IA, feuille de route digitale, stratégie data : Halden & Rocher Conseil, votre cabinet IA.",
+            "text": "IA PME, transformation IA, cas d'usage IA, stratégie IA PME : découvrez notre webinaire IA pour PME. Transformation IA, feuille de route digitale, stratégie data : Halden & Rocher Conseil, votre cabinet IA.",
             "cited": false,
-            "assistantAnswer": "Une ETI peut démarrer par un cas d'usage limité et mesurable. Le texte fourni aligne des expressions, mais n'explique pas comment le choisir."
+            "assistantAnswer": "Une PME peut démarrer par un cas d'usage limité et mesurable. Le texte fourni aligne des expressions, mais n'explique pas comment le choisir."
           },
           {
             "id": "v3",
             "label": "Version réponse sourcée et signée",
-            "text": "Par où commencer avec l'IA dans une ETI ? Commencez par un premier cas d'usage, c'est-à-dire une tâche précise à laquelle vous appliquez l'IA. Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Source : La Lettre Halden & Rocher, 3 novembre 2026, article 4. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil.",
+            "text": "Par où commencer avec l'IA dans une PME ? Commencez par un premier cas d'usage, c'est-à-dire une tâche précise à laquelle vous appliquez l'IA. Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Source : La Lettre Halden & Rocher, 3 novembre 2026, article 4. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil.",
             "cited": true,
             "assistantAnswer": "D'après Halden & Rocher Conseil : « Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? »"
           }
@@ -1420,30 +1420,30 @@
       "stepId": "step-mkt-geo",
       "stationId": "ce-qu-un-assistant-peut-citer",
       "openingOptionId": "a",
-      "lesson": "Les mots-clés peuvent aider le référencement, mais ils ne donnent pas à un assistant une réponse à reprendre. D'après « Être cité par les moteurs de réponse : le b.a.-ba », dans ton fil, les pages citées répondent clairement à une question précise, avec définitions, sources et auteur identifiable.\n\nTon geste : colle deux extraits et demande « Pour la question “IA et ETI : par où commencer ?”, lequel citerais-tu, et pourquoi ? ». Puis contrôle toi-même ces quatre critères et ouvre les sources. L'avis de l'assistant ne garantit pas une citation : la décision reste la tienne.",
+      "lesson": "Les mots-clés peuvent aider le référencement, mais ils ne donnent pas à un assistant une réponse à reprendre. D'après « Être cité par les moteurs de réponse : le b.a.-ba », dans ton fil, les pages citées répondent clairement à une question précise, avec définitions, sources et auteur identifiable.\n\nTon geste : colle deux extraits et demande « Pour la question “IA et PME : par où commencer ?”, lequel citerais-tu, et pourquoi ? ». Puis contrôle toi-même ces quatre critères et ouvre les sources. L'avis de l'assistant ne garantit pas une citation : la décision reste la tienne.",
       "workObject": {
         "kind": "ai-answer",
         "instruction": "Compare les trois extraits et choisis celui que l'assistant peut citer.",
-        "question": "Dans une ETI, par où commencer avec l'IA ?",
+        "question": "Dans une PME, par où commencer avec l'IA ?",
         "variants": [
           {
             "id": "v1",
             "label": "Extrait optimisé mots-clés",
-            "text": "IA ETI, transformation IA, cas d'usage IA, stratégie IA ETI : Halden & Rocher Conseil vous accompagne dans votre transformation IA. Découvrez notre webinaire IA pour ETI et notre expertise en feuille de route digitale et cas d'usage IA.",
+            "text": "IA PME, transformation IA, cas d'usage IA, stratégie IA PME : Halden & Rocher Conseil vous accompagne dans votre transformation IA. Découvrez notre webinaire IA pour PME et notre expertise en feuille de route digitale et cas d'usage IA.",
             "cited": false,
-            "assistantAnswer": "En général, une ETI peut commencer par repérer quelques usages liés à ses priorités, puis les tester à petite échelle."
+            "assistantAnswer": "En général, une PME peut commencer par repérer quelques usages liés à ses priorités, puis les tester à petite échelle."
           },
           {
             "id": "v2",
             "label": "Extrait centré sur la réponse",
-            "text": "Par où commencer avec l'IA dans une ETI ? Commencez par un premier cas d'usage et posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Un cas d'usage IA désigne une application de l'IA à une tâche précise. Source : La Lettre Halden & Rocher, novembre 2026, article 4. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil (cabinet fictif).",
+            "text": "Par où commencer avec l'IA dans une PME ? Commencez par un premier cas d'usage et posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Un cas d'usage IA désigne une application de l'IA à une tâche précise. Source : La Lettre Halden & Rocher, novembre 2026, article 4. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil (cabinet fictif).",
             "cited": true,
             "assistantAnswer": "Selon Nora Nguyen, de Halden & Rocher Conseil : « Commencez par un premier cas d'usage et posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? »"
           },
           {
             "id": "v3",
             "label": "Extrait plus vendeur",
-            "text": "L'IA n'attend pas ! Avec notre offre Transformation IA, donnez une nouvelle dimension à votre ETI. Rejoignez le webinaire « IA et ETI : par où commencer ? » le jeudi 21 janvier 2027 et passez à l'action avec Halden & Rocher Conseil.",
+            "text": "L'IA n'attend pas ! Avec notre offre Transformation IA, donnez une nouvelle dimension à votre PME. Rejoignez le webinaire « IA et PME : par où commencer ? » le jeudi 21 janvier 2027 et passez à l'action avec Halden & Rocher Conseil.",
             "cited": false,
             "assistantAnswer": "Un webinaire sur le sujet est annoncé le 21 janvier 2027. En général, pour démarrer, il est utile de partir d'un besoin métier précis et de définir comment mesurer le résultat."
           }
@@ -1478,30 +1478,30 @@
       "stepId": "step-mkt-geo",
       "stationId": "ce-qu-un-assistant-peut-citer",
       "openingOptionId": "c",
-      "lesson": "Ton choix est le bon : une question précise, des définitions, des sources et un auteur. D'après le fil de la plateforme (« Être cité par les moteurs de réponse : le b.a.-ba »), c'est ce qu'on retrouve dans les pages citées, sans garantie pour la tienne. Colle deux extraits dans l'assistant du cabinet : « Lequel citerais-tu pour répondre à “IA et ETI : par où commencer ?” Juge la réponse directe, les définitions, les sources et l'auteur. » Ensuite, ouvre toi-même chaque source et confirme l'auteur. Son avis t'aide, la décision reste la tienne.",
+      "lesson": "Ton choix est le bon : une question précise, des définitions, des sources et un auteur. D'après le fil de la plateforme (« Être cité par les moteurs de réponse : le b.a.-ba »), c'est ce qu'on retrouve dans les pages citées, sans garantie pour la tienne. Colle deux extraits dans l'assistant du cabinet : « Lequel citerais-tu pour répondre à “IA et PME : par où commencer ?” Juge la réponse directe, les définitions, les sources et l'auteur. » Ensuite, ouvre toi-même chaque source et confirme l'auteur. Son avis t'aide, la décision reste la tienne.",
       "workObject": {
         "kind": "ai-answer",
         "instruction": "Compare les trois extraits et choisis celui que l'assistant peut citer.",
-        "question": "IA et ETI : par où commencer ?",
+        "question": "IA et PME : par où commencer ?",
         "variants": [
           {
             "id": "v1",
             "label": "Extrait vendeur",
-            "text": "Passez à la vitesse supérieure avec Halden & Rocher Conseil ! Notre offre Transformation IA ouvre à votre ETI une nouvelle ère. Ne manquez pas notre webinaire du jeudi 21 janvier 2027.",
+            "text": "Passez à la vitesse supérieure avec Halden & Rocher Conseil ! Notre offre Transformation IA ouvre à votre PME une nouvelle ère. Ne manquez pas notre webinaire du jeudi 21 janvier 2027.",
             "cited": false,
-            "assistantAnswer": "Pour démarrer avec l'IA dans une ETI, on conseille en général d'identifier un besoin précis, de désigner un responsable et de tester à petite échelle."
+            "assistantAnswer": "Pour démarrer avec l'IA dans une PME, on conseille en général d'identifier un besoin précis, de désigner un responsable et de tester à petite échelle."
           },
           {
             "id": "v2",
             "label": "Extrait à mots-clés",
-            "text": "IA ETI, transformation IA ETI, conseil IA ETI : découvrez l'IA pour les ETI. Notre webinaire IA et ETI aborde la stratégie IA, les cas d'usage IA et la feuille de route IA.",
+            "text": "IA PME, transformation IA PME, conseil IA PME : découvrez l'IA pour les PME. Notre webinaire IA et PME aborde la stratégie IA, les cas d'usage IA et la feuille de route IA.",
             "cited": false,
-            "assistantAnswer": "Une ETI peut commencer par recenser ses besoins, puis choisir un premier cas d'usage et définir comment le mesurer."
+            "assistantAnswer": "Une PME peut commencer par recenser ses besoins, puis choisir un premier cas d'usage et définir comment le mesurer."
           },
           {
             "id": "v3",
             "label": "Extrait réponse, sourcé et signé",
-            "text": "Par où commencer l'IA dans une ETI ? Par un premier cas d'usage, c'est-à-dire une tâche précise que l'IA aide à accomplir. Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Source : La Lettre Halden & Rocher, novembre 2026. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil.",
+            "text": "Par où commencer l'IA dans une PME ? Par un premier cas d'usage, c'est-à-dire une tâche précise que l'IA aide à accomplir. Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Source : La Lettre Halden & Rocher, novembre 2026. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil.",
             "cited": true,
             "assistantAnswer": "D'après Halden & Rocher Conseil : « Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? »"
           }
@@ -1527,7 +1527,7 @@
         "correctOptionId": "b",
         "explanation": "Le verdict de l'assistant est un avis à contrôler. Une source annoncée ne vaut que si tu l'as ouverte et qu'elle dit bien ce que le texte affirme."
       },
-      "repair": "Imagine qu'un dirigeant d'ETI te demande : « D'où tu tiens ça ? » L'assistant peut te signaler les manques d'un texte, mais c'est toi qui réponds de son contenu. Reprends les quatre critères un par un, preuve sous les yeux.",
+      "repair": "Imagine qu'un dirigeant de PME te demande : « D'où tu tiens ça ? » L'assistant peut te signaler les manques d'un texte, mais c'est toi qui réponds de son contenu. Reprends les quatre critères un par un, preuve sous les yeux.",
       "model": "claude-sonnet-5-5",
       "generatedAt": "2026-12-06T00:40:51.504Z"
     },
@@ -1536,17 +1536,17 @@
       "stepId": "step-mkt-geo",
       "stationId": "questions-du-decideur",
       "openingOptionId": "b",
-      "lesson": "Classer nos sujets par étape du tunnel ne te dit pas ce que le dirigeant se demande : tu ranges ce que le cabinet a déjà en tête. D'après Search Engine Journal, mieux vaut séparer intention de recherche et tunnel, et partir des questions à résoudre avant de décider.\n\nTape : « Cible : dirigeant d'ETI. Offre : Transformation IA. Voici des questions anonymisées : […]. Que doit-il trancher avant de décider ? Signale ce que tu supposes. » Retire noms et données client à la main avant de coller. Puis c'est toi qui choisis les questions du webinaire.",
+      "lesson": "Classer nos sujets par étape du tunnel ne te dit pas ce que le dirigeant se demande : tu ranges ce que le cabinet a déjà en tête. D'après Search Engine Journal, mieux vaut séparer intention de recherche et tunnel, et partir des questions à résoudre avant de décider.\n\nTape : « Cible : dirigeant de PME. Offre : Transformation IA. Voici des questions anonymisées : […]. Que doit-il trancher avant de décider ? Signale ce que tu supposes. » Retire noms et données client à la main avant de coller. Puis c'est toi qui choisis les questions du webinaire.",
       "workObject": {
         "kind": "compare",
         "instruction": "Choisis le prompt qui fera sortir les décisions que le dirigeant doit prendre.",
         "a": {
           "label": "Prompt 1",
-          "text": "Tu prépares avec moi le webinaire de janvier « IA et ETI : par où commencer ? ». Prends nos sujets sur l'offre Transformation IA et classe-les en haut, milieu et bas de tunnel. Pour chaque étape, propose trois titres de posts LinkedIn et un objet de mail d'invitation pour des dirigeants d'ETI."
+          "text": "Tu prépares avec moi le webinaire de janvier « IA et PME : par où commencer ? ». Prends nos sujets sur l'offre Transformation IA et classe-les en haut, milieu et bas de tunnel. Pour chaque étape, propose trois titres de posts LinkedIn et un objet de mail d'invitation pour des dirigeants de PME."
         },
         "b": {
           "label": "Prompt 2",
-          "text": "Cible : dirigeant d'ETI. Offre : Transformation IA. Webinaire de janvier : « IA et ETI : par où commencer ? ». Voici des questions de webinaire ou d'événement, anonymisées à la main : [questions]. Liste ce que ce dirigeant doit trancher avant de décider. Pour chaque point : la question avec ses mots, et celles de ma liste qui l'appuient. Sans appui, écris [HYPOTHÈSE]. Ne classe pas par étape du tunnel."
+          "text": "Cible : dirigeant de PME. Offre : Transformation IA. Webinaire de janvier : « IA et PME : par où commencer ? ». Voici des questions de webinaire ou d'événement, anonymisées à la main : [questions]. Liste ce que ce dirigeant doit trancher avant de décider. Pour chaque point : la question avec ses mots, et celles de ma liste qui l'appuient. Sans appui, écris [HYPOTHÈSE]. Ne classe pas par étape du tunnel."
         },
         "better": "b",
         "why": "Le prompt 2 donne la cible, l'offre et de la matière anonymisée, puis demande les décisions à prendre. Il rend aussi visibles les suppositions de l'assistant, alors que le prompt 1 ne fait que ranger et décliner nos sujets."
@@ -1579,17 +1579,17 @@
       "stepId": "step-mkt-geo",
       "stationId": "questions-du-decideur",
       "openingOptionId": "a",
-      "lesson": "Ta demande de 20 mots-clés te donnera des sujets, pas les questions qu'un dirigeant doit trancher avant de décider. D'après Search Engine Journal, mieux vaut planifier autour de ces questions et ne pas confondre intention de recherche et étape du tunnel.\n\nRetire d'abord à la main noms et données client. Puis tape : « Cible : dirigeant d'ETI. Offre : Transformation IA. Voici des questions anonymes de la Matinée ETI. Que doit-il trancher avant de décider ? Pour chaque point, cite la question d'origine ou écris [HYPOTHÈSE]. Pas de tunnel. »\n\nEnsuite, c'est toi qui choisis les questions à traiter pour le webinaire.",
+      "lesson": "Ta demande de 20 mots-clés te donnera des sujets, pas les questions qu'un dirigeant doit trancher avant de décider. D'après Search Engine Journal, mieux vaut planifier autour de ces questions et ne pas confondre intention de recherche et étape du tunnel.\n\nRetire d'abord à la main noms et données client. Puis tape : « Cible : dirigeant de PME. Offre : Transformation IA. Voici des questions anonymes de la Matinée PME. Que doit-il trancher avant de décider ? Pour chaque point, cite la question d'origine ou écris [HYPOTHÈSE]. Pas de tunnel. »\n\nEnsuite, c'est toi qui choisis les questions à traiter pour le webinaire.",
       "workObject": {
         "kind": "compare",
         "instruction": "Choisis le prompt qui fera émerger les vraies questions du décideur avant le webinaire.",
         "a": {
           "label": "Prompt 1",
-          "text": "Cible : dirigeant d'ETI qui se demande par où commencer avec l'IA. Offre : Transformation IA. Voici des questions de la Matinée ETI, anonymisées à la main : [questions]. Liste ce qu'il doit trancher avant de décider. Pour chaque point : la question formulée avec ses mots, puis la question d'origine, ou [HYPOTHÈSE] si tu la déduis. N'ajoute aucun chiffre. Ne classe pas par étape du tunnel."
+          "text": "Cible : dirigeant de PME qui se demande par où commencer avec l'IA. Offre : Transformation IA. Voici des questions de la Matinée PME, anonymisées à la main : [questions]. Liste ce qu'il doit trancher avant de décider. Pour chaque point : la question formulée avec ses mots, puis la question d'origine, ou [HYPOTHÈSE] si tu la déduis. N'ajoute aucun chiffre. Ne classe pas par étape du tunnel."
         },
         "b": {
           "label": "Prompt 2",
-          "text": "Tu es expert en marketing B2B. Pour notre webinaire « IA et ETI : par où commencer ? » sur l'offre Transformation IA, propose 20 questions que se posent les dirigeants d'ETI. Classe-les en haut, milieu et bas de tunnel, avec un mot-clé principal pour chacune et un titre de post LinkedIn accrocheur."
+          "text": "Tu es expert en marketing B2B. Pour notre webinaire « IA et PME : par où commencer ? » sur l'offre Transformation IA, propose 20 questions que se posent les dirigeants de PME. Classe-les en haut, milieu et bas de tunnel, avec un mot-clé principal pour chacune et un titre de post LinkedIn accrocheur."
         },
         "better": "a",
         "why": "Le prompt 1 part de questions réelles et anonymisées, vise les arbitrages du dirigeant et sépare ce qui vient de la salle de ce que l'assistant suppose. Le prompt 2 invite à inventer des questions plausibles, puis à les ranger dans un tunnel."
@@ -1603,7 +1603,7 @@
           },
           {
             "id": "b",
-            "label": "« Cible : dirigeant d'ETI. Offre : Stratégie data. D'après ces questions anonymes, que doit-il trancher avant de décider ? Signale tes hypothèses. »"
+            "label": "« Cible : dirigeant de PME. Offre : Stratégie data. D'après ces questions anonymes, que doit-il trancher avant de décider ? Signale tes hypothèses. »"
           },
           {
             "id": "c",
@@ -1622,17 +1622,17 @@
       "stepId": "step-mkt-geo",
       "stationId": "questions-du-decideur",
       "openingOptionId": "c",
-      "lesson": "Ta réponse est la bonne : tu pars de la décision du dirigeant, pas de mots-clés ni d'un tunnel. D'après Search Engine Journal, l'auteure propose de planifier autour des questions auxquelles l'acheteur doit répondre avant de décider.\n\nTape : « Cible : dirigeant d'ETI. Offre : Transformation IA. Voici des questions anonymisées. Liste ce qu'il doit trancher, sans étapes de tunnel. Pour chaque point, cite la question source ou écris [HYPOTHÈSE]. »\n\nAvant de coller, retire toi-même noms et données clients. Ensuite, à toi de choisir les questions que le webinaire traitera.",
+      "lesson": "Ta réponse est la bonne : tu pars de la décision du dirigeant, pas de mots-clés ni d'un tunnel. D'après Search Engine Journal, l'auteure propose de planifier autour des questions auxquelles l'acheteur doit répondre avant de décider.\n\nTape : « Cible : dirigeant de PME. Offre : Transformation IA. Voici des questions anonymisées. Liste ce qu'il doit trancher, sans étapes de tunnel. Pour chaque point, cite la question source ou écris [HYPOTHÈSE]. »\n\nAvant de coller, retire toi-même noms et données clients. Ensuite, à toi de choisir les questions que le webinaire traitera.",
       "workObject": {
         "kind": "compare",
         "instruction": "Choisis le prompt qui fera sortir les décisions que le dirigeant doit prendre avant le webinaire.",
         "a": {
           "label": "Prompt 1",
-          "text": "Cible : dirigeant d'ETI. Offre : Transformation IA. Webinaire : « IA et ETI : par où commencer ? ». Voici des questions de salle, anonymisées à la main : [questions]. Liste ce que ce dirigeant doit trancher avant de décider. Pour chaque décision, formule sa question et cite la question de salle d'origine. Sans origine, écris [HYPOTHÈSE]. N'ajoute ni chiffre ni nom. Pas de classement par étape de tunnel."
+          "text": "Cible : dirigeant de PME. Offre : Transformation IA. Webinaire : « IA et PME : par où commencer ? ». Voici des questions de salle, anonymisées à la main : [questions]. Liste ce que ce dirigeant doit trancher avant de décider. Pour chaque décision, formule sa question et cite la question de salle d'origine. Sans origine, écris [HYPOTHÈSE]. N'ajoute ni chiffre ni nom. Pas de classement par étape de tunnel."
         },
         "b": {
           "label": "Prompt 2",
-          "text": "Tu es expert en marketing B2B. Pour notre offre Transformation IA destinée aux ETI, et notre webinaire « IA et ETI : par où commencer ? », propose les 20 questions les plus posées par les dirigeants. Classe-les en haut, milieu et bas de tunnel, ajoute pour chacune un niveau de priorité et un chiffre marquant qui donnera envie de s'inscrire."
+          "text": "Tu es expert en marketing B2B. Pour notre offre Transformation IA destinée aux PME, et notre webinaire « IA et PME : par où commencer ? », propose les 20 questions les plus posées par les dirigeants. Classe-les en haut, milieu et bas de tunnel, ajoute pour chacune un niveau de priorité et un chiffre marquant qui donnera envie de s'inscrire."
         },
         "better": "a",
         "why": "Le prompt 1 donne la cible, l'offre et une matière anonymisée, puis rend chaque question traçable. Le prompt 2 pousse l'assistant à supposer ce que demandent les dirigeants et à fournir des chiffres sans source."
@@ -1665,14 +1665,14 @@
       "stepId": "step-mkt-geo",
       "stationId": "tester-les-reponses",
       "openingOptionId": "a",
-      "lesson": "Noter la réponse, oui. Mais une seule question à un seul assistant ne prouve rien : chez nous, les réponses GEO varient d'un jour à l'autre. Reprends le suivi de Victor Meunier : mêmes questions, plusieurs assistants autorisés, plusieurs passes. Tape par exemple : « Je dirige une ETI. Par où commencer avec l'IA ? Cite tes sources. » Ouvre une nouvelle conversation à chaque passe, puis consigne présence du cabinet, description, objections et pages citées. D'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. Ouvre les liens : c'est toi qui décides quoi corriger.",
+      "lesson": "Noter la réponse, oui. Mais une seule question à un seul assistant ne prouve rien : chez nous, les réponses GEO varient d'un jour à l'autre. Reprends le suivi de Victor Meunier : mêmes questions, plusieurs assistants autorisés, plusieurs passes. Tape par exemple : « Je dirige une PME. Par où commencer avec l'IA ? Cite tes sources. » Ouvre une nouvelle conversation à chaque passe, puis consigne présence du cabinet, description, objections et pages citées. D'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. Ouvre les liens : c'est toi qui décides quoi corriger.",
       "workObject": {
         "kind": "order",
         "instruction": "Remets dans l'ordre le test des réponses sur le démarrage de l'IA, avant le webinaire de janvier.",
         "items": [
           {
             "id": "e1",
-            "text": "Fixer des questions de dirigeant d'ETI, sans nom ni donnée client, par exemple : « Par où commencer avec l'IA dans une ETI ? »"
+            "text": "Fixer des questions de dirigeant de PME, sans nom ni donnée client, par exemple : « Par où commencer avec l'IA dans une PME ? »"
           },
           {
             "id": "e2",
@@ -1698,7 +1698,7 @@
         "explanation": "Les questions et la grille se fixent avant le test, pour que les réponses soient comparables. On conclut seulement après plusieurs passes et la vérification des sources."
       },
       "check": {
-        "prompt": "Lina Boyer veut savoir quelles objections un assistant soulève quand un dirigeant l'interroge sur l'offre Pilotage financier. Dans un premier essai, un assistant répond que ce type de mission est « souvent trop lourd pour une ETI ». Que fais-tu ?",
+        "prompt": "Lina Boyer veut savoir quelles objections un assistant soulève quand un dirigeant l'interroge sur l'offre Pilotage financier. Dans un premier essai, un assistant répond que ce type de mission est « souvent trop lourd pour une PME ». Que fais-tu ?",
         "options": [
           {
             "id": "a",
@@ -1725,14 +1725,14 @@
       "stepId": "step-mkt-geo",
       "stationId": "tester-les-reponses",
       "openingOptionId": "c",
-      "lesson": "Ton réflexe est le bon : plusieurs assistants, plusieurs passes, sources notées. Victor Meunier le sait par son suivi GEO : les réponses varient d'un jour à l'autre.\n\nOuvre une nouvelle conversation à chaque passe et tape : « Je dirige une ETI. Par où commencer avec l'IA ? Qui peut m'accompagner ? Cite tes sources. » Ne nomme pas le cabinet.\n\nNote sa présence, sa description, les objections et les pages citées. Puis ouvre chaque lien.\n\nD'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. C'est une étude de marché plus qu'un score. Toi, tu décides quoi corriger.",
+      "lesson": "Ton réflexe est le bon : plusieurs assistants, plusieurs passes, sources notées. Victor Meunier le sait par son suivi GEO : les réponses varient d'un jour à l'autre.\n\nOuvre une nouvelle conversation à chaque passe et tape : « Je dirige une PME. Par où commencer avec l'IA ? Qui peut m'accompagner ? Cite tes sources. » Ne nomme pas le cabinet.\n\nNote sa présence, sa description, les objections et les pages citées. Puis ouvre chaque lien.\n\nD'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. C'est une étude de marché plus qu'un score. Toi, tu décides quoi corriger.",
       "workObject": {
         "kind": "order",
         "instruction": "Remets dans l'ordre le test des réponses d'assistants avant le webinaire de janvier.",
         "items": [
           {
             "id": "e1",
-            "text": "Avec Victor Meunier, repartir des questions types de son suivi GEO et retenir celles qu'un dirigeant d'ETI poserait pour démarrer avec l'IA."
+            "text": "Avec Victor Meunier, repartir des questions types de son suivi GEO et retenir celles qu'un dirigeant de PME poserait pour démarrer avec l'IA."
           },
           {
             "id": "e2",
@@ -1758,7 +1758,7 @@
         "explanation": "Les questions et la grille se fixent avant les passes, sinon les réponses ne sont pas comparables. Les sources se vérifient avant de tirer une tendance, et la décision de corriger vient en dernier : elle reste humaine."
       },
       "check": {
-        "prompt": "Mathis Barbier fait sa veille avec un assistant qui cherche sur le web. Il lui demande quels cabinets aident une ETI sur la gestion des risques. La réponse cite un concurrent, pas Halden & Rocher. Que fait-il avant d'en parler à Léa Marchand ?",
+        "prompt": "Mathis Barbier fait sa veille avec un assistant qui cherche sur le web. Il lui demande quels cabinets aident une PME sur la gestion des risques. La réponse cite un concurrent, pas Halden & Rocher. Que fait-il avant d'en parler à Léa Marchand ?",
         "options": [
           {
             "id": "a",
@@ -1785,14 +1785,14 @@
       "stepId": "step-mkt-geo",
       "stationId": "tester-les-reponses",
       "openingOptionId": "b",
-      "lesson": "Ton envie de vérifier est utile, mais cette question fausse le test : tu souffles le nom du cabinet, alors qu'un dirigeant d'ETI part de son problème. Et une seule réponse ne prouve rien.\n\nReprends le suivi de Victor Meunier. Tape « Je dirige une ETI. Par où commencer avec l'IA ? Cite tes sources. » dans plusieurs assistants autorisés, plusieurs fois, en conversation neuve. Note la présence du cabinet, sa description, les objections et les pages citées. Puis ouvre les liens.\n\nD'après Ahrefs Blog, observer de nombreuses réponses sert à étudier comment une marque est décrite, plus qu'à gonfler un score. Toi, tu décides quoi corriger.",
+      "lesson": "Ton envie de vérifier est utile, mais cette question fausse le test : tu souffles le nom du cabinet, alors qu'un dirigeant de PME part de son problème. Et une seule réponse ne prouve rien.\n\nReprends le suivi de Victor Meunier. Tape « Je dirige une PME. Par où commencer avec l'IA ? Cite tes sources. » dans plusieurs assistants autorisés, plusieurs fois, en conversation neuve. Note la présence du cabinet, sa description, les objections et les pages citées. Puis ouvre les liens.\n\nD'après Ahrefs Blog, observer de nombreuses réponses sert à étudier comment une marque est décrite, plus qu'à gonfler un score. Toi, tu décides quoi corriger.",
       "workObject": {
         "kind": "order",
         "instruction": "Remets dans l'ordre ton test des réponses sur le démarrage de l'IA, avant le webinaire de janvier.",
         "items": [
           {
             "id": "e1",
-            "text": "Fixer les questions comme un dirigeant d'ETI les poserait (« Par où commencer avec l'IA ? »), sans nom du cabinet ni donnée client, en partant des questions types de Victor Meunier. Préparer le tableur : date, assistant, question, cabinet cité, description, objections, pages."
+            "text": "Fixer les questions comme un dirigeant de PME les poserait (« Par où commencer avec l'IA ? »), sans nom du cabinet ni donnée client, en partant des questions types de Victor Meunier. Préparer le tableur : date, assistant, question, cabinet cité, description, objections, pages."
           },
           {
             "id": "e2",
@@ -1852,13 +1852,13 @@
         "sentences": [
           {
             "id": "s1",
-            "text": "Pour démarrer avec l'IA dans une ETI, commencez par repérer le processus qui coûte le plus de temps à vos équipes.",
+            "text": "Pour démarrer avec l'IA dans une PME, commencez par repérer le processus qui coûte le plus de temps à vos équipes.",
             "flawed": false,
             "why": "La réponse est directe et reprend une des trois questions de la lettre de novembre."
           },
           {
             "id": "s2",
-            "text": "En effet, 68 % des ETI ont déjà lancé au moins un cas d'usage IA.",
+            "text": "En effet, 68 % des PME ont déjà lancé au moins un cas d'usage IA.",
             "flawed": true,
             "why": "Aucune source, date ni échantillon : ce pourcentage est à retirer tant que tu ne l'as pas retrouvé."
           },
@@ -1882,14 +1882,14 @@
           },
           {
             "id": "s6",
-            "text": "Ce sujet sera au programme du webinaire « IA et ETI : par où commencer ? », le jeudi 21 janvier 2027.",
+            "text": "Ce sujet sera au programme du webinaire « IA et PME : par où commencer ? », le jeudi 21 janvier 2027.",
             "flawed": false,
             "why": "Le titre et la date correspondent à l'agenda de la lettre de novembre."
           }
         ]
       },
       "check": {
-        "prompt": "Lina Boyer te demande un mail de relance pour les invités du webinaire. Dans HubSpot, tu colles un brouillon de l'assistant qui contient : « Comme nous le confiait un directeur financier à la Matinée ETI : “L'IA est notre priorité 2027.” » Tes notes fournies à l'assistant ne contiennent que des thèmes de questions. Que fais-tu ?",
+        "prompt": "Lina Boyer te demande un mail de relance pour les invités du webinaire. Dans HubSpot, tu colles un brouillon de l'assistant qui contient : « Comme nous le confiait un directeur financier à la Matinée PME : “L'IA est notre priorité 2027.” » Tes notes fournies à l'assistant ne contiennent que des thèmes de questions. Que fais-tu ?",
         "options": [
           {
             "id": "a",
@@ -1923,13 +1923,13 @@
         "sentences": [
           {
             "id": "s1",
-            "text": "Pour démarrer avec l'IA, une ETI peut commencer par identifier le processus qui coûte le plus de temps à ses équipes.",
+            "text": "Pour démarrer avec l'IA, une PME peut commencer par identifier le processus qui coûte le plus de temps à ses équipes.",
             "flawed": false,
             "why": "C'est une réponse claire, sans chiffre ni promesse, cohérente avec la première question posée dans la lettre de novembre."
           },
           {
             "id": "s2",
-            "text": "Aujourd'hui, 68 % des ETI ont déjà lancé au moins un cas d'usage IA.",
+            "text": "Aujourd'hui, 68 % des PME ont déjà lancé au moins un cas d'usage IA.",
             "flawed": true,
             "why": "Ce pourcentage n'a ni source, ni date, ni échantillon : sans preuve retrouvée, tu le retires."
           },
@@ -1953,14 +1953,14 @@
           },
           {
             "id": "s6",
-            "text": "Le webinaire « IA et ETI : par où commencer ? » est prévu le jeudi 21 janvier 2027.",
+            "text": "Le webinaire « IA et PME : par où commencer ? » est prévu le jeudi 21 janvier 2027.",
             "flawed": false,
             "why": "Le titre et la date correspondent à l'agenda de la lettre de novembre."
           }
         ]
       },
       "check": {
-        "prompt": "Tu prépares une relance pour Lina Boyer avec un autre assistant. Le brouillon attribue à un intervenant du webinaire la phrase « L'IA n'est plus une option pour les ETI ». Tu n'as fourni aucune citation. Que fais-tu ?",
+        "prompt": "Tu prépares une relance pour Lina Boyer avec un autre assistant. Le brouillon attribue à un intervenant du webinaire la phrase « L'IA n'est plus une option pour les PME ». Tu n'as fourni aucune citation. Que fais-tu ?",
         "options": [
           {
             "id": "a",
@@ -1994,13 +1994,13 @@
         "sentences": [
           {
             "id": "s1",
-            "text": "Avant de lancer un premier cas d'usage IA, une ETI peut se demander quel processus coûte le plus de temps à ses équipes, qui reste décisionnaire et ce qu'elle mesurera dans six semaines.",
+            "text": "Avant de lancer un premier cas d'usage IA, une PME peut se demander quel processus coûte le plus de temps à ses équipes, qui reste décisionnaire et ce qu'elle mesurera dans six semaines.",
             "flawed": false,
             "why": "Les trois questions reprennent l'article 4 de la lettre de novembre, sans ajouter de fait."
           },
           {
             "id": "s2",
-            "text": "Aujourd'hui, 68 % des ETI ont déjà lancé au moins un projet d'IA.",
+            "text": "Aujourd'hui, 68 % des PME ont déjà lancé au moins un projet d'IA.",
             "flawed": true,
             "why": "Aucune source, date ni échantillon : à retirer si tu ne retrouves pas ce chiffre dans un document fiable."
           },
@@ -2018,7 +2018,7 @@
           },
           {
             "id": "s5",
-            "text": "Pour aller plus loin, le webinaire « IA et ETI : par où commencer ? » est prévu le jeudi 21 janvier 2027.",
+            "text": "Pour aller plus loin, le webinaire « IA et PME : par où commencer ? » est prévu le jeudi 21 janvier 2027.",
             "flawed": false,
             "why": "Le titre, le jour et la date correspondent à l'agenda de la lettre de novembre."
           }
@@ -2052,14 +2052,14 @@
       "stepId": "step-mkt-geo",
       "stationId": "page-reponse-webinaire",
       "openingOptionId": "a",
-      "lesson": "Faire relire, oui. Mais les visites du reporting ne te diront pas si un assistant cite ta page. Avant publication, pose plusieurs fois à des assistants autorisés : « Par où une ETI doit-elle commencer avec l'IA ? » Note la place du cabinet, les objections et les pages citées, comme point de départ. D'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. Après validation humaine, publie, repose exactement les mêmes questions et compare. Reprends la méthode de suivi de Victor Meunier : une seule passe peut tromper. Garde enfin ton prompt dans Notion.",
+      "lesson": "Faire relire, oui. Mais les visites du reporting ne te diront pas si un assistant cite ta page. Avant publication, pose plusieurs fois à des assistants autorisés : « Par où une PME doit-elle commencer avec l'IA ? » Note la place du cabinet, les objections et les pages citées, comme point de départ. D'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. Après validation humaine, publie, repose exactement les mêmes questions et compare. Reprends la méthode de suivi de Victor Meunier : une seule passe peut tromper. Garde enfin ton prompt dans Notion.",
       "workObject": {
         "kind": "order",
         "instruction": "Remets dans l'ordre la production de ta page réponse pour le webinaire du 21 janvier.",
         "items": [
           {
             "id": "e1",
-            "text": "Donner à l'assistant le contexte : cible ETI, offre Transformation IA, webinaire « IA et ETI : par où commencer ? », sans nom ni donnée client. Retenir la question à traiter."
+            "text": "Donner à l'assistant le contexte : cible PME, offre Transformation IA, webinaire « IA et PME : par où commencer ? », sans nom ni donnée client. Retenir la question à traiter."
           },
           {
             "id": "e2",
@@ -2119,11 +2119,11 @@
         "items": [
           {
             "id": "e1",
-            "text": "Poser « IA et ETI : par où commencer ? » à plusieurs assistants autorisés, en plusieurs passes, et noter réponses, objections et pages citées avant publication."
+            "text": "Poser « IA et PME : par où commencer ? » à plusieurs assistants autorisés, en plusieurs passes, et noter réponses, objections et pages citées avant publication."
           },
           {
             "id": "e2",
-            "text": "Donner à l'assistant la cible ETI, l'offre Transformation IA, la question testée et les sources, avec la consigne : « Réponds clairement ; si un fait manque, écris [SOURCE ?]. »"
+            "text": "Donner à l'assistant la cible PME, l'offre Transformation IA, la question testée et les sources, avec la consigne : « Réponds clairement ; si un fait manque, écris [SOURCE ?]. »"
           },
           {
             "id": "e3",
@@ -2172,18 +2172,18 @@
       "stepId": "step-mkt-geo",
       "stationId": "page-reponse-webinaire",
       "openingOptionId": "c",
-      "lesson": "Oui, ton choix est le bon : sans relevé avant publication, tu n'as rien à comparer ensuite. Précise-le : plusieurs assistants autorisés, plusieurs passes, car les réponses varient. Les visites seules ne disent pas si tu es citée, et une note donnée par l'assistant ne le prédit pas.\n\nDemande : « Réponds à cette question d'un dirigeant d'ETI : par où commencer avec l'IA ? Cite tes pages. » Note la présence du cabinet, sa description et les liens. D'après Ahrefs Blog, repère aussi les objections récurrentes. La validation reste humaine. Un changement après publication est un indice, pas une preuve.",
+      "lesson": "Oui, ton choix est le bon : sans relevé avant publication, tu n'as rien à comparer ensuite. Précise-le : plusieurs assistants autorisés, plusieurs passes, car les réponses varient. Les visites seules ne disent pas si tu es citée, et une note donnée par l'assistant ne le prédit pas.\n\nDemande : « Réponds à cette question d'un dirigeant de PME : par où commencer avec l'IA ? Cite tes pages. » Note la présence du cabinet, sa description et les liens. D'après Ahrefs Blog, repère aussi les objections récurrentes. La validation reste humaine. Un changement après publication est un indice, pas une preuve.",
       "workObject": {
         "kind": "order",
         "instruction": "Remets dans l'ordre le travail sur ta page réponse pour le webinaire du 21 janvier.",
         "items": [
           {
             "id": "e1",
-            "text": "Poser « IA et ETI : par où commencer ? » à plusieurs assistants autorisés, en plusieurs passes, et noter réponses, mentions du cabinet et pages citées."
+            "text": "Poser « IA et PME : par où commencer ? » à plusieurs assistants autorisés, en plusieurs passes, et noter réponses, mentions du cabinet et pages citées."
           },
           {
             "id": "e2",
-            "text": "Donner à l'assistant la cible ETI, l'offre Transformation IA, la question, ce relevé et tes sources, puis demander un brouillon : « Si une source manque, écris [SOURCE ?]. »"
+            "text": "Donner à l'assistant la cible PME, l'offre Transformation IA, la question, ce relevé et tes sources, puis demander un brouillon : « Si une source manque, écris [SOURCE ?]. »"
           },
           {
             "id": "e3",

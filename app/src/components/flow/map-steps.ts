@@ -1,3 +1,4 @@
+import sessions from "@/data/lessons/sessions.json";
 import progress from "@/data/mock/progress.json";
 import steps from "@/data/mock/steps.json";
 import type { MapStep } from "@/components/screens/Parcours";
@@ -19,4 +20,10 @@ export const MAP_STEPS: MapStep[] = (
 export const ACQUIRED: Record<string, string[]> = {};
 for (const p of progress as { userId: string; stepId: string; status: string }[]) {
   if (p.status === "done") (ACQUIRED[p.userId] ??= []).push(p.stepId);
+}
+
+/** What a finished course taught, per employee and step: the stations of the pre-generated lesson. */
+export const LEARNED: Record<string, Record<string, string[]>> = {};
+for (const m of (sessions as { maps: { userId: string; stepId: string; stations: { title: string }[] }[] }).maps) {
+  (LEARNED[m.userId] ??= {})[m.stepId] = m.stations.map((st) => st.title);
 }

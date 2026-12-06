@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { FinishLesson } from "@/components/lesson/FinishLesson";
 import { PrepareLessonForm } from "@/components/lesson/PrepareLessonForm";
 import { stepArt } from "@/components/lesson/art";
 import styles from "@/components/lesson/lesson.module.css";
@@ -22,7 +23,10 @@ export const metadata = { title: "Ma leçon" };
 // Drawing the map or writing a station can take a while; this lifts the platform limit for the server actions here.
 export const maxDuration = 180;
 
-type PageParams = { params: Promise<{ stepId: string }>; searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
+type PageParams = {
+  params: Promise<{ stepId: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
 
 const BACK = (
   <p>
@@ -68,16 +72,26 @@ async function Lesson({ params }: PageParams) {
         <div className="eyebrow">Ma leçon</div>
         <h1 className="h-fell">Une leçon écrite pour toi</h1>
         <p>
-          On dessine la carte de ta leçon à partir de ton poste, de tes tâches et des règles du cabinet : quelques stations,
-          une à la fois, puis un exercice corrigé à la fin.
+          On dessine la carte de ta leçon à partir de ton poste, de tes tâches
+          et des règles du cabinet : quelques stations, une à la fois, puis un
+          exercice corrigé à la fin.
         </p>
-        <PrepareLessonForm stepId={stepId} forUserId={null} action={prepareLessonAction} pendingText="La carte de ta leçon se dessine… (20 à 40 s)" />
+        <PrepareLessonForm
+          stepId={stepId}
+          forUserId={null}
+          action={prepareLessonAction}
+          pendingText="La carte de ta leçon se dessine… (20 à 40 s)"
+        />
       </div>
     );
   }
 
-  const [roadmap, user] = await Promise.all([getRoadmapForUser(session.userId), getStore().getUser(session.userId)]);
-  const stepTitle = roadmap?.nodes.find((n) => n.id === stepId)?.title ?? view.map.objective;
+  const [roadmap, user] = await Promise.all([
+    getRoadmapForUser(session.userId),
+    getStore().getUser(session.userId),
+  ]);
+  const stepTitle =
+    roadmap?.nodes.find((n) => n.id === stepId)?.title ?? view.map.objective;
   const actions: SessionActions = {
     answerOpening: answerOpeningAction.bind(null, stepId),
     recordWork: recordWorkAction.bind(null, stepId),
@@ -87,15 +101,18 @@ async function Lesson({ params }: PageParams) {
   };
 
   return (
-    <LessonSession
-      view={view}
-      learnerFirstName={user?.name.split(" ")[0] ?? ""}
-      stepTitle={stepTitle}
-      artSrc={stepArt(stepId)}
-      actions={actions}
-      tutorEndpoint="/api/tutor"
-      stepId={stepId}
-    />
+    <>
+      <LessonSession
+        view={view}
+        learnerFirstName={user?.name.split(" ")[0] ?? ""}
+        stepTitle={stepTitle}
+        artSrc={stepArt(stepId)}
+        actions={actions}
+        tutorEndpoint="/api/tutor"
+        stepId={stepId}
+      />
+      <FinishLesson stepId={stepId} />
+    </>
   );
 }
 

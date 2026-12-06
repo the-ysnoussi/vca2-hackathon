@@ -42,7 +42,7 @@ type Analysis = {
 const ANALYSIS_MARKETING: Analysis = {
   you: [
     { label: 'Tes compétences acquises', detail: 'brief, vérification, veille, voix de la marque' },
-    { label: 'Tes points à renforcer', detail: 'calendrier éditorial, mesure de l’impact' },
+    { label: 'Tes points à renforcer', detail: 'être cité par les assistants IA, mesure de l’impact' },
     { label: 'Tes points forts à pousser', detail: 'rédaction, ton sobre et précis' },
   ],
   // the firm: the training is built on these three, so it is specific to this company
@@ -80,12 +80,20 @@ export const analysisFor = (roleId: string | undefined): Analysis => (roleId ===
 /** The first training the analysis picks, per field. Marketing has its lesson written in advance (Nora's demo). */
 export const FIRST: Record<string, { stepId: string; why: string }> = {
   marketing: {
-    stepId: 'step-mkt-calendrier',
-    why: 'C’est là que l’écart est le plus grand : ton équipe doit publier une étude chaque trimestre, et la rédaction prend encore un quart de ton temps.',
+    stepId: 'step-mkt-geo',
+    why: 'C’est nouveau ce mois-ci : les dirigeants posent leurs questions à ChatGPT ou Copilot avant de chercher un cabinet. Si l’assistant ne cite pas Halden & Rocher, le cabinet n’existe pas pour eux.',
   },
   dev: {
     stepId: 'step-dev-tests',
     why: 'C’est là que l’écart est le plus grand : les tests écrits par l’assistant passent du premier coup, et personne ne vérifie qu’ils attrapent une vraie erreur.',
+  },
+};
+
+/** The course that follows the first one, per field (shown on the map once the first is finished). */
+export const NEXT: Record<string, { stepId: string; why: string }> = {
+  marketing: {
+    stepId: 'step-mkt-calendrier',
+    why: 'Tu sais maintenant écrire une page qu’un assistant peut citer. Prochaine étape : en produire une par mois sans y passer tes journées, avec un calendrier où l’IA prépare les premiers jets.',
   },
 };
 
