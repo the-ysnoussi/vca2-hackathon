@@ -1,30 +1,49 @@
 'use client';
 // The quiz before the analysis: five work situations from the firm, so the platform knows what the employee already
-// masters and can write a training for them. In the demo it is skipped with « Passer le quiz »; it is there to show it.
+// masters and can write a training for them. The demo can skip it (« Passer le quiz »); the MVP sends the answers to
+// the server, where the analysis reads them.
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { quizFor } from '@/components/flow/assessment';
+import { quizFor, type QuizItem } from '@/components/flow/assessment';
 import { useEmployee } from './useEmployee';
 import styles from './quiz.module.css';
 
 type Pick = number | number[] | null;
 
+/** The demo: the quiz of the role picked on the deck, answers not kept. */
 export function Quiz() {
   const router = useRouter();
   const session = useEmployee({ needRole: true });
+  if (!session?.role) return null;
+  // the quiz fades out, then the analysis comes in (no hard cut)
+  const finish = () => new Promise<void>((done) => setTimeout(() => { router.push('/analyse'); done(); }, 280));
+  return <QuizView items={quizFor(session.role.id)} onFinish={finish} canSkip />;
+}
+
+/**
+ * `onFinish` gets one answer per question (an option index, a list for « plusieurs réponses », null if skipped)
+ * and returns an error message when they could not be saved.
+ */
+export function QuizView({ items: quiz, onFinish, canSkip = false }: {
+  items: QuizItem[];
+  onFinish: (answers: Pick[]) => void | Promise<string | void>;
+  canSkip?: boolean;
+}) {
   const [index, setIndex] = useState(0);
   const [pick, setPick] = useState<Pick>(null);
+  const [answers, setAnswers] = useState<Pick[]>([]);
   const [leaving, setLeaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   // Next keeps hidden pages alive: start the quiz over (and visible) each time it is shown again.
   useLayoutEffect(
     () => () => {
       setLeaving(false);
       setIndex(0);
       setPick(null);
+      setAnswers([]);
     },
     [],
   );
-  const quiz = quizFor(session?.role?.id);
   const item = quiz[index];
   const total = quiz.length;
   const hasPick = Array.isArray(pick) ? pick.length > 0 : pick !== null;
@@ -35,16 +54,24 @@ export function Quiz() {
       setPick(list.includes(i) ? list.filter((x) => x !== i) : [...list, i]);
     } else setPick(i);
   }
-  /** The quiz fades out, then the analysis comes in (no hard cut). */
-  function leave() {
+  /** The quiz fades out once the answers are kept, then the analysis comes in (no hard cut). */
+  async function leave(all: Pick[]) {
     if (leaving) return;
     setLeaving(true);
-    setTimeout(() => router.push('/analyse'), 280);
+    setError(null);
+    const failed = await onFinish(all);
+    if (failed) {
+      setLeaving(false);
+      setError(failed);
+    }
   }
   function next() {
+    if (leaving) return;
+    const all = [...answers.slice(0, index), pick];
+    setAnswers(all);
+    if (index + 1 >= total) return void leave(all); // the last pick stays, so a failed send can be retried
     setPick(null);
-    if (index + 1 < total) setIndex(index + 1);
-    else leave();
+    setIndex(index + 1);
   }
 
   // 1–9 choose, Enter validates
@@ -58,7 +85,6 @@ export function Quiz() {
     return () => removeEventListener('keydown', onKey);
   });
 
-  if (!session?.role) return null;
   const on = (i: number) => (Array.isArray(pick) ? pick.includes(i) : pick === i);
 
   return (
@@ -109,12 +135,16 @@ export function Quiz() {
 
       <footer className={styles.foot} data-leaving={leaving || undefined}>
         <div className={styles.footIn}>
-          <button className="alt" onClick={leave}>
-            Passer le quiz →
-          </button>
-          <span className={styles.why}>Tes réponses disent à l’analyse ce que tu maîtrises déjà.</span>
+          {canSkip && (
+            <button className="alt" onClick={() => void leave([])}>
+              Passer le quiz →
+            </button>
+          )}
+          <span className={styles.why} role={error ? 'alert' : undefined}>
+            {error ?? 'Tes réponses disent à l’analyse ce que tu maîtrises déjà.'}
+          </span>
           <button className="cta" disabled={!hasPick || leaving} onClick={next}>
-            {index + 1 < total ? 'Valider' : 'Terminer'}
+            {index + 1 < total ? 'Valider' : leaving ? 'Envoi…' : 'Terminer'}
           </button>
         </div>
       </footer>

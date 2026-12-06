@@ -466,6 +466,11 @@
   .facts {
     grid-template-columns: 1fr;
   }
+  .prep {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
 }
 
 /* ---------- 4. after a course: the skill just learned turns green, the next one is prepared ---------- */
@@ -519,7 +524,14 @@
   }
 }
 .prep {
-  max-width: 900px;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.prep :global(.cta) {
+  flex: none;
+  animation: fadeUp 0.5s var(--ease) 0.15s both;
 }
 .prep p {
   max-width: none;

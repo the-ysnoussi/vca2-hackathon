@@ -13,6 +13,7 @@ import type {
   RoadmapStep,
   SurveyResponse,
   TutorMessage,
+  User,
 } from "../types";
 import { mockExtraMethods } from "./mock-extra";
 import { mockLessonV2Methods } from "./lesson-v2-mock";
@@ -101,6 +102,11 @@ export function createMockStore(): DataStore {
     },
     async getUser(userId) {
       return copy(state().users.find((u) => u.id === userId) ?? null);
+    },
+    async createUser(input) {
+      const user: User = { ...copy(input), createdAt: new Date().toISOString() };
+      state().users.push(user);
+      return copy(user);
     },
 
     // Survey

@@ -9,27 +9,38 @@ import { useEmployee } from './useEmployee';
 import type { MapStep } from './Parcours';
 import styles from './onboard.module.css';
 
+/** The demo: the course finished with « Finir le cours », its stations from the pre-written lesson. */
 export function Bravo({ steps, learned }: { steps: MapStep[]; learned: Record<string, Record<string, string[]>> }) {
   const router = useRouter();
   const session = useEmployee({ needRole: true });
-  const [leaving, setLeaving] = useState(false);
-  useLayoutEffect(() => () => setLeaving(false), []);
   if (!session?.role) return null;
 
-  const stepId = session.finished.at(-1);
-  const step = steps.find((s) => s.id === stepId);
+  const step = steps.find((s) => s.id === session.finished.at(-1));
   if (!step) {
     router.replace('/app/carte');
     return null;
   }
-  const can = learned[session.person.userId]?.[step.id] ?? [];
-  const first = session.person.name.split(' ')[0];
+  return (
+    <BravoView
+      firstName={session.person.name.split(' ')[0]}
+      step={step}
+      can={learned[session.person.userId]?.[step.id] ?? []}
+      href="/progres"
+    />
+  );
+}
+
+/** `can`: what the employee can do now (the stations of the lesson); the button leads to the map (`href`). */
+export function BravoView({ firstName, step, can, href }: { firstName: string; step: MapStep; can: string[]; href: string }) {
+  const router = useRouter();
+  const [leaving, setLeaving] = useState(false);
+  useLayoutEffect(() => () => setLeaving(false), []);
 
   function next() {
     if (leaving) return;
     setLeaving(true);
     setWorldScene('gone'); // the landscape sinks, then the map is drawn on plain paper
-    setTimeout(() => router.push('/progres'), 650);
+    setTimeout(() => router.push(href), 650);
   }
 
   return (
@@ -40,7 +51,7 @@ export function Bravo({ steps, learned }: { steps: MapStep[]; learned: Record<st
         <img src={stepArt(step.id, step.depth)} alt="" />
       </div>
       <div className="eyebrow">Cours terminé · nouvelle compétence</div>
-      <h1 className="h-fell">Bravo, {first} !</h1>
+      <h1 className="h-fell">Bravo, {firstName} !</h1>
       <p className={styles.bravoLede}>
         Tu sais maintenant <b>{step.title.charAt(0).toLowerCase() + step.title.slice(1)}</b>.
       </p>

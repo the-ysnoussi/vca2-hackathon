@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { FinishLesson } from "@/components/lesson/FinishLesson";
-import { withBase } from "@/lib/base";
+import { IS_MVP, withBase } from "@/lib/base";
+import { LessonValidated } from "@/components/mvp/LessonValidated";
 import { PrepareLessonForm } from "@/components/lesson/PrepareLessonForm";
 import { stepArt } from "@/components/lesson/art";
 import styles from "@/components/lesson/lesson.module.css";
@@ -91,8 +92,8 @@ async function Lesson({ params }: PageParams) {
     getRoadmapForUser(session.userId),
     getStore().getUser(session.userId),
   ]);
-  const stepTitle =
-    roadmap?.nodes.find((n) => n.id === stepId)?.title ?? view.map.objective;
+  const node = roadmap?.nodes.find((n) => n.id === stepId);
+  const stepTitle = node?.title ?? view.map.objective;
   const actions: SessionActions = {
     answerOpening: answerOpeningAction.bind(null, stepId),
     recordWork: recordWorkAction.bind(null, stepId),
@@ -112,7 +113,8 @@ async function Lesson({ params }: PageParams) {
         tutorEndpoint={withBase("/api/tutor")}
         stepId={stepId}
       />
-      <FinishLesson stepId={stepId} />
+      {/* MVP: the course ends when the graded exercise passes; the demo shows the way out with a button */}
+      {IS_MVP ? node?.status === "done" && <LessonValidated stepId={stepId} /> : <FinishLesson stepId={stepId} />}
     </>
   );
 }

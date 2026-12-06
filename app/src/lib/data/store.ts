@@ -54,6 +54,8 @@ export interface DataStore {
   listUsers(): Promise<User[]>;
   listUsersByCompany(companyId: string): Promise<User[]>;
   getUser(userId: string): Promise<User | null>;
+  /** The MVP's sign-up: one new employee per visitor. */
+  createUser(user: Omit<User, "createdAt">): Promise<User>;
 
   // Survey
   getSurvey(userId: string): Promise<SurveyResponse | null>;

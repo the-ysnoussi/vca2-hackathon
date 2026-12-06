@@ -8,6 +8,7 @@ import { useEmployee } from './useEmployee';
 import type { MapStep } from './Parcours';
 import styles from './onboard.module.css';
 
+/** The demo: the first training of the role picked on the deck; the button opens the engine session there. */
 export function Pret({ steps }: { steps: MapStep[] }) {
   const session = useEmployee({ needRole: true });
   const [pending, startTransition] = useTransition();
@@ -20,13 +21,22 @@ export function Pret({ steps }: { steps: MapStep[] }) {
     saveProgress({ bilanDone: true });
     startTransition(() => signInTo(session!.person.userId, `/app/carte/${stepId}/lecon`));
   }
+  return <PretView stepId={stepId} title={first?.title} depth={first?.depth ?? 0} onStart={start} pending={pending} />;
+}
 
+export function PretView({ stepId, title, depth, onStart, pending }: {
+  stepId: string;
+  title: string | undefined;
+  depth: number;
+  onStart: () => void;
+  pending: boolean;
+}) {
   return (
     <div className={styles.pret}>
       {/* eslint-disable-next-line @next/next/no-img-element -- painted skill object */}
-      <img className={styles.pretArt} src={stepArt(stepId, first?.depth ?? 0)} alt="" />
+      <img className={styles.pretArt} src={stepArt(stepId, depth)} alt="" />
       <div className="eyebrow">Ta première formation est prête</div>
-      <h1 className="h-fell">{first?.title ?? 'Ta première formation'}</h1>
+      <h1 className="h-fell">{title ?? 'Ta première formation'}</h1>
       <ul className={styles.facts}>
         <li>
           <b>12 min</b>
@@ -41,7 +51,7 @@ export function Pret({ steps }: { steps: MapStep[] }) {
           <span>corrigé avec les critères de ton équipe</span>
         </li>
       </ul>
-      <button className="cta" onClick={start} disabled={pending}>
+      <button className="cta" onClick={onStart} disabled={pending}>
         {pending ? 'Ouverture…' : 'Commencer ma formation →'}
       </button>
     </div>
