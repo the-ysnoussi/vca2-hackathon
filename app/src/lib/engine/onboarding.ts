@@ -31,7 +31,8 @@ export const FirstNameSchema = z
   .regex(/^[\p{L}][\p{L}' -]*$/u, "Seulement des lettres, des espaces, des tirets ou des apostrophes.");
 
 export async function createMvpEmployee(firstName: string): Promise<User> {
-  const name = FirstNameSchema.parse(firstName);
+  // « camille » → « Camille », « jean-marc » → « Jean-Marc »
+  const name = FirstNameSchema.parse(firstName).replace(/(^|[\s'-])(\p{L})/gu, (_, sep: string, c: string) => sep + c.toUpperCase());
   const id = `user-mvp-${randomUUID().slice(0, 12)}`;
   return getStore().createUser({
     id,

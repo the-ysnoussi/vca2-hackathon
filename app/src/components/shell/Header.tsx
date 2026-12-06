@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { logout, resetProgress, useSession } from '@/components/flow/session';
 import { Brand } from '@/components/shared/Brand';
 import { IS_MVP } from '@/lib/base';
+import { signOut } from '@/lib/auth/actions';
 import styles from './shell.module.css';
 
 // the MVP has no role to pick: it comes with the account
@@ -17,7 +18,8 @@ const STEPS = [
   { key: '/pret', label: 'Ta formation' },
 ];
 
-export function Header() {
+/** `account`: the MVP's signed-in employee (from the server). The demo reads its own session from the browser instead. */
+export function Header({ account = null }: { account?: { name: string } | null }) {
   const path = usePathname();
   const router = useRouter();
   const session = useSession();
@@ -34,7 +36,7 @@ export function Header() {
   const current = STEPS.findIndex((s) => path.startsWith(s.key));
   // The front door belongs to nobody: the name appears only once a code is entered.
   const atDoor = path === '/' || path.startsWith('/connexion');
-  const person = atDoor ? undefined : session?.person;
+  const person = atDoor ? undefined : IS_MVP ? (account ? { name: account.name, hr: false } : undefined) : session?.person;
 
   return (
     <>
@@ -51,12 +53,12 @@ export function Header() {
               </button>
               {menu && (
                 <div className={styles.menu} role="menu">
-                  {!person.hr && (
+                  {!person.hr && !IS_MVP && (
                     <button role="menuitem" onClick={() => { resetProgress(); setMenu(false); router.push('/cartes'); }}>
                       Recommencer l’accueil
                     </button>
                   )}
-                  <button role="menuitem" onClick={() => { logout(); setMenu(false); router.push('/'); }}>
+                  <button role="menuitem" onClick={() => { setMenu(false); if (IS_MVP) void signOut(); else { logout(); router.push('/'); } }}>
                     Se déconnecter
                   </button>
                 </div>
