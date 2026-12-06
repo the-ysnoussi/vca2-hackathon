@@ -7,7 +7,11 @@ import { modelForTier } from "@/lib/agents/run";
 import { buildTutorSystem, fallbackAnswer, loadTutorContext } from "@/lib/engine/tutor";
 import { checkRateLimit } from "@/lib/rate-limit";
 
-const bodySchema = z.object({ message: z.string().trim().min(1).max(2000) });
+const bodySchema = z.object({
+  message: z.string().trim().min(1).max(2000),
+  stepId: z.string().trim().min(1).max(100).optional(),
+  stationId: z.string().trim().min(1).max(100).optional(),
+});
 const HISTORY_LIMIT = 20;
 
 const textHeaders = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
@@ -23,7 +27,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return plain("Écris ta question (2000 caractères maximum).", 400);
-  const { message } = parsed.data;
+  const { message, stepId, stationId } = parsed.data;
 
   const limit = checkRateLimit(session.userId);
   if (!limit.allowed) {
@@ -52,7 +56,7 @@ export async function POST(request: Request): Promise<Response> {
   });
 
   // Built before streaming starts: context, KB passages and the active lesson are all resolved here (v2).
-  const system = await buildTutorSystem(session, message, context).catch((error) => {
+  const system = await buildTutorSystem(session, message, context, { stepId, stationId }).catch((error) => {
     console.error("[tutor] failed to build the prompt", error);
     return null;
   });

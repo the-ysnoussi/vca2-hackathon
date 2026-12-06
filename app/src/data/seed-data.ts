@@ -159,7 +159,7 @@ const roles: CompanyRole[] = [
     fieldId: "developpement",
     title: "Développeur·se",
     family: "tech",
-    card: { title: "Le Développeur", imageKey: "dev" },
+    card: { title: "La Développeuse", imageKey: "dev" },
     workflowIds: [],
     tools: ["GitHub", "VS Code"],
   },
@@ -218,6 +218,7 @@ const userSpecs: UserSpec[] = [
   emp("user-ilyes", "Ilyes Maillard", "role-bd", 115),
   emp("user-leila", "Leïla Garnier", "role-bd", 100),
   emp("user-lou", "Lou Dupuis", "role-dev", 105),
+  emp("user-laure", "Laure Brunet", "role-dev", 110),
   emp("user-julie", "Julie Morel", "role-pmo", 112),
 ];
 
@@ -382,6 +383,19 @@ const surveyAnswers: Record<string, { daysAgo: number; answers: SurveyAnswers }>
       time_sinks: ["production", "research"],
       goal: "new_skills",
       learning_style: "doing",
+    },
+  },
+  "user-laure": {
+    daysAgo: 21,
+    answers: {
+      experience: "3to7",
+      ai_comfort: 4,
+      ai_tools: ["chat_assistant"],
+      time_sinks: ["meetings", "research"],
+      goal: "new_skills",
+      learning_style: "doing",
+      context:
+        "Le générateur de propositions et les intégrations HubSpot. Je voudrais y brancher un modèle qui propose la section « Compréhension du besoin » à partir des notes de qualification, et je n'ai jamais confié une tâche entière à un agent.",
     },
   },
   "user-julie": {
@@ -849,6 +863,26 @@ const devSteps: StepSpec[] = [
         10,
         "On ajoute une fonctionnalité à une petite application, étape par étape. Tu vois comment un bon découpage, un test d'abord, puis le code, évite les allers-retours inutiles.",
       ],
+      [
+        "tutorial",
+        "Quand lâcher l'assistant et reprendre le clavier",
+        8,
+        "Trois échanges sans progrès, un correctif qui en casse un autre, une réponse de plus en plus longue : ce sont les signaux pour reformuler ou écrire toi-même. Tu t'entraînes à repérer le moment sur un vrai échange.",
+      ],
+    ],
+  },
+  {
+    id: "step-dev-contexte",
+    title: "Donner le contexte du dépôt à l'assistant",
+    description: "Fournir les conventions, les fichiers et les contraintes du projet pour obtenir du code qui s'intègre.",
+    parents: ["step-dev-assistant"],
+    lessons: [
+      [
+        "tutorial",
+        "Le fichier de conventions : une page qui change la qualité des réponses",
+        9,
+        "Une page décrit l'architecture, les conventions de nommage, les commandes de test et ce qu'il ne faut jamais toucher. Tu la maintiens comme du code, avec une revue à chaque changement important.",
+      ],
     ],
   },
   {
@@ -863,19 +897,25 @@ const devSteps: StepSpec[] = [
         10,
         "Tu apprends à vérifier cinq points : le cas limite oublié, la dépendance inutile, l'erreur silencieuse, la fuite de données, le nom trompeur. Chaque point vient avec un exemple tiré d'un vrai dépôt interne.",
       ],
+      [
+        "case",
+        "Une pull request de 400 lignes écrite en vingt minutes",
+        12,
+        "Tu relis une pull request générée pour l'outil de propositions : elle compile, les tests passent, et elle contient pourtant deux comportements que personne n'a demandés. Tu écris les trois commentaires de revue qui comptent.",
+      ],
     ],
   },
   {
-    id: "step-dev-contexte",
-    title: "Donner du contexte à l'assistant",
-    description: "Fournir les conventions, les fichiers et les contraintes du projet pour obtenir du code qui s'intègre.",
-    parents: ["step-dev-assistant"],
+    id: "step-dev-debug",
+    title: "Déboguer avec l'assistant",
+    description: "Donner une erreur, une trace et le bon extrait de code pour trouver la cause, pas seulement un correctif qui masque le symptôme.",
+    parents: ["step-dev-contexte"],
     lessons: [
       [
         "tutorial",
-        "Le fichier de conventions : une page qui change la qualité des réponses",
+        "De la trace d'erreur à la cause : poser le bon problème",
         9,
-        "Une page décrit l'architecture, les conventions de nommage, les commandes de test et ce qu'il ne faut jamais toucher. Tu la maintiens comme du code, avec une revue à chaque changement important.",
+        "Une trace, l'extrait de code concerné, ce que tu as déjà essayé : trois éléments suffisent. Tu demandes d'abord des hypothèses classées, tu vérifies la plus probable par un test, et tu refuses le correctif qui avale l'erreur.",
       ],
     ],
   },
@@ -891,11 +931,17 @@ const devSteps: StepSpec[] = [
         10,
         "Un test qui passe toujours ne protège de rien. Tu introduis une erreur volontaire et tu vérifies que les tests générés la détectent. Sinon, tu les réécris.",
       ],
+      [
+        "case",
+        "Le test généré qui vérifiait le bug",
+        10,
+        "Un assistant écrit un test à partir du code existant : il décrit ce que le code fait, pas ce qu'il doit faire, et valide donc l'erreur. Tu écris la règle attendue d'abord, puis tu compares.",
+      ],
     ],
   },
   {
     id: "step-dev-securite",
-    title: "Sécurité du code généré",
+    title: "Secrets et failles du code généré",
     description: "Reconnaître les failles classiques qu'un assistant introduit avec confiance : injections, secrets, validation absente.",
     parents: ["step-dev-revue"],
     lessons: [
@@ -904,6 +950,40 @@ const devSteps: StepSpec[] = [
         "Trois failles dans un code qui avait l'air propre",
         9,
         "Un module généré en quelques minutes passe la revue rapide, mais contient une clé en dur, une entrée non validée et une requête construite par concaténation. Tu les retrouves puis tu écris la règle d'équipe qui les prévient.",
+      ],
+      [
+        "tutorial",
+        "Ce qui ne doit jamais entrer dans un prompt",
+        7,
+        "Clés d'API, données de production, noms de clients : tu apprends à préparer un extrait de code qu'on peut coller sans risque, et ce qu'il faut faire le jour où une clé est partie dans une conversation.",
+      ],
+    ],
+  },
+  {
+    id: "step-dev-dependances",
+    title: "Dépendances : le paquet qui n'existe pas",
+    description: "Vérifier chaque dépendance proposée par un assistant avant de l'installer : existence, mainteneurs, licence, nécessité.",
+    parents: ["step-dev-securite"],
+    lessons: [
+      [
+        "case",
+        "L'assistant propose un paquet, personne ne l'a jamais vu",
+        9,
+        "Un nom de paquet plausible, une commande d'installation toute prête. Tu vérifies l'existence, la date de création, les mainteneurs et le nombre d'utilisateurs, puis tu décides s'il faut vraiment une dépendance de plus.",
+      ],
+    ],
+  },
+  {
+    id: "step-dev-refactor",
+    title: "Refactoriser avec l'IA sans rien casser",
+    description: "Faire changer la structure d'un code existant par petits pas, filet de tests en place, diff relu à chaque étape.",
+    parents: ["step-dev-contexte", "step-dev-tests"],
+    lessons: [
+      [
+        "demo",
+        "Découper un fichier de 600 lignes en quatre pas",
+        11,
+        "On part de tests qui passent, puis on demande un seul mouvement à la fois : extraire une fonction, déplacer, renommer. Après chaque pas, les tests tournent et tu relis le diff. On ne laisse jamais l'assistant réécrire tout le fichier d'un coup.",
       ],
     ],
   },
@@ -919,19 +999,82 @@ const devSteps: StepSpec[] = [
         11,
         "Objectif, fichiers concernés, test qui doit passer, ce qu'il ne faut pas modifier. Une bonne fiche tient en dix lignes et se vérifie en regardant le diff, jamais en croyant le résumé de l'agent.",
       ],
+      [
+        "case",
+        "L'agent a modifié trois fichiers qu'on ne lui avait pas confiés",
+        10,
+        "Un agent livre bien la tâche demandée, mais touche aussi la configuration et un fichier de test. Tu apprends à lire le périmètre du diff d'abord, à travailler dans un environnement isolé, et à rejeter ce qui sort de la fiche.",
+      ],
     ],
   },
   {
     id: "step-dev-integration",
     title: "Intégrer un modèle dans un produit",
     description: "Appeler un modèle depuis une application : coûts, erreurs, délais, confidentialité des données.",
-    parents: ["step-dev-contexte"],
+    parents: ["step-dev-contexte", "step-dev-securite"],
     lessons: [
       [
         "tutorial",
         "Un appel de modèle qui échoue proprement",
         12,
         "Délai dépassé, réponse vide, limite de débit : tu prévois chaque cas avec un message calme pour l'utilisateur et une trace côté serveur. Tu apprends aussi à garder les clés hors du navigateur et à choisir un modèle selon le coût réel d'un usage.",
+      ],
+    ],
+  },
+  {
+    id: "step-dev-mcp",
+    title: "MCP et outils : donner des mains au modèle",
+    description: "Exposer un outil à un modèle de façon contrôlée : ce qu'il peut lire, écrire, et ce qui reste soumis à validation humaine.",
+    parents: ["step-dev-contexte"],
+    availableDaysAgo: 3,
+    lessons: [
+      [
+        "tutorial",
+        "Brancher l'assistant sur HubSpot en lecture seule",
+        10,
+        "Un outil, c'est une fonction avec un nom, des paramètres et une description que le modèle lit. Tu en définis un en lecture seule pour consulter une fiche contact, tu décides ce qui exige une confirmation, et tu vérifies ce que le modèle a réellement appelé.",
+      ],
+    ],
+  },
+  {
+    id: "step-dev-rag",
+    title: "Faire répondre un modèle depuis la base documentaire",
+    description: "Retrouver les bons passages, les donner au modèle et exiger des réponses qui citent leurs sources.",
+    parents: ["step-dev-integration"],
+    lessons: [
+      [
+        "tutorial",
+        "Du document au passage cité : une recherche qui nourrit une réponse",
+        12,
+        "Tu découpes les documents de la base du cabinet, tu retrouves les trois passages les plus proches d'une question et tu demandes au modèle de répondre uniquement avec eux, en citant l'identifiant du document. Sans passage pertinent, il doit dire qu'il ne sait pas.",
+      ],
+    ],
+  },
+  {
+    id: "step-dev-evaluation",
+    title: "Évaluer un modèle dans un produit",
+    description: "Mesurer la qualité des réponses avec un jeu d'essai et un coût par usage, avant de les montrer à un utilisateur.",
+    parents: ["step-dev-integration"],
+    lessons: [
+      [
+        "tutorial",
+        "Un jeu d'essai de vingt cas pour décider si on livre",
+        11,
+        "Vingt questions réelles, la réponse attendue pour chacune, et un critère simple : juste, partielle, fausse. Tu relances le jeu à chaque changement de prompt ou de modèle, et tu notes le coût par réponse à côté de la qualité.",
+      ],
+    ],
+  },
+  {
+    id: "step-dev-gouvernance",
+    title: "Règles du cabinet dans les pull requests",
+    description: "Déclarer l'usage de l'IA dans une pull request, respecter la politique du cabinet et savoir ce qu'on doit pouvoir justifier.",
+    parents: ["step-dev-dependances", "step-dev-agents"],
+    lessons: [
+      [
+        "case",
+        "La description de pull request qui rassure le relecteur",
+        8,
+        "Ce qui a été généré, ce qui a été relu, les tests ajoutés, les dépendances nouvelles. Tu écris une description honnête de trois blocs et tu vois pourquoi un relecteur qui sait où l'IA est intervenue relit mieux et plus vite.",
       ],
     ],
   },
@@ -1614,6 +1757,12 @@ const MKT_ORDER = [
   "step-mkt-prompts",
   "step-mkt-pipeline",
 ];
+const DEV_ORDER = [
+  "step-dev-assistant",
+  "step-dev-contexte",
+  "step-dev-revue",
+  "step-dev-debug",
+];
 const CONS_ORDER = ["step-cons-recherche", "step-cons-synthese", "step-cons-hypotheses", "step-cons-donnees", "step-cons-storyline", "step-cons-contradicteur"];
 
 const progressPlans: ProgressPlan[] = [
@@ -1642,6 +1791,8 @@ const progressPlans: ProgressPlan[] = [
     baseScore: 0.74,
   },
   { userId: "user-julie", done: ["step-ops-planning", "step-ops-comptes-rendus", "step-ops-risques"], inProgress: "step-ops-automatisation", lastDoneDaysAgo: 5, paceDays: 8, baseScore: 0.7 },
+  // Laure (the developer demo): four steps done (about 30% of the map), generated tests in progress
+  { userId: "user-laure", done: DEV_ORDER, inProgress: "step-dev-tests", lastDoneDaysAgo: 3, paceDays: 7, baseScore: 0.74 },
   { userId: "user-lou", done: ["step-dev-assistant", "step-dev-revue", "step-dev-contexte"], inProgress: "step-dev-tests", lastDoneDaysAgo: 7, paceDays: 9, baseScore: 0.76 },
 ];
 
@@ -1649,7 +1800,9 @@ const progressPlans: ProgressPlan[] = [
 // Tutor messages (Nora's earlier exchange)
 // ---------------------------------------------------------------------------
 
-const tutorScript: { role: TutorMessage["role"]; daysAgo: number; hoursAgo: number; content: string }[] = [
+type TutorLine = { role: TutorMessage["role"]; daysAgo: number; hoursAgo: number; content: string };
+
+const tutorScript: TutorLine[] = [
   {
     role: "user",
     daysAgo: 2,
@@ -1797,15 +1950,63 @@ function buildProgress(now: Date): Progress[] {
   return rows;
 }
 
+// Laure's earlier exchange: real work on the proposal tool, in the order she lived it.
+const laureTutorScript: TutorLine[] = [
+  {
+    role: "user",
+    daysAgo: 6,
+    hoursAgo: 5,
+    content:
+      "J'ai demandé à mon assistant d'écrire les tests de la fonction qui calcule le prix d'une proposition. Ils passent tous du premier coup. C'est bon signe, non ?",
+  },
+  {
+    role: "assistant",
+    daysAgo: 6,
+    hoursAgo: 5,
+    content:
+      "Pas forcément. Un test écrit à partir du code décrit ce que le code fait, pas ce qu'il doit faire : s'il y a une erreur dans le calcul, le test la valide aussi.\n\nFais l'inverse. Écris trois cas à partir de la règle du cabinet (remise de volume, forfait minimum, TVA), avec le résultat que tu calcules à la main, puis compare avec ce que l'assistant a produit. Si un de ses tests contredit ta règle, tu as trouvé quelque chose.",
+  },
+  {
+    role: "user",
+    daysAgo: 4,
+    hoursAgo: 3,
+    content:
+      "J'ai trouvé un cas : le forfait minimum n'est pas appliqué en dessous de trois jours. Les tests générés l'avaient laissé passer. Pour vérifier que mes tests attrapent vraiment quelque chose, je fais quoi ?",
+  },
+  {
+    role: "assistant",
+    daysAgo: 4,
+    hoursAgo: 3,
+    content:
+      "Bravo, c'est exactement le réflexe. Pour la suite, casse le code volontairement : remplace un « supérieur ou égal » par un « supérieur », supprime la ligne du forfait, et relance les tests. Chaque erreur introduite doit faire échouer au moins un test. Ceux qui restent verts ne protègent de rien.\n\nC'est justement l'exercice de ton étape en cours, « Des tests qui décident vraiment ». Garde le cas du forfait minimum comme premier test de référence.",
+  },
+  {
+    role: "user",
+    daysAgo: 1,
+    hoursAgo: 6,
+    content:
+      "Autre question. Je voudrais brancher un modèle dans le générateur de propositions pour écrire la section « Compréhension du besoin » à partir des notes de qualification. Je peux envoyer les notes telles quelles au modèle ?",
+  },
+  {
+    role: "assistant",
+    daysAgo: 1,
+    hoursAgo: 6,
+    content:
+      "Pas tel quel. Dans la politique IA du cabinet, des notes de qualification contiennent des informations de client : tu n'envoies que ce qui est nécessaire, sans nom ni chiffre qui permettrait d'identifier l'entreprise, et la clé reste côté serveur, jamais dans le navigateur.\n\nPrévois aussi ce qui se passe quand l'appel échoue ou que la réponse est vide : un message calme pour le business developer et une trace pour toi, sans identifiant HubSpot dans les journaux. Tu verras tout ça dans l'étape « Intégrer un modèle dans un produit », un peu plus loin sur ta carte.",
+  },
+];
+
 function buildTutorMessages(now: Date): TutorMessage[] {
-  return tutorScript.map((m, i) => ({
-    id: `msg-nora-${i + 1}`,
-    userId: DEMO_USER_ID,
-    role: m.role,
-    content: m.content,
-    // Assistant replies land a minute after the question.
-    createdAt: ago(now, m.daysAgo, m.hoursAgo - (m.role === "assistant" ? 0.02 : 0)),
-  }));
+  const build = (userId: string, prefix: string, script: TutorLine[]): TutorMessage[] =>
+    script.map((m, i) => ({
+      id: `msg-${prefix}-${i + 1}`,
+      userId,
+      role: m.role,
+      content: m.content,
+      // Assistant replies land a minute after the question.
+      createdAt: ago(now, m.daysAgo, m.hoursAgo - (m.role === "assistant" ? 0.02 : 0)),
+    }));
+  return [...build(DEMO_USER_ID, "nora", tutorScript), ...build("user-laure", "laure", laureTutorScript)];
 }
 
 /** The whole demo world. Relative dates are anchored on `now`. */

@@ -12,11 +12,14 @@ export function PrepareLessonForm({
   forUserId,
   action,
   regenerate = false,
+  pendingText,
 }: {
   stepId: string;
   forUserId: string | null;
   action: Action;
   regenerate?: boolean;
+  /** overrides the text shown while the action runs */
+  pendingText?: string;
 }) {
   const [state, formAction, pending] = useActionState(action, IDLE);
   return (
@@ -29,7 +32,7 @@ export function PrepareLessonForm({
       </button>
       {pending ? (
         <p role="status" className={styles.status}>
-          {regenerate ? "La leçon est réécrite (30 à 60 s)." : "Ta leçon s’écrit à partir de ton poste et des règles du cabinet (30 à 60 s)."}
+          {pendingText ?? (regenerate ? "La leçon est réécrite (30 à 60 s)." : "Ta leçon s’écrit à partir de ton poste et des règles du cabinet (30 à 60 s).")}
         </p>
       ) : (
         <FormMessage state={state} />

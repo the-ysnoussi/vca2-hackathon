@@ -6,7 +6,7 @@
     "access": "admin",
     "companyId": null,
     "roleId": null,
-    "createdAt": "2026-05-19T18:46:57.750Z"
+    "createdAt": "2026-05-20T00:43:07.080Z"
   },
   {
     "id": "user-malik",
@@ -15,7 +15,7 @@
     "access": "supplier",
     "companyId": null,
     "roleId": null,
-    "createdAt": "2026-06-08T18:46:57.750Z"
+    "createdAt": "2026-06-09T00:43:07.080Z"
   },
   {
     "id": "user-clara",
@@ -24,7 +24,7 @@
     "access": "hr",
     "companyId": "co-halden-rocher",
     "roleId": null,
-    "createdAt": "2026-07-08T18:46:57.750Z"
+    "createdAt": "2026-07-09T00:43:07.080Z"
   },
   {
     "id": "user-lea",
@@ -33,7 +33,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing_head",
-    "createdAt": "2026-06-28T18:46:57.750Z"
+    "createdAt": "2026-06-29T00:43:07.080Z"
   },
   {
     "id": "user-valentin",
@@ -42,7 +42,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing",
-    "createdAt": "2026-07-28T18:46:57.750Z"
+    "createdAt": "2026-07-29T00:43:07.080Z"
   },
   {
     "id": "user-helene",
@@ -51,7 +51,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing",
-    "createdAt": "2026-08-02T18:46:57.750Z"
+    "createdAt": "2026-08-03T00:43:07.080Z"
   },
   {
     "id": "user-victor",
@@ -60,7 +60,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing",
-    "createdAt": "2026-08-07T18:46:57.750Z"
+    "createdAt": "2026-08-08T00:43:07.080Z"
   },
   {
     "id": "user-nora",
@@ -69,7 +69,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing",
-    "createdAt": "2026-08-07T18:46:57.750Z"
+    "createdAt": "2026-08-08T00:43:07.080Z"
   },
   {
     "id": "user-mathis",
@@ -78,7 +78,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing",
-    "createdAt": "2026-08-17T18:46:57.750Z"
+    "createdAt": "2026-08-18T00:43:07.080Z"
   },
   {
     "id": "user-clement",
@@ -87,7 +87,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing_intern",
-    "createdAt": "2026-12-03T18:46:57.750Z"
+    "createdAt": "2026-12-04T00:43:07.080Z"
   },
   {
     "id": "user-maya",
@@ -96,7 +96,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-marketing_intern",
-    "createdAt": "2026-08-27T18:46:57.750Z"
+    "createdAt": "2026-08-28T00:43:07.080Z"
   },
   {
     "id": "user-eva",
@@ -105,7 +105,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-consultant",
-    "createdAt": "2026-08-08T18:46:57.750Z"
+    "createdAt": "2026-08-09T00:43:07.080Z"
   },
   {
     "id": "user-oscar",
@@ -114,7 +114,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-consultant",
-    "createdAt": "2026-08-17T18:46:57.750Z"
+    "createdAt": "2026-08-18T00:43:07.080Z"
   },
   {
     "id": "user-melanie",
@@ -123,7 +123,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-consultant",
-    "createdAt": "2026-08-19T18:46:57.750Z"
+    "createdAt": "2026-08-20T00:43:07.080Z"
   },
   {
     "id": "user-ilyes",
@@ -132,7 +132,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-bd",
-    "createdAt": "2026-08-12T18:46:57.750Z"
+    "createdAt": "2026-08-13T00:43:07.080Z"
   },
   {
     "id": "user-leila",
@@ -141,7 +141,7 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-bd",
-    "createdAt": "2026-08-27T18:46:57.750Z"
+    "createdAt": "2026-08-28T00:43:07.080Z"
   },
   {
     "id": "user-lou",
@@ -150,7 +150,16 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-dev",
-    "createdAt": "2026-08-22T18:46:57.750Z"
+    "createdAt": "2026-08-23T00:43:07.080Z"
+  },
+  {
+    "id": "user-laure",
+    "name": "Laure Brunet",
+    "email": "laure.brunet@halden-rocher.example",
+    "access": "employee",
+    "companyId": "co-halden-rocher",
+    "roleId": "role-dev",
+    "createdAt": "2026-08-18T00:43:07.080Z"
   },
   {
     "id": "user-julie",
@@ -159,6 +168,6 @@
     "access": "employee",
     "companyId": "co-halden-rocher",
     "roleId": "role-pmo",
-    "createdAt": "2026-08-15T18:46:57.750Z"
+    "createdAt": "2026-08-16T00:43:07.080Z"
   }
 ]

@@ -33,8 +33,13 @@ export const FIELD_OF: Record<string, string> = {
 };
 
 /* ---------- the analysis: the employee's profile against the firm's needs ---------- */
-export const ANALYSIS = {
-  // the employee: what they master, what to work on, what to push further
+type Analysis = {
+  you: { label: string; detail: string }[];
+  firm: { label: string; detail: string }[];
+  status: string[];
+};
+
+const ANALYSIS_MARKETING: Analysis = {
   you: [
     { label: 'Tes compétences acquises', detail: 'brief, vérification, veille, voix de la marque' },
     { label: 'Tes points à renforcer', detail: 'calendrier éditorial, mesure de l’impact' },
@@ -55,11 +60,32 @@ export const ANALYSIS = {
   ],
 };
 
+const ANALYSIS_DEV: Analysis = {
+  you: [
+    { label: 'Tes compétences acquises', detail: 'relecture de code, contexte donné à l’assistant' },
+    { label: 'Tes points à renforcer', detail: 'des tests qui attrapent les vraies erreurs' },
+    { label: 'Tes points forts à pousser', detail: 'intégrations HubSpot, découpage des tâches' },
+  ],
+  firm: [
+    { label: 'Les objectifs 2027 du cabinet', detail: 'une proposition en 5 jours au lieu de 10' },
+    { label: 'Ce qu’on attend de ton rôle aujourd’hui', detail: 'livrer plus vite sans baisser la qualité' },
+    { label: 'Les outils et workflows du cabinet', detail: 'GitHub, VS Code, Copilot, HubSpot' },
+  ],
+  status: ANALYSIS_MARKETING.status,
+};
+
+export const ANALYSIS = ANALYSIS_MARKETING;
+export const analysisFor = (roleId: string | undefined): Analysis => (roleId === 'dev' ? ANALYSIS_DEV : ANALYSIS_MARKETING);
+
 /** The first training the analysis picks, per field. Marketing has its lesson written in advance (Nora's demo). */
 export const FIRST: Record<string, { stepId: string; why: string }> = {
   marketing: {
     stepId: 'step-mkt-calendrier',
     why: 'C’est là que l’écart est le plus grand : ton équipe doit publier une étude chaque trimestre, et la rédaction prend encore un quart de ton temps.',
+  },
+  dev: {
+    stepId: 'step-dev-tests',
+    why: 'C’est là que l’écart est le plus grand : les tests écrits par l’assistant passent du premier coup, et personne ne vérifie qu’ils attrapent une vraie erreur.',
   },
 };
 
@@ -68,7 +94,7 @@ export type QuizItem =
   | { kind: 'choice' | 'multi'; skill: string; title: string; hint: string; options: string[] }
   | { kind: 'compare'; skill: string; title: string; hint: string; options: { label: string; text: string; result?: string }[] };
 
-export const QUIZ: QuizItem[] = [
+const QUIZ_MARKETING: QuizItem[] = [
   { kind: 'multi', skill: 'Tes outils', title: 'Avec quels outils travailles-tu chaque semaine ?', hint: 'Plusieurs réponses possibles.',
     options: ['Microsoft 365 (Teams, Outlook, SharePoint)', 'Copilot, ChatGPT ou Le Chat de Mistral', 'HubSpot ou Salesforce',
       'Brevo pour les newsletters', 'Agorapulse pour LinkedIn', 'Canva', 'WordPress pour le site'] },
@@ -94,3 +120,26 @@ export const QUIZ: QuizItem[] = [
       { label: 'Version C', text: 'Notre offre IA disruptive révolutionne la croissance des PME.' },
     ] },
 ];
+
+const QUIZ_DEV: QuizItem[] = [
+  { kind: 'multi', skill: 'Tes outils', title: 'Avec quels outils travailles-tu chaque semaine ?', hint: 'Plusieurs réponses possibles.',
+    options: ['Un assistant IA (Claude, ChatGPT, un assistant dans l’éditeur…)', 'GitHub et ses pull requests', 'Un outil d’intégration continue', 'HubSpot et son API', 'Un éditeur comme VS Code'] },
+  { kind: 'compare', skill: 'Donner du contexte', title: 'Pour ajouter la remise de volume à l’outil de propositions, quelle demande fais-tu à l’assistant ?',
+    hint: 'Choisis celle qui donnera le code le plus facile à relire.',
+    options: [
+      { label: 'Demande A', text: 'Ajoute la remise de volume au calcul du prix.' },
+      { label: 'Demande B', text: 'Dans pricing.ts, ajoute la remise de volume : 5 % dès 10 jours, 10 % dès 20. Écris d’abord le test, respecte les conventions du dépôt, ne touche ni à la TVA ni au forfait minimum.' },
+    ] },
+  { kind: 'choice', skill: 'Tester', title: 'Les tests écrits par l’assistant passent tous du premier coup. Que fais-tu ?',
+    hint: 'Un seul choix.',
+    options: ['Je fusionne, tout est vert', 'Je casse volontairement le code pour vérifier qu’un test échoue', 'Je lui demande d’écrire plus de tests', 'Je regarde seulement la couverture'] },
+  { kind: 'choice', skill: 'Dépendances', title: 'L’assistant ajoute un paquet que tu ne connais pas, « fast-pricing-kit ». Que fais-tu ?',
+    hint: 'Un seul choix.',
+    options: ['Je l’installe, ça compile', 'Je vérifie qu’il existe, qui le maintient, et si on en a vraiment besoin', 'Je demande à l’assistant s’il est sûr', 'Je l’installe sur une branche et je regarde si les tests passent'] },
+  { kind: 'choice', skill: 'Secrets', title: 'Une erreur affiche une clé d’API dans la trace, et tu veux de l’aide de l’assistant. Que fais-tu ?',
+    hint: 'Un seul choix.',
+    options: ['Je colle la trace entière', 'Je retire la clé et les données de client avant de coller', 'Je colle tout, puis je change la clé', 'Je décris l’erreur de mémoire'] },
+];
+
+export const QUIZ = QUIZ_MARKETING;
+export const quizFor = (roleId: string | undefined): QuizItem[] => (roleId === 'dev' ? QUIZ_DEV : QUIZ_MARKETING);

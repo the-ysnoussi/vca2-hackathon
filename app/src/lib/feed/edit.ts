@@ -8,16 +8,13 @@ import { z } from "zod";
 import { runJsonAgent } from "../agents/run";
 import type { FeedItem, FeedKind } from "../types";
 import { urlHash } from "./fetch";
+import { fieldProfile } from "./profiles";
 import { fieldHits, type SelectedEntry } from "./select";
 import type { EditedFeedEntry, FeedSource, KindHint, PromptIdea } from "./types";
 
 export const MIN_RELEVANCE = 0.55;
 /** At most this many AI-proposed prompts per run. */
 export const MAX_PROMPT_ITEMS = 3;
-
-/** What the agent is told about the field (kept short: the prompt itself carries the method). */
-export const MARKETING_FIELD_PROFILE =
-  "Équipe Marketing & Communication d'un cabinet de conseil de 250 personnes (Paris, Lyon) : LinkedIn des associés et page entreprise, newsletter, site et SEO, événements et webinaires, reporting des leads, premiers usages d'outils d'IA.";
 
 // Lenient on length: titles are truncated in code rather than failing a whole entry on a few characters.
 const editedSchema = z.object({
@@ -70,7 +67,7 @@ function cleanTags(tags: Array<string | undefined>, max = 4): string[] {
 function baseItem(selected: SelectedEntry): Pick<FeedItem, "fieldId" | "sourceUrl" | "sourceName" | "publishedAt" | "stepId" | "publishedBy" | "sourceId"> {
   const { entry, source } = selected;
   return {
-    fieldId: "marketing",
+    fieldId: selected.fieldId,
     sourceUrl: entry.url,
     sourceName: source.name,
     publishedAt: entry.publishedAt,
@@ -125,6 +122,21 @@ const LIGHT_TAGS: Record<string, string> = {
   "intelligence artificielle": "ia",
   "artificial intelligence": "ia",
   llm: "ia",
+  copilot: "copilot",
+  claude: "claude",
+  agent: "agents",
+  mcp: "mcp",
+  rag: "rag",
+  "code review": "revue de code",
+  "revue de code": "revue de code",
+  "pull request": "pull request",
+  security: "sécurité",
+  sécurité: "sécurité",
+  dependency: "dépendances",
+  dépendance: "dépendances",
+  prompt: "prompt",
+  evaluation: "évaluation",
+  évaluation: "évaluation",
   hubspot: "hubspot",
   crm: "crm",
   instagram: "instagram",
@@ -163,14 +175,14 @@ function leadSentences(raw: string, max = 320): string {
 
 /** Relevance without AI: how many field terms the entry mentions. One term = just above the bar. */
 export function lightRelevance(selected: SelectedEntry): number {
-  return Math.min(0.9, 0.45 + 0.1 * fieldHits(selected.entry).length);
+  return Math.min(0.9, 0.45 + 0.1 * fieldHits(selected.entry, selected.fieldId).length);
 }
 
 /** Light mode: nothing rewritten, nothing invented; the reader sees the original title and the source's own excerpt. */
 export function toLightItem(selected: SelectedEntry): FeedItem | null {
   const { entry, source } = selected;
   if (entry.excerpt.length < 40 || lightRelevance(selected) < MIN_RELEVANCE) return null;
-  const hits = fieldHits(entry).map((t) => LIGHT_TAGS[t]);
+  const hits = fieldHits(entry, selected.fieldId).map((t) => LIGHT_TAGS[t]);
   return {
     ...baseItem(selected),
     id: `feed-ing-${urlHash(entry.url)}`,
@@ -197,7 +209,7 @@ function editorInput(source: FeedSource, selected: SelectedEntry): unknown {
       auteur: entry.author,
       score: entry.score,
     },
-    profil_du_champ: MARKETING_FIELD_PROFILE,
+    profil_du_champ: fieldProfile(selected.fieldId).profile,
   };
 }
 

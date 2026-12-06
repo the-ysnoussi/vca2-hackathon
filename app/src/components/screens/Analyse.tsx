@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { type Gender } from '@/components/flow/content';
-import { ANALYSIS, JOB } from '@/components/flow/assessment';
+import { analysisFor, JOB } from '@/components/flow/assessment';
 import { useEmployee } from './useEmployee';
 import styles from './onboard.module.css';
 
@@ -14,6 +14,7 @@ export function Analyse() {
   const router = useRouter();
   const session = useEmployee({ needRole: true });
   const [tick, setTick] = useState(0);
+  const ANALYSIS = analysisFor(session?.role?.id);
   const total = ANALYSIS.status.length;
 
   useEffect(() => {

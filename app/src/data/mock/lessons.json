@@ -333,6 +333,24 @@
     "position": 0
   },
   {
+    "id": "lesson-dev-assistant-2",
+    "stepId": "step-dev-assistant",
+    "kind": "tutorial",
+    "title": "Quand lâcher l'assistant et reprendre le clavier",
+    "content": "Trois échanges sans progrès, un correctif qui en casse un autre, une réponse de plus en plus longue : ce sont les signaux pour reformuler ou écrire toi-même. Tu t'entraînes à repérer le moment sur un vrai échange.",
+    "minutes": 8,
+    "position": 1
+  },
+  {
+    "id": "lesson-dev-contexte-1",
+    "stepId": "step-dev-contexte",
+    "kind": "tutorial",
+    "title": "Le fichier de conventions : une page qui change la qualité des réponses",
+    "content": "Une page décrit l'architecture, les conventions de nommage, les commandes de test et ce qu'il ne faut jamais toucher. Tu la maintiens comme du code, avec une revue à chaque changement important.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
     "id": "lesson-dev-revue-1",
     "stepId": "step-dev-revue",
     "kind": "tutorial",
@@ -342,11 +360,20 @@
     "position": 0
   },
   {
-    "id": "lesson-dev-contexte-1",
-    "stepId": "step-dev-contexte",
+    "id": "lesson-dev-revue-2",
+    "stepId": "step-dev-revue",
+    "kind": "case",
+    "title": "Une pull request de 400 lignes écrite en vingt minutes",
+    "content": "Tu relis une pull request générée pour l'outil de propositions : elle compile, les tests passent, et elle contient pourtant deux comportements que personne n'a demandés. Tu écris les trois commentaires de revue qui comptent.",
+    "minutes": 12,
+    "position": 1
+  },
+  {
+    "id": "lesson-dev-debug-1",
+    "stepId": "step-dev-debug",
     "kind": "tutorial",
-    "title": "Le fichier de conventions : une page qui change la qualité des réponses",
-    "content": "Une page décrit l'architecture, les conventions de nommage, les commandes de test et ce qu'il ne faut jamais toucher. Tu la maintiens comme du code, avec une revue à chaque changement important.",
+    "title": "De la trace d'erreur à la cause : poser le bon problème",
+    "content": "Une trace, l'extrait de code concerné, ce que tu as déjà essayé : trois éléments suffisent. Tu demandes d'abord des hypothèses classées, tu vérifies la plus probable par un test, et tu refuses le correctif qui avale l'erreur.",
     "minutes": 9,
     "position": 0
   },
@@ -360,12 +387,48 @@
     "position": 0
   },
   {
+    "id": "lesson-dev-tests-2",
+    "stepId": "step-dev-tests",
+    "kind": "case",
+    "title": "Le test généré qui vérifiait le bug",
+    "content": "Un assistant écrit un test à partir du code existant : il décrit ce que le code fait, pas ce qu'il doit faire, et valide donc l'erreur. Tu écris la règle attendue d'abord, puis tu compares.",
+    "minutes": 10,
+    "position": 1
+  },
+  {
     "id": "lesson-dev-securite-1",
     "stepId": "step-dev-securite",
     "kind": "case",
     "title": "Trois failles dans un code qui avait l'air propre",
     "content": "Un module généré en quelques minutes passe la revue rapide, mais contient une clé en dur, une entrée non validée et une requête construite par concaténation. Tu les retrouves puis tu écris la règle d'équipe qui les prévient.",
     "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-securite-2",
+    "stepId": "step-dev-securite",
+    "kind": "tutorial",
+    "title": "Ce qui ne doit jamais entrer dans un prompt",
+    "content": "Clés d'API, données de production, noms de clients : tu apprends à préparer un extrait de code qu'on peut coller sans risque, et ce qu'il faut faire le jour où une clé est partie dans une conversation.",
+    "minutes": 7,
+    "position": 1
+  },
+  {
+    "id": "lesson-dev-dependances-1",
+    "stepId": "step-dev-dependances",
+    "kind": "case",
+    "title": "L'assistant propose un paquet, personne ne l'a jamais vu",
+    "content": "Un nom de paquet plausible, une commande d'installation toute prête. Tu vérifies l'existence, la date de création, les mainteneurs et le nombre d'utilisateurs, puis tu décides s'il faut vraiment une dépendance de plus.",
+    "minutes": 9,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-refactor-1",
+    "stepId": "step-dev-refactor",
+    "kind": "demo",
+    "title": "Découper un fichier de 600 lignes en quatre pas",
+    "content": "On part de tests qui passent, puis on demande un seul mouvement à la fois : extraire une fonction, déplacer, renommer. Après chaque pas, les tests tournent et tu relis le diff. On ne laisse jamais l'assistant réécrire tout le fichier d'un coup.",
+    "minutes": 11,
     "position": 0
   },
   {
@@ -378,12 +441,57 @@
     "position": 0
   },
   {
+    "id": "lesson-dev-agents-2",
+    "stepId": "step-dev-agents",
+    "kind": "case",
+    "title": "L'agent a modifié trois fichiers qu'on ne lui avait pas confiés",
+    "content": "Un agent livre bien la tâche demandée, mais touche aussi la configuration et un fichier de test. Tu apprends à lire le périmètre du diff d'abord, à travailler dans un environnement isolé, et à rejeter ce qui sort de la fiche.",
+    "minutes": 10,
+    "position": 1
+  },
+  {
     "id": "lesson-dev-integration-1",
     "stepId": "step-dev-integration",
     "kind": "tutorial",
     "title": "Un appel de modèle qui échoue proprement",
     "content": "Délai dépassé, réponse vide, limite de débit : tu prévois chaque cas avec un message calme pour l'utilisateur et une trace côté serveur. Tu apprends aussi à garder les clés hors du navigateur et à choisir un modèle selon le coût réel d'un usage.",
     "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-mcp-1",
+    "stepId": "step-dev-mcp",
+    "kind": "tutorial",
+    "title": "Brancher l'assistant sur HubSpot en lecture seule",
+    "content": "Un outil, c'est une fonction avec un nom, des paramètres et une description que le modèle lit. Tu en définis un en lecture seule pour consulter une fiche contact, tu décides ce qui exige une confirmation, et tu vérifies ce que le modèle a réellement appelé.",
+    "minutes": 10,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-rag-1",
+    "stepId": "step-dev-rag",
+    "kind": "tutorial",
+    "title": "Du document au passage cité : une recherche qui nourrit une réponse",
+    "content": "Tu découpes les documents de la base du cabinet, tu retrouves les trois passages les plus proches d'une question et tu demandes au modèle de répondre uniquement avec eux, en citant l'identifiant du document. Sans passage pertinent, il doit dire qu'il ne sait pas.",
+    "minutes": 12,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-evaluation-1",
+    "stepId": "step-dev-evaluation",
+    "kind": "tutorial",
+    "title": "Un jeu d'essai de vingt cas pour décider si on livre",
+    "content": "Vingt questions réelles, la réponse attendue pour chacune, et un critère simple : juste, partielle, fausse. Tu relances le jeu à chaque changement de prompt ou de modèle, et tu notes le coût par réponse à côté de la qualité.",
+    "minutes": 11,
+    "position": 0
+  },
+  {
+    "id": "lesson-dev-gouvernance-1",
+    "stepId": "step-dev-gouvernance",
+    "kind": "case",
+    "title": "La description de pull request qui rassure le relecteur",
+    "content": "Ce qui a été généré, ce qui a été relu, les tests ajoutés, les dépendances nouvelles. Tu écris une description honnête de trois blocs et tu vois pourquoi un relecteur qui sait où l'IA est intervenue relit mieux et plus vite.",
+    "minutes": 8,
     "position": 0
   },
   {

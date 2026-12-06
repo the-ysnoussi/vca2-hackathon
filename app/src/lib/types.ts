@@ -388,6 +388,154 @@ export type LessonSectionsJson = LessonSection[];
 export type LessonRubricJson = RubricCriterion[];
 export type LessonSourcesJson = LessonSource[];
 
+// ---------- Lesson v2: a lesson map of stations, taught one station at a time ----------
+// Method (inspired by the learning-science approach of LearnHarness, written fresh): the lesson is a small dependency map
+// of stations (foundations → goal). Each station is one cycle: opening question (choices) → a short lesson written from
+// the learner's answer + one work object on the stage → a check on a fresh case → repair or move on.
+
+export type StationKind = "foundation" | "station" | "goal";
+export type WorkObjectKind = "flag" | "compare" | "order" | "ai-answer";
+
+export interface ChoiceOption {
+  id: string; // "a" | "b" | "c" | "d"
+  label: string;
+}
+
+/** Opening question of a station: no wrong answer, it reveals what the learner already thinks. */
+export interface OpeningQuestion {
+  prompt: string;
+  options: ChoiceOption[];
+}
+
+/** A check on a fresh case, graded by code. */
+export interface CheckQuestion {
+  prompt: string;
+  options: ChoiceOption[];
+  correctOptionId: string;
+  /** shown after answering, right or wrong */
+  explanation: string;
+}
+
+export interface LessonStation {
+  /** permanent slug: a-z 0-9 - */
+  id: string;
+  title: string;
+  kind: StationKind;
+  /** station ids that must be passed first */
+  requires: string[];
+  /** the one idea this station lands, one sentence */
+  idea: string;
+  workObject: WorkObjectKind;
+  /** real feed items (this week's AI tools, techniques, news) this station is anchored on */
+  feedItemIds?: string[];
+  opening: OpeningQuestion;
+}
+
+export interface FinalExercise {
+  title: string;
+  instructions: string;
+  deliverable: string;
+  workflowStep: string | null;
+}
+
+/** lesson-planner's output, cached per (user, step). */
+export interface LessonMap {
+  id: string;
+  userId: string;
+  stepId: string;
+  objective: string;
+  companyObjective: string;
+  whyForYou: string;
+  /** 4–7 stations, topologically ordered (requires point backwards) */
+  stations: LessonStation[];
+  finalExercise: FinalExercise;
+  rubric: RubricCriterion[];
+  sources: LessonSource[];
+  minutes: number;
+  model: string;
+  generatedAt: string;
+}
+
+// The 4 work objects the stage can show. The AI fills them; the UI renders them; correctness is checked by code.
+export interface FlagWorkObject {
+  kind: "flag";
+  instruction: string;
+  /** a real-looking draft, one sentence per item */
+  sentences: { id: string; text: string; flawed: boolean; why: string }[];
+}
+export interface CompareWorkObject {
+  kind: "compare";
+  instruction: string;
+  a: { label: string; text: string };
+  b: { label: string; text: string };
+  better: "a" | "b";
+  why: string;
+}
+export interface OrderWorkObject {
+  kind: "order";
+  instruction: string;
+  /** in the CORRECT order; the UI shuffles them deterministically */
+  items: { id: string; text: string }[];
+  explanation: string;
+}
+export interface AiAnswerWorkObject {
+  kind: "ai-answer";
+  instruction: string;
+  /** the question a prospect asks an AI assistant */
+  question: string;
+  /** candidate texts; the learner picks the one an assistant would cite, then sees the simulated answer */
+  variants: { id: string; label: string; text: string; cited: boolean; assistantAnswer: string }[];
+  why: string;
+}
+export type WorkObject = FlagWorkObject | CompareWorkObject | OrderWorkObject | AiAnswerWorkObject;
+
+/** station-teacher's output for one (station, opening answer); cached. */
+export interface StationTeaching {
+  userId: string;
+  stepId: string;
+  stationId: string;
+  openingOptionId: string;
+  /** ≤ ~150 words, opens by resolving the learner's answer, then the one new idea */
+  lesson: string;
+  workObject: WorkObject;
+  check: CheckQuestion;
+  /** a shorter re-explanation shown when the check is missed, before a second try */
+  repair: string;
+  model: string;
+  generatedAt: string;
+}
+
+export type LessonEventType = "opening_answered" | "work_done" | "check_passed" | "check_missed" | "final_submitted";
+
+export interface LessonEvent {
+  id: string;
+  userId: string;
+  stepId: string;
+  stationId: string | null;
+  type: LessonEventType;
+  /** small facts: optionId, correct, score… */
+  data: Record<string, string | number | boolean>;
+  createdAt: string;
+}
+
+export type StationStatus = "passed" | "current" | "upcoming";
+
+/** Everything the lesson screen needs, assembled by the engine. */
+export interface LessonSessionView {
+  map: LessonMap;
+  statuses: Record<string, StationStatus>;
+  currentStationId: string | null;
+  /** teachings already obtained, by station id (the one matching the learner's opening answer) */
+  teachings: Record<string, StationTeaching>;
+  /** chosen opening option per station */
+  openingAnswers: Record<string, string>;
+  /** stations whose work object was done */
+  workDone: string[];
+  passedCount: number;
+  allStationsPassed: boolean;
+  finalAttempt: LessonAttempt | null;
+}
+
 // ---------- Curriculum proposals (curriculum-scout → supplier approves) ----------
 
 export type ProposalStatus = "pending" | "approved" | "rejected";

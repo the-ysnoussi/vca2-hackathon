@@ -3,7 +3,7 @@
 // masters and can write a training for them. In the demo it is skipped with « Passer le quiz »; it is there to show it.
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { QUIZ } from '@/components/flow/assessment';
+import { quizFor } from '@/components/flow/assessment';
 import { useEmployee } from './useEmployee';
 import styles from './quiz.module.css';
 
@@ -24,8 +24,9 @@ export function Quiz() {
     },
     [],
   );
-  const item = QUIZ[index];
-  const total = QUIZ.length;
+  const quiz = quizFor(session?.role?.id);
+  const item = quiz[index];
+  const total = quiz.length;
   const hasPick = Array.isArray(pick) ? pick.length > 0 : pick !== null;
 
   function choose(i: number) {
@@ -63,7 +64,7 @@ export function Quiz() {
   return (
     <div className={styles.page} data-leaving={leaving || undefined}>
       <ol className={styles.steps} aria-label={`Question ${index + 1} sur ${total}`}>
-        {QUIZ.map((_, i) => (
+        {quiz.map((_, i) => (
           <li key={i} data-state={i < index ? 'done' : i === index ? 'now' : undefined} />
         ))}
       </ol>

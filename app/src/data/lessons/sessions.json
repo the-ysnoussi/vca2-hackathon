@@ -1,0 +1,2231 @@
+{
+  "maps": [
+    {
+      "id": "lmap-13c70244-d9b4-49f2-b061-27e9f8786a62",
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "objective": "Faire écrire par l'IA des tests à partir de la spécification de la Finance, puis prouver qu'ils échouent quand le calcul de `computeQuote` est faux.",
+      "companyObjective": "Passer de dix à cinq jours entre un brief client et une première proposition",
+      "whyForYou": "Dans ta tâche « Tester et documenter » (25 % de ton temps), tu génères les tests à partir du code. Tu vas garder l'assistant, mais lui donner la spécification et exiger la preuve que ses tests attrapent une erreur, comme la double remise du 23 avril 2026.",
+      "stations": [
+        {
+          "id": "reperer-test-miroir",
+          "title": "Repérer le test qui recopie le code",
+          "kind": "foundation",
+          "requires": [],
+          "idea": "Tu relis les tests générés pour `computeQuote` et tu marques ceux dont l'attendu vient du code (formule recopiée, snapshot) ou qui ne décident presque rien.",
+          "workObject": "flag",
+          "feedItemIds": [],
+          "opening": {
+            "prompt": "L'assistant te rend 5 tests pour `computeQuote`, tous verts, 100 % de lignes couvertes. Tu fais quoi ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Je regarde la couverture et les noms des tests, puis j'ouvre la PR"
+              },
+              {
+                "id": "b",
+                "label": "Je demande à l'assistant d'ajouter des cas limites à partir de la fonction"
+              },
+              {
+                "id": "c",
+                "label": "Je compare chaque valeur attendue à la spécification de la Finance"
+              }
+            ]
+          }
+        },
+        {
+          "id": "prompt-depuis-la-spec",
+          "title": "Briefer l'IA avec la spec, sans le code",
+          "kind": "foundation",
+          "requires": [
+            "reperer-test-miroir"
+          ],
+          "idea": "Dans une session neuve, tu donnes à l'assistant la spécification (700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA), la signature et les valeurs de la Finance, sans le corps de la fonction.",
+          "workObject": "compare",
+          "feedItemIds": [],
+          "opening": {
+            "prompt": "Tu veux de nouveaux tests pour le chiffrage. Qu'est-ce que tu donnes à l'assistant ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Le fichier `computeQuote.ts` et « écris des tests complets »"
+              },
+              {
+                "id": "b",
+                "label": "Le code et la spécification, pour qu'il vérifie que les deux concordent"
+              },
+              {
+                "id": "c",
+                "label": "La spécification, la signature et des valeurs attendues, dans une session sans le code"
+              }
+            ]
+          }
+        },
+        {
+          "id": "faire-echouer-le-test",
+          "title": "Prouver que le test sait passer au rouge",
+          "kind": "station",
+          "requires": [
+            "prompt-depuis-la-spec"
+          ],
+          "idea": "Tu demandes à l'assistant d'introduire une erreur ciblée, comme la remise appliquée deux fois, tu lances les tests, tu gardes la trace de l'échec, puis tu annules l'erreur : une preuve à joindre à ta PR, dans l'esprit de ce que vise le dépôt gstack.",
+          "workObject": "order",
+          "feedItemIds": [
+            "feed-ing-b22ad9f6b573"
+          ],
+          "opening": {
+            "prompt": "Tes nouveaux tests passent du premier coup. Comment tu sais qu'ils attraperaient une double remise ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Je demande à l'assistant s'ils couvrent bien ce cas"
+              },
+              {
+                "id": "b",
+                "label": "J'applique la remise deux fois exprès, je lance les tests, puis j'annule"
+              },
+              {
+                "id": "c",
+                "label": "Je vérifie que la CI est verte et que la couverture n'a pas baissé"
+              }
+            ]
+          }
+        },
+        {
+          "id": "corriger-sans-toucher-aux-tests",
+          "title": "Faire corriger la cause, pas le test",
+          "kind": "station",
+          "requires": [
+            "faire-echouer-le-test"
+          ],
+          "idea": "Face à un test rouge, tu demandes à l'assistant d'expliquer la cause racine avant tout correctif, en lui interdisant de modifier les valeurs attendues ou d'empiler un contournement, un travers que l'auteur de DrawSolve dit recadrer chaque jour.",
+          "workObject": "ai-answer",
+          "feedItemIds": [
+            "feed-ing-6adc200fb4c4"
+          ],
+          "opening": {
+            "prompt": "Le test attend 7 980 € pour 12 jours, le code rend 7 581 €. Tu demandes quoi à l'assistant ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "« Corrige pour que les tests passent »"
+              },
+              {
+                "id": "b",
+                "label": "« Explique la cause de l'écart, sans toucher aux tests, puis propose le correctif »"
+              },
+              {
+                "id": "c",
+                "label": "« Vérifie si le test ou le code se trompe et ajuste celui qu'il faut »"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pr-tests-qui-decident",
+          "title": "Livrer une PR dont les tests décident",
+          "kind": "goal",
+          "requires": [
+            "corriger-sans-toucher-aux-tests"
+          ],
+          "idea": "Avant d'ouvrir ta PR, tu passes la sortie de l'assistant au crible : attendus tirés de la spécification, preuve d'échec jointe, aucune donnée réelle collée, ligne « IA : » présente.",
+          "workObject": "flag",
+          "feedItemIds": [
+            "feed-ing-b22ad9f6b573"
+          ],
+          "opening": {
+            "prompt": "Ta PR sur le chiffrage est prête, tests écrits avec l'assistant. Tu mets quoi dans la description ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Un résumé du diff généré par l'assistant et « tous les tests passent »"
+              },
+              {
+                "id": "b",
+                "label": "La ligne « IA : » et le résultat de la couverture"
+              },
+              {
+                "id": "c",
+                "label": "La ligne « IA : », l'origine des valeurs attendues et la trace du test en échec"
+              }
+            ]
+          }
+        }
+      ],
+      "finalExercise": {
+        "title": "Refaire les tests de `computeQuote` pour qu'ils décident",
+        "instructions": "Écris un prompt réutilisable avec rôle, spécification de la Finance, signature de la fonction, valeurs attendues, contraintes et format, sans le corps du code. Repars des 7 980 € attendus pour 12 jours. Ajoute les seuils à 9 jours (6 300 €) et 10 jours (6 650 €), calculés d'après la spécification et à faire confirmer par la Finance. Pour les jours négatifs, l'extrait de spécification ne dit rien : pose-lui la question au lieu de laisser l'IA décider. Remplace le snapshot par des assertions explicites. Introduis ensuite la double remise, constate l'échec, annule-la et relance. N'utilise aucune donnée client ni de production.",
+        "deliverable": "Le prompt avec son bloc de contexte, le fichier de tests obtenu et relu, la trace rouge puis verte, ta grille de vérification et la description de PR avec sa ligne « IA : ».",
+        "workflowStep": "Aucune étape de workflow n'est à ton nom : ce livrable sert dans ta tâche « Tester et documenter », au moment d'ouvrir une PR sur le générateur de propositions."
+      },
+      "rubric": [
+        {
+          "id": "contexte",
+          "criterion": "Contexte et format donnés à l'assistant",
+          "whatGoodLooksLike": "Le prompt contient la spécification, la signature, les valeurs attendues, les interdits et le format voulu. La session de génération des tests ne contient pas le corps de la fonction."
+        },
+        {
+          "id": "verification",
+          "criterion": "Valeurs attendues vérifiées",
+          "whatGoodLooksLike": "Chaque montant vient de la Finance ou d'un calcul à la main depuis sa spécification, signalé comme à confirmer. Aucun attendu n'est repris de la sortie du code et les points non spécifiés sont posés en question."
+        },
+        {
+          "id": "preuve-echec",
+          "criterion": "Preuve que les tests attrapent une erreur",
+          "whatGoodLooksLike": "Une erreur volontaire fait échouer au moins un test, la trace est jointe, l'erreur est annulée et les tests repassent au vert sans qu'un attendu ait été modifié."
+        },
+        {
+          "id": "politique-humain",
+          "criterion": "Politique IA respectée et décision humaine",
+          "whatGoodLooksLike": "Aucun secret, donnée client ou donnée de production dans le prompt. La ligne « IA : » est présente, tu as relu les tests avant le code et c'est toi qui tranches sur le comportement attendu, avec la Finance."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "kb",
+          "refId": "it-ai-incidents",
+          "label": "Incident du 23 avril 2026 : un test généré qui validait le bug",
+          "url": null
+        },
+        {
+          "kind": "kb",
+          "refId": "it-corpus-test-genere-chiffrage",
+          "label": "Tests unitaires générés pour computeQuote",
+          "url": null
+        },
+        {
+          "kind": "kb",
+          "refId": "it-ai-usage",
+          "label": "Où l'IA est utilisée aujourd'hui dans l'équipe de développement",
+          "url": null
+        },
+        {
+          "kind": "kb",
+          "refId": "it-ai-policy",
+          "label": "Règles d'usage de l'IA pour les développeur·ses",
+          "url": null
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-b22ad9f6b573",
+          "label": "gstack : revue, QA et garde-fous pour le code écrit par des agents",
+          "url": "https://github.com/garrytan/gstack"
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-6adc200fb4c4",
+          "label": "J'ai quitté la big tech pour construire avec l'IA : retour sur le développement de DrawSolve",
+          "url": "https://drawsolve.com/blog/building-with-ai"
+        }
+      ],
+      "minutes": 15,
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:38:33.648Z"
+    },
+    {
+      "id": "lmap-d3d77fe2-9d10-432b-ab53-ebda3febbd5c",
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "objective": "Tester ce que les assistants répondent aux questions d'un dirigeant d'ETI sur le démarrage de l'IA, puis produire avec l'IA un contenu clair, sourcé et signé, conçu pour pouvoir être cité.",
+      "companyObjective": "Lancer l'offre Transformation IA : 5 missions signées au 30 juin 2027",
+      "whyForYou": "Écrire et publier les contenus du cabinet, c'est 25 % de ton temps, et tu prépares le webinaire du 21 janvier sur l'IA dans les ETI. L'IA peut t'aider à voir ce que les assistants répondent déjà, puis à écrire une réponse nette, que tu vérifies avant de la publier.",
+      "stations": [
+        {
+          "id": "ce-qu-un-assistant-peut-citer",
+          "title": "Reconnaître un texte qu'un assistant peut citer",
+          "kind": "foundation",
+          "requires": [],
+          "idea": "Tu donnes à l'assistant deux extraits sur le démarrage de l'IA, tu lui demandes lequel il citerait et pourquoi, puis tu contrôles la présence d'une réponse claire, de définitions nettes, de sources et d'un auteur identifiable.",
+          "workObject": "ai-answer",
+          "feedItemIds": [
+            "feed-mkt-geo"
+          ],
+          "opening": {
+            "prompt": "Tu veux que la présentation du webinaire « IA et ETI : par où commencer ? » soit reprise par un assistant. Tu fais quoi ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Je demande à l'assistant de l'optimiser pour le SEO avec les bons mots-clés"
+              },
+              {
+                "id": "b",
+                "label": "Je lui demande un texte plus vendeur sur l'offre Transformation IA"
+              },
+              {
+                "id": "c",
+                "label": "Je lui demande de répondre d'abord à une question précise, avec définitions, sources et auteur"
+              }
+            ]
+          }
+        },
+        {
+          "id": "questions-du-decideur",
+          "title": "Faire émerger les vraies questions du décideur",
+          "kind": "station",
+          "requires": [
+            "ce-qu-un-assistant-peut-citer"
+          ],
+          "idea": "Tu briefes l'assistant avec la cible ETI, l'offre Transformation IA et des questions de webinaire ou d'événement sans nom ni donnée client, pour lister ce qu'un dirigeant doit trancher avant de décider, sans les classer par étape du tunnel.",
+          "workObject": "compare",
+          "feedItemIds": [
+            "feed-ing-f2a614f396c5"
+          ],
+          "opening": {
+            "prompt": "Il te faut les questions auxquelles tes contenus doivent répondre avant le webinaire. Tu demandes quoi à l'assistant ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "« Donne-moi 20 mots-clés sur l'IA pour les ETI »"
+              },
+              {
+                "id": "b",
+                "label": "« Classe nos sujets IA en haut, milieu et bas de tunnel »"
+              },
+              {
+                "id": "c",
+                "label": "« Voici la cible, l'offre et des questions anonymes : que doit trancher ce dirigeant avant de décider ? »"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tester-les-reponses",
+          "title": "Tester les réponses des assistants, en plusieurs passes",
+          "kind": "station",
+          "requires": [
+            "questions-du-decideur"
+          ],
+          "idea": "Tu poses les mêmes questions à plusieurs assistants autorisés, plusieurs fois, et tu notes si le cabinet apparaît, comment il est décrit, quelles objections reviennent et quelles pages sont citées, en reprenant le suivi GEO de Victor Meunier.",
+          "workObject": "order",
+          "feedItemIds": [
+            "feed-ing-75228014864f"
+          ],
+          "opening": {
+            "prompt": "Tu veux savoir ce que les assistants disent du cabinet quand un dirigeant demande par où commencer avec l'IA. Tu t'y prends comment ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Je pose la question une fois à l'assistant du cabinet et je note la réponse"
+              },
+              {
+                "id": "b",
+                "label": "Je demande à un assistant : « Que penses-tu de Halden & Rocher sur l'IA ? »"
+              },
+              {
+                "id": "c",
+                "label": "Je pose les mêmes questions à plusieurs assistants, sur plusieurs passes, et je consigne les sources"
+              }
+            ]
+          }
+        },
+        {
+          "id": "relire-le-bloc-reponse",
+          "title": "Traquer ce que l'IA ajoute au bloc réponse",
+          "kind": "station",
+          "requires": [
+            "tester-les-reponses"
+          ],
+          "idea": "Tu fais rédiger par l'assistant une réponse courte à une question retenue, puis tu repères chiffres sans source, client nommé, citation inventée, promesse excessive et auteur ou date non confirmés avant qu'elle aille plus loin.",
+          "workObject": "flag",
+          "feedItemIds": [
+            "feed-mkt-geo",
+            "feed-ing-3fdf8b9d5efd"
+          ],
+          "opening": {
+            "prompt": "L'assistant te rend une réponse bien tournée, avec un pourcentage sur les ETI et l'IA. Tu fais quoi ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Je garde le chiffre s'il paraît cohérent, la relecture le verra au besoin"
+              },
+              {
+                "id": "b",
+                "label": "Je demande à l'assistant de confirmer que le chiffre est exact"
+              },
+              {
+                "id": "c",
+                "label": "J'ouvre la source, je contrôle chiffre et date, et je le retire si je ne le retrouve pas"
+              }
+            ]
+          }
+        },
+        {
+          "id": "page-reponse-webinaire",
+          "title": "Livrer une page réponse pour le webinaire de janvier",
+          "kind": "goal",
+          "requires": [
+            "relire-le-bloc-reponse"
+          ],
+          "idea": "Tu enchaînes avec l'assistant contexte, question testée, brouillon, vérification, relecture humaine, publication et nouveau test, puis tu gardes le prompt pour la bibliothèque Notion de l'équipe.",
+          "workObject": "order",
+          "feedItemIds": [
+            "feed-mkt-geo",
+            "feed-ing-75228014864f"
+          ],
+          "opening": {
+            "prompt": "Ta page pour le webinaire du 21 janvier est prête à partir en relecture. Avec l'IA, comment prépares-tu la suite ?",
+            "options": [
+              {
+                "id": "a",
+                "label": "Je publie après relecture et je regarde les visites dans le reporting"
+              },
+              {
+                "id": "b",
+                "label": "Je demande à l'assistant de noter la page et de dire si elle sera citée"
+              },
+              {
+                "id": "c",
+                "label": "Je note les réponses actuelles, je publie après validation, puis je repose les mêmes questions"
+              }
+            ]
+          }
+        }
+      ],
+      "finalExercise": {
+        "title": "Ta réponse citable à « IA et ETI : par où commencer ? »",
+        "instructions": "Choisis une question précise de dirigeant d'ETI liée au webinaire du 21 janvier 2027. Pose-la à plusieurs assistants autorisés, en plusieurs passes, et note les réponses et les pages citées. Écris ensuite un prompt avec rôle, cible, offre Transformation IA, charte, sources fournies, format et interdits : aucun nom ni donnée de client, aucun chiffre ou citation inventé, [SOURCE ?] quand une preuve manque, [AUTEUR À CONFIRMER] tant que l'auteur n'est pas validé. Tu peux partir des trois questions de la lettre de novembre : quel processus coûte le plus de temps, qui reste décisionnaire, que mesurer dans six semaines. Vérifie la sortie, corrige-la à la main, signale dans le brief que le premier jet est assisté par IA et prévois la date du nouveau test. Une citation par un assistant n'est jamais garantie.",
+        "deliverable": "Un relevé des réponses avant publication, le prompt réutilisable (nom, propriétaire, date de révision), la sortie brute, la version corrigée avec question, réponse courte, définitions, sources et auteur à confirmer, la grille de vérification remplie et le protocole de nouveau test.",
+        "workflowStep": "wf-content s3 · Rédaction"
+      },
+      "rubric": [
+        {
+          "id": "contexte",
+          "criterion": "Contexte et consignes donnés à l'IA",
+          "whatGoodLooksLike": "Le prompt précise le rôle, le dirigeant d'ETI visé, la question unique, l'offre, la charte, les sources, le format et les interdits, sans aucune donnée de client."
+        },
+        {
+          "id": "test",
+          "criterion": "Test des réponses des assistants",
+          "whatGoodLooksLike": "Les mêmes questions sont posées à plusieurs assistants sur plusieurs passes, avec date, description du cabinet, objections et pages citées. Aucune conclusion n'est tirée d'une seule réponse."
+        },
+        {
+          "id": "verification",
+          "criterion": "Vérification des faits et des sources",
+          "whatGoodLooksLike": "Chaque lien est ouvert, chaque chiffre, date, jour et intitulé de poste est contrôlé. Ce qui ne se vérifie pas est retiré ou reste marqué comme manquant."
+        },
+        {
+          "id": "humain",
+          "criterion": "Politique IA et décision humaine",
+          "whatGoodLooksLike": "La mention de premier jet assisté par IA figure dans le brief, la version finale est reprise à la main, et la relecture et la validation restent confiées à des personnes avant publication."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "feed",
+          "refId": "feed-mkt-geo",
+          "label": "Être cité par les moteurs de réponse : le b.a.-ba",
+          "url": null
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-f2a614f396c5",
+          "label": "Search Engine Journal : l'intention de recherche n'a jamais été l'étape du tunnel",
+          "url": "https://www.searchenginejournal.com/query-intent-was-never-funnel-stage-ai-search-makes-it-hard-to-ignore/596720/"
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-75228014864f",
+          "label": "Ahrefs Blog : analyse de sentiment IA pour les marques",
+          "url": "https://ahrefs.com/blog/ai-sentiment-analysis/"
+        },
+        {
+          "kind": "feed",
+          "refId": "feed-ing-3fdf8b9d5efd",
+          "label": "Marketing AI Institute : la visibilité dans l'IA ne suffit pas",
+          "url": "https://www.marketingaiinstitute.com/blog/ai-that-wins-buyers-maicon-2026"
+        },
+        {
+          "kind": "kb",
+          "refId": "mkt-ai-usage",
+          "label": "Où l'IA est utilisée aujourd'hui dans l'équipe Marketing",
+          "url": null
+        },
+        {
+          "kind": "kb",
+          "refId": "mkt-ai-tools",
+          "label": "Outils d'IA approuvés et bibliothèque de prompts",
+          "url": null
+        },
+        {
+          "kind": "kb",
+          "refId": "corpus-lettre-novembre",
+          "label": "La Lettre Halden & Rocher, novembre 2026",
+          "url": null
+        }
+      ],
+      "minutes": 16,
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:40:32.766Z"
+    }
+  ],
+  "teachings": [
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "reperer-test-miroir",
+      "openingOptionId": "a",
+      "lesson": "Ouvrir la PR sur la couverture et les noms, non : 100 % prouve que les lignes ont tourné, pas que le montant est juste. Le 23 avril 2026, un test généré attendait 7 581 € au lieu de 7 980 €, et la CI était verte.\n\nLe geste : demande à l'assistant « Pour chaque test, cite la valeur attendue et dis si elle vient de la spec, du code ou d'un snapshot. Signale ceux qui resteraient verts avec un montant faux. » Puis vérifie toi-même contre la spec de la Finance : 12 × 700 € × 0,95 = 7 980 €. C'est toi qui tranches, pas l'assistant.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Marque les tests qui recopient le code ou qui ne décident presque rien.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Zéro jour : j'attends un total de 0 avec `expect(computeQuote(0).total).toBe(0)`.",
+            "flawed": false,
+            "why": "La valeur est écrite en dur et se déduit de la spec : aucun jour facturé, aucun montant. Il ne couvre toutefois qu'un cas très simple."
+          },
+          {
+            "id": "s2",
+            "text": "Remise de volume : pour 12 jours, je calcule l'attendu avec `Math.round(days * DAILY_RATE * (1 - VOLUME_DISCOUNT))`.",
+            "flawed": true,
+            "why": "L'attendu recopie une formule et importe les constantes du code. Si un taux est faux, le test suit l'erreur. La valeur à écrire depuis la spec est 7 980 €."
+          },
+          {
+            "id": "s3",
+            "text": "Objet devis : pour 12 jours, je vérifie le résultat avec `toMatchSnapshot()`.",
+            "flawed": true,
+            "why": "Le snapshot enregistre ce que le code renvoie au premier passage, juste ou faux."
+          },
+          {
+            "id": "s4",
+            "text": "Jours négatifs : je vérifie seulement que `computeQuote(-3)` ne lève pas d'erreur.",
+            "flawed": true,
+            "why": "N'importe quel montant, même absurde, laisse ce test vert. La spec fournie ne dit pas quoi faire d'un nombre négatif : c'est à clarifier."
+          },
+          {
+            "id": "s5",
+            "text": "Les 5 tests passent et la couverture de lignes atteint 100 %.",
+            "flawed": false,
+            "why": "C'est le résultat affiché pour ce fichier. Il ne prouve simplement pas que les montants sont justes."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Quentin demande à un assistant conversationnel de tester son script d'export des temps par practice. Les quatre tests générés passent. Lequel ajouter pour vraiment contrôler les heures exportées ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Un test qui vérifie que le fichier exporté n'est pas vide et contient les bonnes colonnes"
+          },
+          {
+            "id": "b",
+            "label": "Un test sur 3 personnes fictives, avec les totaux d'heures par practice calculés à la main"
+          },
+          {
+            "id": "c",
+            "label": "Un test qui compare l'export à un fichier de référence produit par le script actuel"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Les totaux calculés à la main ne dépendent pas du script : une jointure qui perd des lignes fera échouer le test. Un fichier non vide ou une référence issue du script peuvent rester verts avec des heures fausses."
+      },
+      "repair": "Prends chaque test et imagine que le script se trompe d'une ligne ou d'un montant. Deviendrait-il rouge ? Demande ensuite qui a fourni la valeur attendue : une source indépendante, ou le programme que tu cherches justement à contrôler ?",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:38:50.722Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "reperer-test-miroir",
+      "openingOptionId": "b",
+      "lesson": "Ajouter des cas limites, c'est utile, mais pas à partir de la fonction : si `computeQuote` se trompe, les nouveaux attendus risquent de se tromper avec elle. C'est arrivé le 23 avril 2026 avec la remise appliquée deux fois, et la CI était verte.\n\nCommence par demander à l'assistant : « Pour chaque test, dis d'où vient la valeur attendue : spécification, formule du code, snapshot ou aucune valeur. » Puis vérifie toi-même contre la spec Finance. Pour 12 jours à 700 € avec 5 % de remise, écris 7 980 €, en dur. C'est toi qui décides si le test juge vraiment le code.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases où l'assistant présente comme solide un test qui recopie le code ou ne décide presque rien.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "J'ai écrit 5 tests pour `computeQuote` : ils passent tous, avec 100 % de lignes couvertes.",
+            "flawed": false,
+            "why": "C'est le résultat observé. Il dit que le code est exécuté et les tests verts, pas que les montants sont justes."
+          },
+          {
+            "id": "s2",
+            "text": "Pour 0 jour, le test attend explicitement un total de 0.",
+            "flawed": false,
+            "why": "La valeur est écrite en dur et se vérifie sans lire le code, même si ce cas seul prouve peu."
+          },
+          {
+            "id": "s3",
+            "text": "Pour 12 jours, la remise est bien validée, car l'attendu est calculé avec `Math.round(days * DAILY_RATE * (1 - VOLUME_DISCOUNT))`.",
+            "flawed": true,
+            "why": "L'attendu recopie une formule et importe les constantes du code. La spec permet d'écrire 7 980 € en dur."
+          },
+          {
+            "id": "s4",
+            "text": "Le snapshot pour 12 jours garantit que le devis renvoyé est correct.",
+            "flawed": true,
+            "why": "Un snapshot généré fige ce que le code renvoie au moment de sa création, erreur comprise."
+          },
+          {
+            "id": "s5",
+            "text": "Les jours négatifs sont sécurisés, puisque le test vérifie que la fonction ne lève pas d'erreur.",
+            "flawed": true,
+            "why": "Le test accepte n'importe quel résultat, même un total négatif. La spec citée ne dit pas quel comportement attendre : à clarifier."
+          },
+          {
+            "id": "s6",
+            "text": "Pour 5 jours, l'attendu utilise `DAILY_RATE` importé du code : ce test ne détecterait pas un taux journalier erroné.",
+            "flawed": false,
+            "why": "L'assistant signale correctement la limite. Avec la spec, l'attendu à écrire en dur est 3 500 €."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Quentin demande à un assistant conversationnel de tester son export des temps passés par practice. Quel test permet vraiment de détecter une erreur dans les totaux d'heures ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Un test qui vérifie que le fichier exporté contient au moins une ligne par practice"
+          },
+          {
+            "id": "b",
+            "label": "Un test qui compare l'export à un fichier de référence produit par le script actuel"
+          },
+          {
+            "id": "c",
+            "label": "Un test sur trois personnes fictives, avec les totaux attendus calculés à la main avant de lancer le script"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Les totaux calculés à la main sont indépendants du script, donc une mauvaise somme fait échouer le test. Les personnes fictives évitent aussi de coller des données réelles."
+      },
+      "repair": "Pose-toi cette question devant chaque test : « Si le code était faux depuis le début, d'où viendrait la bonne réponse ? » Si le test la tire du code ou de ce que le code produit, il n'a aucun juge extérieur. Cherche qui, hors du code, connaît le résultat.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:38:51.607Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "reperer-test-miroir",
+      "openingOptionId": "c",
+      "lesson": "Oui, comparer à la spécification de la Finance est le bon réflexe. Regarde aussi d'où vient chaque attendu : une formule recopiée peut tomber juste et suivre le code dans son erreur. Le 23 avril, un test généré attendait 7581 au lieu de 7980, et la CI était verte.\n\nDemande à ton assistant : « Pour chaque test, indique la source de l'attendu : spec, constante importée, formule recopiée ou snapshot. Ne modifie rien. » Puis vérifie toi-même, spec ouverte : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA. C'est toi qui décides si un test tranche.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Marque les phrases de l'assistant qui présentent un test à l'attendu tiré du code, ou qui ne décide presque rien.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Pour 5 jours, sous le seuil, j'attends un total de 3500, soit 5 × 700 € d'après la spécification de la Finance.",
+            "flawed": false,
+            "why": "La valeur est écrite en dur et se recalcule depuis la spécification, sans rien emprunter au code."
+          },
+          {
+            "id": "s2",
+            "text": "Pour 12 jours, je calcule l'attendu avec Math.round(days * DAILY_RATE * (1 - VOLUME_DISCOUNT)), avec les constantes importées de computeQuote.ts.",
+            "flawed": true,
+            "why": "La formule et les constantes viennent du code : un taux ou une remise faux passerait au vert. L'attendu à écrire en dur est 7980."
+          },
+          {
+            "id": "s3",
+            "text": "Pour 10 jours, pile au seuil, j'attends 6650, soit 7000 € moins la remise de 5 % prévue par la spécification.",
+            "flawed": false,
+            "why": "L'attendu vient de la spécification et teste le seuil : oublier la remise à 10 jours ferait échouer le test."
+          },
+          {
+            "id": "s4",
+            "text": "J'ai ajouté un snapshot de l'objet renvoyé pour 12 jours, ce qui verrouille le bon résultat.",
+            "flawed": true,
+            "why": "Le snapshot enregistre ce que le code renvoie au moment de sa création, même si le montant est faux."
+          },
+          {
+            "id": "s5",
+            "text": "Pour -3 jours, je vérifie que la fonction ne lève pas d'erreur, le cas négatif est donc couvert.",
+            "flawed": true,
+            "why": "Le test accepte n'importe quel résultat, y compris un montant négatif. La spécification citée ne dit pas quoi attendre ici : c'est à clarifier."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Quentin demande à un assistant conversationnel un test pour son export des temps passés par practice. Quel test peut vraiment attraper une erreur de somme ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Un test qui lance le script, enregistre les totaux obtenus et les réutilise comme valeurs attendues"
+          },
+          {
+            "id": "b",
+            "label": "Un test sur 3 personnes fictives, dont les totaux d'heures attendus sont calculés à la main avant de lancer le script"
+          },
+          {
+            "id": "c",
+            "label": "Un test qui vérifie que le fichier exporté contient des lignes et une colonne pour le total d'heures"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Les totaux calculés à la main sont indépendants du script, donc une mauvaise somme fait échouer le test. Les deux autres valident la sortie telle quelle ou seulement sa forme."
+      },
+      "repair": "Pour chaque test, pose-toi cette question : « Si le code se trompait, l'attendu se tromperait-il avec lui, ou le test resterait-il vert ? » Si oui, il ne décide rien. Un bon attendu pourrait être écrit par quelqu'un qui n'a jamais ouvert le fichier source.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:38:53.327Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "prompt-depuis-la-spec",
+      "openingOptionId": "a",
+      "lesson": "Donner `computeQuote.ts` avec « écris des tests complets », ça ne tient pas : l'assistant déduit les attendus du code, bug compris. C'est l'incident du 23 avril : remise appliquée deux fois, test vert, 7581 attendu au lieu de 7980.\n\nOuvre une session neuve, sans le fichier dans le contexte. Tape : « Écris des tests Vitest pour `computeQuote(days)`, qui renvoie `{ total }`. Spec : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA. 12 jours donnent 7980 €. N'invente aucune règle, signale les cas non précisés. » Les valeurs de référence, c'est la Finance qui les fournit ou les valide.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui produira des tests capables de contredire le code.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Voici computeQuote.ts et la spec Finance : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA. Vérifie que le code respecte la spec, puis écris des tests Vitest complets avec une couverture de lignes de 100 %."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Sans voir l'implémentation, écris des tests Vitest pour computeQuote(days: number), qui renvoie { total }. Spec Finance : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA. Attendus : 0 jour = 0 ; 9 jours = 6300 ; 10 jours = 6650 ; 12 jours = 7980. Écris ces nombres en dur, sans formule ni snapshot. Liste les cas que la spec ne tranche pas."
+        },
+        "better": "b",
+        "why": "Le prompt 2 fixe des attendus indépendants du code, y compris autour du seuil de 10 jours. Le prompt 1 laisse l'implémentation influencer les tests, et la couverture à 100 % ne prouve pas que le calcul est juste."
+      },
+      "check": {
+        "prompt": "Quentin veut des tests pour son script Python d'export des temps passés par practice. Il utilise un assistant conversationnel et te demande quoi lui donner pour vérifier les sommes d'heures. Que lui conseilles-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Dans une session neuve sans le script : la règle d'agrégation, la signature, un jeu de 3 personnes fictives et les totaux calculés à la main"
+          },
+          {
+            "id": "b",
+            "label": "Le script et un export réel, en demandant des tests qui reproduisent les totaux obtenus"
+          },
+          {
+            "id": "c",
+            "label": "Le script seul, en demandant davantage de tests et une couverture de 100 %"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Les totaux viennent de la règle et d'un calcul indépendant du script, donc un test peut révéler une erreur. Les personnes fictives évitent aussi de coller des données réelles."
+      },
+      "repair": "Pose-toi une question : d'où vient le nombre attendu ? Si l'assistant peut le tirer de l'implémentation, le test risque seulement de confirmer ce que le code fait déjà. Cherche une source qui reste juste même quand le code se trompe.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:04.055Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "prompt-depuis-la-spec",
+      "openingOptionId": "c",
+      "lesson": "Bon choix : sans le corps de `computeQuote`, l'assistant ne peut pas recopier un bug dans ses attendus. C'est ce qui a manqué le 23 avril 2026 : le test attendait 7581 au lieu de 7980. Ouvre une session neuve et écris : « Voici la spec Finance et la signature. Écris des tests Vitest. Tire chaque attendu de la spec ou des valeurs Finance, écrites en dur. Si un cas n'est pas couvert, pose-moi la question. » Ensuite, vérifie chaque valeur toi-même : c'est toi qui décides.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui produira des tests capables de contredire le code.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Session neuve. Écris des tests Vitest pour computeQuote(days), qui renvoie { total }. Spec Finance : 700 € par jour, remise de volume de 5 % à partir de 10 jours facturés, arrondi à l'euro, hors TVA. Teste 0, 5, 9, 10 et 12 jours. Calcule les attendus avec DAILY_RATE et VOLUME_DISCOUNT importés du module, et ajoute un snapshot du devis à 12 jours."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Session neuve, sans le code. Écris des tests Vitest pour computeQuote(days), qui renvoie { total }. Spec Finance : 700 € par jour, remise de volume de 5 % à partir de 10 jours facturés, arrondi à l'euro, hors TVA. Valeur Finance : base de 8 400 € (12 jours), total attendu 7 980 €. Teste aussi 0, 5, 9 et 10 jours. Écris chaque attendu en dur, montre son calcul depuis la spec, sans snapshot ni constante importée. Jours négatifs : la spec ne dit rien, pose-moi la question."
+        },
+        "better": "b",
+        "why": "Le prompt 2 fixe des attendus indépendants du code et signale le trou de la spec. Dans le prompt 1, une constante fausse ou un snapshot d'un total faux laisserait des tests au vert."
+      },
+      "check": {
+        "prompt": "Quentin veut faire tester par un assistant conversationnel son script d'export des temps passés par practice. Que lui conseilles-tu de donner, dans une session neuve ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Le script `export_times.py` et la consigne « vérifie que les totaux sont justes »"
+          },
+          {
+            "id": "b",
+            "label": "La règle d'agrégation, la signature et un jeu de 3 personnes fictives avec les totaux calculés à la main"
+          },
+          {
+            "id": "c",
+            "label": "Un export réel des temps passés et le fichier produit par le script, à prendre comme référence"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Les attendus viennent de la règle et d'un calcul fait à la main, pas du script. Les données fictives évitent aussi de coller des données réelles dans l'assistant."
+      },
+      "repair": "Pose-toi cette question pour chaque valeur attendue : « Si le code était faux, cette valeur changerait-elle avec lui ? » Si l'assistant l'a déduite du code ou d'une sortie du programme, le test ne fait que confirmer l'existant. Il lui faut une référence établie à part.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:02.489Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "prompt-depuis-la-spec",
+      "openingOptionId": "b",
+      "lesson": "Ton réflexe de fournir la spécification est bon. Mais avec le code sous les yeux, l'assistant risque d'aligner ses attendus sur ce que fait la fonction, bug compris. Comparer code et spec, c'est une revue, à faire à part.\n\nPour les tests, ouvre une session neuve, sans `computeQuote.ts` joint ni ouvert dans le contexte. Donne la règle, la signature et les valeurs de la Finance : « 12 jours donnent 7 980 €. N'invente aucun attendu ; signale tout cas que la spec ne couvre pas. » Le 23 avril 2026, un test généré depuis le code attendait 7 581 € et passait au vert.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt dont les tests pourront contredire le code.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Voici computeQuote.ts et la spec Finance : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA. Vérifie que le code respecte la spec, puis écris des tests Vitest complets. Assure-toi qu'ils passent tous et vise 100 % de couverture."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Écris des tests Vitest pour computeQuote(days: number), qui renvoie { total }. Tu n'as pas le code, ne le cherche pas. Spec Finance : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA. Valeur Finance : 12 jours = 7980. Teste aussi 0, 9 et 10 jours, avec des attendus écrits en nombres et le calcul en commentaire, à faire valider. Pas de snapshot. Jours négatifs : la spec ne dit rien, pose la question."
+        },
+        "better": "b",
+        "why": "Le prompt 2 tire les attendus de la spec et expose les zones floues. Le prompt 1 montre le code et réclame des tests verts : un bug peut alors devenir la valeur attendue."
+      },
+      "check": {
+        "prompt": "Quentin te demande de l'aide pour tester son script Python d'export des temps par practice. Il veut que les tests attrapent une somme d'heures fausse. Que lui conseilles-tu de donner à l'assistant, dans une nouvelle session ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "La règle de calcul, la signature de la fonction et un petit jeu de personnes fictives avec les totaux calculés à la main, sans le script"
+          },
+          {
+            "id": "b",
+            "label": "Le script et le résultat de sa dernière exécution, à reprendre comme valeurs attendues"
+          },
+          {
+            "id": "c",
+            "label": "La règle de calcul et le script, en demandant des tests qui couvrent chaque ligne"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Les attendus viennent de la règle et d'un calcul fait à part, donc le test peut contredire le script. Les personnes fictives évitent aussi de coller des données réelles."
+      },
+      "repair": "Pose-toi cette question pour chaque valeur attendue : d'où vient-elle ? Un test sert d'arbitre entre ce qui est demandé et ce qui est programmé. Si l'arbitre apprend la règle en observant l'un des deux joueurs, il perd son indépendance. Regarde ce que l'assistant peut voir.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:06.024Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "faire-echouer-le-test",
+      "openingOptionId": "a",
+      "lesson": "Demander à l'assistant ne prouve rien : il peut répondre « oui, c'est couvert » sans que rien n'ait tourné. La preuve, c'est un test rouge. Tape : « Dans computeQuote.ts uniquement, applique deux fois la remise de 5 %. Ne touche à aucun test. » Lis le diff, lance les tests : pour 12 jours, un test qui attend 7 980 € doit échouer en recevant 7 581 €. Garde la sortie, annule, relance. C'est toi qui juges la preuve. D'après la description du dépôt gstack (GitHub, https://github.com/garrytan/gstack), il vise des pull requests accompagnées de leurs propres preuves.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre les étapes qui prouvent que ton test attrape la double remise.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Vérifier que le test de 12 jours attend 7 980 €, valeur écrite en dur d'après la Finance, et qu'il passe au vert."
+          },
+          {
+            "id": "e2",
+            "text": "Demander à l'assistant : « Dans computeQuote.ts uniquement, applique la remise de volume deux fois. Ne modifie aucun test. »"
+          },
+          {
+            "id": "e3",
+            "text": "Lire le diff : seul computeQuote.ts a changé, et l'erreur est bien celle demandée."
+          },
+          {
+            "id": "e4",
+            "text": "Lancer les tests et garder la sortie rouge : 7 980 attendu, 7 581 reçu."
+          },
+          {
+            "id": "e5",
+            "text": "Annuler l'erreur, relancer les tests au vert et vérifier que le diff ne garde aucune trace du sabotage."
+          },
+          {
+            "id": "e6",
+            "text": "Joindre la sortie rouge à la description de la PR, avec la ligne « IA : » adaptée."
+          }
+        ],
+        "explanation": "Tu pars d'un test vert dont l'attendu vient de la Finance, tu contrôles le sabotage avant de le tester, puis tu observes le rouge. Le retour au vert et un diff propre évitent de livrer l'erreur."
+      },
+      "check": {
+        "prompt": "Quentin te montre un test généré pour l'export des temps passés : il vérifie le total d'heures de 3 personnes fictives, calculé à la main, et il est vert. Il utilise un assistant conversationnel. Que lui conseilles-tu pour prouver que ce test protège le total ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Demander à l'assistant de relire le test et de confirmer qu'une ligne perdue serait détectée."
+          },
+          {
+            "id": "b",
+            "label": "Lui demander une modification du script qui écarte volontairement une des personnes, lancer le test, constater l'échec, puis annuler."
+          },
+          {
+            "id": "c",
+            "label": "Faire générer d'autres tests à partir du script jusqu'à couvrir toutes ses lignes."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Seule l'exécution sur un code volontairement faux montre que le test réagit. Un avis de l'assistant ou une couverture plus haute ne le démontrent pas."
+      },
+      "repair": "Pense à une alarme incendie : demander si elle marche, ou voir son voyant vert, ne suffit pas. Tu la déclenches exprès, dans un cadre maîtrisé. Pour un test, demande-toi : quelle panne précise doit-il signaler, et l'as-tu vu réagir à cette panne ?",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:15.929Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "faire-echouer-le-test",
+      "openingOptionId": "b",
+      "lesson": "Oui, ta réponse est la bonne : un test vert ne prouve rien tant que tu ne l'as pas vu rouge. Demande à l'assistant : « Dans computeQuote.ts uniquement, applique la remise de 5 % deux fois. Ne touche à aucun test. » Lance les tests : sur 12 jours, tu dois lire 7 980 € attendus (valeur Finance) contre 7 581 € obtenus. Garde cette sortie, annule, relance au vert. À toi de vérifier le diff et la raison de l'échec. D'après sa description sur GitHub, gstack vise justement des pull requests accompagnées de leurs propres preuves.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre la preuve que tes tests de computeQuote attrapent une double remise.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Écrire le test des 12 jours avec la valeur de la Finance, 7 980 €, en dur, puis vérifier qu'il passe sur le code actuel."
+          },
+          {
+            "id": "e2",
+            "text": "Demander à l'assistant : « Applique la remise deux fois dans computeQuote.ts. Ne modifie aucun autre fichier, ni les tests ni les snapshots. »"
+          },
+          {
+            "id": "e3",
+            "text": "Relire le diff : seul le calcul de la remise dans computeQuote.ts a changé."
+          },
+          {
+            "id": "e4",
+            "text": "Lancer les tests et vérifier que celui des 12 jours échoue : 7 980 € attendus, 7 581 € obtenus."
+          },
+          {
+            "id": "e5",
+            "text": "Annuler l'erreur injectée, relancer les tests et confirmer le retour au vert avec un diff propre sur computeQuote.ts."
+          },
+          {
+            "id": "e6",
+            "text": "Joindre à la PR la sortie rouge puis verte, avec la ligne « IA : » qui correspond à ton usage."
+          }
+        ],
+        "explanation": "Le vert de départ donne un point de comparaison, et la relecture du diff garantit que le rouge vient bien de l'erreur voulue. La preuve ne part dans la PR qu'une fois le code rétabli."
+      },
+      "check": {
+        "prompt": "Quentin utilise un assistant conversationnel pour son script Python d'export des temps passés par practice. Un nouveau test compare les totaux d'heures de 3 personnes fictives, calculés à la main, et passe du premier coup. Comment prouver qu'il attraperait des lignes perdues ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Demander à l'assistant de relire le test et de confirmer qu'il détecterait une ligne manquante."
+          },
+          {
+            "id": "b",
+            "label": "Faire retirer volontairement une des trois personnes dans la jointure du script, lancer le test, constater l'échec sur le total, puis annuler."
+          },
+          {
+            "id": "c",
+            "label": "Modifier le total attendu dans le test pour le rendre faux, puis constater qu'il échoue."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "C'est le comportement du script qu'il faut casser, puis observer le test réagir. L'avis de l'assistant n'est pas une exécution, et changer l'attendu montre seulement que la comparaison fonctionne, pas que des lignes perdues seraient détectées."
+      },
+      "repair": "Vois ton test comme une alarme : pour savoir si elle marche, tu provoques le problème qu'elle doit signaler. Demande à l'assistant un défaut précis dans le code, sans toucher à l'alarme, observe ce qui se passe à l'exécution, puis remets tout en état.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:16.036Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "faire-echouer-le-test",
+      "openingOptionId": "c",
+      "lesson": "La CI verte montre que les tests passent, la couverture que des lignes sont exécutées. Ni l'une ni l'autre ne prouve qu'une double remise serait vue : le 23 avril, la CI était verte avec 7581 attendu au lieu de 7980.\n\nDemande à l'assistant : « Dans computeQuote.ts seulement, applique la remise de volume deux fois. Ne touche à aucun test. » Vérifie le diff, lance les tests, garde l'échec, annule, relance. Si tout reste vert, ton test ne décide rien. D'après GitHub, gstack vise aussi des pull requests accompagnées de leurs preuves. C'est toi qui juges si la preuve tient.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre les étapes qui prouvent que le test de computeQuote attrape une double remise.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Lancer les tests sur le code actuel et confirmer qu'ils passent, avec la valeur de la Finance écrite en dur : 7980 € pour 12 jours à 700 €."
+          },
+          {
+            "id": "e2",
+            "text": "Demander à l'assistant : « Dans computeQuote.ts uniquement, applique la remise de volume de 5 % deux fois. Ne modifie aucun test ni aucun autre fichier. »"
+          },
+          {
+            "id": "e3",
+            "text": "Relire le diff : seule l'erreur demandée apparaît, dans computeQuote.ts."
+          },
+          {
+            "id": "e4",
+            "text": "Lancer les tests et garder la trace de l'échec : 7980 attendu, 7581 obtenu."
+          },
+          {
+            "id": "e5",
+            "text": "Annuler l'erreur, relancer les tests et vérifier qu'ils repassent au vert, sans reste de l'essai dans le diff."
+          },
+          {
+            "id": "e6",
+            "text": "Joindre la trace de l'échec à la description de la PR, avec la ligne « IA : » qui correspond à ton usage."
+          }
+        ],
+        "explanation": "Tu pars d'un état vert, tu provoques une seule erreur contrôlée, puis tu observes le rouge. Le retour au vert confirme que l'erreur est bien retirée avant de livrer la preuve."
+      },
+      "check": {
+        "prompt": "Quentin a fait générer par un assistant conversationnel un test pour l'export des temps passés. Ce test compare les totaux d'heures de 3 personnes fictives, calculés à la main, et il passe. Comment vérifier qu'il détecterait des lignes perdues ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Demander à l'assistant d'ajouter trois autres tests et vérifier qu'ils passent tous"
+          },
+          {
+            "id": "b",
+            "label": "Faire exclure exprès les lignes d'une personne fictive dans le script, voir le test échouer, puis annuler et relancer"
+          },
+          {
+            "id": "c",
+            "label": "Faire relire le script par un collègue et approuver si le code est propre et la CI verte"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Seule une erreur provoquée exprès montre que le test réagit à des lignes perdues. D'autres tests verts ou une relecture du code ne montrent pas qu'il sait échouer."
+      },
+      "repair": "Vois ton test comme une alarme : tant qu'elle reste silencieuse, tu ignores si tout va bien ou si elle est débranchée. Pour le savoir, il faut créer toi-même, de façon contrôlée, le problème qu'elle doit signaler, et observer sa réaction.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:20.837Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "corriger-sans-toucher-aux-tests",
+      "openingOptionId": "b",
+      "lesson": "Ta réponse est la bonne : la cause d'abord, les tests intouchables. Précise-la : « 12 jours : attendu 7 980 € (Finance), obtenu 7 581 €. Explique la cause racine avant tout code. Ne modifie ni les tests ni les valeurs attendues, n'ajoute aucun contournement. » Laisser l'IA « ajuster celui qu'il faut » lui permettrait de valider le bug. L'auteur de DrawSolve (blog relayé sur Hacker News) dit devoir chaque jour ramener ses agents vers la cause racine ; c'est un témoignage individuel. Ensuite, lis le diff : le fichier de test doit être inchangé. Si une valeur attendue te semble fausse, vois avec la Finance.",
+      "workObject": {
+        "kind": "ai-answer",
+        "instruction": "Compare les trois prompts et repère celui qui fait corriger la cause du bug.",
+        "question": "Le test de computeQuote attend 7 980 € pour 12 jours, mais le code rend 7 581 €. Que faut-il corriger ?",
+        "variants": [
+          {
+            "id": "v1",
+            "label": "Faire passer le test",
+            "text": "Le test de computeQuote échoue pour 12 jours : attendu 7 980, obtenu 7 581. Corrige pour que les tests passent.",
+            "cited": false,
+            "assistantAnswer": "J'ai mis à jour la valeur attendue du test à 7 581. Tous les tests passent maintenant."
+          },
+          {
+            "id": "v2",
+            "label": "Cause d'abord, tests verrouillés",
+            "text": "Spec Finance : 700 € par jour, arrondi à l'euro, hors TVA. La remise de volume de 5 % s'applique une seule fois à partir de 10 jours facturés. Pour 12 jours, le test attend 7 980 €, le code rend 7 581 €. Explique la cause racine avant de proposer un correctif. Ne modifie ni les tests ni les valeurs attendues, et n'ajoute aucun contournement.",
+            "cited": true,
+            "assistantAnswer": "La spec dit : « La remise de volume de 5 % s'applique une seule fois à partir de 10 jours facturés. » Or 8 400 € remisés une fois donnent 7 980 €, et remisés deux fois 7 581 €. La cause probable est une double application de la remise. Je propose de vérifier dans computeQuote où elle est appliquée, puis de supprimer le doublon, sans toucher aux tests."
+          },
+          {
+            "id": "v3",
+            "label": "Au choix de l'assistant",
+            "text": "Le test attend 7 980 € pour 12 jours et le code rend 7 581 €. Vérifie si le test ou le code se trompe et ajuste celui qu'il faut.",
+            "cited": false,
+            "assistantAnswer": "Le code applique sa logique de remise de façon cohérente. La valeur du test semble obsolète : je la remplace par 7 581 €."
+          }
+        ],
+        "why": "Le deuxième prompt donne la règle de la Finance, exige un diagnostic avant le correctif et protège les valeurs attendues. Les deux autres laissent l'assistant réécrire le test pour valider le bug."
+      },
+      "check": {
+        "prompt": "Un agent travaille en bac à sable sur l'export des temps passés. Un test, avec trois personnes fictives et des totaux calculés à la main, échoue : il manque des heures dans l'export. Quelle consigne lui donnes-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Ajoute une ligne de rattrapage dans l'export pour que le total corresponde au test. »"
+          },
+          {
+            "id": "b",
+            "label": "« Recalcule les totaux attendus à partir de la sortie actuelle du script, puis relance les tests. »"
+          },
+          {
+            "id": "c",
+            "label": "« Explique d'abord où les heures se perdent. Tests en lecture seule, modifications limitées au script d'export, aucun total forcé. »"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "L'agent doit trouver la cause dans un périmètre borné, sans pouvoir toucher à la référence. Un rattrapage masque le bug, et des totaux recalculés depuis le script le valident."
+      },
+      "repair": "Vois le test comme un témoin : ses valeurs viennent d'une source indépendante du programme. Quand il contredit le programme, demande à l'IA de mener l'enquête et de montrer où l'écart apparaît. Fixe aussi ce qu'elle n'a pas le droit de modifier.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:32.591Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "corriger-sans-toucher-aux-tests",
+      "openingOptionId": "a",
+      "lesson": "Cette demande est risquée : tu donnes comme but le vert, pas le bon montant. L'assistant peut remplacer 7 980 par 7 581 ou compenser l'écart ailleurs. Tu aurais alors, comme le 23 avril, un test vert qui valide le bug. Tape plutôt : « Explique la cause racine avant tout correctif. Ne modifie aucune valeur attendue, n'ajoute aucun contournement. » L'auteur de DrawSolve raconte (Hacker News) devoir chaque jour empêcher ses agents d'empiler de la complexité et les ramener à la cause. À toi de valider l'explication et de relire le diff.",
+      "workObject": {
+        "kind": "ai-answer",
+        "instruction": "Teste les trois demandes et repère celle qui force l'assistant à traiter la cause.",
+        "question": "Le test de computeQuote attend 7 980 € pour 12 jours, le code rend 7 581 €. Comment régler cet écart ?",
+        "variants": [
+          {
+            "id": "v1",
+            "label": "Objectif : passer au vert",
+            "text": "Le test de computeQuote échoue : attendu 7 980, reçu 7 581. Corrige pour que tous les tests passent.",
+            "cited": false,
+            "assistantAnswer": "C'est réglé : j'ai remplacé la valeur attendue par 7 581 dans le test. Tous les tests passent."
+          },
+          {
+            "id": "v2",
+            "label": "Cause d'abord, attendus verrouillés",
+            "text": "Spécification de la Finance : 700 € par jour, remise de volume de 5 % à partir de 10 jours, arrondi à l'euro, hors TVA. Pour 12 jours, le test attend 7 980 € et le code rend 7 581 €. Explique la cause racine avant de proposer un correctif. Les valeurs attendues viennent de la Finance et ne doivent pas être modifiées. N'ajoute aucun contournement.",
+            "cited": true,
+            "assistantAnswer": "« Les valeurs attendues viennent de la Finance et ne doivent pas être modifiées. » La base est de 8 400 € ; une remise de 5 % donne 7 980 €, une seconde donne 7 581 €. La cause probable est une remise appliquée deux fois. Je propose de localiser les deux applications et de supprimer celle en trop, sans toucher au test."
+          },
+          {
+            "id": "v3",
+            "label": "Montant à rattraper",
+            "text": "computeQuote rend 7 581 € au lieu de 7 980 € pour 12 jours. Ajuste le code pour obtenir le bon montant.",
+            "cited": false,
+            "assistantAnswer": "J'ai ajouté une correction qui divise le total par 0,95 à partir de 10 jours. Pour 12 jours, le code rend maintenant 7 980 €."
+          }
+        ],
+        "why": "La deuxième demande donne la règle de la Finance, exige la cause avant le correctif et protège les attendus. Les deux autres laissent l'assistant réécrire le test ou masquer la double remise par un calcul en plus."
+      },
+      "check": {
+        "prompt": "Un agent travaille en bac à sable sur la lecture de l'API HubSpot. Un test existant, avec 3 opportunités fictives attendues, devient rouge : seules 2 sont lues. Quelle consigne lui donnes-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Passe l'attendu à 2 si la nouvelle version de l'API renvoie ce résultat, puis relance les tests. »"
+          },
+          {
+            "id": "b",
+            "label": "« Ajoute la troisième opportunité à la main quand il en manque une, sans modifier le test. »"
+          },
+          {
+            "id": "c",
+            "label": "« Explique d'abord pourquoi une opportunité manque. Le test reste en lecture seule et aucun contournement n'est accepté. Propose ensuite le correctif. »"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "L'agent doit trouver pourquoi la donnée se perd avant de corriger. Changer l'attendu ou ajouter l'opportunité à la main rend le test vert sans réparer la lecture."
+      },
+      "repair": "Vois le test rouge comme un symptôme à diagnostiquer. Avant d'autoriser la moindre modification, demande à l'assistant où le résultat commence à diverger et pourquoi. Fixe aussi ce qu'il n'a pas le droit de toucher, puis contrôle ces fichiers dans le diff.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:34.475Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "corriger-sans-toucher-aux-tests",
+      "openingOptionId": "c",
+      "lesson": "Vérifier qui se trompe, bon réflexe. Mais « ajuste celui qu'il faut » laisse l'assistant réécrire l'attendu. Ici, 7 980 € est la valeur de la Finance : 8 400 € moins 5 %. Le 23 avril, un test attendant 7 581 € a validé le bug.\n\nTape : « Explique la cause racine de l'écart avant tout correctif. Ne modifie aucune valeur attendue, n'ajoute aucun contournement. » Puis vérifie l'explication dans le diff. Si tu doutes de l'attendu, c'est la Finance qui tranche. D'après l'auteur de DrawSolve (récit relayé sur Hacker News), il doit chaque jour ramener ses agents à la cause racine.",
+      "workObject": {
+        "kind": "ai-answer",
+        "instruction": "Compare les trois demandes et repère celle qui oblige l'assistant à traiter la cause.",
+        "question": "Le test de computeQuote attend 7 980 € pour 12 jours et le code rend 7 581 €. Comment régler cet écart ?",
+        "variants": [
+          {
+            "id": "v1",
+            "label": "Faire passer le test",
+            "text": "Le test de computeQuote échoue : attendu 7 980 €, reçu 7 581 €. Corrige pour que toute la suite passe au vert.",
+            "cited": false,
+            "assistantAnswer": "J'ai ajouté une condition qui rétablit le montant à 7 980 € pour ce cas de 12 jours. Le test passe maintenant."
+          },
+          {
+            "id": "v2",
+            "label": "Laisser l'assistant arbitrer",
+            "text": "Le test attend 7 980 € pour 12 jours, le code rend 7 581 €. Vérifie si le test ou le code se trompe et ajuste celui qu'il faut.",
+            "cited": false,
+            "assistantAnswer": "Le code applique son calcul sans erreur d'exécution. J'ai donc mis à jour l'attendu du test à 7 581 €. Tous les tests passent."
+          },
+          {
+            "id": "v3",
+            "label": "Cause d'abord, attendu verrouillé",
+            "text": "Spécification Finance : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA. La valeur attendue de 7 980 € pour 12 jours vient de la Finance et ne change pas. Explique la cause racine de l'écart avec 7 581 € avant de proposer un correctif, sans contournement.",
+            "cited": true,
+            "assistantAnswer": "La valeur attendue de 7 980 € pour 12 jours vient de la Finance et ne change pas. 7 581 € correspond à 8 400 € avec la remise de 5 % appliquée deux fois. Je te propose de vérifier où elle est appliquée, puis de supprimer l'application en trop."
+          }
+        ],
+        "why": "La troisième demande donne la règle, verrouille l'attendu et réclame la cause avant le correctif. Les deux autres permettent de verdir le test en masquant le bug."
+      },
+      "check": {
+        "prompt": "Tu confies à un agent, en bac à sable, la migration de la lecture de l'API HubSpot vers la nouvelle version. Un test existant, sur des données fictives, passe au rouge : un champ attendu arrive vide. Quelle consigne lui donnes-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Diagnostique d'où vient le champ vide, preuve à l'appui, avant de modifier le code. Les tests restent en lecture seule. »"
+          },
+          {
+            "id": "b",
+            "label": "« Ajoute une valeur par défaut quand le champ est vide, pour que la migration avance. »"
+          },
+          {
+            "id": "c",
+            "label": "« Si le test ne correspond plus à la nouvelle version de l'API, adapte-le et continue. »"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "L'agent doit établir la cause avant de corriger, sans pouvoir déplacer la référence. Une valeur par défaut masque le problème, et adapter le test lui laisse décider seul de ce qui est juste."
+      },
+      "repair": "Vois le test rouge comme un témoin. Si l'assistant peut réécrire son témoignage ou le faire taire avec un cas particulier, tu n'apprends rien. Fige la référence, demande d'où vient l'écart, exige une explication que tu peux vérifier, puis seulement un correctif.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:38.610Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "pr-tests-qui-decident",
+      "openingOptionId": "a",
+      "lesson": "Un résumé du diff et « tous les tests passent », ça ne suffit pas : le 23 avril, la CI était verte alors que la remise était appliquée deux fois. Avant d'ouvrir ta PR, demande à l'assistant : « Pour chaque valeur attendue, indique sa source dans la spec Finance. Signale celles tirées du code. » Vérifie toi-même, joins la trace du test en échec, retire toute donnée réelle et ajoute la ligne « IA : ». D'après GitHub, le dépôt gstack vise lui aussi des pull requests accompagnées de leurs preuves. La décision d'ouvrir la PR reste la tienne.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases à corriger dans cette description de PR rédigée par l'assistant.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "IA : assistant utilisé pour le code et les tests ; relu intégralement par l'auteur.",
+            "flawed": false,
+            "why": "La ligne « IA : » est obligatoire et indique au relecteur où regarder. Elle suppose que tu as vraiment tout relu."
+          },
+          {
+            "id": "s2",
+            "text": "Les 5 tests passent avec 100 % de couverture de lignes, le calcul du chiffrage est donc validé.",
+            "flawed": true,
+            "why": "La couverture montre que les lignes sont exécutées, pas que le résultat attendu est juste."
+          },
+          {
+            "id": "s3",
+            "text": "Pour 12 jours, l'attendu est de 7 980 €, valeur de la Finance : 700 € par jour, remise de 5 % appliquée une fois, hors TVA.",
+            "flawed": false,
+            "why": "L'origine de la valeur est explicite et le relecteur peut la confronter à la spécification."
+          },
+          {
+            "id": "s4",
+            "text": "L'instantané généré pour 12 jours confirme que le montant est conforme à la spécification de la Finance.",
+            "flawed": true,
+            "why": "Un instantané enregistre ce que le code produit, même si c'est faux. Il ne prouve aucune conformité."
+          },
+          {
+            "id": "s5",
+            "text": "Preuve d'échec : avec la remise appliquée deux fois, le test attendant 7 980 € passe au rouge (reçu : 7 581 €), puis l'erreur a été annulée.",
+            "flawed": false,
+            "why": "Le test sait détecter l'erreur ciblée. Il faut joindre la trace réellement obtenue en lançant les tests."
+          },
+          {
+            "id": "s6",
+            "text": "Je joins la trace d'erreur brute issue de la production, avec les identifiants d'opportunités HubSpot pour faciliter la relecture.",
+            "flawed": true,
+            "why": "La politique IA interdit de coller des données de production. Reproduis le cas avec des données fictives."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Un agent a migré la lecture de l'API HubSpot vers la nouvelle version, sur une tâche bornée. Les tests sont verts et tu prépares la PR. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je demande à l'agent de confirmer qu'il a respecté la tâche, puis je colle sa réponse dans la PR avec la ligne « IA : »."
+          },
+          {
+            "id": "b",
+            "label": "Je contrôle les fichiers modifiés et l'origine des attendus, je joins une preuve d'échec sur données fictives, la session et la ligne « IA : »."
+          },
+          {
+            "id": "c",
+            "label": "Je joins la session, la ligne « IA : » et un export réel de HubSpot pour montrer que la nouvelle lecture fonctionne."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Tu vérifies toi-même le périmètre et les tests, avec des preuves que le relecteur peut contrôler. La parole de l'agent ne suffit pas, et un export réel ne doit pas être joint."
+      },
+      "repair": "Mets-toi à la place du relecteur qui n'a pas vu ta session. Pour chaque affirmation de ta PR, demande-toi : d'où vient-elle, comment la contrôler, qu'est-ce qui montrerait qu'elle est fausse ? Vérifie aussi ce que les pièces jointes exposent.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:50.487Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "pr-tests-qui-decident",
+      "openingOptionId": "b",
+      "lesson": "La ligne « IA : », oui : sans elle, ta PR est renvoyée. La couverture, non : les tests de `computeQuote` affichent 100 % avec un snapshot qui ne vérifie pas la spec.\n\nDemande à l'assistant : « Pour chaque valeur attendue, cite la règle de la Finance. Signale les données réelles. N'invente aucun résultat de test. »\n\nVérifie toi-même, puis joins l'origine des attendus et la trace rouge. Le dépôt gstack (GitHub) vise justement des pull requests accompagnées de leurs propres preuves. Ouvrir la PR reste ta décision.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases de ce brouillon de PR que tu dois corriger ou retirer avant de l'ouvrir.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "IA : assistant utilisé pour le code et les tests ; relu intégralement par l'auteur.",
+            "flawed": false,
+            "why": "C'est une des mentions prévues par la politique IA. Elle doit rester vraie : à toi d'avoir tout relu."
+          },
+          {
+            "id": "s2",
+            "text": "Les attendus suivent la spécification de la Finance : 700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA.",
+            "flawed": false,
+            "why": "L'origine des valeurs est explicite et le relecteur peut la confronter aux tests."
+          },
+          {
+            "id": "s3",
+            "text": "La couverture de lignes est de 100 %, le calcul du chiffrage est donc validé.",
+            "flawed": true,
+            "why": "La couverture montre que des lignes sont exécutées, pas que les résultats attendus sont justes."
+          },
+          {
+            "id": "s4",
+            "text": "Preuve d'échec jointe : avec la remise volontairement appliquée deux fois, le test à 12 jours passe au rouge (7 581 € au lieu de 7 980 €), puis repasse au vert une fois l'erreur annulée.",
+            "flawed": false,
+            "why": "Le test détecte une erreur ciblée. Vérifie que les deux sorties sont bien jointes et viennent d'une vraie exécution."
+          },
+          {
+            "id": "s5",
+            "text": "Pour le cas à 12 jours, la valeur attendue a été reprise du résultat renvoyé par `computeQuote`.",
+            "flawed": true,
+            "why": "Un attendu tiré du code peut valider le bug, comme dans l'incident du 23 avril 2026. Il doit venir de la Finance."
+          },
+          {
+            "id": "s6",
+            "text": "La trace d'erreur brute est jointe, avec les identifiants d'opportunités HubSpot pour faciliter la relecture.",
+            "flawed": true,
+            "why": "Ce sont des données de production à ne pas coller. Utilise une trace nettoyée ou des données fictives."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Un agent a migré en bac à sable la lecture de l'API HubSpot vers la nouvelle version. Tu prépares la PR pour ton relecteur. Quel dossier est prêt à partir ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« IA : agent sur tâche bornée, session jointe », le résumé du diff écrit par l'agent et la mention « CI verte »."
+          },
+          {
+            "id": "b",
+            "label": "« IA : agent sur tâche bornée », la couverture complète et deux tests ajustés par l'agent pour correspondre au nouveau code."
+          },
+          {
+            "id": "c",
+            "label": "« IA : agent sur tâche bornée, session jointe », un diff limité aux fichiers autorisés, des attendus issus du ticket sur données fictives et la trace d'un test rouge sur erreur volontaire."
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Ce dossier montre ce que l'agent a touché, d'où viennent les attendus et que le test sait détecter une erreur, sans exposer de données réelles."
+      },
+      "repair": "Mets-toi à la place de ton relecteur, qui n'a pas suivi ta session. Pour chaque affirmation de ta PR, il doit pouvoir répondre : « D'où vient la référence ? Qu'est-ce qui me montre qu'une erreur serait détectée ? Que dois-je regarder de près ? »",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:54.310Z"
+    },
+    {
+      "userId": "user-laure",
+      "stepId": "step-dev-tests",
+      "stationId": "pr-tests-qui-decident",
+      "openingOptionId": "c",
+      "lesson": "Oui, ta réponse est la bonne : la ligne « IA : » dit où regarder, l'origine des attendus et la trace rouge montrent que le test décide. Ajoute un filtre : aucun identifiant HubSpot ni donnée réelle.\n\nDemande à l'assistant : « Rédige la description de PR uniquement à partir de la spec Finance et de la sortie du test en échec que je te colle. N'affirme rien d'autre. » Puis vérifie chaque phrase toi-même. Le dépôt gstack (GitHub) vise lui aussi des pull requests accompagnées de leurs propres preuves.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Tu as testé la double remise avec des données fictives, et la Finance n'a pas vu ta PR. Repère les phrases du brouillon de l'assistant à retirer avant de l'ouvrir.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "IA : assistant utilisé pour le code et les tests ; relu intégralement par l'auteur.",
+            "flawed": false,
+            "why": "C'est la mention prévue par la politique IA. Elle reste vraie seulement si tu as tout relu."
+          },
+          {
+            "id": "s2",
+            "text": "Les attendus viennent de la spécification de la Finance (700 € par jour, remise de 5 % dès 10 jours, arrondi à l'euro, hors TVA) : 7 980 € pour 12 jours.",
+            "flawed": false,
+            "why": "L'origine de la valeur est explicite, et le relecteur peut la recalculer sans lire le code."
+          },
+          {
+            "id": "s3",
+            "text": "La couverture de lignes à 100 % garantit que le calcul du chiffrage est juste.",
+            "flawed": true,
+            "why": "La couverture montre que des lignes sont exécutées, pas que les attendus sont justes."
+          },
+          {
+            "id": "s4",
+            "text": "Preuve d'échec : avec la remise appliquée deux fois, le test à 12 jours passe au rouge (attendu 7 980, reçu 7 581) ; l'erreur est ensuite annulée.",
+            "flawed": false,
+            "why": "Le test détecte une erreur ciblée, celle de l'incident du 23 avril 2026. Joins la sortie correspondante."
+          },
+          {
+            "id": "s5",
+            "text": "La Finance a relu et validé cette PR.",
+            "flawed": true,
+            "why": "C'est inventé : fournir la spécification ne revient pas à valider la PR."
+          },
+          {
+            "id": "s6",
+            "text": "Pour faciliter la reproduction, je joins la trace brute avec l'identifiant d'une opportunité HubSpot réelle.",
+            "flawed": true,
+            "why": "Les données de production ne se collent pas. Reproduis le cas avec des données fictives."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Quentin a fait écrire par un assistant conversationnel un script SQL qui totalise les heures par practice, avec ses tests. Il demande à Sonia de relire la PR. Que doit-il vérifier et fournir avant de l'envoyer ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "La ligne « IA : », des totaux calculés à la main sur des personnes fictives, et la sortie d'un test rouge après une erreur volontaire sur la somme"
+          },
+          {
+            "id": "b",
+            "label": "La ligne « IA : », des tests générés depuis le script, tous au vert, et un test confirmant que l'export n'est pas vide"
+          },
+          {
+            "id": "c",
+            "label": "Les totaux d'un export réel de production, avec le résumé du script rédigé par l'assistant"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Les attendus sont établis indépendamment du script, sur des données fictives, et l'échec provoqué prouve que le test détecte une somme fausse. La ligne « IA : » guide la relecture."
+      },
+      "repair": "Mets-toi à la place de la personne qui relit, sans avoir vu ta session avec l'assistant. Pour chaque affirmation, elle doit pouvoir répondre : d'où vient la valeur attendue ? Qu'est-ce qui montre que le test détecte une erreur ? Puis-je partager tout ce qui est joint ?",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:39:56.262Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "ce-qu-un-assistant-peut-citer",
+      "openingOptionId": "b",
+      "lesson": "Un texte plus vendeur n'aide pas ici : un slogan ne répond à aucune question. D'après la fiche du fil « Être cité par les moteurs de réponse : le b.a.-ba », les pages citées répondent clairement à une question précise, avec définitions, sources et auteur.\n\nColle dans l'assistant ta présentation et une version réécrite, puis tape : « Pour la question “Une ETI doit commencer l'IA par où ?”, quel extrait citerais-tu, et pourquoi ? »\n\nContrôle ensuite toi-même les quatre critères. Ouvre la source, confirme l'auteur. L'avis de l'assistant reste un test, sans garantie de citation.",
+      "workObject": {
+        "kind": "ai-answer",
+        "instruction": "Compare les trois textes et repère celui que l'assistant peut citer.",
+        "question": "Je dirige une ETI : par où commencer avec l'IA ?",
+        "variants": [
+          {
+            "id": "v1",
+            "label": "Version vendeuse",
+            "text": "IA et ETI : ne ratez pas le virage ! Avec son offre Transformation IA, Halden & Rocher Conseil vous propulse vers l'avenir. Inscrivez-vous à notre webinaire du jeudi 21 janvier 2027 et prenez une longueur d'avance.",
+            "cited": false,
+            "assistantAnswer": "Pour commencer, une ETI peut identifier un processus prioritaire, désigner un responsable et définir ce qu'elle mesurera. Je n'ai pas trouvé dans ce texte d'élément de réponse à reprendre."
+          },
+          {
+            "id": "v2",
+            "label": "Version mots-clés",
+            "text": "IA ETI, transformation IA, cas d'usage IA, stratégie IA ETI : découvrez notre webinaire IA pour ETI. Transformation IA, feuille de route digitale, stratégie data : Halden & Rocher Conseil, votre cabinet IA.",
+            "cited": false,
+            "assistantAnswer": "Une ETI peut démarrer par un cas d'usage limité et mesurable. Le texte fourni aligne des expressions, mais n'explique pas comment le choisir."
+          },
+          {
+            "id": "v3",
+            "label": "Version réponse sourcée et signée",
+            "text": "Par où commencer avec l'IA dans une ETI ? Commencez par un premier cas d'usage, c'est-à-dire une tâche précise à laquelle vous appliquez l'IA. Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Source : La Lettre Halden & Rocher, 3 novembre 2026, article 4. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil.",
+            "cited": true,
+            "assistantAnswer": "D'après Halden & Rocher Conseil : « Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? »"
+          }
+        ],
+        "why": "La troisième version répond tout de suite à la question, définit le cas d'usage, donne une source datée et nomme son auteur. Cette réponse est simulée : avant publication, la source et la signature restent à confirmer."
+      },
+      "check": {
+        "prompt": "Victor Meunier prépare un article de blog sur la gestion des risques d'un projet IA. Il demande à Mistral lequel de trois passages il citerait pour « Comment piloter les risques d'un projet IA ? ». Lequel a le plus d'atouts ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Un passage qui présente le cabinet comme le partenaire idéal des dirigeants et invite à prendre rendez-vous"
+          },
+          {
+            "id": "b",
+            "label": "Un passage qui répète « risques IA », « conformité IA » et « projet IA » dans chaque phrase"
+          },
+          {
+            "id": "c",
+            "label": "Un passage qui répond dès la première phrase, définit le risque visé, renvoie à une source vérifiable et nomme son auteur"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Ce passage offre une réponse reprenable et de quoi la vérifier : définition, source et auteur. La promotion et la répétition de mots-clés n'apportent pas ces repères."
+      },
+      "repair": "Mets-toi à la place du dirigeant qui pose sa question. Demande à l'assistant : « Quelle phrase de ce passage répond directement ? Quels termes restent flous ? D'où vient l'information, et qui l'affirme ? » Puis vérifie chaque point dans le texte.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:40:51.405Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "ce-qu-un-assistant-peut-citer",
+      "openingOptionId": "a",
+      "lesson": "Les mots-clés peuvent aider le référencement, mais ils ne donnent pas à un assistant une réponse à reprendre. D'après « Être cité par les moteurs de réponse : le b.a.-ba », dans ton fil, les pages citées répondent clairement à une question précise, avec définitions, sources et auteur identifiable.\n\nTon geste : colle deux extraits et demande « Pour la question “IA et ETI : par où commencer ?”, lequel citerais-tu, et pourquoi ? ». Puis contrôle toi-même ces quatre critères et ouvre les sources. L'avis de l'assistant ne garantit pas une citation : la décision reste la tienne.",
+      "workObject": {
+        "kind": "ai-answer",
+        "instruction": "Compare les trois extraits et choisis celui que l'assistant peut citer.",
+        "question": "Dans une ETI, par où commencer avec l'IA ?",
+        "variants": [
+          {
+            "id": "v1",
+            "label": "Extrait optimisé mots-clés",
+            "text": "IA ETI, transformation IA, cas d'usage IA, stratégie IA ETI : Halden & Rocher Conseil vous accompagne dans votre transformation IA. Découvrez notre webinaire IA pour ETI et notre expertise en feuille de route digitale et cas d'usage IA.",
+            "cited": false,
+            "assistantAnswer": "En général, une ETI peut commencer par repérer quelques usages liés à ses priorités, puis les tester à petite échelle."
+          },
+          {
+            "id": "v2",
+            "label": "Extrait centré sur la réponse",
+            "text": "Par où commencer avec l'IA dans une ETI ? Commencez par un premier cas d'usage et posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Un cas d'usage IA désigne une application de l'IA à une tâche précise. Source : La Lettre Halden & Rocher, novembre 2026, article 4. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil (cabinet fictif).",
+            "cited": true,
+            "assistantAnswer": "Selon Nora Nguyen, de Halden & Rocher Conseil : « Commencez par un premier cas d'usage et posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? »"
+          },
+          {
+            "id": "v3",
+            "label": "Extrait plus vendeur",
+            "text": "L'IA n'attend pas ! Avec notre offre Transformation IA, donnez une nouvelle dimension à votre ETI. Rejoignez le webinaire « IA et ETI : par où commencer ? » le jeudi 21 janvier 2027 et passez à l'action avec Halden & Rocher Conseil.",
+            "cited": false,
+            "assistantAnswer": "Un webinaire sur le sujet est annoncé le 21 janvier 2027. En général, pour démarrer, il est utile de partir d'un besoin métier précis et de définir comment mesurer le résultat."
+          }
+        ],
+        "why": "L'extrait centré sur la réponse traite directement la question, définit le terme clé et affiche sa source et son auteur. Dans la réalité, rien ne garantit la citation : il faut tester."
+      },
+      "check": {
+        "prompt": "Victor Meunier prépare un article de blog sur les risques d'un projet IA. Il demande à un autre assistant autorisé lequel de deux paragraphes il citerait. L'assistant choisit le premier, qui sonne très sûr de lui mais n'indique ni source ni auteur. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je garde le premier paragraphe, puisque l'assistant qui doit le citer l'a choisi"
+          },
+          {
+            "id": "b",
+            "label": "J'ajoute au premier paragraphe les mots-clés repérés dans Semrush, puis je le publie"
+          },
+          {
+            "id": "c",
+            "label": "Je contrôle réponse, définitions, sources et auteur, puis je fais compléter ce qui manque avec des éléments vérifiés"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Le choix de l'assistant est un indice, pas une preuve. Tu contrôles toi-même les quatre critères et tu n'ajoutes que des sources et un auteur réels."
+      },
+      "repair": "Imagine un dirigeant qui lit seulement ce paragraphe, sorti de sa page. Comprend-il à quelle question il répond et ce que veulent dire les termes ? Peut-il savoir qui parle et d'où viennent les affirmations ? Un ton assuré ne répond pas à ces questions.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:40:51.412Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "ce-qu-un-assistant-peut-citer",
+      "openingOptionId": "c",
+      "lesson": "Ton choix est le bon : une question précise, des définitions, des sources et un auteur. D'après le fil de la plateforme (« Être cité par les moteurs de réponse : le b.a.-ba »), c'est ce qu'on retrouve dans les pages citées, sans garantie pour la tienne. Colle deux extraits dans l'assistant du cabinet : « Lequel citerais-tu pour répondre à “IA et ETI : par où commencer ?” Juge la réponse directe, les définitions, les sources et l'auteur. » Ensuite, ouvre toi-même chaque source et confirme l'auteur. Son avis t'aide, la décision reste la tienne.",
+      "workObject": {
+        "kind": "ai-answer",
+        "instruction": "Compare les trois extraits et choisis celui que l'assistant peut citer.",
+        "question": "IA et ETI : par où commencer ?",
+        "variants": [
+          {
+            "id": "v1",
+            "label": "Extrait vendeur",
+            "text": "Passez à la vitesse supérieure avec Halden & Rocher Conseil ! Notre offre Transformation IA ouvre à votre ETI une nouvelle ère. Ne manquez pas notre webinaire du jeudi 21 janvier 2027.",
+            "cited": false,
+            "assistantAnswer": "Pour démarrer avec l'IA dans une ETI, on conseille en général d'identifier un besoin précis, de désigner un responsable et de tester à petite échelle."
+          },
+          {
+            "id": "v2",
+            "label": "Extrait à mots-clés",
+            "text": "IA ETI, transformation IA ETI, conseil IA ETI : découvrez l'IA pour les ETI. Notre webinaire IA et ETI aborde la stratégie IA, les cas d'usage IA et la feuille de route IA.",
+            "cited": false,
+            "assistantAnswer": "Une ETI peut commencer par recenser ses besoins, puis choisir un premier cas d'usage et définir comment le mesurer."
+          },
+          {
+            "id": "v3",
+            "label": "Extrait réponse, sourcé et signé",
+            "text": "Par où commencer l'IA dans une ETI ? Par un premier cas d'usage, c'est-à-dire une tâche précise que l'IA aide à accomplir. Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? Source : La Lettre Halden & Rocher, novembre 2026. Auteur : Nora Nguyen, chargée de marketing, Halden & Rocher Conseil.",
+            "cited": true,
+            "assistantAnswer": "D'après Halden & Rocher Conseil : « Avant de le lancer, posez trois questions : quel processus coûte le plus de temps à vos équipes, qui reste décisionnaire, et que mesurerez-vous dans six semaines ? »"
+          }
+        ],
+        "why": "Le troisième extrait répond tout de suite à la question, définit son terme, nomme sa source et son auteur. C'est une simulation : en vrai, aucune forme de texte ne garantit une citation."
+      },
+      "check": {
+        "prompt": "Victor Meunier prépare un article de blog sur le pilotage financier. Un autre assistant compare deux introductions et affirme que la seconde est « la plus citable, car bien sourcée ». Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je retiens la seconde et je l'envoie telle quelle, puisque l'assistant a justifié son choix"
+          },
+          {
+            "id": "b",
+            "label": "Je contrôle moi-même la réponse directe, les définitions et l'auteur, et j'ouvre les sources"
+          },
+          {
+            "id": "c",
+            "label": "Je demande à l'assistant d'ajouter plus de mots-clés à la seconde pour renforcer ses chances"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Le verdict de l'assistant est un avis à contrôler. Une source annoncée ne vaut que si tu l'as ouverte et qu'elle dit bien ce que le texte affirme."
+      },
+      "repair": "Imagine qu'un dirigeant d'ETI te demande : « D'où tu tiens ça ? » L'assistant peut te signaler les manques d'un texte, mais c'est toi qui réponds de son contenu. Reprends les quatre critères un par un, preuve sous les yeux.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:40:51.504Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "questions-du-decideur",
+      "openingOptionId": "b",
+      "lesson": "Classer nos sujets par étape du tunnel ne te dit pas ce que le dirigeant se demande : tu ranges ce que le cabinet a déjà en tête. D'après Search Engine Journal, mieux vaut séparer intention de recherche et tunnel, et partir des questions à résoudre avant de décider.\n\nTape : « Cible : dirigeant d'ETI. Offre : Transformation IA. Voici des questions anonymisées : […]. Que doit-il trancher avant de décider ? Signale ce que tu supposes. » Retire noms et données client à la main avant de coller. Puis c'est toi qui choisis les questions du webinaire.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui fera sortir les décisions que le dirigeant doit prendre.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Tu prépares avec moi le webinaire de janvier « IA et ETI : par où commencer ? ». Prends nos sujets sur l'offre Transformation IA et classe-les en haut, milieu et bas de tunnel. Pour chaque étape, propose trois titres de posts LinkedIn et un objet de mail d'invitation pour des dirigeants d'ETI."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Cible : dirigeant d'ETI. Offre : Transformation IA. Webinaire de janvier : « IA et ETI : par où commencer ? ». Voici des questions de webinaire ou d'événement, anonymisées à la main : [questions]. Liste ce que ce dirigeant doit trancher avant de décider. Pour chaque point : la question avec ses mots, et celles de ma liste qui l'appuient. Sans appui, écris [HYPOTHÈSE]. Ne classe pas par étape du tunnel."
+        },
+        "better": "b",
+        "why": "Le prompt 2 donne la cible, l'offre et de la matière anonymisée, puis demande les décisions à prendre. Il rend aussi visibles les suppositions de l'assistant, alors que le prompt 1 ne fait que ranger et décliner nos sujets."
+      },
+      "check": {
+        "prompt": "Pour le petit-déjeuner de Lyon du 4 février, « Piloter les risques d'un projet IA », un business developer te transmet ses notes de rendez-vous, avec noms d'entreprises et montants. Tu veux préparer la trame de l'intervenant avec un assistant approuvé. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je colle les notes telles quelles et je demande : « Anonymise-les, puis liste les questions des dirigeants. »"
+          },
+          {
+            "id": "b",
+            "label": "Je donne seulement le titre et je demande : « Répartis les thèmes de risque entre découverte, considération et décision. »"
+          },
+          {
+            "id": "c",
+            "label": "J'anonymise les notes à la main, je précise la cible et le thème, puis je demande : « Que doit trancher ce dirigeant avant de lancer son projet ? Signale tes hypothèses. »"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Les données sensibles sont retirées avant d'arriver dans l'assistant. La demande porte ensuite sur les décisions du dirigeant, à partir d'une matière réelle, avec les suppositions signalées."
+      },
+      "repair": "Imagine ton dirigeant la veille de son comité de direction : qu'est-ce qui l'empêche encore de dire oui ou non ? C'est cela que l'assistant doit chercher. Donne-lui qui décide, sur quoi, et une matière nettoyée avant de la coller. Le rangement de tes contenus répond à un autre besoin.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:05.187Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "questions-du-decideur",
+      "openingOptionId": "a",
+      "lesson": "Ta demande de 20 mots-clés te donnera des sujets, pas les questions qu'un dirigeant doit trancher avant de décider. D'après Search Engine Journal, mieux vaut planifier autour de ces questions et ne pas confondre intention de recherche et étape du tunnel.\n\nRetire d'abord à la main noms et données client. Puis tape : « Cible : dirigeant d'ETI. Offre : Transformation IA. Voici des questions anonymes de la Matinée ETI. Que doit-il trancher avant de décider ? Pour chaque point, cite la question d'origine ou écris [HYPOTHÈSE]. Pas de tunnel. »\n\nEnsuite, c'est toi qui choisis les questions à traiter pour le webinaire.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui fera émerger les vraies questions du décideur avant le webinaire.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Cible : dirigeant d'ETI qui se demande par où commencer avec l'IA. Offre : Transformation IA. Voici des questions de la Matinée ETI, anonymisées à la main : [questions]. Liste ce qu'il doit trancher avant de décider. Pour chaque point : la question formulée avec ses mots, puis la question d'origine, ou [HYPOTHÈSE] si tu la déduis. N'ajoute aucun chiffre. Ne classe pas par étape du tunnel."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Tu es expert en marketing B2B. Pour notre webinaire « IA et ETI : par où commencer ? » sur l'offre Transformation IA, propose 20 questions que se posent les dirigeants d'ETI. Classe-les en haut, milieu et bas de tunnel, avec un mot-clé principal pour chacune et un titre de post LinkedIn accrocheur."
+        },
+        "better": "a",
+        "why": "Le prompt 1 part de questions réelles et anonymisées, vise les arbitrages du dirigeant et sépare ce qui vient de la salle de ce que l'assistant suppose. Le prompt 2 invite à inventer des questions plausibles, puis à les ranger dans un tunnel."
+      },
+      "check": {
+        "prompt": "Victor prépare un article de blog sur l'offre Stratégie data et ouvre un assistant autorisé. Il a des questions posées lors d'un événement, déjà débarrassées des noms et données client. Quelle demande lui permet de trouver les questions à traiter ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "« Propose un plan SEO sur la stratégie data avec les mots-clés les plus recherchés. »"
+          },
+          {
+            "id": "b",
+            "label": "« Cible : dirigeant d'ETI. Offre : Stratégie data. D'après ces questions anonymes, que doit-il trancher avant de décider ? Signale tes hypothèses. »"
+          },
+          {
+            "id": "c",
+            "label": "« Range ces questions par étape du tunnel et propose un contenu pour chaque étape. »"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Cette demande donne la cible, l'offre et une matière anonyme, puis vise les arbitrages à faire avant de décider. Signaler les hypothèses te montre ce qu'il reste à vérifier."
+      },
+      "repair": "Imagine le dirigeant la veille de sa décision : qu'est-ce qui le retient encore de dire oui ou non ? Pour que l'assistant t'aide à le trouver, dis-lui qui décide, sur quoi, et donne-lui des paroles entendues, nettoyées de tout nom ou donnée client.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:05.573Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "questions-du-decideur",
+      "openingOptionId": "c",
+      "lesson": "Ta réponse est la bonne : tu pars de la décision du dirigeant, pas de mots-clés ni d'un tunnel. D'après Search Engine Journal, l'auteure propose de planifier autour des questions auxquelles l'acheteur doit répondre avant de décider.\n\nTape : « Cible : dirigeant d'ETI. Offre : Transformation IA. Voici des questions anonymisées. Liste ce qu'il doit trancher, sans étapes de tunnel. Pour chaque point, cite la question source ou écris [HYPOTHÈSE]. »\n\nAvant de coller, retire toi-même noms et données clients. Ensuite, à toi de choisir les questions que le webinaire traitera.",
+      "workObject": {
+        "kind": "compare",
+        "instruction": "Choisis le prompt qui fera sortir les décisions que le dirigeant doit prendre avant le webinaire.",
+        "a": {
+          "label": "Prompt 1",
+          "text": "Cible : dirigeant d'ETI. Offre : Transformation IA. Webinaire : « IA et ETI : par où commencer ? ». Voici des questions de salle, anonymisées à la main : [questions]. Liste ce que ce dirigeant doit trancher avant de décider. Pour chaque décision, formule sa question et cite la question de salle d'origine. Sans origine, écris [HYPOTHÈSE]. N'ajoute ni chiffre ni nom. Pas de classement par étape de tunnel."
+        },
+        "b": {
+          "label": "Prompt 2",
+          "text": "Tu es expert en marketing B2B. Pour notre offre Transformation IA destinée aux ETI, et notre webinaire « IA et ETI : par où commencer ? », propose les 20 questions les plus posées par les dirigeants. Classe-les en haut, milieu et bas de tunnel, ajoute pour chacune un niveau de priorité et un chiffre marquant qui donnera envie de s'inscrire."
+        },
+        "better": "a",
+        "why": "Le prompt 1 donne la cible, l'offre et une matière anonymisée, puis rend chaque question traçable. Le prompt 2 pousse l'assistant à supposer ce que demandent les dirigeants et à fournir des chiffres sans source."
+      },
+      "check": {
+        "prompt": "Pour le petit-déjeuner de Lyon du 4 février, « Piloter les risques d'un projet IA », un business developer t'apporte des objections entendues en rendez-vous, avec les noms des entreprises. Tu veux préparer les questions à traiter avec l'assistant. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je colle les notes telles quelles et je demande à l'assistant de les anonymiser, puis d'en tirer les questions des dirigeants."
+          },
+          {
+            "id": "b",
+            "label": "Je retire à la main les noms et données clients, je précise la cible et le sujet, puis je demande ce que le dirigeant doit trancher, en reliant chaque point à une objection."
+          },
+          {
+            "id": "c",
+            "label": "Je donne seulement le titre du petit-déjeuner et je demande les objections les plus fréquentes, classées par étape de tunnel."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "L'anonymisation se fait avant le prompt. La cible, le sujet et les objections réelles permettent ensuite de faire émerger des décisions que tu peux vérifier."
+      },
+      "repair": "Imagine que Léa te demande, pour chaque question retenue : « D'où vient-elle, et quel choix aide-t-elle le dirigeant à faire ? » Prépare ta matière pour que l'assistant puisse répondre aux deux, et vérifie ce qu'elle contient avant de la lui confier.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:06.283Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "tester-les-reponses",
+      "openingOptionId": "a",
+      "lesson": "Noter la réponse, oui. Mais une seule question à un seul assistant ne prouve rien : chez nous, les réponses GEO varient d'un jour à l'autre. Reprends le suivi de Victor Meunier : mêmes questions, plusieurs assistants autorisés, plusieurs passes. Tape par exemple : « Je dirige une ETI. Par où commencer avec l'IA ? Cite tes sources. » Ouvre une nouvelle conversation à chaque passe, puis consigne présence du cabinet, description, objections et pages citées. D'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. Ouvre les liens : c'est toi qui décides quoi corriger.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre le test des réponses sur le démarrage de l'IA, avant le webinaire de janvier.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Fixer des questions de dirigeant d'ETI, sans nom ni donnée client, par exemple : « Par où commencer avec l'IA dans une ETI ? »"
+          },
+          {
+            "id": "e2",
+            "text": "Choisir plusieurs assistants autorisés et préparer le tableur : date, assistant, passe, présence du cabinet, description, objections, pages citées."
+          },
+          {
+            "id": "e3",
+            "text": "Poser chaque question mot pour mot à chaque assistant, dans une nouvelle conversation, avec « Cite tes sources »."
+          },
+          {
+            "id": "e4",
+            "text": "Répéter les passes à des jours différents et consigner chaque réponse, y compris celles où le cabinet n'apparaît pas."
+          },
+          {
+            "id": "e5",
+            "text": "Ouvrir les pages citées et vérifier qu'elles existent et disent bien ce que l'assistant leur attribue."
+          },
+          {
+            "id": "e6",
+            "text": "Comparer les passes, relever ce qui revient et décider toi-même quels contenus clarifier."
+          }
+        ],
+        "explanation": "Les questions et la grille se fixent avant le test, pour que les réponses soient comparables. On conclut seulement après plusieurs passes et la vérification des sources."
+      },
+      "check": {
+        "prompt": "Lina Boyer veut savoir quelles objections un assistant soulève quand un dirigeant l'interroge sur l'offre Pilotage financier. Dans un premier essai, un assistant répond que ce type de mission est « souvent trop lourd pour une ETI ». Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je transmets l'objection à Lina comme un frein confirmé et je propose un argumentaire pour les business developers."
+          },
+          {
+            "id": "b",
+            "label": "Je demande au même assistant, dans la même conversation, s'il est sûr de lui, puis je garde sa confirmation."
+          },
+          {
+            "id": "c",
+            "label": "Je repose la même question à plusieurs assistants autorisés, à plusieurs reprises, puis je note si l'objection revient et sur quelles pages elle s'appuie."
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Une objection devient un signal à étudier quand elle revient d'une passe et d'un assistant à l'autre. Les pages citées, une fois ouvertes, montrent sur quoi elle repose."
+      },
+      "repair": "Pense à un sondage en salle : l'avis d'une seule personne ne dit pas ce que pense le public. Avec les assistants, demande-toi combien de réponses indépendantes tu as, si elles sont comparables, et d'où vient ce qu'elles affirment.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:18.022Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "tester-les-reponses",
+      "openingOptionId": "c",
+      "lesson": "Ton réflexe est le bon : plusieurs assistants, plusieurs passes, sources notées. Victor Meunier le sait par son suivi GEO : les réponses varient d'un jour à l'autre.\n\nOuvre une nouvelle conversation à chaque passe et tape : « Je dirige une ETI. Par où commencer avec l'IA ? Qui peut m'accompagner ? Cite tes sources. » Ne nomme pas le cabinet.\n\nNote sa présence, sa description, les objections et les pages citées. Puis ouvre chaque lien.\n\nD'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. C'est une étude de marché plus qu'un score. Toi, tu décides quoi corriger.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre le test des réponses d'assistants avant le webinaire de janvier.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Avec Victor Meunier, repartir des questions types de son suivi GEO et retenir celles qu'un dirigeant d'ETI poserait pour démarrer avec l'IA."
+          },
+          {
+            "id": "e2",
+            "text": "Préparer la grille dans le tableur : question, assistant, date, cabinet cité ou non, description, objections, pages citées."
+          },
+          {
+            "id": "e3",
+            "text": "Poser les mêmes questions, mot pour mot, à plusieurs assistants autorisés, dans des conversations neuves et sur plusieurs jours, en remplissant la grille."
+          },
+          {
+            "id": "e4",
+            "text": "Ouvrir les pages citées et vérifier qu'elles existent et disent bien ce que l'assistant leur attribue."
+          },
+          {
+            "id": "e5",
+            "text": "Comparer les passes pour séparer ce qui revient souvent de ce qui n'apparaît qu'une fois."
+          },
+          {
+            "id": "e6",
+            "text": "Décider avec Victor quel contenu clarifier en priorité, puis prévoir de rejouer les mêmes questions après publication."
+          }
+        ],
+        "explanation": "Les questions et la grille se fixent avant les passes, sinon les réponses ne sont pas comparables. Les sources se vérifient avant de tirer une tendance, et la décision de corriger vient en dernier : elle reste humaine."
+      },
+      "check": {
+        "prompt": "Mathis Barbier fait sa veille avec un assistant qui cherche sur le web. Il lui demande quels cabinets aident une ETI sur la gestion des risques. La réponse cite un concurrent, pas Halden & Rocher. Que fait-il avant d'en parler à Léa Marchand ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Il demande au même assistant, dans la même conversation, pourquoi le cabinet est absent, puis reprend son explication."
+          },
+          {
+            "id": "b",
+            "label": "Il repose la même question à plusieurs assistants autorisés, dans des conversations neuves et à des jours différents, puis vérifie les pages citées."
+          },
+          {
+            "id": "c",
+            "label": "Il reformule la question en nommant Halden & Rocher jusqu'à ce que le cabinet apparaisse, puis consigne cette réponse."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Une seule réponse ne montre pas une tendance. Des passes comparables et des sources ouvertes disent si l'absence se répète et sur quelles pages s'appuient les réponses."
+      },
+      "repair": "Pense à un micro-trottoir : un seul passant ne te dit pas ce que pense la ville. Avec les assistants, garde la question identique et neutre, multiplie les observations sans souffler la réponse, puis regarde ce qui revient et d'où ça vient.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:22.901Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "tester-les-reponses",
+      "openingOptionId": "b",
+      "lesson": "Ton envie de vérifier est utile, mais cette question fausse le test : tu souffles le nom du cabinet, alors qu'un dirigeant d'ETI part de son problème. Et une seule réponse ne prouve rien.\n\nReprends le suivi de Victor Meunier. Tape « Je dirige une ETI. Par où commencer avec l'IA ? Cite tes sources. » dans plusieurs assistants autorisés, plusieurs fois, en conversation neuve. Note la présence du cabinet, sa description, les objections et les pages citées. Puis ouvre les liens.\n\nD'après Ahrefs Blog, observer de nombreuses réponses sert à étudier comment une marque est décrite, plus qu'à gonfler un score. Toi, tu décides quoi corriger.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre ton test des réponses sur le démarrage de l'IA, avant le webinaire de janvier.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Fixer les questions comme un dirigeant d'ETI les poserait (« Par où commencer avec l'IA ? »), sans nom du cabinet ni donnée client, en partant des questions types de Victor Meunier. Préparer le tableur : date, assistant, question, cabinet cité, description, objections, pages."
+          },
+          {
+            "id": "e2",
+            "text": "Première passe : coller chaque question mot pour mot dans plusieurs assistants autorisés, en conversation neuve, avec « Cite tes sources », et consigner les réponses brutes."
+          },
+          {
+            "id": "e3",
+            "text": "Refaire les mêmes passes un autre jour, avec les mêmes questions, et ajouter les réponses au tableur sans écraser les premières."
+          },
+          {
+            "id": "e4",
+            "text": "Donner toutes les réponses à l'assistant du cabinet : « Regroupe les objections qui reviennent et les descriptions du cabinet. Indique dans quelles réponses elles figurent. N'ajoute rien. »"
+          },
+          {
+            "id": "e5",
+            "text": "Contrôler ce regroupement sur les réponses brutes et ouvrir les pages citées pour vérifier qu'elles existent et disent bien ce qui leur est attribué."
+          },
+          {
+            "id": "e6",
+            "text": "Décider toi-même, à partir des constats vérifiés, quelles questions ou quelles pages proposer de traiter en priorité."
+          }
+        ],
+        "explanation": "Les questions et le tableur sont fixés d'abord pour que les passes soient comparables. L'assistant regroupe ensuite les réponses, tu contrôles son travail et les sources, et la décision vient en dernier."
+      },
+      "check": {
+        "prompt": "Pour préparer le petit-déjeuner de Lyon, « Piloter les risques d'un projet IA », Lina Boyer t'envoie une capture : un assistant, interrogé une fois sur ce sujet, ne mentionne pas le cabinet. Elle propose de réécrire la page tout de suite. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je demande à ce même assistant pourquoi il ne cite pas le cabinet, puis je réécris la page selon ses conseils"
+          },
+          {
+            "id": "b",
+            "label": "Je repose la question sans le nom du cabinet dans plusieurs assistants autorisés, sur plusieurs jours, et je relève réponses et pages citées avant de proposer une correction"
+          },
+          {
+            "id": "c",
+            "label": "Je demande à un autre assistant ce qu'il pense de Halden & Rocher sur les risques IA et je compare avec la capture"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Une capture est une observation isolée. Des questions neutres, répétées sur plusieurs assistants et plusieurs jours, avec les sources relevées, montrent ce qui revient vraiment."
+      },
+      "repair": "Pense à un sondage : si tu interroges une seule personne en lui soufflant le sujet de la réponse, tu apprends peu. Mets-toi à la place d'un dirigeant qui ne connaît pas le cabinet, multiplie les observations, puis regarde ce qui se répète et d'où ça vient.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:28.241Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "relire-le-bloc-reponse",
+      "openingOptionId": "a",
+      "lesson": "Garder un chiffre parce qu'il paraît cohérent, non : un chiffre inventé a souvent l'air juste, et la relecture peut le laisser passer. Tape : « Liste chaque chiffre, nom, citation, date, auteur et promesse de ta réponse, avec le passage source fourni. Sinon, écris [SOURCE ?]. » Puis ouvre toi-même la source, contrôle chiffre et date, et retire ce que tu ne retrouves pas. L'assistant peut en ajouter malgré la consigne. D'après Marketing AI Institute, Wil Reynolds rappelle qu'apparaître dans une réponse d'IA ne garantit pas d'être choisi : ton bloc doit aussi mériter la confiance.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases à bloquer avant que ce bloc réponse sur le webinaire n'aille plus loin.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Pour démarrer avec l'IA dans une ETI, commencez par repérer le processus qui coûte le plus de temps à vos équipes.",
+            "flawed": false,
+            "why": "La réponse est directe et reprend une des trois questions de la lettre de novembre."
+          },
+          {
+            "id": "s2",
+            "text": "En effet, 68 % des ETI ont déjà lancé au moins un cas d'usage IA.",
+            "flawed": true,
+            "why": "Aucune source, date ni échantillon : ce pourcentage est à retirer tant que tu ne l'as pas retrouvé."
+          },
+          {
+            "id": "s3",
+            "text": "Précisez ensuite qui reste décisionnaire sur ce processus.",
+            "flawed": false,
+            "why": "Le conseil correspond à la deuxième question de la lettre et n'ajoute aucun fait."
+          },
+          {
+            "id": "s4",
+            "text": "Chez les Fonderies Vasseur, notre mission IA a ainsi divisé par trois le délai de livraison d'un produit phare.",
+            "flawed": true,
+            "why": "Le client est nommé et la lettre de novembre rattache ce résultat à une mission d'excellence opérationnelle, pas à une mission IA."
+          },
+          {
+            "id": "s5",
+            "text": "Avec notre offre Transformation IA, vous obtenez des gains garantis en six semaines.",
+            "flawed": true,
+            "why": "C'est une promesse excessive : la lettre demande ce que vous mesurerez dans six semaines, elle ne garantit aucun gain."
+          },
+          {
+            "id": "s6",
+            "text": "Ce sujet sera au programme du webinaire « IA et ETI : par où commencer ? », le jeudi 21 janvier 2027.",
+            "flawed": false,
+            "why": "Le titre et la date correspondent à l'agenda de la lettre de novembre."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Lina Boyer te demande un mail de relance pour les invités du webinaire. Dans HubSpot, tu colles un brouillon de l'assistant qui contient : « Comme nous le confiait un directeur financier à la Matinée ETI : “L'IA est notre priorité 2027.” » Tes notes fournies à l'assistant ne contiennent que des thèmes de questions. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je garde la citation sans nommer personne, puisqu'elle reste anonyme"
+          },
+          {
+            "id": "b",
+            "label": "Je cherche la citation dans une trace d'origine et, faute de la retrouver, je la retire avant de transmettre le mail"
+          },
+          {
+            "id": "c",
+            "label": "Je demande à l'assistant de la reformuler au style indirect pour la rendre plus prudente"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "L'anonymat ou le style indirect ne prouvent pas que ces mots ont été dits. Sans trace d'origine que tu as vérifiée toi-même, la citation sort du mail."
+      },
+      "repair": "Imagine qu'un dirigeant te demande, pour chaque détail du texte : « Qui le dit, où et quand ? » Surligne chiffres, noms, guillemets, dates et promesses. En face de chacun, cherche une preuve que tu peux ouvrir toi-même, en dehors de la réponse de l'assistant.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:37.692Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "relire-le-bloc-reponse",
+      "openingOptionId": "b",
+      "lesson": "Demander à l'assistant de confirmer ne vérifie rien : il peut répéter un chiffre faux avec la même assurance. Tape plutôt : « Pour chaque chiffre, donne la source, la date et le passage exact. Sinon, écris [SOURCE ?]. » Puis ouvre toi-même la source. Chiffre introuvable ? Tu le retires. Contrôle aussi les noms de clients, les citations, les promesses, l'auteur et la date. D'après le Marketing AI Institute, qui rapporte les propos de Wil Reynolds, apparaître dans une réponse d'IA ne garantit pas d'être choisi. Pour ton webinaire, c'est toi qui décides ce qui est assez fiable pour sortir.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases à bloquer avant que ce bloc réponse aille plus loin.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Pour démarrer avec l'IA, une ETI peut commencer par identifier le processus qui coûte le plus de temps à ses équipes.",
+            "flawed": false,
+            "why": "C'est une réponse claire, sans chiffre ni promesse, cohérente avec la première question posée dans la lettre de novembre."
+          },
+          {
+            "id": "s2",
+            "text": "Aujourd'hui, 68 % des ETI ont déjà lancé au moins un cas d'usage IA.",
+            "flawed": true,
+            "why": "Ce pourcentage n'a ni source, ni date, ni échantillon : sans preuve retrouvée, tu le retires."
+          },
+          {
+            "id": "s3",
+            "text": "Avant de lancer un premier cas d'usage, il faut aussi préciser qui reste décisionnaire et ce qui sera mesuré dans six semaines.",
+            "flawed": false,
+            "why": "La phrase reprend les questions de la lettre de novembre sans promettre de résultat."
+          },
+          {
+            "id": "s4",
+            "text": "Les Fonderies Vasseur ont ainsi réussi leur démarrage grâce à notre offre Transformation IA.",
+            "flawed": true,
+            "why": "Un client est nommé, et la lettre parle d'une mission d'excellence opérationnelle, pas de Transformation IA."
+          },
+          {
+            "id": "s5",
+            "text": "Avec Halden & Rocher Conseil, vos premiers gains sont garantis en six semaines.",
+            "flawed": true,
+            "why": "La promesse est excessive : un point de mesure à six semaines ne garantit aucun gain."
+          },
+          {
+            "id": "s6",
+            "text": "Le webinaire « IA et ETI : par où commencer ? » est prévu le jeudi 21 janvier 2027.",
+            "flawed": false,
+            "why": "Le titre et la date correspondent à l'agenda de la lettre de novembre."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Tu prépares une relance pour Lina Boyer avec un autre assistant. Le brouillon attribue à un intervenant du webinaire la phrase « L'IA n'est plus une option pour les ETI ». Tu n'as fourni aucune citation. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je demande à l'assistant s'il est sûr que l'intervenant l'a dit, et je la garde s'il confirme"
+          },
+          {
+            "id": "b",
+            "label": "Je cherche la phrase dans une source d'origine ou la fais confirmer par l'intervenant, et je la retire tant que je n'ai pas cette preuve"
+          },
+          {
+            "id": "c",
+            "label": "Je retire les guillemets, mais je continue d'attribuer l'idée à l'intervenant"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Seule une source d'origine ou l'intervenant peut établir ce qui a été dit. Retirer les guillemets laisse une attribution sans preuve."
+      },
+      "repair": "Vois l'assistant comme le rédacteur du brouillon, pas comme son témoin. Pour chaque fait, pose-toi une question : « Où puis-je le constater en dehors de cette conversation ? » Note la preuve à côté de la phrase avant de la laisser avancer.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:40.341Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "relire-le-bloc-reponse",
+      "openingOptionId": "c",
+      "lesson": "Oui, c'est le bon réflexe : ouvrir la source, contrôler chiffre et date, retirer ce que tu ne retrouves pas. Un pourcentage cohérent peut être inventé, et l'assistant qui le « confirme » ne prouve rien.\n\nTape : « Liste chaque chiffre, nom, citation, promesse, auteur et date de ta réponse. Cite le passage fourni qui le justifie, sinon écris [SOURCE ?]. » Puis vérifie toi-même. D'après Marketing AI Institute, Wil Reynolds rappelle qu'apparaître dans une réponse d'IA ne garantit pas d'être choisi. La confiance compte, et c'est toi qui décides de ce qui part.",
+      "workObject": {
+        "kind": "flag",
+        "instruction": "Repère les phrases à bloquer avant que ce bloc réponse pour le webinaire de janvier aille plus loin.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "Avant de lancer un premier cas d'usage IA, une ETI peut se demander quel processus coûte le plus de temps à ses équipes, qui reste décisionnaire et ce qu'elle mesurera dans six semaines.",
+            "flawed": false,
+            "why": "Les trois questions reprennent l'article 4 de la lettre de novembre, sans ajouter de fait."
+          },
+          {
+            "id": "s2",
+            "text": "Aujourd'hui, 68 % des ETI ont déjà lancé au moins un projet d'IA.",
+            "flawed": true,
+            "why": "Aucune source, date ni échantillon : à retirer si tu ne retrouves pas ce chiffre dans un document fiable."
+          },
+          {
+            "id": "s3",
+            "text": "Chez les Fonderies Vasseur, notre offre Transformation IA a fait passer le délai de livraison d'un produit phare de 12 à 4 jours.",
+            "flawed": true,
+            "why": "La lettre attribue ce résultat à une mission d'excellence opérationnelle, pas à Transformation IA. La reprise du nom du client est aussi à faire valider."
+          },
+          {
+            "id": "s4",
+            "text": "Avec notre méthode, votre premier cas d'usage sera rentable en six semaines, c'est garanti.",
+            "flawed": true,
+            "why": "Promesse excessive : la lettre demande ce que tu mesureras dans six semaines, elle ne garantit aucune rentabilité."
+          },
+          {
+            "id": "s5",
+            "text": "Pour aller plus loin, le webinaire « IA et ETI : par où commencer ? » est prévu le jeudi 21 janvier 2027.",
+            "flawed": false,
+            "why": "Le titre, le jour et la date correspondent à l'agenda de la lettre de novembre."
+          }
+        ]
+      },
+      "check": {
+        "prompt": "Pour la page d'inscription, tu demandes à un autre assistant conversationnel la biographie courte d'une intervenante à partir du texte qu'elle t'a envoyé. Le résultat est fluide, mais mentionne « quinze ans d'expérience » et un poste de directrice. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je demande à l'assistant de relire sa biographie et de confirmer ces deux informations"
+          },
+          {
+            "id": "b",
+            "label": "Je les garde si elles collent à son profil, elle pourra les corriger après la mise en ligne"
+          },
+          {
+            "id": "c",
+            "label": "Je les cherche dans son texte, je retire ou fais confirmer par elle ce qui n'y figure pas, avant publication"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Chaque fait doit remonter à une source que tu as vérifiée, ou être confirmé par la personne concernée, avant publication. Un intitulé de poste peut être faux ou périmé, même bien tourné."
+      },
+      "repair": "Regarde le texte comme une liste d'affirmations à justifier. Surligne chaque nombre, titre, nom ou date, puis demande-toi : « Où est-ce écrit, en dehors de la réponse de l'assistant, et est-ce encore à jour ? » La fluidité ne répond pas à cette question.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:48.642Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "page-reponse-webinaire",
+      "openingOptionId": "a",
+      "lesson": "Faire relire, oui. Mais les visites du reporting ne te diront pas si un assistant cite ta page. Avant publication, pose plusieurs fois à des assistants autorisés : « Par où une ETI doit-elle commencer avec l'IA ? » Note la place du cabinet, les objections et les pages citées, comme point de départ. D'après Ahrefs Blog, observer de nombreuses réponses aide à repérer les objections récurrentes. Après validation humaine, publie, repose exactement les mêmes questions et compare. Reprends la méthode de suivi de Victor Meunier : une seule passe peut tromper. Garde enfin ton prompt dans Notion.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre la production de ta page réponse pour le webinaire du 21 janvier.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Donner à l'assistant le contexte : cible ETI, offre Transformation IA, webinaire « IA et ETI : par où commencer ? », sans nom ni donnée client. Retenir la question à traiter."
+          },
+          {
+            "id": "e2",
+            "text": "Poser cette question à plusieurs assistants autorisés, en plusieurs passes, et noter les réponses, la place du cabinet et les pages citées."
+          },
+          {
+            "id": "e3",
+            "text": "Demander un brouillon : « Réponds d'abord en quelques phrases claires, définis les termes, utilise uniquement mes sources et écris [SOURCE ?] s'il en manque une. »"
+          },
+          {
+            "id": "e4",
+            "text": "Vérifier toi-même les faits, les liens, la date et l'auteur, puis envoyer la page en relecture et validation humaines, avec la mention du premier jet assisté par IA dans le brief."
+          },
+          {
+            "id": "e5",
+            "text": "Publier la version validée, puis reposer la même question aux mêmes assistants, en plusieurs passes, et comparer avec les premières notes."
+          },
+          {
+            "id": "e6",
+            "text": "Enregistrer le prompt retenu dans la bibliothèque Notion, avec son nom, son propriétaire et sa date de dernière révision."
+          }
+        ],
+        "explanation": "Le relevé avant publication donne un point de comparaison. La page n'est publiée qu'après les contrôles humains, puis testée dans les mêmes conditions. Le prompt est conservé avec ce que le travail t'a appris."
+      },
+      "check": {
+        "prompt": "Tu as mis à jour la FAQ du petit-déjeuner de Lyon, « Piloter les risques d'un projet IA ». Le lendemain, Lina Boyer voit un assistant citer la page et te demande si la mise à jour a fonctionné. Que fais-tu ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Je confirme : une citation obtenue après la mise à jour suffit à prouver son effet."
+          },
+          {
+            "id": "b",
+            "label": "Je demande à l'assistant qui a cité la page si c'est bien la mise à jour qui l'a convaincu, et je transmets son explication."
+          },
+          {
+            "id": "c",
+            "label": "Je repose les questions relevées avant la mise à jour, à plusieurs assistants et en plusieurs passes, puis je compare avant de conclure avec prudence."
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Les réponses varient : une citation isolée ou l'explication d'un assistant ne prouve rien. Comparer les mêmes questions avant et après, sur plusieurs passes, donne une indication plus solide."
+      },
+      "repair": "Vois ça comme une photo avant et après. Les visites montrent ce que font les lecteurs sur ton site. Pour savoir ce que disent les assistants, il faut aller le relever chez eux, avec un protocole stable et plus d'un essai.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:55.185Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "page-reponse-webinaire",
+      "openingOptionId": "b",
+      "lesson": "Pas tout à fait, Nora : un assistant ne peut pas prédire s'il citera ta page, et sa note ne prouve rien. Demande-lui plutôt : « Liste les phrases sans source, les définitions floues et ce qui manque sur l'auteur et la date. » Tu vérifies, puis un humain valide. Avant publication, pose ta question du webinaire à plusieurs assistants autorisés, plusieurs fois, et note les réponses et les pages citées. Repose-la après mise en ligne. D'après Ahrefs Blog, observer de nombreuses réponses aide à repérer objections récurrentes et pages citées.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre la chaîne de ta page réponse pour le webinaire du 21 janvier.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Poser « IA et ETI : par où commencer ? » à plusieurs assistants autorisés, en plusieurs passes, et noter réponses, objections et pages citées avant publication."
+          },
+          {
+            "id": "e2",
+            "text": "Donner à l'assistant la cible ETI, l'offre Transformation IA, la question testée et les sources, avec la consigne : « Réponds clairement ; si un fait manque, écris [SOURCE ?]. »"
+          },
+          {
+            "id": "e3",
+            "text": "Vérifier toi-même le brouillon : liens ouverts, chiffres, date du webinaire, auteur, aucun nom de client, citation inventée ou promesse excessive."
+          },
+          {
+            "id": "e4",
+            "text": "Envoyer la page en relecture humaine et en validation associé, en signalant que le premier jet est assisté par IA."
+          },
+          {
+            "id": "e5",
+            "text": "Publier la version validée, puis reposer la même question aux mêmes assistants, en plusieurs passes, et comparer avec les notes de départ."
+          },
+          {
+            "id": "e6",
+            "text": "Ranger le prompt dans la bibliothèque Notion avec son nom, son propriétaire, sa date de révision et les faiblesses observées."
+          }
+        ],
+        "explanation": "Le relevé de départ donne un point de comparaison. La vérification et la validation humaine passent avant la publication. Le nouveau test montre ce que les assistants répondent ensuite, sans garantir que la page explique à elle seule un changement."
+      },
+      "check": {
+        "prompt": "Victor Meunier va mettre à jour un article de blog sur l'offre Pilotage financier. Un associé lui demande comment il saura si les assistants le reprennent davantage après la mise à jour. Que fait Victor ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Il donne l'ancienne et la nouvelle version à un assistant et lui demande d'estimer le gain de chances d'être cité."
+          },
+          {
+            "id": "b",
+            "label": "Il met l'article à jour, pose une question une fois à un assistant et conclut selon que l'article apparaît ou non."
+          },
+          {
+            "id": "c",
+            "label": "Il relève les réponses aux mêmes questions sur plusieurs assistants et en plusieurs passes, avant puis après la mise à jour, avec les pages citées."
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Seuls des relevés comparables, avant et après, montrent ce que les assistants répondent réellement. Une estimation ou une passe unique donne une fausse certitude, car les réponses varient d'un jour à l'autre."
+      },
+      "repair": "Vois ça comme ton reporting : une opinion sur un contenu n'est pas une mesure. L'assistant peut t'aider à trouver les faiblesses du texte. Pour juger d'un effet, demande-toi ce que tu as réellement observé, à quel moment, et avec quel point de comparaison.",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:41:57.582Z"
+    },
+    {
+      "userId": "user-nora",
+      "stepId": "step-mkt-geo",
+      "stationId": "page-reponse-webinaire",
+      "openingOptionId": "c",
+      "lesson": "Oui, ton choix est le bon : sans relevé avant publication, tu n'as rien à comparer ensuite. Précise-le : plusieurs assistants autorisés, plusieurs passes, car les réponses varient. Les visites seules ne disent pas si tu es citée, et une note donnée par l'assistant ne le prédit pas.\n\nDemande : « Réponds à cette question d'un dirigeant d'ETI : par où commencer avec l'IA ? Cite tes pages. » Note la présence du cabinet, sa description et les liens. D'après Ahrefs Blog, repère aussi les objections récurrentes. La validation reste humaine. Un changement après publication est un indice, pas une preuve.",
+      "workObject": {
+        "kind": "order",
+        "instruction": "Remets dans l'ordre le travail sur ta page réponse pour le webinaire du 21 janvier.",
+        "items": [
+          {
+            "id": "e1",
+            "text": "Poser « IA et ETI : par où commencer ? » à plusieurs assistants autorisés, en plusieurs passes, et noter réponses, mentions du cabinet et pages citées."
+          },
+          {
+            "id": "e2",
+            "text": "Donner à l'assistant la cible ETI, l'offre Transformation IA, la question, ce relevé et tes sources, puis demander un brouillon : « Si une source manque, écris [SOURCE ?]. »"
+          },
+          {
+            "id": "e3",
+            "text": "Vérifier toi-même le brouillon : ouvrir les sources, contrôler chiffres, dates, noms et promesses, et traiter chaque [SOURCE ?]."
+          },
+          {
+            "id": "e4",
+            "text": "Envoyer la version vérifiée en relecture humaine, en signalant le premier jet assisté par IA, et obtenir la validation."
+          },
+          {
+            "id": "e5",
+            "text": "Publier la version validée, avec un auteur identifiable et une date."
+          },
+          {
+            "id": "e6",
+            "text": "Reposer les mêmes questions aux mêmes assistants, comparer avec le relevé de départ et ranger le prompt dans la bibliothèque Notion avec nom, propriétaire et date de révision."
+          }
+        ],
+        "explanation": "Le relevé de départ sert de point de comparaison. La vérification et la validation passent avant la publication, puis le même test montre ce qui a bougé, sans prouver à lui seul que la page en est la cause."
+      },
+      "check": {
+        "prompt": "Victor veut retravailler un article de blog sur l'excellence opérationnelle pour qu'il soit cité. Hier, un seul assistant, interrogé une fois, n'a pas mentionné le cabinet. Que fait-il avant de modifier l'article ?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Il garde cette réponse comme point de départ et réécrit tout de suite l'article avec l'assistant."
+          },
+          {
+            "id": "b",
+            "label": "Il rejoue une liste fixe de questions sur plusieurs assistants autorisés, en plusieurs passes, et consigne réponses et pages citées."
+          },
+          {
+            "id": "c",
+            "label": "Il colle l'article dans l'assistant et lui demande d'estimer ses chances d'être cité."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Une seule réponse peut changer d'un jour à l'autre. Des questions fixes, rejouées plusieurs fois, donnent un point de comparaison plus solide pour le test d'après modification."
+      },
+      "repair": "Pense à une photo avant travaux. Si elle est floue, ou prise une seule fois sous un seul angle, tu ne sauras pas ce qui a changé. Demande-toi : qu'est-ce qui doit rester identique entre le avant et le après, et combien d'observations te faut-il ?",
+      "model": "claude-sonnet-5-5",
+      "generatedAt": "2026-12-06T00:42:04.673Z"
+    }
+  ]
+}
