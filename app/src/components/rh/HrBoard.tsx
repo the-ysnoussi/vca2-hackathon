@@ -24,7 +24,11 @@ const ago = (iso: string | null) => {
 };
 
 export function HrBoard({ firm, teams }: { firm: string; teams: HrRole[] }) {
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpenState] = useState<string | null>(null);
+  const setOpen = (id: string | null) => {
+    setOpenState(id);
+    scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const team = teams.find((t) => t.roleId === open);
   const role = ROLES.find((r) => r.id === open);
   const total = teams.reduce((n, t) => n + t.people.length, 0);
@@ -81,9 +85,11 @@ export function HrBoard({ firm, teams }: { firm: string; teams: HrRole[] }) {
                   </td>
                   <td className={styles.num}>
                     <b className={styles.done}>{p.done}</b>
+                    <small className={styles.numLabel}>acquises</small>
                   </td>
                   <td className={styles.num}>
                     <b>{p.total - p.done}</b>
+                    <small className={styles.numLabel}>restantes</small>
                   </td>
                   <td>
                     <span className={styles.bar} aria-label={`${pct(p.done, p.total)} % du parcours`}>
