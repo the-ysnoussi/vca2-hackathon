@@ -10,15 +10,19 @@ import { fragments as stationTeacher } from "./prompts/station-teacher";
 import { shared } from "./prompts/shared";
 import { fragments as tutor } from "./prompts/tutor";
 
+// Every agent gets the most an 8k-output model allows (DeepSeek V3.2: 8192), so no reply is cut off during the jury test
+// (DeepSeek ran out at 4000 on the lesson map: « reply ended: length »). Lower them later if cost matters.
+const MAX_TOKENS = 8192;
+
 export const AGENTS: Record<AgentId, AgentSpec> = {
-  "feed-editor": { id: "feed-editor", tier: "fast", maxTokens: 1600, fragments: [shared, ...feedEditor] },
-  "curriculum-scout": { id: "curriculum-scout", tier: "smart", maxTokens: 2500, fragments: [shared, ...curriculumScout] },
-  "lesson-architect": { id: "lesson-architect", tier: "smart", maxTokens: 4000, fragments: [shared, ...lessonArchitect] },
-  "lesson-planner": { id: "lesson-planner", tier: "fast", maxTokens: 4000, fragments: [shared, ...lessonPlanner] },
-  "station-teacher": { id: "station-teacher", tier: "fast", maxTokens: 2000, fragments: [shared, ...stationTeacher] },
-  "profile-analyst": { id: "profile-analyst", tier: "fast", maxTokens: 4000, fragments: [shared, ...profileAnalyst] },
-  grader: { id: "grader", tier: "smart", maxTokens: 2000, fragments: [shared, ...grader] },
-  tutor: { id: "tutor", tier: "smart", maxTokens: 1200, fragments: [shared, ...tutor] },
+  "feed-editor": { id: "feed-editor", tier: "fast", maxTokens: MAX_TOKENS, fragments: [shared, ...feedEditor] },
+  "curriculum-scout": { id: "curriculum-scout", tier: "smart", maxTokens: MAX_TOKENS, fragments: [shared, ...curriculumScout] },
+  "lesson-architect": { id: "lesson-architect", tier: "smart", maxTokens: MAX_TOKENS, fragments: [shared, ...lessonArchitect] },
+  "lesson-planner": { id: "lesson-planner", tier: "fast", maxTokens: MAX_TOKENS, fragments: [shared, ...lessonPlanner] },
+  "station-teacher": { id: "station-teacher", tier: "fast", maxTokens: MAX_TOKENS, fragments: [shared, ...stationTeacher] },
+  "profile-analyst": { id: "profile-analyst", tier: "fast", maxTokens: MAX_TOKENS, fragments: [shared, ...profileAnalyst] },
+  grader: { id: "grader", tier: "smart", maxTokens: MAX_TOKENS, fragments: [shared, ...grader] },
+  tutor: { id: "tutor", tier: "smart", maxTokens: MAX_TOKENS, fragments: [shared, ...tutor] },
 };
 
 export function getAgentSpec(id: AgentId): AgentSpec {

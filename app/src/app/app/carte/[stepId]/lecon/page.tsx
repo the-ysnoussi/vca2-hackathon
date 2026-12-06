@@ -23,7 +23,7 @@ import {
 
 export const metadata = { title: "Ma leçon" };
 // Drawing the map or writing a station can take a while; this lifts the platform limit for the server actions here.
-export const maxDuration = 180;
+export const maxDuration = 300;
 
 type PageParams = {
   params: Promise<{ stepId: string }>;
@@ -82,7 +82,7 @@ async function Lesson({ params }: PageParams) {
           stepId={stepId}
           forUserId={null}
           action={prepareLessonAction}
-          pendingText="La carte de ta leçon se dessine… (20 à 40 s)"
+          pendingText="La carte de ta leçon se dessine… (1 à 2 min)"
         />
       </div>
     );
