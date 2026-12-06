@@ -3,6 +3,7 @@
 import { useTransition } from 'react';
 import { saveProgress } from '@/components/flow/session';
 import { FIRST, stepArt } from '@/components/flow/assessment';
+import { accountFor } from '@/components/flow/content';
 import { signInTo } from '@/lib/auth/actions';
 import { useEmployee } from './useEmployee';
 import type { MapStep } from './Parcours';
@@ -18,7 +19,7 @@ export function Pret({ steps }: { steps: MapStep[] }) {
 
   function start() {
     saveProgress({ bilanDone: true });
-    startTransition(() => signInTo(session!.person.userId, `/app/carte/${stepId}/lecon`));
+    startTransition(() => signInTo(accountFor(session!.person, session!.role!.id), `/app/carte/${stepId}/lecon`));
   }
 
   return (

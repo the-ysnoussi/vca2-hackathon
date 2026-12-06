@@ -5,7 +5,18 @@
 export type Gender = 'F' | 'H';
 
 /** A demo access code. `userId` is the engine's account the code opens (lib/auth DEMO_PROFILE_IDS). */
-export type Person = { code: string; name: string; gender: Gender | null; hr: boolean; userId: string };
+export type Person = { code: string; name: string; gender: Gender | null; hr: boolean; userId: string; roleId?: string };
+
+/**
+ * The demo employee of each job that has one (Lane B). The job card picked in the deck decides the account the space opens:
+ * the code's own account when it is the same job, else that job's demo employee, so the course always matches the job.
+ */
+export const DEMO_ACCOUNT_BY_ROLE: Record<string, string> = { marketing: 'user-nora', dev: 'user-laure' };
+
+export function accountFor(person: Person, roleId: string | undefined): string {
+  if (!roleId || person.roleId === roleId) return person.userId;
+  return DEMO_ACCOUNT_BY_ROLE[roleId] ?? person.userId;
+}
 
 export type Role = {
   id: string;
@@ -23,9 +34,9 @@ export function fr(s: string): string {
 }
 
 export const PEOPLE: Record<string, Person> = {
-  'F-2048': { code: 'F-2048', name: 'Nora Nguyen', gender: 'F', hr: false, userId: 'user-nora' },
-  'F-4096': { code: 'F-4096', name: 'Laure Brunet', gender: 'F', hr: false, userId: 'user-laure' },
-  'H-3117': { code: 'H-3117', name: 'Clément Brunet', gender: 'H', hr: false, userId: 'user-clement' },
+  'F-2048': { code: 'F-2048', name: 'Nora Nguyen', gender: 'F', hr: false, userId: 'user-nora', roleId: 'marketing' },
+  'F-4096': { code: 'F-4096', name: 'Laure Brunet', gender: 'F', hr: false, userId: 'user-laure', roleId: 'dev' },
+  'H-3117': { code: 'H-3117', name: 'Clément Brunet', gender: 'H', hr: false, userId: 'user-clement', roleId: 'marketing' },
   'RH-1000': { code: 'RH-1000', name: 'Clara Perret', gender: null, hr: true, userId: 'user-clara' },
   'FO-1000': { code: 'FO-1000', name: 'Malik Benali', gender: null, hr: false, userId: 'user-malik' },
   'AD-1000': { code: 'AD-1000', name: 'Équipe plateforme', gender: null, hr: false, userId: 'user-admin' },
