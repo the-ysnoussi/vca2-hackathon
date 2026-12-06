@@ -4,13 +4,14 @@
 // No real auth in the demo (docs/PLAN.md); Lane B can replace this with a server session later.
 import { useMemo, useSyncExternalStore } from 'react';
 import { PEOPLE, roleById, type Person, type Role } from './content';
+import { SCOPE } from '@/lib/base';
 
 /** scores: per role skill, 0..100, measured by the evaluation */
 /** finished: the courses finished in the demo, last one last (drives « Félicitations » and the map after it) */
 type Progress = { roleId?: string; bilanDone?: boolean; scores?: number[]; finished?: string[] };
 type Store = { current: string | null; progress: Record<string, Progress> };
 
-const KEY = 'hr-demo-v1';
+const KEY = `hr-demo-v1${SCOPE}`;
 const EMPTY: Store = { current: null, progress: {} };
 const listeners = new Set<() => void>();
 
