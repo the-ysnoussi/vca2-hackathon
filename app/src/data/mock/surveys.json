@@ -17,7 +17,7 @@
       "learning_style": "doing",
       "context": "Le webinaire de janvier sur l'offre Transformation IA : programme, invitations et relances avec les business developers. Je suis aussi la suppléante de Léa."
     },
-    "completedAt": "2026-11-07T18:46:57.750Z"
+    "completedAt": "2026-11-08T00:43:07.080Z"
   },
   {
     "userId": "user-lea",
@@ -38,7 +38,7 @@
       "learning_style": "doing",
       "context": "Faire passer de treize à huit jours le délai entre un sujet validé et sa publication, sans réduire la relecture."
     },
-    "completedAt": "2026-11-05T18:46:57.750Z"
+    "completedAt": "2026-11-06T00:43:07.080Z"
   },
   {
     "userId": "user-valentin",
@@ -58,7 +58,7 @@
       "learning_style": "doing",
       "context": "Le programme « Voix des associés » sur LinkedIn : passer de neuf à douze profils actifs."
     },
-    "completedAt": "2026-11-08T18:46:57.750Z"
+    "completedAt": "2026-11-09T00:43:07.080Z"
   },
   {
     "userId": "user-helene",
@@ -77,7 +77,7 @@
       "learning_style": "reading",
       "context": "La newsletter du premier mardi et le scoring des leads dans HubSpot."
     },
-    "completedAt": "2026-11-09T18:46:57.750Z"
+    "completedAt": "2026-11-10T00:43:07.080Z"
   },
   {
     "userId": "user-victor",
@@ -94,7 +94,7 @@
       "goal": "faster",
       "learning_style": "watching"
     },
-    "completedAt": "2026-11-09T18:46:57.750Z"
+    "completedAt": "2026-11-10T00:43:07.080Z"
   },
   {
     "userId": "user-mathis",
@@ -113,7 +113,7 @@
       "learning_style": "doing",
       "context": "Le baromètre ETI et le reporting mensuel dans Looker Studio."
     },
-    "completedAt": "2026-11-10T18:46:57.750Z"
+    "completedAt": "2026-11-11T00:43:07.080Z"
   },
   {
     "userId": "user-maya",
@@ -130,7 +130,7 @@
       "goal": "faster",
       "learning_style": "watching"
     },
-    "completedAt": "2026-11-11T18:46:57.750Z"
+    "completedAt": "2026-11-12T00:43:07.080Z"
   },
   {
     "userId": "user-eva",
@@ -150,7 +150,7 @@
       "learning_style": "reading",
       "context": "Une mission de cadrage de feuille de route data pour un industriel de taille intermédiaire."
     },
-    "completedAt": "2026-11-06T18:46:57.750Z"
+    "completedAt": "2026-11-07T00:43:07.080Z"
   },
   {
     "userId": "user-oscar",
@@ -168,7 +168,7 @@
       "goal": "new_skills",
       "learning_style": "doing"
     },
-    "completedAt": "2026-11-11T18:46:57.750Z"
+    "completedAt": "2026-11-12T00:43:07.080Z"
   },
   {
     "userId": "user-melanie",
@@ -186,7 +186,7 @@
       "goal": "evolve",
       "learning_style": "doing"
     },
-    "completedAt": "2026-11-12T18:46:57.750Z"
+    "completedAt": "2026-11-13T00:43:07.080Z"
   },
   {
     "userId": "user-ilyes",
@@ -205,7 +205,7 @@
       "learning_style": "reading",
       "context": "La refonte de nos propositions commerciales pour les ETI."
     },
-    "completedAt": "2026-11-08T18:46:57.750Z"
+    "completedAt": "2026-11-09T00:43:07.080Z"
   },
   {
     "userId": "user-leila",
@@ -222,7 +222,7 @@
       "goal": "faster",
       "learning_style": "watching"
     },
-    "completedAt": "2026-11-13T18:46:57.750Z"
+    "completedAt": "2026-11-14T00:43:07.080Z"
   },
   {
     "userId": "user-lou",
@@ -241,7 +241,25 @@
       "goal": "new_skills",
       "learning_style": "doing"
     },
-    "completedAt": "2026-11-12T18:46:57.750Z"
+    "completedAt": "2026-11-13T00:43:07.080Z"
+  },
+  {
+    "userId": "user-laure",
+    "answers": {
+      "experience": "3to7",
+      "ai_comfort": 4,
+      "ai_tools": [
+        "chat_assistant"
+      ],
+      "time_sinks": [
+        "meetings",
+        "research"
+      ],
+      "goal": "new_skills",
+      "learning_style": "doing",
+      "context": "Le générateur de propositions et les intégrations HubSpot. Je voudrais y brancher un modèle qui propose la section « Compréhension du besoin » à partir des notes de qualification, et je n'ai jamais confié une tâche entière à un agent."
+    },
+    "completedAt": "2026-11-15T00:43:07.080Z"
   },
   {
     "userId": "user-julie",
@@ -260,6 +278,6 @@
       "learning_style": "doing",
       "context": "Le passage des comptes rendus de comité en actions suivies automatiquement."
     },
-    "completedAt": "2026-11-10T18:46:57.750Z"
+    "completedAt": "2026-11-11T00:43:07.080Z"
   }
 ]
