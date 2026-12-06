@@ -8,8 +8,9 @@ import { redirect } from "next/navigation";
 import { getStore } from "../data";
 import type { AccessLevel, Session } from "../types";
 import { verifySession } from "./session";
+import { SCOPE } from "@/lib/base";
 
-export const SESSION_COOKIE = "vca_session";
+export const SESSION_COOKIE = `vca_session${SCOPE}`;
 
 /** Seeded user ids offered on the profile picker, in display order. Names come from the store. */
 export const DEMO_PROFILE_IDS = [

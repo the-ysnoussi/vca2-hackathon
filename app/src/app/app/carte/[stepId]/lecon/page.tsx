@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { FinishLesson } from "@/components/lesson/FinishLesson";
+import { withBase } from "@/lib/base";
 import { PrepareLessonForm } from "@/components/lesson/PrepareLessonForm";
 import { stepArt } from "@/components/lesson/art";
 import styles from "@/components/lesson/lesson.module.css";
@@ -108,7 +109,7 @@ async function Lesson({ params }: PageParams) {
         stepTitle={stepTitle}
         artSrc={stepArt(stepId)}
         actions={actions}
-        tutorEndpoint="/api/tutor"
+        tutorEndpoint={withBase("/api/tutor")}
         stepId={stepId}
       />
       <FinishLesson stepId={stepId} />

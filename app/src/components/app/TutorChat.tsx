@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { TutorMessage } from "@/lib/types";
 import styles from "./tuteur.module.css";
+import { withBase } from "@/lib/base";
 
 interface ChatLine {
   id: string;
@@ -39,7 +40,7 @@ export function TutorChat({ history }: { history: TutorMessage[] }) {
     setStreaming(true);
     setLines((prev) => [...prev, { id: userId, role: "user", content: message }, { id: replyId, role: "assistant", content: "" }]);
     try {
-      const res = await fetch("/api/tutor", {
+      const res = await fetch(withBase("/api/tutor"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),

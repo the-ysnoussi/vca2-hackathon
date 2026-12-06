@@ -7,6 +7,7 @@ import { getStore } from "../data";
 import type { Session } from "../types";
 import { DEMO_PROFILE_IDS, SESSION_COOKIE, homePathFor } from "./index";
 import { SESSION_TTL_SECONDS, signSession } from "./session";
+import { BASE_PATH } from "@/lib/base";
 
 const UserIdSchema = z.enum(DEMO_PROFILE_IDS);
 
@@ -36,7 +37,7 @@ export async function signInTo(userId: string, next?: string): Promise<void> {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/",
+    path: BASE_PATH || "/",
     maxAge: SESSION_TTL_SECONDS,
   });
 
