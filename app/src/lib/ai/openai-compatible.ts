@@ -21,8 +21,11 @@ export function createOpenAiCompatibleProvider(config: {
     name: "openai-compatible",
     model: config.model,
     async *chat(messages: AiMessage[], opts: ChatOptions): AsyncIterable<string> {
-      const connectTimeout = AbortSignal.timeout(CONNECT_TIMEOUT_MS);
-      const signal = opts.signal ? AbortSignal.any([opts.signal, connectTimeout]) : connectTimeout;
+      // The deadline covers getting an answer started, not the streaming: slower models (DeepSeek…) can take
+      // more than 30 s to write a whole lesson, and an AbortSignal.timeout would cut them off mid-stream.
+      const connect = new AbortController();
+      const timer = setTimeout(() => connect.abort(new DOMException("No response in time", "TimeoutError")), CONNECT_TIMEOUT_MS);
+      const signal = opts.signal ? AbortSignal.any([opts.signal, connect.signal]) : connect.signal;
       try {
         const response = await fetch(endpoint, {
           method: "POST",
@@ -38,11 +41,13 @@ export function createOpenAiCompatibleProvider(config: {
             messages: [{ role: "system", content: opts.system }, ...messages],
           }),
         });
+        clearTimeout(timer);
         if (!response.ok || !response.body) {
           throw new Error(`HTTP ${response.status}`);
         }
         yield* readSseText(response.body);
       } catch (error) {
+        clearTimeout(timer);
         if (opts.signal?.aborted) throw error;
         throw new AiUnavailableError("OpenAI-compatible request failed", { cause: error });
       }
