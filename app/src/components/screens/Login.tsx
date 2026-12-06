@@ -7,8 +7,11 @@ import { useRouter } from 'next/navigation';
 import { signIn } from '@/lib/auth/actions';
 import styles from './login.module.css';
 
-/** The demo shows one person: Nora, the marketer (the other codes still open if typed). */
-const DEMO_CODE = 'F-2048';
+/** The demo shows two people: Nora the marketer, and Clara from HR (the other codes still open if typed). */
+const DEMO: { code: string; who: string }[] = [
+  { code: 'F-2048', who: 'employée' },
+  { code: 'RH-1000', who: 'RH' },
+];
 const HELP = 'Il est sur ton badge et dans ton mail d’arrivée.';
 
 export function Login() {
@@ -64,8 +67,13 @@ export function Login() {
         <button className={`cta ${styles.go}`} type="submit" disabled={pending}>{pending ? 'Ouverture…' : 'Entrer →'}</button>
       </form>
       <p className={styles.demo}>
-        {fr('Code de démo :')}
-        <button type="button" onClick={() => { setCode(DEMO_CODE); enter(DEMO_CODE); }}>{DEMO_CODE}</button>
+        {fr('Codes de démo :')}
+        {DEMO.map(({ code: c, who }) => (
+          <span key={c} className={styles.demoCode}>
+            <button type="button" onClick={() => { setCode(c); enter(c); }}>{c}</button>
+            <small>{who}</small>
+          </span>
+        ))}
       </p>
     </section>
   );
