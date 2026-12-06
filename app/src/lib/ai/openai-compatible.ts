@@ -87,7 +87,12 @@ function parseSseLine(rawLine: string): string | typeof DONE | null {
   const data = line.slice(5).trim();
   if (data === "[DONE]") return DONE;
   try {
-    const parsed = chunkSchema.safeParse(JSON.parse(data));
+    const json = JSON.parse(data);
+    // an error or a cut reply inside the stream would otherwise end as an empty answer: say it in the server log
+    if (json?.error) console.error("[ai] error in stream", JSON.stringify(json.error).slice(0, 400));
+    const finish = json?.choices?.[0]?.finish_reason;
+    if (finish && finish !== "stop") console.error("[ai] reply ended:", finish);
+    const parsed = chunkSchema.safeParse(json);
     return parsed.success ? (parsed.data.choices?.[0]?.delta?.content ?? null) : null;
   } catch {
     return null;

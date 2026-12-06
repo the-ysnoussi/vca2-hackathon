@@ -16,7 +16,7 @@ export const AGENTS: Record<AgentId, AgentSpec> = {
   "lesson-architect": { id: "lesson-architect", tier: "smart", maxTokens: 4000, fragments: [shared, ...lessonArchitect] },
   "lesson-planner": { id: "lesson-planner", tier: "fast", maxTokens: 4000, fragments: [shared, ...lessonPlanner] },
   "station-teacher": { id: "station-teacher", tier: "fast", maxTokens: 2000, fragments: [shared, ...stationTeacher] },
-  "profile-analyst": { id: "profile-analyst", tier: "fast", maxTokens: 1600, fragments: [shared, ...profileAnalyst] },
+  "profile-analyst": { id: "profile-analyst", tier: "fast", maxTokens: 4000, fragments: [shared, ...profileAnalyst] },
   grader: { id: "grader", tier: "smart", maxTokens: 2000, fragments: [shared, ...grader] },
   tutor: { id: "tutor", tier: "smart", maxTokens: 1200, fragments: [shared, ...tutor] },
 };
